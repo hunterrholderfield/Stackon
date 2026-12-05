@@ -69,11 +69,11 @@ const base =
 if (!base) throw new Error("No stable V2 release tag was found")
 console.log(`Comparing ${base}..${values.to}`)
 const commits = (await $`git log --format=${"%h %s"} ${commitRange(base, values.to)}`.text()).trim()
-if (!commits) throw new Error(`No OpenCode or client changes were found since ${base}`)
+if (!commits) throw new Error(`No Stackon or client changes were found since ${base}`)
 console.log(`Found ${commits.split("\n").length} commits for the changelog`)
 await generateReview(base, values.to, commits)
 
-if (!(await Bun.file(review).exists())) throw new Error("OpenCode did not create RELEASE_REVIEW.md")
+if (!(await Bun.file(review).exists())) throw new Error("Stackon did not create RELEASE_REVIEW.md")
 if (values.print) {
   process.stdout.write(await Bun.file(review).text())
   process.exit(0)
@@ -125,7 +125,7 @@ async function generateReview(base: string, head: string, commits: string) {
   const controller = new AbortController()
   const events = client.event.subscribe({ signal: controller.signal })[Symbol.asyncIterator]()
   const connected = await events.next()
-  if (connected.done) throw new Error("OpenCode event stream disconnected")
+  if (connected.done) throw new Error("Stackon event stream disconnected")
 
   const session = await client.session.create({
     title: `Review ${version} release`,
@@ -144,12 +144,12 @@ async function generateReview(base: string, head: string, commits: string) {
   const completed = (async () => {
     while (true) {
       const next = await events.next()
-      if (next.done) throw new Error("OpenCode event stream disconnected during release review")
+      if (next.done) throw new Error("Stackon event stream disconnected during release review")
       if (!("sessionID" in next.value.data) || next.value.data.sessionID !== session.id) continue
       if (next.value.type === "session.execution.succeeded") return
       if (next.value.type === "session.execution.failed") throw new Error(next.value.data.error.message)
       if (next.value.type === "session.execution.interrupted")
-        throw new Error(`OpenCode release review was interrupted: ${next.value.data.reason}`)
+        throw new Error(`Stackon release review was interrupted: ${next.value.data.reason}`)
     }
   })()
 
@@ -159,7 +159,7 @@ async function generateReview(base: string, head: string, commits: string) {
     const messages = await client.message.list({ sessionID: session.id, limit: 100, order: "desc" })
     const response = messages.data.find((message) => message.type === "assistant")
     const text = response?.content.flatMap((part) => (part.type === "text" ? [part.text] : [])).join("\n")
-    if (!text) throw new Error("OpenCode did not return a release review")
+    if (!text) throw new Error("Stackon did not return a release review")
     await Bun.write(review, text)
   } finally {
     controller.abort()
@@ -183,13 +183,13 @@ The previous stable V2 release is ${base}. These commits from
 ${commits}
 
 Inspect every relevant commit and read its actual diff with \`git show <commit> -- ${pathspec}\`. The excluded folders
-are not part of OpenCode or its clients, so ignore any part of a commit in them. Do not use a whole-tree \`git diff\`
+are not part of Stackon or its clients, so ignore any part of a commit in them. Do not use a whole-tree \`git diff\`
 between the endpoints, which includes V1 history merged into dev. Do not compare against V1 release tags or commits
 outside that range. Do not rely only on commit titles. Write a user-facing changelog with sections for Core, TUI,
 Desktop, SDK, and Extensions, omitting empty sections and changes that are entirely internal. Group bug fixes separately
 from improvements. Preserve community contributor attribution when it is available from merged pull requests, but never
 thank authors listed in .github/TEAM_MEMBERS. Leave out changes to the @opencode/ai package in packages/ai unless they
-change how OpenCode itself behaves for users; then describe only that OpenCode behavior.
+change how Stackon itself behaves for users; then describe only that Stackon behavior.
 
 Start the changelog with a "### Highlights" section: the few changes worth telling people about, written for humans.
 Pick 2 to 5 user-visible changes a user would notice, try, or share: new capabilities, clearly better workflows, or fixes

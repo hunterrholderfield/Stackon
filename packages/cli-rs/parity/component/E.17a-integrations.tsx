@@ -36,7 +36,7 @@ const INTEGRATIONS = [
   {
     id: "opencode",
     name: "OpenCode Console",
-    methods: [{ type: "oauth", id: "device", label: "Sign in with OpenCode" }],
+    methods: [{ type: "oauth", id: "device", label: "Sign in with Stackon" }],
     connections: [credential("cred_work", "work"), credential("cred_home", "home")],
   },
   // Hidden: OpenCode Go is listed only once a Go key is saved.

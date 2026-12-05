@@ -205,7 +205,7 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
       all: [
         {
           id: "opencode",
-          name: "OpenCode",
+          name: "Stackon",
           models: {
             "big-pickle": {
               id: "big-pickle",
@@ -239,9 +239,9 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
     integrations: () => [
       {
         id: "opencode",
-        name: "OpenCode",
+        name: "Stackon",
         methods: [
-          { id: "device", type: "oauth", label: "OpenCode account" },
+          { id: "device", type: "oauth", label: "Stackon account" },
           { type: "key", label: "API key (service account)" },
         ],
         connections: state.authorized
@@ -295,13 +295,13 @@ test("the free usage limit opens the Go dialog once, swaps the composer for the 
   await expect(view.editor).toHaveCount(0)
   await expect(page.getByText("Free usage limit reached.")).toHaveCount(0)
 
-  // Subscribe -> OpenCode sign-in -> choosing the workspace's Go model switches the model in the current session
+  // Subscribe -> Stackon sign-in -> choosing the workspace's Go model switches the model in the current session
   // without opening a new draft tab.
   await upsell.getByRole("button", { name: "Subscribe", exact: true }).click()
-  const connect = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
-  await connect.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
-  const connected = page.getByRole("dialog", { name: "Connected to OpenCode" })
-  await connected.getByRole("combobox", { name: "Search OpenCode models", exact: true }).fill("glm")
+  const connect = page.getByRole("dialog", { name: "Connect Stackon", exact: true })
+  await connect.getByRole("button", { name: "Sign in with Stackon", exact: true }).click()
+  const connected = page.getByRole("dialog", { name: "Connected to Stackon" })
+  await connected.getByRole("combobox", { name: "Search Stackon models", exact: true }).fill("glm")
   await connected.getByRole("option", { name: "GLM-5 Go", exact: true }).click()
   await expect(page.getByRole("dialog")).toHaveCount(0)
   await expectPath(page, sessionHref(sessionID))
@@ -394,7 +394,7 @@ for (const action of ["tray", "picker"] as const) {
         all: [
           {
             id: "opencode",
-            name: "OpenCode",
+            name: "Stackon",
             models: {
               "big-pickle": {
                 id: "big-pickle",
@@ -805,7 +805,7 @@ test("a managed composer label follows direct connections, not picker filtering 
         {
           id: "opencode",
           integrationID: "opencode",
-          name: "Foo / OpenCode",
+          name: "Foo / Stackon",
           models: {},
         },
         {
@@ -863,15 +863,15 @@ test("a managed composer label follows direct connections, not picker filtering 
       data: {},
     },
   ])
-  await expect(control).toHaveText("OpenCode / Foo / Bar / GPT")
-  await expect(control).toHaveAccessibleName("OpenCode / Foo / Bar / GPT")
+  await expect(control).toHaveText("Stackon / Foo / Bar / GPT")
+  await expect(control).toHaveAccessibleName("Stackon / Foo / Bar / GPT")
   await control.click()
   const search = picker.getByRole("combobox", { name: "Search models", exact: true })
   await expect(picker.locator('[data-option-key="openai:direct-model"]')).toBeVisible()
   await search.fill("GPT")
   await expect(picker.locator('[data-option-key="openai:direct-model"]')).toHaveCount(0)
   await expect(selected).toHaveAttribute("aria-current", "true")
-  await expect(control).toHaveText("OpenCode / Foo / Bar / GPT")
+  await expect(control).toHaveText("Stackon / Foo / Bar / GPT")
   await search.press("Escape")
   await expect(picker).toBeHidden()
 
@@ -1357,7 +1357,7 @@ test("keeps focus in a dialog that replaces the model dialog and returns it to t
   await expect(editor).toHaveText("keep, me")
 })
 
-test("lists OpenCode's free models in the model picker however old they are", async ({ page }) => {
+test("lists Stackon's free models in the model picker however old they are", async ({ page }) => {
   await page.clock.setFixedTime(T0)
   const year = { released: T0 - 365 * 24 * 60 * 60 * 1000 }
   await openSession(page, {
@@ -1629,7 +1629,7 @@ test("a sent shell command returns the composer to prompt mode, and ! enters she
 })
 
 test("lists each Console provider as its own section under the name the server sends", async ({ page }) => {
-  // Paid, so the workspace's own OpenCode model is not listed with the free models.
+  // Paid, so the workspace's own Stackon model is not listed with the free models.
   const model = (id: string, name: string) => ({
     [id]: { id, name, cost: { input: 1, output: 1 }, limit: { context: 200_000 } },
   })
@@ -1646,8 +1646,8 @@ test("lists each Console provider as its own section under the name the server s
     name: "ComposerConsoleProviders",
     provider: {
       all: [
-        // Names are opaque: one shaped like "<workspace> / OpenCode" says nothing about the others.
-        managed("opencode", "opencode", "Foo / OpenCode", model("console-model", "Console Model")),
+        // Names are opaque: one shaped like "<workspace> / Stackon" says nothing about the others.
+        managed("opencode", "opencode", "Foo / Stackon", model("console-model", "Console Model")),
         managed("console-google", "google", "Foo / Google", model("managed-gemini", "Managed Gemini")),
         managed("console-openai", "openai", "xyz", model("managed-gpt", "Managed GPT")),
         { id: "google", canonical: "google", name: "Google", models: model("direct-gemini", "Direct Gemini") },
@@ -1676,7 +1676,7 @@ test("lists each Console provider as its own section under the name the server s
   const menu = page.getByRole("dialog", { name: "Select model", exact: true })
   await expect(menu.getByRole("option", { name: "Direct Gemini", exact: true })).toBeVisible()
   const headings = menu.locator('[data-slot="search-list-header"]')
-  await expect(headings).toHaveText(["Foo / OpenCode", "Google", "Foo / Google", "xyz"], { useInnerText: true })
+  await expect(headings).toHaveText(["Foo / Stackon", "Google", "Foo / Google", "xyz"], { useInnerText: true })
 })
 
 test("shows thinking on hover or a non-default selection while preserving keyboard access", async ({ page }) => {

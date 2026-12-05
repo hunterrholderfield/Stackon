@@ -150,7 +150,7 @@ export default function StatsModel() {
           <FormatLinks path={modelPath()} />
           <LastModified value={stats()?.updatedAt} />
           <Meta property="og:type" content="website" />
-          <Meta property="og:site_name" content="OpenCode" />
+          <Meta property="og:site_name" content="Stackon" />
           <Meta property="og:title" content={modelTitle()} />
           <Meta property="og:description" content={modelDescription()} />
           <Meta property="og:url" content={modelUrl()} />

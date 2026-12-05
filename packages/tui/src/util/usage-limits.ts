@@ -1,6 +1,6 @@
 import type { UsageLimitsBudget, UsageLimitsInfo } from "@opencode/client"
 
-/** A model as the usage limits read it: its OpenCode IDs, its price and context window, and its provider. */
+/** A model as the usage limits read it: its Stackon IDs, its price and context window, and its provider. */
 export type LimitedModel = {
   readonly id: string
   readonly providerID: string

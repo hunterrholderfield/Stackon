@@ -1135,7 +1135,7 @@ pub(crate) fn is(info: &ModelInfo, model: &Model) -> bool {
     info.provider_id.0 == model.provider_id && info.id == model.model_id
 }
 
-/// Any stored or detected connection, or a listed provider with models beyond the keyless OpenCode catalog, such as
+/// Any stored or detected connection, or a listed provider with models beyond the keyless Stackon catalog, such as
 /// one declared only in config. Matches `hasConnectedProvider` in `packages/tui/src/util/connected-provider.ts`.
 pub fn has_connected_provider(
     integrations: &[IntegrationInfo],
@@ -1191,7 +1191,7 @@ mod tests {
         let cases = [
             ("nothing listed", vec![], vec![], vec![], false),
             (
-                "only OpenCode's keyless models",
+                "only Stackon's keyless models",
                 vec![integration(json!([]))],
                 providers.clone(),
                 vec![opencode.clone()],

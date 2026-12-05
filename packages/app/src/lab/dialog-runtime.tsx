@@ -230,7 +230,7 @@ const fixtureIntegrations = [
   {
     id: "opencode-go",
     name: "OpenCode Go",
-    methods: [{ type: "oauth", id: "go", label: "Sign in with OpenCode" }],
+    methods: [{ type: "oauth", id: "go", label: "Sign in with Stackon" }],
     connections: [],
   },
   {
@@ -413,7 +413,7 @@ function jsonResponse<T>(body: T, status = 200) {
 }
 
 function errorResponse(tag: string, message: string, status: number) {
-  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the OpenCode client boundary.
+  // SAFETY: the server's HTTP wire body for a tagged error, decoded at the Stackon client boundary.
   // oxlint-disable-next-line anti-slop-effect/no-manual-tagged-construction -- see SAFETY above
   return jsonResponse({ _tag: tag, message }, status)
 }

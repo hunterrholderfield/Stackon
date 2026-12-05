@@ -8,7 +8,7 @@ const providers = [{ id: "opencode" }, { id: "ollama" }]
 describe("hasConnectedProvider", () => {
   test.each<[string, Parameters<typeof hasConnectedProvider>[0], boolean]>([
     ["nothing listed", { integrations: [], providers: [], models: [] }, false],
-    ["only OpenCode's keyless models", { integrations: [{ connections: [] }], providers, models: [opencode] }, false],
+    ["only Stackon's keyless models", { integrations: [{ connections: [] }], providers, models: [opencode] }, false],
     [
       "a stored credential",
       {

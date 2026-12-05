@@ -26,7 +26,7 @@ export default definePty({
       timeout: 10_000,
     },
   ],
-  // TS sets "OpenCode" again as the session opens; Rust sends only a change (title-renamed).
+  // TS sets "Stackon" again as the session opens; Rust sends only a change (title-renamed).
   osc: [],
   masks,
   exits: true,

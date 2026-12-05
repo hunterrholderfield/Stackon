@@ -1201,7 +1201,7 @@ test.describe("pages open before slow data", () => {
     const { settings } = await open(page, {
       mcp: [{ name: "demo-mcp", status: { status: "connected" } }],
       skills: [
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "opencode", name: "Stackon", path: "skill://opencode/SKILL.md", content: "Stackon help" },
         { id: "plugin-skill", name: "Plugin skill", path: "skill://plugin-skill/SKILL.md", content: "Plugin help" },
       ],
     })
@@ -1216,7 +1216,7 @@ test.describe("pages open before slow data", () => {
     await expect(settings.getByRole("switch", { name: "demo-mcp" })).toBeChecked()
     // Without a Console sign-in, a virtual skill is never linked to Console.
     await settings.getByRole("tab", { name: "Skills", exact: true }).click()
-    await expect(settings.getByText("OpenCode", { exact: true })).toBeVisible()
+    await expect(settings.getByText("Stackon", { exact: true })).toBeVisible()
     await expect(settings.getByText("Plugin skill", { exact: true })).toBeVisible()
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(0)
   })
@@ -1310,7 +1310,7 @@ test.describe("pages open before slow data", () => {
           path: "/home/test/.config/opencode/skills/review/SKILL.md",
           content: "Review code",
         },
-        { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "OpenCode help" },
+        { id: "opencode", name: "Stackon", path: "skill://opencode/SKILL.md", content: "Stackon help" },
         { id: "report", name: "Report", path: "skill://report/SKILL.md", content: "Report bugs" },
         { id: "browser", name: "Browser", path: "skill://browser/SKILL.md", content: "Browser help" },
         { id: "funnel", name: "Funnel analytics", path: "skill://funnel/SKILL.md", content: "Analyze the funnel" },
@@ -1359,7 +1359,7 @@ test.describe("pages open before slow data", () => {
       "Browser",
       "Code review",
       "Funnel analytics",
-      "OpenCode",
+      "Stackon",
       "Report",
     ])
     await expect(settings.getByRole("button", { name: /in Console$/ })).toHaveCount(1)
@@ -1866,7 +1866,7 @@ for (const row of [
     // Anthropic only exists in the integration fixture, so its row proves the integration list has loaded.
     await expect(settings.getByText("Anthropic", { exact: true })).toBeVisible()
     await expect(settings.getByText("OpenCode Console", { exact: true })).toHaveCount(row.console ? 1 : 0)
-    // OpenCode Go connects through OpenCode, so it isn't offered without a saved Go key.
+    // OpenCode Go connects through Stackon, so it isn't offered without a saved Go key.
     await expect(settings.getByText("OpenCode Go", { exact: true })).toHaveCount(0)
   })
 }
@@ -1877,9 +1877,9 @@ const connectDialog = (page: Page) =>
 const consoleIntegrations = [
   {
     id: "opencode",
-    name: "OpenCode",
+    name: "Stackon",
     methods: [
-      { id: "device", type: "oauth", label: "OpenCode account" },
+      { id: "device", type: "oauth", label: "Stackon account" },
       { type: "key", label: "API key (service account)" },
     ],
     connections: [],
@@ -1898,16 +1898,16 @@ test("providers: OpenCode Console signs in from its method list", async ({ page,
     .filter({ has: page.locator(".settings-provider-name", { hasText: /^OpenCode$/ }) })
     .getByRole("button", { name: "Connect", exact: true })
     .click()
-  const methods = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const methods = page.getByRole("dialog", { name: "Connect Stackon", exact: true })
   // The account sign-in leads, with the API key as the way out.
-  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(methods.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with Stackon")
   await expect(methods.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
 
   const popup = page.waitForEvent("popup")
-  await methods.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await methods.getByRole("button", { name: "Sign in with Stackon", exact: true }).click()
   await expect(await popup).toHaveURL(url)
 
-  const signIn = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  const signIn = page.getByRole("dialog", { name: "Connect Stackon", exact: true })
   await expect(signIn.getByRole("group", { name: "Device code: ABCD-EFGH", exact: true })).toBeVisible()
   await expect(signIn.getByRole("button", { name: "Copy sign-in link", exact: true })).toBeVisible()
 })
@@ -2023,7 +2023,7 @@ test("providers: Back during a pending API key request does not report the provi
   await expect(dialog.getByPlaceholder("API key")).toHaveValue("")
 })
 
-test("providers: the free tier upsell opens OpenCode on its own, sized to its content", async ({ page }) => {
+test("providers: the free tier upsell opens Stackon on its own, sized to its content", async ({ page }) => {
   const view = await openSession(page, { name: "FreeTier", integrations: consoleIntegrations })
   await view.push([
     {
@@ -2044,12 +2044,12 @@ test("providers: the free tier upsell opens OpenCode on its own, sized to its co
     .getByRole("button", { name: "Subscribe", exact: true })
     .click()
 
-  // Go connects through the OpenCode connection, so the upsell opens its sign-in.
-  const dialog = page.getByRole("dialog", { name: "Connect OpenCode", exact: true })
+  // Go connects through the Stackon connection, so the upsell opens its sign-in.
+  const dialog = page.getByRole("dialog", { name: "Connect Stackon", exact: true })
   const container = page.locator('[data-slot="dialog-container"]')
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with Stackon")
   await expect(dialog.locator('[data-action="console-api-key"]')).toHaveText("Use an API key instead")
-  // Nothing to go back to: the upsell opened the dialog straight on OpenCode.
+  // Nothing to go back to: the upsell opened the dialog straight on Stackon.
   await expect(dialog.getByRole("navigation").getByRole("button")).toHaveCount(0)
   await expect.poll(async () => (await container.boundingBox())?.height).toBeLessThan(368)
 })
@@ -2302,12 +2302,12 @@ test("providers: Back from a Console connection without models returns to its si
     .click()
   const dialog = connectDialog(page)
   const popup = page.waitForEvent("popup")
-  await dialog.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+  await dialog.getByRole("button", { name: "Sign in with Stackon", exact: true }).click()
   await popup
-  await expect(page.getByRole("dialog").getByText("OpenCode connected", { exact: true })).toBeVisible()
+  await expect(page.getByRole("dialog").getByText("Stackon connected", { exact: true })).toBeVisible()
 
-  await dialog.getByRole("navigation").getByRole("button", { name: "OpenCode", exact: true }).click()
-  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with OpenCode")
+  await dialog.getByRole("navigation").getByRole("button", { name: "Stackon", exact: true }).click()
+  await expect(dialog.locator('[data-action="console-sign-in"]')).toHaveText("Sign in with Stackon")
 })
 
 test("providers: the account options rename and remove the active account", async ({ page }) => {
@@ -2455,7 +2455,7 @@ for (const models of [
       .click()
     const dialog = connectDialog(page)
     const popup = page.waitForEvent("popup")
-    await dialog.getByRole("button", { name: "Sign in with OpenCode", exact: true }).click()
+    await dialog.getByRole("button", { name: "Sign in with Stackon", exact: true }).click()
     await popup
 
     // It used to wait 10 seconds for a workspace it recognized by name, then say the models were still loading.
@@ -2464,7 +2464,7 @@ for (const models of [
   })
 }
 
-test("providers: switching OpenCode accounts reads the catalog once", async ({ page }) => {
+test("providers: switching Stackon accounts reads the catalog once", async ({ page }) => {
   const accounts = [
     { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
     { type: "credential", id: "cred_zen", label: "Zen key", method: "key" },
@@ -2497,8 +2497,8 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
     integrations: () => [
       {
         id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        name: "Stackon",
+        methods: [{ id: "device", type: "oauth", label: "Stackon account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2508,7 +2508,7 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
   })
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
-  const trigger = settings.getByRole("button", { name: "Manage OpenCode accounts", exact: true })
+  const trigger = settings.getByRole("button", { name: "Manage Stackon accounts", exact: true })
   await expect(trigger).toHaveText("Anomaly")
   await trigger.click()
 
@@ -2519,7 +2519,7 @@ test("providers: switching OpenCode accounts reads the catalog once", async ({ p
       catalogReads.push(request.url())
   })
   await page.getByRole("menuitemradio", { name: "Zen key", exact: true }).click()
-  await expect(page.getByText("OpenCode account switched")).toBeVisible()
+  await expect(page.getByText("Stackon account switched")).toBeVisible()
   // One refresh after the switch: the server's update events bring the new account's providers.
   expect(catalogReads).toHaveLength(1)
 })
@@ -2543,7 +2543,7 @@ test("providers: adding a Console account keeps the Console row in place", async
     if (state.pendingReads > 0) {
       state.pendingReads--
 
-      return { all: [{ id: "opencode", name: "OpenCode", models: {} }], connected: ["opencode"], default: {} }
+      return { all: [{ id: "opencode", name: "Stackon", models: {} }], connected: ["opencode"], default: {} }
     }
 
     return workspace
@@ -2554,8 +2554,8 @@ test("providers: adding a Console account keeps the Console row in place", async
     integrations: () => [
       {
         id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        name: "Stackon",
+        methods: [{ id: "device", type: "oauth", label: "Stackon account" }],
         connections: [
           { type: "credential", id: "cred_console", label: "Anomaly", method: "oauth" },
           ...(state.authorized ? [{ type: "credential", id: "cred_clara", label: "Clara", method: "oauth" }] : []),
@@ -2592,7 +2592,7 @@ test("providers: adding a Console account keeps the Console row in place", async
   await dialog.getByRole("button", { name: "Add account", exact: true }).click()
   await popup
   await expect(
-    page.getByRole("region", { name: /^Notifications/ }).getByText("OpenCode connected", { exact: true }),
+    page.getByRole("region", { name: /^Notifications/ }).getByText("Stackon connected", { exact: true }),
   ).toBeVisible()
 
   await expect(accounts).toHaveCount(1)
@@ -2613,7 +2613,7 @@ test("providers: switching Console accounts reads the catalog once and keeps the
       state.pendingReads--
 
       return {
-        all: [{ id: "opencode", name: "OpenCode", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
+        all: [{ id: "opencode", name: "Stackon", models: { free: { id: "free", name: "Free", cost: { input: 0 } } } }],
         connected: ["opencode"],
         default: {},
       }
@@ -2634,8 +2634,8 @@ test("providers: switching Console accounts reads the catalog once and keeps the
     integrations: () => [
       {
         id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        name: "Stackon",
+        methods: [{ id: "device", type: "oauth", label: "Stackon account" }],
         connections: accounts.toSorted((a, b) => Number(b.id === state.active) - Number(a.id === state.active)),
       },
     ],
@@ -2647,7 +2647,7 @@ test("providers: switching Console accounts reads the catalog once and keeps the
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  const trigger = connected.getByRole("button", { name: "Manage OpenCode accounts", exact: true })
+  const trigger = connected.getByRole("button", { name: "Manage Stackon accounts", exact: true })
   await expect(trigger).toHaveText("Clara")
   await connected.evaluate((element) => {
     new MutationObserver(() => {
@@ -2663,7 +2663,7 @@ test("providers: switching Console accounts reads the catalog once and keeps the
   })
   await trigger.click()
   await page.getByRole("menuitemradio", { name: "Anomaly", exact: true }).click()
-  await expect(page.getByText("OpenCode account switched")).toBeVisible()
+  await expect(page.getByText("Stackon account switched")).toBeVisible()
   await expect(trigger).toHaveText("Anomaly")
   await expect(connected).not.toHaveAttribute("data-flashed")
   // Like the TUI, the switch reads the catalog once; the server's update events bring the new workspace's providers.
@@ -2691,8 +2691,8 @@ test("models: a Console workspace's provider picked on Providers opens its colla
     integrations: [
       {
         id: "opencode",
-        name: "OpenCode",
-        methods: [{ id: "device", type: "oauth", label: "OpenCode account" }],
+        name: "Stackon",
+        methods: [{ id: "device", type: "oauth", label: "Stackon account" }],
         connections: [{ type: "credential", id: "cred_anomaly", label: "Anomaly", method: "oauth" }],
       },
     ],
@@ -2707,7 +2707,7 @@ test("models: a Console workspace's provider picked on Providers opens its colla
 
   await settings.getByRole("tab", { name: "Providers", exact: true }).click()
   const connected = settings.locator('[data-component="connected-providers-section"]')
-  // The workspace's own provider is listed by its name, and the OpenCode row manages the sign-in.
+  // The workspace's own provider is listed by its name, and the Stackon row manages the sign-in.
   const row = connected.locator(".settings-provider-row").filter({ hasText: "Foo" })
   await expect(row.getByRole("button", { name: "Disconnect", exact: true })).toHaveCount(0)
   await row.getByRole("button", { name: "Models", exact: true }).click()

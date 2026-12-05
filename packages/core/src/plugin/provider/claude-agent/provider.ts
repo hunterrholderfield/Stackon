@@ -116,7 +116,7 @@ export const configDirs = Effect.fn("ClaudeProvider.configDirs")(function* (ctx:
 // ID keeps it when Claude Code lists it under another.
 // Context windows only come from the full check, so a chat's startup report keeps the saved ones.
 function fromClaude(models: readonly ClaudeProbe.Model[], saved: readonly CatalogModel[]): CatalogModel[] {
-  // "default" follows Claude Code's own default, which can change under a running opencode session
+  // "default" follows Claude Code's own default, which can change under a running stackon session
   const listed = models.filter((model) => model.value !== "default")
   const result = new Map<string, CatalogModel>()
   for (const model of listed) {
@@ -165,9 +165,9 @@ function toModel(model: CatalogModel, prices: ReadonlyMap<string, Model.Info> | 
   return {
     ...defaults,
     name: model.name,
-    // The SDK reports context windows before a prompt, but not output limits. 0 means unknown in OpenCode.
+    // The SDK reports context windows before a prompt, but not output limits. 0 means unknown in Stackon.
     limit: { context: model.contextWindow ?? defaults.limit.context, output: 0 },
-    // OpenCode picks the title model by family (Model.small).
+    // Stackon picks the title model by family (Model.small).
     family: model.id.includes("haiku") ? Model.Family.make("claude-haiku") : undefined,
     capabilities: { tools: true, input: ["text", "image", "pdf"], output: ["text"] },
     variants: model.efforts.map((effort) => ({ id: Model.VariantID.make(effort), settings: { effort } })),

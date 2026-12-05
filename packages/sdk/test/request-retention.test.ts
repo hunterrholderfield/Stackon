@@ -94,7 +94,7 @@ it.live("keeps caller abort and host shutdown wired to active requests", () =>
     const closed = transport.close()
     const failure = await second.catch((error: unknown) => error)
     expect(failure).toBeInstanceOf(Error)
-    expect(failure).toMatchObject({ message: "OpenCode host is closed" })
+    expect(failure).toMatchObject({ message: "Stackon host is closed" })
     await closed
     expect(disposed).toBe(true)
     expect(seen).toEqual(["caller", failure])
@@ -125,7 +125,7 @@ it.live("cancels an open response body on host shutdown before disposing the han
     const reason = await cancelled.promise
 
     expect(reason).toBeInstanceOf(Error)
-    expect(reason).toMatchObject({ message: "OpenCode host is closed" })
+    expect(reason).toMatchObject({ message: "Stackon host is closed" })
     expect(await reading.catch((cause: unknown) => cause)).toBe(reason)
     await closing
     expect(disposed).toBe(true)

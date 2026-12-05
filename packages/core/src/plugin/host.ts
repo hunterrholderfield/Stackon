@@ -369,14 +369,14 @@ export const make = Effect.fn("PluginHost.make")(function* (plugin: Pick<Interfa
             sessionID: session.id,
             directory: session.location.directory,
             time: yield* Clock.currentTimeMillis,
-            title: input.title ?? (session.title || "OpenCode"),
+            title: input.title ?? (session.title || "Stackon"),
             body: input.body,
             data: {},
             attention: input.attention ?? false,
           }
           const event = yield* hooks.trigger("push", "send", { ...notification, skip: false })
           if (event.skip) return
-          // Only these fields are the hook's to change, as for OpenCode's own notifications.
+          // Only these fields are the hook's to change, as for Stackon's own notifications.
           yield* pushSender.send({
             ...notification,
             title: event.title,

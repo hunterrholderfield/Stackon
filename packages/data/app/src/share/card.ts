@@ -482,7 +482,7 @@ function veilIn(ctx: CanvasRenderingContext2D, colors: Palette, width: number, h
   ctx.restore()
 }
 
-// The closing slides, each a hard cut on a beat: the OpenCode DATA lockup large in the middle (on the
+// The closing slides, each a hard cut on a beat: the Stackon DATA lockup large in the middle (on the
 // track's drop), then the line, then the address. The dot grid fills the card and the equaliser keeps playing.
 function drawOutro(
   ctx: CanvasRenderingContext2D,
@@ -679,7 +679,7 @@ function dotGrid(chart: ShareChart, width: number) {
   return { center: pad + (chart.columns.length - 0.5) * slot, pitch: slot * Math.ceil(14 / slot) }
 }
 
-// The header lockup: the OpenCode mark, then DATA (or OPENCODE DATA), set like the site's header.
+// The header lockup: the Stackon mark, then DATA (or OPENCODE DATA), set like the site's header.
 function drawLogo(
   ctx: CanvasRenderingContext2D,
   kind: ShareOptions["logo"],

@@ -214,7 +214,7 @@ describe("Claude sessions", () => {
       yield* Effect.addFinalizer(() => registry.close())
       const sessions = yield* registry.attach(test.input)
       const model = yield* TestSessions.model(sessions)
-      // OpenCode may save no assistant text when cancellation happens early.
+      // Stackon may save no assistant text when cancellation happens early.
       const prompt = [...first, { role: "user" as const, content: [{ type: "text" as const, text: "Continue" }] }]
       expect(TestSessions.text(yield* TestSessions.reply(model, prompt))).toBe("COPPER-OTTER")
       expect(claude.runs[1]!.args).toContain(`--resume=${saved.claudeSessionID}`)
@@ -227,7 +227,7 @@ describe("Claude sessions", () => {
     }),
   )
 
-  it.effect("chat keeps the Claude Code preset when OpenCode's built-in prompt changes", () =>
+  it.effect("chat keeps the Claude Code preset when Stackon's built-in prompt changes", () =>
     Effect.gen(function* () {
       const claude = FakeClaude.make([
         FakeClaude.expectStartup(),
@@ -238,13 +238,13 @@ describe("Claude sessions", () => {
       const test = yield* TestSessions.start(claude)
       yield* TestSessions.reply(test.model, first)
       const prompt = TestSessions.followup()
-      prompt[0] = { role: "system", content: "A changed OpenCode built-in agent prompt" }
+      prompt[0] = { role: "system", content: "A changed Stackon built-in agent prompt" }
       yield* TestSessions.reply(test.model, prompt)
       expect(claude.runs).toHaveLength(1)
       const run = claude.runs[0]!
       const init = run.received.find((message) => message.request?.subtype === "initialize").request
       expect(init.systemPrompt).toBeUndefined()
-      expect(JSON.stringify(run.received)).not.toContain("A changed OpenCode built-in agent prompt")
+      expect(JSON.stringify(run.received)).not.toContain("A changed Stackon built-in agent prompt")
       yield* test.registry.close()
       claude.check()
     }),
@@ -432,7 +432,7 @@ describe("Claude sessions", () => {
         FakeClaude.expectInterrupt(),
       ])
       const test = yield* TestSessions.start(claude)
-      // OpenCode's session hooks set these on chats and branches alike.
+      // Stackon's session hooks set these on chats and branches alike.
       const settings = {
         "claude-agent": {
           [ClaudeSystemPrompt.AGENT_OPTION]: "AGENT-ROLE",

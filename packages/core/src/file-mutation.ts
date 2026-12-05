@@ -99,7 +99,7 @@ const transactionLocksNode = makeGlobalNode({
 })
 
 /**
- * Mutation locking is host-local and serializes cooperating OpenCode
+ * Mutation locking is host-local and serializes cooperating Stackon
  * changes; external writes can still race.
  */
 const layer = Layer.effect(

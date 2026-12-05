@@ -9,6 +9,7 @@ import { resolveThemeColors } from "./resolve"
 import { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
 import opencodeClassic from "./assets/v2/opencode-classic.json" with { type: "json" }
 import opencode from "./assets/v2/opencode.json" with { type: "json" }
+import stackon from "./assets/v2/stackon.json" with { type: "json" }
 
 export { DEFAULT_THEMES, type Theme, type ThemeV1Json } from "./v1"
 
@@ -24,6 +25,13 @@ type BothModes = ThemeDocument & {
 }
 let opencodeTheme: BothModes | undefined
 let opencodeClassicTheme: BothModes | undefined
+let stackonTheme: BothModes | undefined
+
+/** The default Stackon theme: the default design with the Stackon brand accent. */
+export function getStackonTheme() {
+  stackonTheme ??= parseThemeDocument(stackon, "stackon") as BothModes
+  return stackonTheme
+}
 
 /** The default "opencode" theme. */
 export function getOpenCodeTheme() {
@@ -41,13 +49,14 @@ function listThemes(): Record<string, ThemeDocumentSource> {
   // Priority: defaults < custom files < generated system.
   const themes: Record<string, ThemeDocumentSource> = {
     ...DEFAULT_THEMES,
+    stackon: getStackonTheme(),
     opencode: getOpenCodeTheme(),
     "opencode-classic": getOpenCodeClassicTheme(),
     ...customThemes,
   }
   return {
     ...themes,
-    system: systemTheme ?? themes.system ?? themes.opencode,
+    system: systemTheme ?? themes.system ?? themes.stackon,
   }
 }
 

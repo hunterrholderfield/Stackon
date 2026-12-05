@@ -223,7 +223,7 @@ describe("sessionLinks", () => {
     const visits: Visit[] = [
       {
         url: "http://localhost:3000/",
-        title: "OpenCode App",
+        title: "Stackon App",
         icon: "data:image/png;base64,AAA",
       },
     ]

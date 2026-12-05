@@ -141,7 +141,7 @@ test("falls back to the reachable verified address without a second DNS lookup",
   }
 })
 
-test("hosts-file split-origin Vite assets work with zero OpenCode config while DNS-only aliases and rebinding return 502", async () => {
+test("hosts-file split-origin Vite assets work with zero Stackon config while DNS-only aliases and rebinding return 502", async () => {
   const dir = mkdtempSync(path.join(tmpdir(), "opencode-hosts-e2e-"))
   const hostsPath = path.join(dir, "hosts")
   writeFileSync(hostsPath, "127.0.0.1 app.dev.example assets.dev.example\n")

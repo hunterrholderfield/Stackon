@@ -28,7 +28,7 @@ fn integrations() -> Value {
     json!([
         {
             "id": "opencode", "name": "OpenCode Console",
-            "methods": [{ "type": "oauth", "id": "device", "label": "Sign in with OpenCode" }],
+            "methods": [{ "type": "oauth", "id": "device", "label": "Sign in with Stackon" }],
             "connections": [credential("cred_work", "work", None), credential("cred_home", "home", None)],
         },
         // Hidden: OpenCode Go is listed only once a Go key is saved.
@@ -694,7 +694,7 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
             list(
                 DIRECTORY,
                 json!([{
-                    "id": "opencode", "name": "OpenCode",
+                    "id": "opencode", "name": "Stackon",
                     "methods": [{ "type": "key", "id": "key", "label": "API key" }],
                     "connections": [{ "type": "credential", "id": "cred_1", "label": "Personal", "method": "key" }],
                 }]),
@@ -706,7 +706,7 @@ fn connecting_an_integration_lists_every_provider_it_serves() {
                 DIRECTORY,
                 json!([
                     {
-                        "id": "opencode", "name": "Personal / OpenCode", "integrationID": "opencode",
+                        "id": "opencode", "name": "Personal / Stackon", "integrationID": "opencode",
                         "activation": "enabled", "package": "opencode",
                     },
                     {

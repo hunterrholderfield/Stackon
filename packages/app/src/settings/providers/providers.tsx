@@ -220,7 +220,7 @@ export const SettingsProviders: Component<{
     // key, including one imported from a v1 auth.json, makes Zen "connected" without any account, so
     // the Popular list keeps the sign-in row until the active credential is an OAuth grant. Until the
     // integration list arrives the row is still the models.dev Zen provider, so dedupe it as before.
-    // OpenCode Go connects through OpenCode, so it's only listed for people who already saved a Go key.
+    // OpenCode Go connects through Stackon, so it's only listed for people who already saved a Go key.
     const account = integrations.list().find((entry) => entry.id === CONSOLE_INTEGRATION)
     const go = integrations.list().find((entry) => entry.id === "opencode-go")
 

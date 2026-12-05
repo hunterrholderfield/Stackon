@@ -14,9 +14,9 @@ import { verifyPreviewBinding } from "./script/preview-binding"
 const { FileMatcher } = createRequire(import.meta.resolve("electron-builder"))("app-builder-lib/out/fileMatcher")
 
 const channels = [
-  { channel: "dev", appId: "ai.opencode.desktop.dev", feed: "dev" },
-  { channel: "beta", appId: "ai.opencode.desktop.beta", feed: "beta" },
-  { channel: "prod", appId: "ai.opencode.desktop", feed: "latest" },
+  { channel: "dev", appId: "ai.stackon.desktop.dev", feed: "dev" },
+  { channel: "beta", appId: "ai.stackon.desktop.beta", feed: "beta" },
+  { channel: "prod", appId: "ai.stackon.desktop", feed: "latest" },
 ] as const
 
 function load(channel: string, target?: string): Configuration {
@@ -54,7 +54,7 @@ test.each(channels)("channel identity for $channel", ({ channel, appId, feed }) 
   // Every published channel updates from its own feed on the update service, one byte range per request.
   expect(config.publish).toEqual({
     provider: "generic",
-    url: `https://opencode.ai/update/api/${feed}/desktop/opencode/`,
+    url: `https://stackon.ai/update/api/${feed}/desktop/stackon/`,
     channel: "latest",
     useMultipleRangeRequest: false,
   })
@@ -98,9 +98,9 @@ test.each([
 
 test("legacy Linux launcher stays hidden", async () => {
   const desktop = await Bun.file(path.join(import.meta.dirname, "resources/linux/opencode-desktop.desktop")).text()
-  expect(desktop).toContain("Exec=/opt/OpenCode/ai.opencode %U")
+  expect(desktop).toContain("Exec=/opt/OpenCode/ai.stackon %U")
   expect(desktop).toContain("Icon=ai.opencode")
-  expect(desktop).toContain("StartupWMClass=ai.opencode.desktop")
+  expect(desktop).toContain("StartupWMClass=ai.stackon.desktop")
   expect(desktop).toContain("NoDisplay=true")
 })
 

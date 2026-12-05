@@ -55,7 +55,7 @@ struct Catalog {
     marker: Color,
 }
 
-/// `sortModelOptions`: OpenCode Go, then OpenCode, then by provider name, free models first; stable otherwise.
+/// `sortModelOptions`: OpenCode Go, then Stackon, then by provider name, free models first; stable otherwise.
 fn sort_rows<R: std::borrow::Borrow<Row>>(rows: &mut [R], grouped: bool) {
     rows.sort_by(|a, b| {
         let (a, b) = (a.borrow(), b.borrow());
@@ -216,7 +216,7 @@ impl Catalog {
             recents.iter().filter(|item| !favorites_set.contains(&key(item))).cloned().collect();
         let recent_options = section(&recent_items, "Recent");
 
-        // OpenCode's own free models get their own group at the end of the list instead of joining "OpenCode".
+        // Stackon's own free models get their own group at the end of the list instead of joining "Stackon".
         let free_group =
             |model: &ModelInfo| integration.is_none() && model.provider_id.0 == "opencode" && is_free(model);
         let mut rows: Vec<Row> = index

@@ -186,8 +186,8 @@ export const GoogleAIPlanPlugin = define({
         const copy = unavailable ?? describe(status, message, text, wait)
         if (!copy) return
         yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-        // 402 and a "usage limit" 429 are quota errors, which OpenCode shows once and doesn't retry. Any other 429 is
-        // a per-minute limit and keeps its headers, so OpenCode waits Retry-After and retries.
+        // 402 and a "usage limit" 429 are quota errors, which Stackon shows once and doesn't retry. Any other 429 is
+        // a per-minute limit and keeps its headers, so Stackon waits Retry-After and retries.
         const keep = status === 429 && !unavailable
         const headers = keep ? new Headers(event.response.headers) : undefined
         // Google's guidance: without a Retry-After, wait 15 seconds (or the time the message gives).
@@ -401,7 +401,7 @@ const refresh = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
     })
   })
 
-// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. OpenCode deletes the local
+// Disconnect Google Account: Google's /revoke takes the refresh token without a DPoP proof. Stackon deletes the local
 // credential even when this fails.
 const revoke = (http: HttpClient.HttpClient, value: Credential.OAuth) =>
   http.execute(HttpClientRequest.post(revokeURL).pipe(HttpClientRequest.bodyUrlParams({ token: value.refresh }))).pipe(
@@ -465,7 +465,7 @@ function describe(status: number, message: string, body: string, retryAfter: num
       ? "Gemini API access isn't available in your region. See https://ai.google.dev/gemini-api/docs/available-regions."
       : undefined
   if (status === 429) {
-    // A neutral message, so wording such as "quota exceeded" can't make OpenCode treat it as a quota error.
+    // A neutral message, so wording such as "quota exceeded" can't make Stackon treat it as a quota error.
     if (!/today's .*limit|per day|daily limit/i.test(message))
       return "Google is limiting requests right now. Retrying shortly."
     const reset = retryAfter > 0 ? ` It resets in ${duration(retryAfter)}.` : ""

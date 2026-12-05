@@ -18,7 +18,7 @@ fn message(version: &str, bundled: Option<&Path>) -> String {
     const SEPARATE: &str = "`opencode upgrade` updates a separate TypeScript install, not this one.\n";
     if version.starts_with("0.0.0-native-") {
         return format!(
-            "This is an OpenCode native CLI preview build; re-run the install script to update it and its bundled \
+            "This is a Stackon native CLI preview build; re-run the install script to update it and its bundled \
              server.\n{SEPARATE}"
         );
     }
@@ -46,7 +46,7 @@ mod tests {
     fn upgrade_says_how_this_install_is_updated() {
         const SEPARATE: &str = "`opencode upgrade` updates a separate TypeScript install, not this one.\n";
         let preview = format!(
-            "This is an OpenCode native CLI preview build; re-run the install script to update it and its bundled \
+            "This is a Stackon native CLI preview build; re-run the install script to update it and its bundled \
              server.\n{SEPARATE}"
         );
         let bundled = Path::new("/opt/opencode/opencode");

@@ -88,7 +88,7 @@ const METADATA_HOSTS: ReadonlySet<string> = new Set([
 ])
 
 export interface AttachmentPolicyOptions {
-  /** Server-owned local ports (such as the OpenCode HTTP API itself) that page traffic must never reach. */
+  /** Server-owned local ports (such as the Stackon HTTP API itself) that page traffic must never reach. */
   readonly reservedLocalPorts?: () => ReadonlySet<number>
   /** Explicit server policy permitting non-management private/RFC1918/ULA LAN targets. Default false. */
   readonly allowPrivateLan?: boolean

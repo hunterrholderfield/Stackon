@@ -340,7 +340,7 @@ export type ProviderDialogBody =
   | { readonly kind: "claude"; readonly checking: boolean; readonly canCheck: boolean; readonly timedOut: boolean }
   | { readonly kind: "no-models"; readonly refreshing: boolean }
   | { readonly kind: "console-sign-in"; readonly copy: "idle" | "copied" | "failed" }
-  /** OpenCode's first screen: the account sign-in, with its API key as the way out. Values are method indexes. */
+  /** Stackon's first screen: the account sign-in, with its API key as the way out. Values are method indexes. */
   | { readonly kind: "console-start"; readonly signIn: number; readonly apiKey: number | undefined }
   | { readonly kind: "console-key"; readonly signIn: number | undefined }
   | { readonly kind: ProviderConnectScreen }

@@ -4,10 +4,10 @@
   "version": "2.4.5",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://opencode.ai",
+  "homepage": "https://stackon.ai",
   "author": {
-    "name": "OpenCode",
-    "email": "hello@opencode.ai"
+    "name": "Stackon",
+    "email": "hello@stackon.ai"
   },
   "scripts": {
     "typecheck": "bun check --no-script -b",

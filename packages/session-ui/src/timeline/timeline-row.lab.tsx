@@ -35,7 +35,7 @@ import {
 } from "../lab/current-session-fixtures"
 
 export default {
-  title: "OpenCode/Conversation/Message states",
+  title: "Stackon/Conversation/Message states",
   id: "current-session-timeline-rows",
   component: SessionTimeline,
   parameters: {

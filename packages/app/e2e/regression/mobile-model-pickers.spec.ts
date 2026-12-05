@@ -148,7 +148,7 @@ for (const direction of ["ltr", "rtl"] as const) {
       "true",
     )
     await dialog.locator('[data-option-key="opencode:mobile-b"]').hover()
-    await expect(flyout.getByText("OpenCode · 1M context", { exact: true })).toBeVisible()
+    await expect(flyout.getByText("Stackon · 1M context", { exact: true })).toBeVisible()
     await expect(flyout.getByText("Text, Image, PDF, Tools", { exact: true })).toBeVisible()
     await flyout.getByRole("menuitemradio", { name: "max", exact: true }).click()
     await expect(dialog).toBeHidden()
@@ -257,7 +257,7 @@ test("model dialog flyout follows the arrow keys, waits while one is held, and c
   await expect(rowC).toHaveAttribute("data-active", "")
   await expect(flyout).toHaveCount(0)
   await page.clock.runFor(200)
-  await expect(flyout.getByText("OpenCode · 262K context", { exact: true })).toBeVisible()
+  await expect(flyout.getByText("Stackon · 262K context", { exact: true })).toBeVisible()
 
   // The pointer takes the flyout over at once.
   await rowB.hover()
@@ -279,7 +279,7 @@ test("model dialog shows a summary and only the default variant for models witho
   const flyout = dialog.locator('[data-slot="model-dialog-flyout"]')
   await model.click()
   await dialog.locator('[data-option-key="opencode:mobile-c"]').hover()
-  await expect(flyout.getByText("OpenCode · 262K context", { exact: true })).toBeVisible()
+  await expect(flyout.getByText("Stackon · 262K context", { exact: true })).toBeVisible()
   await expect(flyout.getByRole("menuitemradio")).toHaveText(["Default"])
 })
 
@@ -290,21 +290,21 @@ test("model dialog toggles a favorite from the keyboard and leads with favorite 
   const sections = dialog.locator('[data-slot="search-list-header"]')
   const search = dialog.getByRole("combobox", { name: "Search models", exact: true })
   await model.click()
-  await expect(sections).toHaveText(["OpenCode"])
+  await expect(sections).toHaveText(["Stackon"])
   await search.press("ArrowDown")
   await search.press("ArrowDown")
   await search.press("ControlOrMeta+f")
-  await expect(sections).toHaveText(["Favorites", "OpenCode"])
+  await expect(sections).toHaveText(["Favorites", "Stackon"])
   // A favorite leaves its provider group, so the model is listed once.
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveCount(1)
   await dialog.locator('[data-option-key="opencode:mobile-b"]').click()
   await expect(model).toHaveText("Mobile Model B")
 
   await model.click()
-  await expect(sections).toHaveText(["Favorites", "Recent", "OpenCode"])
+  await expect(sections).toHaveText(["Favorites", "Recent", "Stackon"])
   await expect(dialog.locator('[data-option-key="opencode:mobile-b"]')).toHaveAttribute("aria-current", "true")
   await search.fill("Mobile")
-  await expect(sections).toHaveText(["OpenCode"])
+  await expect(sections).toHaveText(["Stackon"])
   await search.press("Escape")
   await expect(dialog).toBeHidden()
   // The dialog opens on its first row with the search focused, not on the selected model further down.
@@ -313,7 +313,7 @@ test("model dialog toggles a favorite from the keyboard and leads with favorite 
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveAttribute("data-active", "")
   await expect(dialog.locator('[data-option-key="opencode:mobile-b"]')).not.toHaveAttribute("data-active")
   await search.press("ControlOrMeta+f")
-  await expect(sections).toHaveText(["Recent", "OpenCode"])
+  await expect(sections).toHaveText(["Recent", "Stackon"])
   await expect(dialog.locator('[data-option-key="opencode:mobile-c"]')).toHaveAttribute("data-active", "")
 })
 
@@ -390,7 +390,7 @@ async function openPickerSession(page: Page, direction: "ltr" | "rtl", paid: boo
       all: [
         {
           id: "opencode",
-          name: "OpenCode",
+          name: "Stackon",
           models: Object.fromEntries(
             ["a", "b", "c"].map((id) => [
               `mobile-${id}`,

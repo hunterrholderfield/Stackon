@@ -123,7 +123,7 @@ export const server = {
   "/api/provider": [
     provider("anthropic", "Anthropic"),
     provider("openai", "OpenAI"),
-    provider("opencode", "OpenCode", "opencode"),
+    provider("opencode", "Stackon", "opencode"),
   ],
   "/api/agent": [
     agent("build", "The default agent", { model: { providerID: "anthropic", id: "claude-sonnet", variant: "high" } }),
@@ -134,7 +134,7 @@ export const server = {
     {
       id: "opencode",
       name: "OpenCode Console",
-      methods: [{ id: "device", type: "oauth", label: "Sign in with OpenCode" }],
+      methods: [{ id: "device", type: "oauth", label: "Sign in with Stackon" }],
       connections: [{ type: "credential", id: "cred_1", label: "Acme", method: "oauth" }],
     },
   ],

@@ -291,8 +291,15 @@ test("real watchers observe atomic saves to nested, outside-root, and symlinked 
   const entry = new URL("plugin/tui.ts", sources.url)
   const helper = new URL("shared/nested/helper.ts", sources.url)
   await Bun.write(helper, "export const value = 1")
-  await Bun.write(entry, 'export { value as default } from "./link"')
-  await symlink(fileURLToPath(helper), fileURLToPath(new URL("plugin/link.ts", sources.url)))
+  // Windows refuses file symlinks without Developer Mode or admin rights, so there the helper is reached through
+  // a junctioned directory instead: still a link the watcher has to follow, just at the directory level.
+  if (process.platform === "win32") {
+    await Bun.write(entry, 'export { value as default } from "./link/helper"')
+    await symlink(fileURLToPath(new URL(".", helper)), fileURLToPath(new URL("plugin/link", sources.url)), "junction")
+  } else {
+    await Bun.write(entry, 'export { value as default } from "./link"')
+    await symlink(fileURLToPath(helper), fileURLToPath(new URL("plugin/link.ts", sources.url)))
+  }
   expect((await sources.read(entry.href)).module).toMatchObject({ default: 1 })
   const count = changes
   await Bun.write(new URL(helper.href + ".new"), "export const value = 2")

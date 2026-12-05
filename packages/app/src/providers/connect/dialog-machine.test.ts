@@ -18,7 +18,7 @@ const oauth: ProviderConnectMethod = { id: "device", type: "oauth", label: "Sign
 
 const external: ProviderConnectMethod = { id: "claude-login", type: "external", label: "Claude Code login" }
 
-// OpenCode's first screen for [oauth, key]: the account sign-in, with the API key as the way out.
+// Stackon's first screen for [oauth, key]: the account sign-in, with the API key as the way out.
 const CONSOLE_START = { kind: "console-start", signIn: 0, apiKey: 1 } as const
 
 const none: ProviderAccounts = { count: 0, activeID: undefined, problem: false }
@@ -221,7 +221,7 @@ test("Back from a failed Console refresh returns to the sign-in methods", () => 
   expect(selectProviderDialogView(replay([goBack(failed.state)], failed.state).state).body).toEqual(CONSOLE_START)
 })
 
-test("OpenCode starts on the account sign-in, and its API key step leads back to it", () => {
+test("Stackon starts on the account sign-in, and its API key step leads back to it", () => {
   const opened = replay([selected("opencode", false)])
   const start = replay([loaded(opened.state, [oauth, key])], opened.state)
   expect(selectProviderDialogView(start.state).body).toEqual(CONSOLE_START)

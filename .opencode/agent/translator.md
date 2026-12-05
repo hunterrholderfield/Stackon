@@ -28,7 +28,7 @@ When translating the marketing site (`services/site/src/i18n/<locale>.ts` and `s
 
 - Keep every `{{param}}`, every link id in `[text](id)` (translate the text, keep the id) and every `` `code` `` span exactly.
 - Keep these names as written: OpenCode, OpenCode Models, OpenCode Go, OpenCode Go Plus, Claude Opus 5.5, Anomaly, Console, and every company, model and app name.
-- Never describe OpenCode as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
+- Never describe Stackon as an AI coding agent: it is an "open source coding agent". Do not add "AI" to that phrase in any language. "AI models" and "AI providers" are fine.
 - Prefer natural phrasing over literal translation. Use statements, not questions. Avoid colons where the language allows another construction.
 - Keep strings about as long as the English. Nav items, buttons, labels and one-line descriptions must stay within 40% of the English width.
 - From `services/site`, run `bun src/i18n/check.ts <locale>` to list what is untranslated or changed in English, translate those entries, and run it again until it reports 0 errors. Then run `bun src/i18n/check.ts <locale> --stamp` to record the English each entry was translated from (`src/i18n/stamps/<locale>.json`).
@@ -42,7 +42,7 @@ When translating a page of the latest docs (`services/site/src/docs/content`):
 - Translate the English page at `src/docs/content/<same path>.mdx` into `src/docs/content/<locale>/<same path>.mdx`, using the site's language folder (`zh`, `zht`, `ko`, `de`, `es`, `fr`, `it`, `da`, `ja`, `pl`, `ru`, `uk`, `ar`, `no`, `br`, `th`, `tr`). English stays at the root.
 - Translate the frontmatter's `title` and `description`; keep every other key and value as written.
 - Keep the English heading structure: the same headings, in the same order and depth. Translated pages reuse the English heading ids, so `#anchors` keep working in every language. A translation whose heading depths differ is treated as stale: the build warns, the page shows the English fallback, and `check-translations.ts` lists it. If the English page gains a heading, update the translation's headings in the same place.
-- Never call OpenCode an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
+- Never call Stackon an "AI coding agent": it is an "open source coding agent" in every language. Do not add "AI" to that phrase; "AI models" and "AI providers" are fine.
 - Keep every MDX component, prop, code block, inline code span, path, URL, command, flag, config key and product name exactly as written. Translate only prose, table headers and code-block captions.
 - Keep internal links docs-root-relative (`/config`): the site adds the page's language prefix. Do not write `/docs/...`, `/<locale>/docs/...` or `https://opencode.ai/docs/...`.
 - A page you do not translate is served in English under that language's chrome, with a notice, so partial translations are safe.
@@ -73,7 +73,7 @@ Locale guidance does not override code/command preservation rules or the global 
 
 ---
 
-# Do-Not-Translate Terms (OpenCode Docs)
+# Do-Not-Translate Terms (Stackon Docs)
 
 Generated from: `services/site/src/docs/v1/content/*.mdx` (default English docs)
 Generated on: 2026-02-10
@@ -88,7 +88,7 @@ General rules (verbatim, even if not listed below):
 
 ## Proper nouns and product names
 
-- OpenCode Models
+- Stackon Models
 - OpenCode Go
 - OpenCode Go Plus
 - Claude Opus 5.5
@@ -197,14 +197,14 @@ Ollama integration docs
 OpenAI's Data Policies
 OpenChamber
 OpenCode
-OpenCode config
-OpenCode Config
-OpenCode TUI with the opencode theme
-OpenCode Web - Active Session
-OpenCode Web - New Session
-OpenCode Web - See Servers
+Stackon config
+Stackon Config
+Stackon TUI with the opencode theme
+Stackon Web - Active Session
+Stackon Web - New Session
+Stackon Web - See Servers
 OpenCode Zen
-OpenCode-Obsidian
+Stackon-Obsidian
 OpenRouter dashboard
 OpenWork
 OVHcloud panel
@@ -369,7 +369,7 @@ xAI
 ZenMux
 ```
 
-## OpenCode CLI commands (as shown in docs)
+## Stackon CLI commands (as shown in docs)
 
 ```text
 opencode

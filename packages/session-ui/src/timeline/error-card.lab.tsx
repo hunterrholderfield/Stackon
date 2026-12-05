@@ -4,7 +4,7 @@ import { CurrentSessionTimelineLab } from "../lab/current-session-lab"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "OpenCode/Conversation/Error card",
+  title: "Stackon/Conversation/Error card",
   id: "current-session-error-card",
   component: SessionTimeline,
   parameters: { layout: "fullscreen" },

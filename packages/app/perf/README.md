@@ -86,7 +86,7 @@ does. Then `strobe report experiment <exp_…> --format pr --update-pr <n>` adds
 the block (strobe refuses to update a hand-edited one); put your reading of the numbers above or below it. Without
 `--update-pr`, the block goes to stdout for pasting.
 
-Every page target expects the `OpenCode` title (`expect`): a block that lands on another page (an error page, a blank
+Every page target expects the `Stackon` title (`expect`): a block that lands on another page (an error page, a blank
 document) is refused `WrongScreen` instead of timed, and the block's `On screen:` line says what each block showed.
 
 `bunx strobe` runs the strobe version pinned in the root catalog (`@hona/strobe`), which ships builds for Windows x64,

@@ -8,7 +8,7 @@ them, it prints one message on stderr for the install it detects, and exits 1:
 
 | Install | Message |
 | --- | --- |
-| A preview build (version `0.0.0-native-<run>`), which bundles its server | `This is an OpenCode native CLI preview build; re-run the install script to update it and its bundled server.` and the line below |
+| A preview build (version `0.0.0-native-<run>`), which bundles its server | `This is a Stackon native CLI preview build; re-run the install script to update it and its bundled server.` and the line below |
 | `opencode` beside the binary's real path (the bundled layout) | ``This opencode-native is updated with the opencode installed beside it (<path>): run `opencode upgrade`.`` |
 | A source build (version `local`) without one | `This opencode-native is a source build; rebuild it to update it.` and the line below |
 | Any other build without one | `This opencode-native has no updater; update it the way you installed it.` and the line below |

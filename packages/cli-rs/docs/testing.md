@@ -217,7 +217,7 @@ export default definePty({
   args: [],
   server: { fallback: "tui" },
   steps: [
-    { until: { osc: "OpenCode", screen: "Ask anything" }, settle: 500, checkpoint: "home" },
+    { until: { osc: "Stackon", screen: "Ask anything" }, settle: 500, checkpoint: "home" },
     { keys: "\x03", settle: 300 },
     { keys: "\x03" },
   ],

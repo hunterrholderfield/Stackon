@@ -372,7 +372,7 @@ export const fileChangeLoadingDocument = document(
           args: {
             path: "packages/app/src/components/empty-session.tsx",
             oldString: "No messages yet",
-            newString: "Ask OpenCode to start working",
+            newString: "Ask Stackon to start working",
           },
         }),
       ],
@@ -395,7 +395,7 @@ export const fileChangeRunningDocument = document(
           args: {
             path: "packages/app/src/components/empty-session.tsx",
             oldString: "No messages yet",
-            newString: "Ask OpenCode to start working",
+            newString: "Ask Stackon to start working",
           },
         }),
       ],
@@ -525,7 +525,7 @@ export const expandedShellDocument = document([
             "opencode api get /openapi.json > /private/var/folders/j/gd69b2|16y91666jzf3p9g22asdasc0000gn/T/opencode/temp/tes",
         },
         output:
-          '{"location":{"directory":"/Users/usrnk1","project":{"id":"global","directory":"/","canonical":"/"}},"data":[{"id":"opencode","name":"OpenCode","description":"Use this skill for any question about OpenCode itself, including how OpenCode works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the OpenCode SDK, clients, server, or API, and contributing to the OpenCode codebase."}]}',
+          '{"location":{"directory":"/Users/usrnk1","project":{"id":"global","directory":"/","canonical":"/"}},"data":[{"id":"opencode","name":"Stackon","description":"Use this skill for any question about Stackon itself, including how Stackon works, using or configuring it, migrating from V1 to V2, troubleshooting it, developing plugins or integrations, using the Stackon SDK, clients, server, or API, and contributing to the Stackon codebase."}]}',
         metadata: { exit: 0 },
       }),
     ],
@@ -1277,7 +1277,7 @@ export const attachmentsAndCommentsPresentation = {
   },
 } satisfies Record<string, SessionUserPresentation>
 
-// The header and body as the OpenCode iOS app's `VoiceHandoff.format` writes them.
+// The header and body as the Stackon iOS app's `VoiceHandoff.format` writes them.
 const voiceHeader =
   "Voice delegation. The user is on a voice call with a voice agent, which hands their requests to you. Instruction is the user's own spoken words since the previous delegation, transcribed from speech, so it may contain recognition errors and disfluencies: resolve meaning from the complete utterance, not a disfluent prefix. Voice, when present, is how the voice agent framed the request. Transcript delta is the surrounding voice conversation, both sides, for context, not additional commands. Lead your reply with one or two plain sentences suitable for reading aloud, then any detail; answer only what was asked, with no unrequested tips. If this arrives while you are already working (a follow-up, nudge, or status check), answer it promptly: a clear status update, the finished result if you have enough, or the precise blocker or input you need; then continue on the fastest safe path."
 

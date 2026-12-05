@@ -1,0 +1,96 @@
+// Stackon site behavior.
+// Set these before launch — any link left as null stays "#".
+const LINKS = {
+  github: null,        // e.g. "https://github.com/<your-org>/stackon"
+  contributing: null,  // e.g. "https://github.com/<your-org>/stackon/blob/main/CONTRIBUTING.md"
+  community: null,     // e.g. Discord invite URL
+};
+
+document.querySelectorAll("[data-link]").forEach((a) => {
+  const url = LINKS[a.dataset.link];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+});
+
+// OS-aware download label
+const ua = navigator.userAgent;
+const os = /Windows/.test(ua) ? "Windows" : /Mac/.test(ua) ? "macOS" : /Linux/.test(ua) ? "Linux" : null;
+if (os) document.querySelectorAll("[data-os-label]").forEach((b) => (b.textContent = `Download for ${os}`));
+
+// Toast
+const toast = document.querySelector(".toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+// Copy install command
+document.querySelectorAll("[data-copy]").forEach((btn) =>
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy);
+      showToast("Copied: " + btn.dataset.copy);
+    } catch {
+      showToast(btn.dataset.copy);
+    }
+  })
+);
+document.querySelectorAll('[data-menu="dl"]').forEach((b) =>
+  b.addEventListener("click", () => (location.href = "/download"))
+);
+
+// Carousel
+const track = document.querySelector(".carousel");
+const [prev, next] = document.querySelectorAll(".cbtn");
+function syncNav() {
+  prev.disabled = track.scrollLeft <= 4;
+  next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+}
+document.querySelectorAll(".cbtn").forEach((b) =>
+  b.addEventListener("click", () => {
+    const step = track.querySelector(".card").getBoundingClientRect().width + 16;
+    track.scrollBy({ left: step * Number(b.dataset.dir), behavior: "smooth" });
+  })
+);
+track.addEventListener("scroll", syncNav, { passive: true });
+window.addEventListener("resize", syncNav);
+syncNav();
+
+// Mobile menu
+const menuBtn = document.querySelector(".menu-toggle");
+const nav = document.getElementById("primary-nav");
+menuBtn.addEventListener("click", () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", String(open));
+});
+
+// Theme cycle: system → light → dark
+const themes = ["dark", "light", "system"];
+const themeBtn = document.querySelector(".theme-btn");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("stackon-theme", t);
+  const label = t[0].toUpperCase() + t.slice(1);
+  themeBtn.querySelector("span").textContent = label;
+  themeBtn.setAttribute("aria-label", `Theme: ${t}. Switch theme`);
+}
+applyTheme(document.documentElement.getAttribute("data-theme") || "dark");
+themeBtn.addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  applyTheme(themes[(themes.indexOf(cur) + 1) % themes.length]);
+});
+
+// Wordmark: letters stack up in sequence on click
+document.querySelector(".wordmark").addEventListener("click", (e) => {
+  const letters = [...e.currentTarget.children];
+  letters.forEach((s, i) =>
+    setTimeout(() => {
+      s.classList.add("lift");
+      setTimeout(() => s.classList.remove("lift"), 380);
+    }, i * 70)
+  );
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();

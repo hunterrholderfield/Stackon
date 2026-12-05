@@ -1,7 +1,7 @@
 {
   "name": "@opencode/pty",
   "version": "0.6.0",
-  "description": "Persistent PTY service for OpenCode",
+  "description": "Persistent PTY service for Stackon",
   "type": "module",
   "license": "MIT",
   "repository": {

@@ -64,7 +64,7 @@ function PanelLab(props: Args) {
 }
 
 export default {
-  title: "OpenCode/Session/Server unavailable",
+  title: "Stackon/Session/Server unavailable",
   id: "session-server-unavailable",
   args: { reason: "unreachable", closable: true } satisfies Args,
   argTypes: { reason: { options: reasons } },

@@ -921,7 +921,7 @@ fn keeps_rows_mounted_while_the_filter_changes() {
 fn search_description_and_empty_search_footer_apply_only_while_flattened() {
     let kit = kit(80, 20);
     let mut option = SelectOption::new("Model One", "m1").category("Free");
-    option.search_description = Some("OpenCode".into());
+    option.search_description = Some("Stackon".into());
     option.search_footer = Some(String::new());
     kit.dialogs.replace(
         move |cx| {
@@ -933,10 +933,10 @@ fn search_description_and_empty_search_footer_apply_only_while_flattened() {
         Default::default(),
     );
     let screen = kit.app.render().text();
-    assert!(screen.contains("Free") && screen.contains("Model One") && !screen.contains("OpenCode"), "{screen}");
+    assert!(screen.contains("Free") && screen.contains("Model One") && !screen.contains("Stackon"), "{screen}");
 
     kit.app.type_text("Model");
     let screen = kit.app.render().text();
-    assert!(screen.contains("Model One OpenCode"), "{screen}");
+    assert!(screen.contains("Model One Stackon"), "{screen}");
     assert!(!screen.contains("Free"), "empty search_footer must suppress category fallback:\n{screen}");
 }

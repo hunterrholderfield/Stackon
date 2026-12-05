@@ -63,7 +63,7 @@ const selectedModel = {
   headers: {},
   release_date: "2026-05-22",
   variants: { medium: {}, high: {} },
-  provider: { id: LAB_MODEL.providerID, name: "OpenCode", source: "custom", env: [], options: {}, models: {} },
+  provider: { id: LAB_MODEL.providerID, name: "Stackon", source: "custom", env: [], options: {}, models: {} },
   latest: true,
 } satisfies NonNullable<ReturnType<ModelSelection["current"]>>
 
@@ -288,7 +288,7 @@ function TouchStates(props: { state: State }) {
 }
 
 export default {
-  title: "OpenCode/Composer/Touch",
+  title: "Stackon/Composer/Touch",
   parameters: { layout: "fullscreen" },
   args: { state: "steer" },
   argTypes: { state: { control: "select", options: states.map((state) => state.id) } },

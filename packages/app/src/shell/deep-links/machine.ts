@@ -108,7 +108,7 @@ export function parseDeepLink(value: string): DeepLink | undefined {
   if (!URL.canParse(value)) return
   const url = new URL(value)
 
-  if (url.protocol !== "opencode:") return
+  if (url.protocol !== "stackon:" && url.protocol !== "opencode:") return
 
   if (url.hostname === "session") return parseSessionLink(url)
   const directory = url.searchParams.get("directory")

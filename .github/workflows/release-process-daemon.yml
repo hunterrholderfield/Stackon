@@ -374,7 +374,7 @@ jobs:
           subject-path: |
             ${{ runner.temp }}/in/process-daemon-bundle/github/*.tar.gz
             ${{ runner.temp }}/in/process-daemon-bundle/github/release-manifest.json
-      # The monorepo's Latest release drives OpenCode's own update paths, so this release must never become
+      # The monorepo's Latest release drives Stackon's own update paths, so this release must never become
       # Latest. It is drafted first because immutable releases lock assets once published.
       - name: Publish release
         env:

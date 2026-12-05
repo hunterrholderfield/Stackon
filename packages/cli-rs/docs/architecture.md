@@ -1,6 +1,6 @@
 # Architecture
 
-`opencode-native` is a client of the OpenCode server. It finds or starts the TypeScript `opencode` server and talks
+`opencode-native` is a client of the Stackon server. It finds or starts the TypeScript `opencode` server and talks
 to it over HTTP. It is held to the behavior of the TypeScript client (`packages/cli`, `packages/tui`): most modules
 port a TypeScript module and name it in their documentation, a deliberate difference is a file in
 `parity/deviations/`, and [`testing.md`](testing.md) describes how the two are compared. Paths are relative to

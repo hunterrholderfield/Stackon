@@ -1,4 +1,4 @@
-//! Serves MCP tools to the OpenCode server, one JSON-RPC message per WebSocket text frame. [`connect`] reconnects
+//! Serves MCP tools to the Stackon server, one JSON-RPC message per WebSocket text frame. [`connect`] reconnects
 //! with backoff until the connection closes or drops.
 
 use std::sync::Arc;

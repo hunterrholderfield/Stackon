@@ -1,6 +1,6 @@
 # cli-rs
 
-The OpenCode native CLI (`opencode-native`), in Rust on OpenTUI. The root `AGENTS.md` applies too. User-facing names
+The Stackon native CLI (`opencode-native`), in Rust on OpenTUI. The root `AGENTS.md` applies too. User-facing names
 say "native"; crates, this directory, and `OPENCODE_RS_*` variables say "rs".
 
 ## Build

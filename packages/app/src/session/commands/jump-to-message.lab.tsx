@@ -205,7 +205,7 @@ function SessionLab(props: Args) {
 }
 
 export default {
-  title: "OpenCode/Session/Jump to message",
+  title: "Stackon/Session/Jump to message",
   id: "session-jump-to-message",
   render: (args: Args) => <SessionLab {...args} />,
   args: { scene: "browse", query: "" },

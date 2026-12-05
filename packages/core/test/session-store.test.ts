@@ -170,7 +170,7 @@ describe("SessionStore", () => {
     Effect.gen(function* () {
       yield* seedSessions([
         { id: "ses_cyrillic", updated: 10, title: "Тестова сесия" },
-        { id: "ses_ascii", updated: 20, title: "OpenCode notes" },
+        { id: "ses_ascii", updated: 20, title: "Stackon notes" },
         { id: "ses_percent", updated: 30, title: "100% done" },
         { id: "ses_underscore", updated: 40, title: "file_name [draft]" },
       ])

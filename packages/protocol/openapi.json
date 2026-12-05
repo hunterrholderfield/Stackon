@@ -1148,7 +1148,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "Opaque to OpenCode. Child sessions inherit the parent's metadata unless you pass your own."
+                    "description": "Opaque to Stackon. Child sessions inherit the parent's metadata unless you pass your own."
                   },
                   "permissions": {
                     "anyOf": [
@@ -12550,7 +12550,7 @@
             }
           }
         },
-        "description": "Stream persistent PTY output through the OpenCode server.",
+        "description": "Stream persistent PTY output through the Stackon server.",
         "summary": "Connect to a persistent PTY",
         "x-websocket": true
       }
@@ -28643,7 +28643,7 @@
         "properties": {
           "interrupted": {
             "type": "boolean",
-            "description": "Whether an active execution owned by this OpenCode process was interrupted."
+            "description": "Whether an active execution owned by this Stackon process was interrupted."
           }
         },
         "required": ["interrupted"],

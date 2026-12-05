@@ -34,7 +34,7 @@ test("lists models of a provider declared only in config", async () => {
           data: [
             {
               id: "opencode",
-              name: "OpenCode",
+              name: "Stackon",
               activation: "auto",
               package: "opencode",
             },
@@ -73,7 +73,7 @@ test("opens the free models list without a connection or a configured provider",
           data: [
             {
               id: "opencode",
-              name: "OpenCode",
+              name: "Stackon",
               activation: "auto",
               package: "opencode",
             },
@@ -119,7 +119,7 @@ test("checks the connection in the session location instead of the launch direct
         return json({
           location,
           data: [
-            { id: "opencode", name: "OpenCode", activation: "auto", package: "opencode" },
+            { id: "opencode", name: "Stackon", activation: "auto", package: "opencode" },
             ...(inSession
               ? [
                   {
@@ -159,8 +159,8 @@ test("lists every provider of the integration just connected", async () => {
           data: [
             {
               id: "opencode",
-              name: "OpenCode",
-              methods: [{ type: "oauth", label: "OpenCode account" }],
+              name: "Stackon",
+              methods: [{ type: "oauth", label: "Stackon account" }],
               connections: [{ type: "credential", id: "cred_1", label: "Personal", active: true }],
             },
           ],
@@ -171,7 +171,7 @@ test("lists every provider of the integration just connected", async () => {
           data: [
             {
               id: "opencode",
-              name: "Personal / OpenCode",
+              name: "Personal / Stackon",
               integrationID: "opencode",
               activation: "enabled",
               package: "opencode",

@@ -72,10 +72,10 @@ export const SingleProvider = { render: () => <PickerLab providerName="Google" g
 
 /** A Console workspace: one section per provider, named as the server sends it. */
 export const ConsoleWorkspace = {
-  render: () => <PickerLab providerName="OpenCode" groups={workspace} />,
+  render: () => <PickerLab providerName="Stackon" groups={workspace} />,
 }
 
 /** A Console sign-in through a remote server names the server it is stored on. */
 export const ConsoleRemote = {
-  render: () => <PickerLab providerName="OpenCode" groups={workspace} server="Dev box" />,
+  render: () => <PickerLab providerName="Stackon" groups={workspace} server="Dev box" />,
 }

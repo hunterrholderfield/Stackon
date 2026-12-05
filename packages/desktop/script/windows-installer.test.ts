@@ -56,11 +56,11 @@ LangString appRunning \${LANG_ENGLISH} "running"
 LangString appClosing \${LANG_ENGLISH} "closing"
 LangString appCannotBeClosed \${LANG_ENGLISH} "cannot close"
 !define APP_EXECUTABLE_FILENAME "OpenCode.exe"
-!define APP_ID "ai.opencode.desktop"
+!define APP_ID "ai.stackon.desktop"
 !define APP_FILENAME "@opencodedesktop"
 !define UNINSTALL_FILENAME "Uninstall OpenCode.exe"
 !define UNINSTALL_REGISTRY_KEY "${uninstallKey}"
-!define SHORTCUT_NAME "OpenCode Installer Test"
+!define SHORTCUT_NAME "Stackon Installer Test"
 !define APP_64 "${path.join(dir, "app.7z")}"
 !define APP_64_HASH "${payloadHash}"
 !define APP_64_UNPACKED_SIZE ${unpackedSize}
@@ -92,8 +92,9 @@ windows(
     }
 
     const acl = (file: string) =>
+      // Windows PowerShell 5.1 ships with every supported Windows; PowerShell 7 (pwsh) is an optional install.
       succeed([
-        "pwsh",
+        "powershell",
         "-NoProfile",
         "-NonInteractive",
         "-Command",
@@ -252,9 +253,9 @@ const stageCases = [
     name: "keeps the payload staged beside the directory a shared install moves to",
     install: "@opencodedesktop",
     full: false,
-    staged: { [`@opencodedesktop.${staged}`]: "old", [`ai.opencode.desktop.${staged}`]: "kept" },
+    staged: { [`@opencodedesktop.${staged}`]: "old", [`ai.stackon.desktop.${staged}`]: "kept" },
     code: 0,
-    expected: { [`ai.opencode.desktop.${staged}`]: "kept" },
+    expected: { [`ai.stackon.desktop.${staged}`]: "kept" },
   },
   {
     name: "keeps the payload staged when the disk is too full to unpack it",
@@ -346,7 +347,7 @@ const directoryCases = [
     name: "a first install uses the app ID",
     from: "@opencodedesktop",
     shared: [],
-    expected: "ai.opencode.desktop",
+    expected: "ai.stackon.desktop",
     left: undefined,
     uninstallKept: true,
   },
@@ -356,19 +357,19 @@ const directoryCases = [
     shared: [
       "OpenCode.exe",
       "Uninstall OpenCode.exe",
-      "OpenCode Beta.exe",
-      "Uninstall OpenCode Beta.exe",
+      "Stackon Beta.exe",
+      "Uninstall Stackon Beta.exe",
       "resources/app.asar",
     ],
-    expected: "ai.opencode.desktop",
-    left: ["OpenCode Beta.exe", "Uninstall OpenCode Beta.exe", "resources/app.asar"],
+    expected: "ai.stackon.desktop",
+    left: ["Stackon Beta.exe", "Uninstall Stackon Beta.exe", "resources/app.asar"],
     uninstallKept: false,
   },
   {
     name: "the last channel removes the shared directory",
     from: "@opencodedesktop",
     shared: ["OpenCode.exe", "Uninstall OpenCode.exe", "resources/app.asar"],
-    expected: "ai.opencode.desktop",
+    expected: "ai.stackon.desktop",
     left: undefined,
     uninstallKept: false,
   },
@@ -541,16 +542,16 @@ windows(
           `OutFile "${instExe}"`,
           `InstallDir "${path.join(installer.dir, "app")}"`,
           "!define ONE_CLICK",
-          '!define PRODUCT_NAME "OpenCode"',
-          '!define PRODUCT_FILENAME "OpenCode"',
+          '!define PRODUCT_NAME "Stackon"',
+          '!define PRODUCT_FILENAME "Stackon"',
           '!define VERSION "2.0.0"',
-          '!define APP_ID "ai.opencode.desktop.progress-test"',
+          '!define APP_ID "ai.stackon.desktop.progress-test"',
           '!define APP_FILENAME "opencode-progress-test"',
-          '!define SHORTCUT_NAME "OpenCode Progress Test"',
+          '!define SHORTCUT_NAME "Stackon Progress Test"',
           `!define INSTALL_REGISTRY_KEY "${uninstallKey}"`,
           `!define UNINSTALL_REGISTRY_KEY "${uninstallKey}"`,
           '!define UNINSTALL_APP_KEY "opencode-progress-test"',
-          '!define UNINSTALL_DISPLAY_NAME "OpenCode Progress Test"',
+          '!define UNINSTALL_DISPLAY_NAME "Stackon Progress Test"',
           `!define UNINSTALLER_OUT_FILE "${uninstExe}"`,
           '!define APP_GUID "opencode-progress-test"',
           `!define APP_64 "${dummyPayload}"`,

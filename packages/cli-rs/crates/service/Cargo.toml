@@ -1,6 +1,6 @@
 [package]
 name = "opencode-service"
-description = "Finding, probing, and starting the OpenCode server."
+description = "Finding, probing, and starting the Stackon server."
 version.workspace = true
 edition.workspace = true
 license.workspace = true

@@ -818,7 +818,7 @@ test("Extensions lists open config files and skills in a side tab and start setu
     mcp: [{ name: "atlas-search", status: { status: "connected" } }],
     plugins: [],
     skills: [
-      { id: "opencode", name: "OpenCode", path: "skill://opencode/SKILL.md", content: "# Built-in OpenCode guide" },
+      { id: "opencode", name: "Stackon", path: "skill://opencode/SKILL.md", content: "# Built-in Stackon guide" },
       { id: "release-notes", name: "release-notes", path: skill, content: "Release notes" },
     ],
     configEntries: [
@@ -860,10 +860,10 @@ test("Extensions lists open config files and skills in a side tab and start setu
 
   await trigger.click()
   await row("Skills").hover()
-  await list("Skills").getByRole("button", { name: "OpenCode", exact: true }).click()
+  await list("Skills").getByRole("button", { name: "Stackon", exact: true }).click()
   await expect(summary).toBeHidden()
   await expect(page.getByRole("tab", { name: "SKILL.md", exact: true })).toHaveAttribute("aria-selected", "true")
-  await expect(page.getByRole("heading", { name: "Built-in OpenCode guide", exact: true })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "Built-in Stackon guide", exact: true })).toBeVisible()
   await expect(page.getByText("Failed to load file", { exact: true })).toHaveCount(0)
   expect(builtinReads).toBe(0)
 
@@ -877,10 +877,10 @@ test("Extensions lists open config files and skills in a side tab and start setu
   // An empty list offers a draft session in the global configuration's directory, its prompt filled in.
   await trigger.click()
   await row("Plugins").hover()
-  await list("Plugins").getByRole("button", { name: "Add a plugin with OpenCode", exact: true }).click()
+  await list("Plugins").getByRole("button", { name: "Add a plugin with Stackon", exact: true }).click()
   await expect(page).toHaveURL(/\/new-session\?/)
   await expect(page.locator('[data-component="composer-editor"]')).toContainText(
-    "Help me add a plugin to my global OpenCode config.",
+    "Help me add a plugin to my global Stackon config.",
   )
 })
 

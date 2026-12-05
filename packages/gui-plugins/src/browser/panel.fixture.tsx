@@ -223,7 +223,7 @@ function importedPages(now: number): PageVisit[] {
     page("https://github.com/", "GitHub", 22, 0, 12),
     page("https://news.ycombinator.com/", "Hacker News", 140, 0, 30),
     page("https://developer.mozilla.org/en-US/docs/Web/API/Popover_API", "Popover API - Web APIs | MDN", 12, 3),
-    page("http://localhost:5173/", "OpenCode dev", 80, 0, 8),
+    page("http://localhost:5173/", "Stackon dev", 80, 0, 8),
     ...repositories.map((name, position) => page(`https://github.com/${name}`, `${name}: ${name.split("/")[1]} on GitHub`, 3 + ((position * 7) % 40), position % 30)),
     ...repositories.map((name, position) => page(`https://github.com/${name}/issues`, `Issues · ${name}`, 1 + (position % 6), 5 + position)),
   ]

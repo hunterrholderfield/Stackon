@@ -1,114 +1,115 @@
 <p align="center">
-  <a href="https://opencode.ai">
-    <picture>
-      <source srcset=".github/assets/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset=".github/assets/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src=".github/assets/logo-ornate-light.svg" alt="OpenCode logo">
-    </picture>
+  <a href="https://stackon.ai">
+    <img src=".github/assets/stackon-wordmark.svg" alt="Stackon logo" width="420">
   </a>
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">The open coding agent you stack on.</p>
 <p align="center">
-  <a href="https://opencode.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/@opencode/cli"><img alt="npm" src="https://img.shields.io/npm/v/@opencode/cli?style=flat-square" /></a>
-  <a href="https://github.com/anomalyco/opencode/actions/workflows/release.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/anomalyco/opencode/release.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://stackon.ai"><img alt="Website" src="https://img.shields.io/badge/web-stackon.ai-E07A4F?style=flat-square" /></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0A0A?style=flat-square" /></a>
+  <a href="https://github.com/anomalyco/opencode"><img alt="Fork of opencode" src="https://img.shields.io/badge/fork%20of-opencode-52525B?style=flat-square" /></a>
 </p>
-
-<p align="center">
-  <a href="README.md">English</a> |
-  <a href="README.zh.md">简体中文</a> |
-  <a href="README.zht.md">繁體中文</a> |
-  <a href="README.ko.md">한국어</a> |
-  <a href="README.de.md">Deutsch</a> |
-  <a href="README.es.md">Español</a> |
-  <a href="README.fr.md">Français</a> |
-  <a href="README.it.md">Italiano</a> |
-  <a href="README.da.md">Dansk</a> |
-  <a href="README.ja.md">日本語</a> |
-  <a href="README.pl.md">Polski</a> |
-  <a href="README.ru.md">Русский</a> |
-  <a href="README.bs.md">Bosanski</a> |
-  <a href="README.ar.md">العربية</a> |
-  <a href="README.no.md">Norsk</a> |
-  <a href="README.br.md">Português (Brasil)</a> |
-  <a href="README.th.md">ไทย</a> |
-  <a href="README.tr.md">Türkçe</a> |
-  <a href="README.uk.md">Українська</a> |
-  <a href="README.bn.md">বাংলা</a> |
-  <a href="README.gr.md">Ελληνικά</a> |
-  <a href="README.vi.md">Tiếng Việt</a>
-</p>
-
-[![OpenCode Terminal UI](services/site/public/v1/docs/assets/lander/screenshot.png)](https://opencode.ai)
 
 ---
+
+Stackon is an AI coding agent that runs on your machine and works with any model: hosted frontier models, open-weight
+models, or local ones. Use it from the terminal (`stackon`), the desktop app, or your own code.
 
 ### Installation
 
 ```bash
 # YOLO
-curl -fsSL https://opencode.ai/v2/install | bash
-
-# Package managers
-npm i -g @opencode/cli@latest      # or bun/pnpm/yarn
-brew install anomalyco/tap/opencode-v2 # macOS and Linux (recommended, always up to date)
-brew install opencode              # macOS and Linux (official brew formula, updated less)
-sudo pacman -S opencode            # Arch Linux (Stable)
-paru -S opencode-beta              # Arch Linux (Latest from AUR)
-mise use -g opencode               # Any OS
-nix run github:anomalyco/opencode  # Nix
+curl -fsSL https://stackon.ai/install | bash
 ```
 
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
-
-### Desktop App (BETA)
-
-OpenCode is also available as a desktop application. Download it from [opencode.ai/download](https://opencode.ai/download).
-
-| Platform              | Download                           |
-| --------------------- | ---------------------------------- |
-| macOS (Apple Silicon) | `opencode-desktop-mac-arm64.dmg`   |
-| macOS (Intel)         | `opencode-desktop-mac-x64.dmg`     |
-| Windows               | `opencode-desktop-win-x64.exe`     |
-| Linux                 | `.deb`, `.rpm`, or `.AppImage`     |
-
-```bash
-# macOS (Homebrew)
-brew install --cask opencode-desktop
-```
+> [!NOTE]
+> Hosted installers and packages ship with the first Stackon release. Until then, [build from source](#development).
 
 #### Installation Directory
 
-The install script installs OpenCode to `$HOME/.opencode/bin`.
+The install script installs Stackon to `$HOME/.opencode/bin` (the directory name is kept for compatibility with
+upstream tooling).
+
+### Desktop App (BETA)
+
+Stackon is also available as a desktop application for macOS, Windows and Linux. Downloads will be published at
+[stackon.ai/download](https://stackon.ai/download).
+
+| Platform              | Format                         |
+| --------------------- | ------------------------------ |
+| macOS (Apple Silicon) | `.dmg`                         |
+| macOS (Intel)         | `.dmg`                         |
+| Windows               | `.exe`                         |
+| Linux                 | `.deb`, `.rpm`, or `.AppImage` |
 
 ### Agents
 
-OpenCode includes two built-in agents you can switch between with the `Tab` key.
+Stackon includes two built-in agents you can switch between with `Shift+Tab`.
 
 - **build** - Default, full-access agent for development work
 - **plan** - Read-only agent for analysis and code exploration
   - Denies file edits by default
-  - Asks permission before running bash commands
+  - Asks permission before running shell commands
   - Ideal for exploring unfamiliar codebases or planning changes
 
-Also included is a **general** subagent for complex searches and multistep tasks.
-This is used internally and can be invoked using `@general` in messages.
+Also included are a **general** subagent for complex searches and multistep tasks, and a read-only **explore**
+subagent for quickly finding code. Invoke them with `@general` or `@explore` in messages.
 
-Learn more about [agents](https://opencode.ai/docs/agents).
+### Configuration
 
-### Documentation
+Stackon reads the same configuration as opencode: `opencode.json` in your project or `~/.config/opencode/`, and
+`OPENCODE_*` environment variables. Existing opencode setups work unchanged. Until Stackon's own docs are published,
+the [opencode docs](https://opencode.ai/docs) describe every option.
 
-For more info on how to configure OpenCode, [**head over to our docs**](https://opencode.ai/docs).
+### Development
+
+Requires [Bun](https://bun.sh) 1.4.4.
+
+```bash
+bun install
+bun run dev            # start the terminal UI from source
+bun run dev --help     # CLI help
+bun run dev:desktop    # desktop app (Electron)
+```
+
+Checks: `bun run check` from the root, or `bun typecheck` / `bun test` inside a package directory.
+
+#### Repository layout
+
+| Path               | What it is                                                           |
+| ------------------ | -------------------------------------------------------------------- |
+| `packages/cli`     | The `stackon` command                                                |
+| `packages/tui`     | Terminal UI                                                          |
+| `packages/desktop` | Desktop app (Electron)                                               |
+| `packages/core`    | Agent runtime: sessions, tools, providers                            |
+| `site/`            | The [stackon.ai](https://stackon.ai) landing page (static, no build) |
+
+### Staying in sync with opencode
+
+Stackon tracks upstream [opencode](https://github.com/anomalyco/opencode). The branding is applied by
+`script/rebrand-stackon.mjs`, which is idempotent, so pulling upstream changes is a merge plus one command:
+
+```bash
+git remote add upstream https://github.com/anomalyco/opencode.git   # once
+git fetch upstream
+git merge upstream/dev
+node script/rebrand-stackon.mjs     # re-apply Stackon branding to anything new
+bun install && bun typecheck        # then commit
+```
+
+What the script changes, and what it deliberately leaves alone (internal `@opencode/*` package names, `OPENCODE_*`
+environment variables, `opencode.json` config files), is documented at the top of the script.
 
 ### Contributing
 
-If you're interested in contributing to OpenCode, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
+If you're interested in contributing to Stackon, please read the [contributing docs](./CONTRIBUTING.md) before
+submitting a pull request.
 
-### Building on OpenCode
+### License
 
-If you are working on a project that's related to OpenCode and is using "opencode" as part of its name, for example "opencode-dashboard" or "opencode-mobile", please add a note to your README to clarify that it is not built by the OpenCode team and is not affiliated with us in any way.
+MIT. See [LICENSE](LICENSE) and [NOTICE](NOTICE). Stackon is built on opencode, © opencode. OpenCode is a trademark of
+Anomaly Innovations, Inc.; Stackon is not built by or affiliated with the OpenCode team.
 
 ---
 
-**Join our community** [Discord](https://discord.gg/opencode) | [X.com](https://x.com/opencode)
+**Website** [stackon.ai](https://stackon.ai)

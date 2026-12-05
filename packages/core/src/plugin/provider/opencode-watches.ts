@@ -115,7 +115,7 @@ interface Hub {
   fiber?: Fiber.Fiber<void>
 }
 
-// Every Location the OpenCode server loads runs this plugin; they share one connection per Console workspace.
+// Every Location the Stackon server loads runs this plugin; they share one connection per Console workspace.
 const hubs = new Map<string, Hub>()
 
 /**

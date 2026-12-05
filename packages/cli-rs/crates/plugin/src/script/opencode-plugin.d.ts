@@ -1,4 +1,4 @@
-// OpenCode plugin contract 2.0: the types of a script plugin, as the module `opencode:plugin`.
+// Stackon plugin contract 2.0: the types of a script plugin, as the module `opencode:plugin`.
 // Generated from crates/plugin-abi/schema/v2.json by `bun run generate` (script/gen/plugin-types-ts.ts). Do not edit.
 //
 // The host registers the real module; this file only types it for `tsc` and editors. Place it beside your plugin

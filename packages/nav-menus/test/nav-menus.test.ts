@@ -6,7 +6,7 @@ let stop: () => void
 beforeEach(() => {
   document.body.innerHTML = `
     <header>
-      <a href="/" data-nav-logo aria-label="OpenCode home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
+      <a href="/" data-nav-logo aria-label="Stackon home" aria-haspopup="menu" aria-expanded="false"><svg width="20" height="25"></svg></a>
       <a href="/data" data-nav-name>Data</a>
     </header>
     <main><a href="#elsewhere">Elsewhere</a></main>`

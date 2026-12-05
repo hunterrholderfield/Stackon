@@ -9,7 +9,7 @@ import { Machines } from "./machines.js"
 import { Noise } from "./noise.js"
 import { FromWorker, Hello, ToWorker, WORKER_VERSION } from "./wire.js"
 
-// The handshake that opens a link between the home (the OpenCode server) and a machine that connects to it: a worker
+// The handshake that opens a link between the home (the Stackon server) and a machine that connects to it: a worker
 // today, any client later. The side that opens the connection calls `dial`; the home calls `accept`. Both end holding
 // the peer's proven identity and two ciphers for everything that follows, over a carrier that may pass through relays
 // neither side trusts.

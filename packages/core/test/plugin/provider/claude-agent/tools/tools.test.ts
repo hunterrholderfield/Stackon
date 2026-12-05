@@ -20,7 +20,7 @@ describe("tool bridge conversion", () => {
     expect(ToolNames.original("Bash", tools)).toBeUndefined()
   })
 
-  test("long subagent descriptions retain the actual OpenCode agent list", () => {
+  test("long subagent descriptions retain the actual Stackon agent list", () => {
     const description = ToolNames.description({
       type: "function",
       name: "subagent",

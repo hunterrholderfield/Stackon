@@ -70,7 +70,7 @@ let seq = 0
 export default bench({
   targets: {
     web: web({
-      expect: { title: "OpenCode" },
+      expect: { title: "Stackon" },
       viewport: { width: 1366, height: 768 },
       prepare: async (ctx) => {
         const now = Date.now()
@@ -195,7 +195,7 @@ export default bench({
             all: [
               {
                 id: "opencode",
-                name: "OpenCode",
+                name: "Stackon",
                 models: {
                   "claude-opus-4-6": { id: "claude-opus-4-6", name: "Claude Opus 4.6", limit: { context: 200_000 } },
                 },

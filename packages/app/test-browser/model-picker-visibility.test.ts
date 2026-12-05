@@ -256,14 +256,14 @@ describe("DialogSelectModel visibility filtering", () => {
 })
 
 describe("ProviderModelSections direct provider visibility menu", () => {
-  test("lists every provider flat under its name as sent, with Enable all / Disable all, and OpenCode Free last", () => {
+  test("lists every provider flat under its name as sent, with Enable all / Disable all, and Stackon Free last", () => {
     const sonnet = makeModel({ id: "sonnet", name: "Sonnet", providerID: "anthropic", providerName: "Qux" })
 
     const paid = makeModel({
       id: "opus",
       name: "Opus",
       providerID: "opencode",
-      providerName: "Foo / OpenCode",
+      providerName: "Foo / Stackon",
       integrationID: "opencode",
       inputCost: 5,
     })
@@ -272,7 +272,7 @@ describe("ProviderModelSections direct provider visibility menu", () => {
       id: "big-pickle",
       name: "Big Pickle",
       providerID: "opencode",
-      providerName: "Foo / OpenCode",
+      providerName: "Foo / Stackon",
       integrationID: "opencode",
       inputCost: 0,
     })
@@ -317,10 +317,10 @@ describe("ProviderModelSections direct provider visibility menu", () => {
     const sections = [...container.querySelectorAll<HTMLElement>('[data-component="settings-models-provider"]')]
     expect(container.querySelector('[data-component="provider-model-group"]')).toBeNull()
     expect(sections.map((section) => section.querySelector(".settings-models-group-title")?.textContent)).toEqual([
-      "Foo / OpenCode",
+      "Foo / Stackon",
       "Foo / Bar",
       "Qux",
-      "OpenCode Free",
+      "Stackon Free",
     ])
 
     clickMenuAction(sections[2], "Enable all models")
@@ -338,14 +338,14 @@ describe("ProviderModelSections direct provider visibility menu", () => {
     ])
   })
 
-  test("separates paid OpenCode from OpenCode Free", () => {
-    const paid = makeModel({ id: "opus", name: "Opus", providerID: "opencode", providerName: "OpenCode", inputCost: 5 })
+  test("separates paid Stackon from Stackon Free", () => {
+    const paid = makeModel({ id: "opus", name: "Opus", providerID: "opencode", providerName: "Stackon", inputCost: 5 })
 
     const free = makeModel({
       id: "big-pickle",
       name: "Big Pickle",
       providerID: "opencode",
-      providerName: "OpenCode",
+      providerName: "Stackon",
       inputCost: 0,
     })
 

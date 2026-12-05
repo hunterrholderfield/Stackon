@@ -433,7 +433,7 @@ describe("ChatGPTPlugin", () => {
       expect(`${url.origin}${url.pathname}`).toBe("https://auth.openai.com/api/accounts/authorize")
       expect(Object.fromEntries(url.searchParams)).toMatchObject({
         client_id: "dynamic_agent_client",
-        agent_name_hint: "OpenCode",
+        agent_name_hint: "Stackon",
         response_type: "code",
         scope: "openid profile email offline_access resource.invoke chatgpt.tokens.use.direct",
         resource: "https://api.openai.com/v1",
@@ -493,7 +493,7 @@ describe("ChatGPTPlugin", () => {
       yield* addPlugin()
       const adding = yield* authorize()
       expect(adding.searchParams.get("client_id")).toBe("dynamic_agent_client")
-      expect(adding.searchParams.get("agent_name_hint")).toBe("OpenCode")
+      expect(adding.searchParams.get("agent_name_hint")).toBe("Stackon")
       expect(adding.searchParams.get("ext_agent_host_id")).toBe(hostID)
       expect(adding.searchParams.has("login_hint")).toBe(false)
 

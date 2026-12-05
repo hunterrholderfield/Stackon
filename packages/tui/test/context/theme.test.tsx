@@ -5,7 +5,7 @@ import { expect, test } from "bun:test"
 import { resolveThemeDocument } from "@opencode/theme/tui"
 import { ConfigProvider, useConfig, type Info } from "../../src/config"
 import { ThemeProvider, useTheme, useThemes } from "../../src/context/theme"
-import { getOpenCodeTheme, getOpenCodeClassicTheme } from "../../src/theme"
+import { getOpenCodeTheme, getOpenCodeClassicTheme, getStackonTheme } from "../../src/theme"
 import { emptyThemeSource, tmpdir } from "../fixture/fixture"
 import { TestTuiContexts } from "../fixture/tui-environment"
 import { createTuiResolvedConfig } from "../fixture/tui-runtime"
@@ -149,7 +149,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
 
   try {
     await app.renderOnce()
-    const opencodeLight = resolveThemeDocument(getOpenCodeTheme(), "light").background.base
+    const opencodeLight = resolveThemeDocument(getStackonTheme(), "light").background.base
     expect(themes.selected).toBe("gruvbox")
     expect(themes.mode()).toBe("light")
     expect(theme.background.base.equals(opencodeLight)).toBeFalse()
@@ -159,7 +159,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme?.name
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("stackon")
     expect(themes.mode()).toBe("light")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
 
@@ -175,7 +175,7 @@ test("removing theme or theme.name from config reverts to opencode", async () =>
       delete draft.theme
     })
     await app.renderOnce()
-    expect(themes.selected).toBe("opencode")
+    expect(themes.selected).toBe("stackon")
     expect(theme.background.base.equals(opencodeLight)).toBeTrue()
   } finally {
     app.renderer.destroy()

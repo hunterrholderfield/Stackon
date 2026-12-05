@@ -79,7 +79,7 @@ export interface Options {
   readonly config?: { readonly content?: string }
   /** models.dev catalog options. Fetching is off by default, so a wake serves the bundled snapshot with no network. */
   readonly models?: ServerOptions["models"]
-  /** Replaces `globalThis.fetch` for OpenCode's own HTTP requests, e.g. to route them through a Service Binding. */
+  /** Replaces `globalThis.fetch` for Stackon's own HTTP requests, e.g. to route them through a Service Binding. */
   readonly fetch?: ServerOptions["fetch"]
   /**
    * Host-supplied image resizer for runtimes without the bundled Photon WASM

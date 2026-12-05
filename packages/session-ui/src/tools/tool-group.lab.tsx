@@ -6,7 +6,7 @@ import { labDocument, labTool } from "../lab/current-session-scenarios"
 import { type ContextGroupPart, CurrentContextToolGroup } from "./tool-renderer"
 
 export default {
-  title: "OpenCode/Work/Tool group",
+  title: "Stackon/Work/Tool group",
   id: "current-tool-group",
   component: CurrentContextToolGroup,
 }

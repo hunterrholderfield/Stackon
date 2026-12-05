@@ -17,7 +17,7 @@ pub struct Registration {
     pub features: Vec<String>,
 }
 
-/// Shared parent of runtime directories, inside OpenCode's state directory.
+/// Shared parent of runtime directories, inside Stackon's state directory.
 /// Registration files must not live in temporary directories, which macOS purges
 /// while daemons run.
 pub fn default_runtime_root() -> PathBuf {

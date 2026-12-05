@@ -376,7 +376,7 @@
       },
       {
         "id": "opencode",
-        "name": "OpenCode",
+        "name": "Stackon",
         "integrationID": "opencode",
         "activation": "auto",
         "package": "@ai-sdk/test"
@@ -436,7 +436,7 @@
           {
             "id": "device",
             "type": "oauth",
-            "label": "Sign in with OpenCode"
+            "label": "Sign in with Stackon"
           }
         ],
         "connections": [

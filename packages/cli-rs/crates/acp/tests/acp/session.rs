@@ -35,7 +35,7 @@ async fn initialize_advertises_capabilities_and_offers_terminal_auth_only_when_a
                 "sessionCapabilities": { "additionalDirectories": {}, "close": {}, "delete": {}, "fork": {}, "list": {}, "resume": {} },
                 "_meta": { "opencode/child-session-updates": true },
             },
-            "agentInfo": { "name": "OpenCode" },
+            "agentInfo": { "name": "Stackon" },
             "_meta": { "steering": { "supported": true } },
         }),
     );
@@ -45,7 +45,7 @@ async fn initialize_advertises_capabilities_and_offers_terminal_auth_only_when_a
     );
     assert_eq!(
         terminal["authMethods"][0]["_meta"],
-        json!({ "terminal-auth": { "command": "opencode", "args": ["auth", "login"], "label": "OpenCode Login" } })
+        json!({ "terminal-auth": { "command": "opencode", "args": ["auth", "login"], "label": "Stackon Login" } })
     );
     assert_eq!(
         standard["authMethods"],

@@ -15,7 +15,7 @@ import "./execute-details-variants.css"
 /* oxlint-disable anti-slop/no-unknown-parameters, anti-slop/no-runtime-typeof -- the sketches lay out whatever JSON a script returned, so they walk values of any shape */
 
 export default {
-  title: "OpenCode/Work/Execute details variants",
+  title: "Stackon/Work/Execute details variants",
   id: "current-execute-details-variants",
   parameters: {
     layout: "fullscreen",

@@ -5,7 +5,7 @@ import type { Provider } from "../../provider.js"
 
 const referer = { "HTTP-Referer": "https://opencode.ai/", "X-Title": "opencode" }
 
-/** A provider whose endpoints expect OpenCode's attribution headers. */
+/** A provider whose endpoints expect Stackon's attribution headers. */
 interface Attribution {
   readonly id: string
   /** The endpoint package and, when given, the exact base URL that receive the headers. */
@@ -37,7 +37,7 @@ const attribution = {
   nvidia: {
     id: "opencode.provider.nvidia",
     match: { package: "@opencode/ai/providers/openai-compatible", baseURL: "https://integrate.api.nvidia.com/v1" },
-    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "OpenCode" },
+    headers: { ...referer, "X-BILLING-INVOKE-ORIGIN": "Stackon" },
     userWins: ["X-BILLING-INVOKE-ORIGIN"],
   },
   cerebras: {

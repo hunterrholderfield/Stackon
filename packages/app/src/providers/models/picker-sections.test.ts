@@ -74,7 +74,7 @@ test("a favorite free model leaves the Free group, which stays last while search
   ])
 })
 
-test("the free group keeps OpenCode's key only when OpenCode has no paid models listed", () => {
+test("the free group keeps Stackon's key only when Stackon has no paid models listed", () => {
   expect(splitFreeModels(groups).free?.category).toBe(FREE_GROUP_KEY)
   expect(splitFreeModels([{ category: "opencode", items: [pickle] }])).toEqual({
     groups: [],
@@ -112,12 +112,12 @@ test("omits hidden models from Favorites and Recent when they are absent from vi
   expect(allHidden.map((section) => section.key)).toEqual(["opencode-go", "anthropic"])
 })
 
-test("the account header goes on OpenCode's or Go's first section, whichever is still listed", () => {
+test("the account header goes on Stackon's or Go's first section, whichever is still listed", () => {
   expect(accountSection(sections())).toBe("opencode-go")
   expect(accountSection(sections({ groups: groups.filter((group) => group.category !== "opencode-go") }))).toBe(
     "opencode",
   )
-  // All of OpenCode's paid models moved to Favorites and Go is not listed: no provider section can carry it.
+  // All of Stackon's paid models moved to Favorites and Go is not listed: no provider section can carry it.
   expect(
     accountSection(sections({ groups: groups.filter((group) => group.category !== "opencode-go"), favorites: [opus] })),
   ).toBeUndefined()

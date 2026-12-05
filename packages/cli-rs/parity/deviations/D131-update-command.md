@@ -1,16 +1,16 @@
-# D131: no "Update OpenCode" command
+# D131: no "Update Stackon" command
 
 ## TypeScript
 
 The CLI always hands the TUI an updater (`packages/cli/src/commands/handlers/default.ts:126-141`), so `app.tsx`
-registers `opencode.update` ("Update OpenCode", `/update`, `app.tsx:1062-1072`) and the palette lists it under
+registers `opencode.update` ("Update Stackon", `/update`, `app.tsx:1062-1072`) and the palette lists it under
 System.
 
 ## Rust
 
 The TUI registers `opencode.update` only once something sets an update source
 (`crates/tui/src/features/update_notification.rs` `set_source`), and the CLI sets none: the palette has no "Update
-OpenCode" and `/update` is not a command. The update notice and dialog exist and run under tests.
+Stackon" and `/update` is not a command. The update notice and dialog exist and run under tests.
 
 ## Reason
 

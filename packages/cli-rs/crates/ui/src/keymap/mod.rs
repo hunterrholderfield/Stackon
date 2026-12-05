@@ -329,7 +329,7 @@ struct ModeEntry {
     active: Condition,
 }
 
-/// The TUI's keymap: the engine with OpenCode's addons, config, layers, and modes.
+/// The TUI's keymap: the engine with Stackon's addons, config, layers, and modes.
 pub struct TuiKeymap<T> {
     keymap: Keymap<T>,
     keybinds: RefCell<Rc<Keybinds<T>>>,

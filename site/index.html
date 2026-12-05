@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stackon — The open coding agent you stack on</title>
+  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <link rel="canonical" href="https://stackon.ai/" />
+  <meta property="og:title" content="Stackon — The open coding agent you stack on" />
+  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:url" content="https://stackon.ai/" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/product"><span>[2]</span> Product</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
+      <li><a href="/console"><span>[4]</span> Console</a></li>
+      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
+      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <section class="hero">
+      <h1 class="mono">The coding agent<br />you stack on<span class="caret" aria-hidden="true"></span></h1>
+      <p class="lede">Stackon is an open coding agent. Start with free models or plug in the provider you already pay for. It runs on your machine, and you can drive it from your desktop, your terminal, your phone or your own code.</p>
+    </section>
+
+    <section class="products" aria-labelledby="products-h">
+      <h2 id="products-h" class="sr-only">Products</h2>
+      <div class="carousel" tabindex="0">
+        <article class="card">
+          <a class="card-art art-desktop" href="/desktop" aria-label="Desktop">
+            <div class="mock-window">
+              <div class="mock-word">Stack<span class="on">on</span></div>
+              <div class="mock-input">
+                <span>Ask anything · / for commands · @ for files</span>
+                <div class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></div>
+              </div>
+              <div class="mock-meta"><span>▣ my-app</span><span>⌂ Local</span><span>⑂ main</span></div>
+            </div>
+          </a>
+          <h3 class="mono"><a href="/desktop">Desktop</a></h3>
+          <p>Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
+          <div class="split">
+            <a class="btn" href="/download" data-os-label>Download</a>
+            <button class="btn btn-icon" aria-label="More desktop downloads" data-menu="dl">▾</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <a class="card-art art-term" href="/terminal" aria-label="Terminal">
+            <div class="term mono">
+              <div class="term-cursor">▌</div>
+              <div><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</div>
+              <div class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></div>
+            </div>
+          </a>
+          <h3 class="mono"><a href="/terminal">Terminal</a></h3>
+          <p>A fast TUI that works in any shell, any editor and over SSH on any server.</p>
+          <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash">Install <span class="dim-btn">▾</span></button>
+        </article>
+
+        <article class="card">
+          <a class="card-art art-mobile" href="/mobile" aria-label="Mobile">
+            <div class="layers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </a>
+          <h3 class="mono"><a href="/mobile">Mobile</a></h3>
+          <p>Kick off, steer and approve agent sessions from your phone, wherever you are.</p>
+          <a class="btn" href="/mobile">Get the app</a>
+        </article>
+
+        <article class="card">
+          <a class="card-art art-sdk" href="/sdk" aria-label="SDK">
+            <pre class="code mono"><span class="k">import</span> { Stackon } <span class="k">from</span> <span class="s">"@stackon/sdk"</span>
+
+<span class="k">const</span> agent = <span class="k">await</span> Stackon.<span class="f">start</span>()
+<span class="k">await</span> agent.<span class="f">run</span>(<span class="s">"fix the failing tests"</span>)</pre>
+          </a>
+          <h3 class="mono"><a href="/sdk">SDK</a></h3>
+          <p>Drive Stackon from your own scripts, CI pipelines and internal tools.</p>
+          <a class="btn" href="/docs/sdk">Read docs</a>
+        </article>
+      </div>
+      <div class="carousel-nav">
+        <button class="cbtn" data-dir="-1" aria-label="Previous">‹</button>
+        <button class="cbtn" data-dir="1" aria-label="Next">›</button>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="what-h">
+      <h2 id="what-h" class="mono">What is Stackon?</h2>
+      <p>Stackon is an open coding agent you can stack your whole workflow on. Use it in the desktop app, the terminal, on your phone, or from your own code with the SDK. <a href="/docs">Read the docs</a>.</p>
+      <ul class="features">
+        <li><a href="/docs/models"><strong>Any model</strong><span>Hosted frontier models, open-weight models, or models running locally on your own hardware</span></a></li>
+        <li><a href="/docs"><strong>Any surface</strong><span>A desktop app, a terminal UI, a mobile app and an SDK that all share the same sessions</span></a></li>
+        <li><a href="/docs/sessions"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project without stepping on each other</span></a></li>
+        <li><a href="/docs/plugins"><strong>Plugins</strong><span>Hook into agent events and extend Stackon with your own logic</span></a></li>
+        <li><a href="/docs/mcp"><strong>MCP servers</strong><span>Connect local and remote MCP servers to give agents new tools</span></a></li>
+        <li><a href="/docs/agents"><strong>Custom agents</strong><span>Define specialized agents with their own prompts, models and toolsets</span></a></li>
+        <li><a href="/docs/skills"><strong>Skills</strong><span>Teach agents repeatable workflows with plain SKILL.md files</span></a></li>
+        <li><a href="/docs/commands"><strong>Slash commands</strong><span>Turn the tasks you repeat every day into one-line commands</span></a></li>
+        <li><a href="/docs/permissions"><strong>Permissions</strong><span>Decide what runs automatically and what waits for your approval</span></a></li>
+        <li><a href="/docs/snapshots"><strong>Undo and redo</strong><span>Roll back file changes and conversation turns with /undo</span></a></li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="start-h">
+      <h2 id="start-h" class="mono">Get started</h2>
+      <p>The fastest way in is to <a href="/download">download Stackon</a> and start with the <a href="/docs/models#free">free models</a> — no account required. When you need more, bring <a href="/docs/providers">your own subscription</a> or pick a <a href="/pricing">Stackon plan</a>.</p>
+      <ol class="steps">
+        <li>
+          <span class="step-n mono">01</span>
+          <h3 class="mono">Download</h3>
+          <p>Desktop, terminal or mobile.</p>
+          <a class="btn" href="/download" data-os-label>Download</a>
+        </li>
+        <li>
+          <span class="step-n mono">02</span>
+          <h3 class="mono">Use free models</h3>
+          <p>Stackon ships with a set of free models. No sign-up needed.</p>
+          <a class="btn btn-ghost" href="/docs/models#free">Free models</a>
+        </li>
+        <li>
+          <span class="step-n mono">03</span>
+          <h3 class="mono">Add more models</h3>
+          <p>Connect your own provider keys, or use a Stackon plan for curated models.</p>
+          <a class="btn btn-ghost" href="/pricing">See plans</a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="byo-h">
+      <h2 id="byo-h" class="mono">Bring your own models</h2>
+      <p>Use the providers and subscriptions you already have, point Stackon at a local model server, or use a <a href="/pricing">Stackon plan</a>.</p>
+      <ul class="chips" aria-label="Example model providers">
+        <li>Anthropic</li><li>OpenAI</li><li>Google</li><li>Mistral</li><li>DeepSeek</li><li>xAI</li><li>Groq</li><li>OpenRouter</li><li>Ollama</li><li>LM Studio</li><li>Any OpenAI‑compatible API</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="tools-h">
+      <h2 id="tools-h" class="mono">Bring your own tools</h2>
+      <p>Connect the services you already use with <a href="/docs/mcp">MCP servers</a>, hook into Stackon with <a href="/docs/plugins">plugins</a>, and teach agents your team's workflows with <a href="/docs/skills">skills</a>.</p>
+      <ul class="chips" aria-label="Services with MCP servers">
+        <li>GitHub</li><li>Linear</li><li>Figma</li><li>Sentry</li><li>Notion</li><li>Slack</li><li>Supabase</li><li>Stripe</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="oss-h">
+      <h2 id="oss-h" class="mono">Open by default</h2>
+      <p>Stackon is built in the open. Read the code, file an issue, send a pull request, or fork it and build your own stack on top.</p>
+      <div class="actions">
+        <a class="btn" data-link="github" href="#">★ Star on GitHub</a>
+        <a class="btn btn-ghost" data-link="contributing" href="#">Contribute</a>
+      </div>
+    </section>
+
+    <section class="console" aria-labelledby="console-h">
+      <div>
+        <h2 id="console-h" class="mono eyebrow">Console</h2>
+        <h3 class="mono">Everything your team needs to work with AI</h3>
+        <p>Fast inference for frontier and open-weight models, simple plans with generous limits, and the controls your team needs to manage spend and collaborate.</p>
+        <a class="btn btn-invert" href="/console">Start for free</a>
+      </div>
+      <div class="console-art" aria-hidden="true">
+        <div class="stat"><span class="mono">Usage by model</span></div>
+        <div class="meter"><span class="mono">frontier</span><i style="--w:72%"></i></div>
+        <div class="meter"><span class="mono">open-weight</span><i style="--w:48%"></i></div>
+        <div class="meter"><span class="mono">local</span><i style="--w:26%"></i></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/press">Press</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+        <li><a href="https://status.stackon.ai">Status</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="main.js" defer></script>
+</body>
+</html>

@@ -22,7 +22,7 @@ import { labDocument, labTool } from "../lab/current-session-scenarios"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "OpenCode/Work/Terminal",
+  title: "Stackon/Work/Terminal",
   id: "current-session-terminal-work",
   component: SessionTimeline,
   parameters: {

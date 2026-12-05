@@ -638,7 +638,7 @@ fn is_web_url(target: &str) -> error::Result<bool> {
     }
 }
 
-// OpenCode Go connects through OpenCode, so it's only offered to people who already saved a Go key.
+// OpenCode Go connects through Stackon, so it's only offered to people who already saved a Go key.
 fn login_choices(integrations: &[IntegrationInfo]) -> Vec<IntegrationChoice> {
     let mcp = |integration: &IntegrationInfo| {
         integration.metadata.as_ref().and_then(|metadata| metadata.get("source")).and_then(Value::as_str) == Some("mcp")

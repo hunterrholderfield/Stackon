@@ -139,7 +139,7 @@ impl Method {
     }
 }
 
-/// `integrationOptions`: popular first, then by name and ID. OpenCode Go connects through OpenCode, so it's only
+/// `integrationOptions`: popular first, then by name and ID. OpenCode Go connects through Stackon, so it's only
 /// listed for people who already saved a Go key.
 fn sorted(mut list: Vec<IntegrationInfo>) -> Vec<IntegrationInfo> {
     list.retain(|integration| integration.id.0 != "opencode-go" || !credentials(integration).is_empty());

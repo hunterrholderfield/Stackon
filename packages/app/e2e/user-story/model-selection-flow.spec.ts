@@ -26,7 +26,7 @@ test("creates a session in a new project and selects its model", async ({ page }
       all: [
         {
           id: "opencode",
-          name: "OpenCode",
+          name: "Stackon",
           models: {
             "free-model": {
               id: "free-model",
@@ -86,7 +86,7 @@ test("creates a session in a new project and selects its model", async ({ page }
 
   await picker
     .getByRole("navigation", { name: "Folder path", exact: true })
-    .getByRole("button", { name: "OpenCode", exact: true })
+    .getByRole("button", { name: "Stackon", exact: true })
     .click()
   expect(new URL((await listing).url()).searchParams.get("location[directory]")).toBe(directory)
   const directoryItem = picker.getByRole("treeitem", { name: "NewProject", exact: true })

@@ -124,7 +124,7 @@ test("Chromium timestamps count microseconds from 1601, and zero means none", ()
 test("the profile's user agent is Chromium's, without the app and Electron tokens sign-in pages refuse", () => {
   expect(
     browserUserAgent(
-      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) OpenCode/2.2.5 Chrome/140.0.7339.80 Electron/44.9.1 Safari/537.36",
+      "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Stackon/2.2.5 Chrome/140.0.7339.80 Electron/44.9.1 Safari/537.36",
     ),
   ).toBe(
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.7339.80 Safari/537.36",

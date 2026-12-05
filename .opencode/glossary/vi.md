@@ -8,7 +8,7 @@
 
 ## Do Not Translate (Locale Additions)
 
-- `OpenCode` (preserve casing in prose; keep `opencode` only in commands, package names, paths, or code)
+- `Stackon` (preserve casing in prose; keep `opencode` only in commands, package names, paths, or code)
 - `Zen`, `Go`, `Go Plus`, `Black`, `Enterprise`, `Models.dev`
 - `TUI`, `LSP`, `LLM`, `API`, `CLI`, `MCP`, `SSO`, `SDK`, `IDE`, `SSE`, `ZDR`, `MIT License`
 - `terminal`, `desktop`, `web`, `shell`

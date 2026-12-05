@@ -1,6 +1,6 @@
-# OpenCode native CLI
+# Stackon native CLI
 
-The OpenCode CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `opencode`
+The Stackon CLI and TUI in Rust, built on OpenTUI's Rust crates. It is a client of the TypeScript `opencode`
 server and talks to it over HTTP. Its binary is `opencode-native`, and it does not ship yet.
 
 ## Build and run

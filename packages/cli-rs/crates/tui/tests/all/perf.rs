@@ -607,7 +607,7 @@ impl Server {
         });
         let integration = json!([{
             "id": "opencode", "name": "OpenCode Console",
-            "methods": [{ "id": "device", "type": "oauth", "label": "Sign in with OpenCode" }],
+            "methods": [{ "id": "device", "type": "oauth", "label": "Sign in with Stackon" }],
             "connections": [{ "type": "credential", "id": "cred_1", "label": "Acme", "method": "oauth" }],
         }]);
         let mut server = Self::default();

@@ -6,7 +6,7 @@ import { CurrentSessionProviders } from "../lab/current-session-lab"
 import { SessionTimeline } from "./session-timeline"
 
 export default {
-  title: "OpenCode/Conversation/Code blocks",
+  title: "Stackon/Conversation/Code blocks",
   id: "current-session-code-blocks",
   component: SessionTimeline,
   parameters: { layout: "fullscreen" },

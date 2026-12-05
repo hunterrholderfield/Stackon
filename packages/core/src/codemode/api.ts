@@ -7,7 +7,7 @@ export interface Interface {
   readonly fetch: (request: Request) => Effect.Effect<Response, Error>
 }
 
-/** Sends a Code Mode `opencode://` request to this process's OpenCode API. The server provides the real one. */
+/** Sends a Code Mode `opencode://` request to this process's Stackon API. The server provides the real one. */
 export class Service extends Context.Service<Service, Interface>()("@opencode/CodeModeApi") {}
 
 const failing = (message: string): Interface => ({ fetch: () => Effect.fail(new Error(message)) })

@@ -13,7 +13,7 @@ diagnostics plus the context needed to reproduce and resolve it.
 ## Workflow
 
 1. Check that it is a bug. Read the documentation page for the area at
-   <https://opencode.ai/docs/>. If OpenCode works as documented, tell the user
+   <https://opencode.ai/docs/>. If Stackon works as documented, tell the user
    instead of filing an issue.
 2. Search for an existing issue with
    `gh issue list --repo anomalyco/opencode --state all --search "<keywords>"`.
@@ -61,7 +61,7 @@ guessing.
 
 ## Logs
 
-OpenCode writes logs to `opencode.log` in the log directory named in the
+Stackon writes logs to `opencode.log` in the log directory named in the
 snapshot, or `opencode-<channel>.log` for builds run from source. Find the
 lines around the failure, such as the error and the few lines before it, and
 include only those, at most about 40 lines. Never attach a whole log file.

@@ -19,7 +19,7 @@ const DASH_HEIGHT = 4
 const HEIGHT = DASH_HEIGHT + 4
 
 /**
- * The OpenCode Go allowance on the model picker's OpenCode row: the 5-hour and weekly windows and the highest one in
+ * The OpenCode Go allowance on the model picker's Stackon row: the 5-hour and weekly windows and the highest one in
  * words, opening every window and the way to the Usage dialog. Go usage shows only here, not in the composer.
  */
 export function GoMeter(props: { go: UsageLimitsGo; onViewAll: () => void }) {

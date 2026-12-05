@@ -118,13 +118,13 @@ const manyModels: LabModel[] = [
   ),
 ]
 
-// A Console workspace's catalog, its free model, a paid model of OpenCode's own and its Go models, beside Anthropic.
+// A Console workspace's catalog, its free model, a paid model of Stackon's own and its Go models, beside Anthropic.
 const workspaceModels: LabModel[] = [
   ...[
     { id: "big-pickle", name: "Big Pickle", family: "pickle", inputCost: 0, outputCost: 0 },
     { id: "claude-opus-5-5", name: "Claude Opus 5.5", family: "claude-opus", inputCost: 5, outputCost: 25 },
   ].map((model) =>
-    makeModel({ ...model, providerID: "opencode", providerName: "Personal / OpenCode", integrationID: "opencode" }),
+    makeModel({ ...model, providerID: "opencode", providerName: "Personal / Stackon", integrationID: "opencode" }),
   ),
   ...[
     { id: "kimi-k3", name: "Kimi K3", family: "kimi" },
@@ -295,7 +295,7 @@ export const NoModels = {
   ),
 }
 
-/** Signed in to a Console workspace with Go, with another OpenCode account to switch to. */
+/** Signed in to a Console workspace with Go, with another Stackon account to switch to. */
 export const Workspace = {
   render: () => (
     <DialogLabRuntime integrations={consoleAccounts("Personal", "Acme")}>

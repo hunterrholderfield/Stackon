@@ -143,7 +143,7 @@ function Replay(props: Args) {
 }
 
 export default {
-  title: "OpenCode/Session/Missing location",
+  title: "Stackon/Session/Missing location",
   id: "session-missing-location",
   args: { directory: `${LAB_DIRECTORY}-old`, git: true, worktrees: "available", failFirstMove: false } satisfies Args,
   argTypes: { worktrees: { options: ["available", "many", "none"] } },

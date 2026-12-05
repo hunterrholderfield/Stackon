@@ -86,7 +86,7 @@ export namespace RipgrepBinary {
 
       const executable = process.platform === "win32" ? "rg.exe" : "rg"
       const root = path.join(global.bin, "ripgrep")
-      // Downloads go in one folder per pinned version, so a new pin replaces the copy an older OpenCode installed. The
+      // Downloads go in one folder per pinned version, so a new pin replaces the copy an older Stackon installed. The
       // archive is checked against the pinned hash; the extracted copy isn't checked again on reuse.
       const target = path.join(root, VERSION, executable)
       const existing = Effect.gen(function* () {

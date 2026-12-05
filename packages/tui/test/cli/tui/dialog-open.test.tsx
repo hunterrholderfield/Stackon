@@ -104,7 +104,7 @@ test("shows the current project and opens its root", async () => {
           {
             id: "proj_current",
             canonical: root,
-            name: "OpenCode",
+            name: "Stackon",
             time: { created: 1, updated: 2 },
             sandboxes: [],
           },
@@ -123,7 +123,7 @@ test("shows the current project and opens its root", async () => {
   )
 
   try {
-    const frame = await fixture.app.waitForFrame((value) => value.includes("OpenCode") && value.includes("●"))
+    const frame = await fixture.app.waitForFrame((value) => value.includes("Stackon") && value.includes("●"))
     expect(frame).toContain(root)
 
     fixture.app.mockInput.pressEnter()
@@ -143,7 +143,7 @@ test("shows only canonical projects while retaining sessions from other director
         {
           id: "proj_current",
           canonical: "/tmp/opencode/project",
-          name: "OpenCode",
+          name: "Stackon",
           time: { created: 1, updated: 2 },
           sandboxes: ["/tmp/opencode/feature-branch"],
         },
@@ -185,7 +185,7 @@ test("shows only canonical projects while retaining sessions from other director
       (value) => value.includes("Standalone session") && value.includes("feature-branch") && value.includes("Projects"),
     )
     expect(frame).toContain("standalone-notes")
-    expect(frame).toContain("OpenCode · feature-branch")
+    expect(frame).toContain("Stackon · feature-branch")
     expect(frame).toContain("/tmp/opencode/project")
     expect(frame).not.toContain("/tmp/opencode/feature-branch")
     expect(frame).not.toContain("/tmp/standalone-notes")
@@ -207,7 +207,7 @@ test("keeps nested Git session directories out of projects and in their session 
         {
           id: "proj_current",
           canonical: "/tmp/opencode/project",
-          name: "OpenCode",
+          name: "Stackon",
           vcs: "git",
           time: { created: 1, updated: 2 },
           sandboxes: [],
@@ -234,7 +234,7 @@ test("keeps nested Git session directories out of projects and in their session 
     const frame = await fixture.app.waitForFrame(
       (value) => value.includes("Improve dashboard") && value.includes("Projects"),
     )
-    expect(frame).toContain("OpenCode · dashboard")
+    expect(frame).toContain("Stackon · dashboard")
     expect(frame).not.toContain("browse directories")
     expect(frame).toContain("/tmp/opencode/project")
     expect(frame).not.toContain("/tmp/opencode/project/packages/dashboard")
@@ -255,7 +255,7 @@ test("loads Git worktrees only when drilling into the canonical project", async 
           {
             id: "proj_git",
             canonical: root,
-            name: "OpenCode",
+            name: "Stackon",
             vcs: "git",
             time: { created: 1, updated: 2 },
             sandboxes: [current],
@@ -280,7 +280,7 @@ test("loads Git worktrees only when drilling into the canonical project", async 
 
   try {
     const projects = await fixture.app.waitForFrame(
-      (frame) => frame.includes("OpenCode") && frame.includes(root) && frame.includes("→"),
+      (frame) => frame.includes("Stackon") && frame.includes(root) && frame.includes("→"),
     )
     expect(projects).not.toContain("Browse directories")
     expect(projects).not.toContain(current)
@@ -293,7 +293,7 @@ test("loads Git worktrees only when drilling into the canonical project", async 
     expect(requests).toBe(1)
     expect(worktrees).toContain("Worktrees")
     expect(worktrees).toContain("●")
-    expect(worktrees.indexOf("OpenCode")).toBeLessThan(worktrees.indexOf("current-branch"))
+    expect(worktrees.indexOf("Stackon")).toBeLessThan(worktrees.indexOf("current-branch"))
     expect(worktrees.indexOf("current-branch")).toBeLessThan(worktrees.indexOf("other-branch"))
 
     await fixture.app.mockInput.typeText("other-branch")
@@ -409,7 +409,7 @@ test.each(["", "search-ui"])("creates a worktree named '%s' by project and opens
           {
             id: projectID,
             canonical: root,
-            name: "OpenCode",
+            name: "Stackon",
             vcs: "git",
             time: { created: 1, updated: 2 },
             sandboxes: [],
@@ -434,7 +434,7 @@ test.each(["", "search-ui"])("creates a worktree named '%s' by project and opens
   )
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("OpenCode") && frame.includes("→"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Stackon") && frame.includes("→"))
     fixture.app.mockInput.pressArrow("right")
     const worktrees = await fixture.app.waitForFrame((frame) => frame.includes("ctrl+n"))
     expect(worktrees).not.toContain("Actions")
@@ -832,7 +832,7 @@ test("option arrows stay in the only visible section", async () => {
       {
         id: "proj_opencode",
         canonical: "/tmp/opencode",
-        name: "OpenCode",
+        name: "Stackon",
         time: { created: 1, updated: 1 },
         sandboxes: [],
       },
@@ -840,9 +840,9 @@ test("option arrows stay in the only visible section", async () => {
   })
 
   try {
-    await fixture.app.waitForFrame((frame) => frame.includes("Effect") && frame.includes("OpenCode"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Effect") && frame.includes("Stackon"))
     await fixture.app.mockInput.typeText("Effect")
-    await fixture.app.waitForFrame((frame) => frame.includes("Effect") && !frame.includes("OpenCode"))
+    await fixture.app.waitForFrame((frame) => frame.includes("Effect") && !frame.includes("Stackon"))
     fixture.app.mockInput.pressArrow("down", { meta: true })
     fixture.app.mockInput.pressEnter()
     await fixture.app.waitFor(() => fixture.route.data.type === "home")

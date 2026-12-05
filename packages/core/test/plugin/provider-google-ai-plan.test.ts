@@ -286,7 +286,7 @@ it.effect("rewrites plan errors and daily limits into Google's copy, and keeps p
     expect(daily.body).toContain("It resets in 5h 18m.")
     expect(daily.body).not.toContain("one.google.com")
 
-    // "Quota exceeded" would otherwise read as a quota error, which OpenCode never retries.
+    // "Quota exceeded" would otherwise read as a quota error, which Stackon never retries.
     const burst = yield* respond(
       Response.json(
         { error: { message: "Quota exceeded for requests per minute." } },
@@ -557,7 +557,7 @@ it.effect("lists the plan models with Hydrogen first, whatever the catalog's ord
     yield* providers.transform((editor) => {
       for (const id of ["gemini-4-neon", "gemini-2.5-pro", "gemini-4-hydrogen", "gemini-4-carbon"])
         editor.models.update(Provider.ID.make("google"), Model.ID.make(id), () => {})
-      // OpenCode titles sessions with the provider's Flash-Lite model, picked by family (Model.small).
+      // Stackon titles sessions with the provider's Flash-Lite model, picked by family (Model.small).
       editor.models.update(Provider.ID.make("google"), Model.ID.make("gemini-3.5-flash-lite"), (model) => {
         model.family = Model.Family.make("gemini-flash-lite")
       })
