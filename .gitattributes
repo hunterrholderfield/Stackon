@@ -28,3 +28,6 @@ packages/core/src/plugin/skill/opencode/** text eol=lf
 packages/httpapi-codegen/test/generated/*.ts text eol=lf
 # The site tests compare source text and humans.txt byte for byte, so Windows checkouts keep LF.
 services/site/** text=auto eol=lf
+
+# Served as-is by stackon.ai and piped to bash: must stay LF on every checkout.
+site/install text eol=lf
