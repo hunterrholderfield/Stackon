@@ -1,0 +1,4 @@
+# Cloudflare Pages / Netlify redirect rules.
+# `stackon upgrade` asks stackon.ai/update/api/<channel>/<artifact>/<distribution> for the newest version; every
+# release attaches latest.json ({"version": ..., "metadata": {"package": "stackon"}}) to its GitHub release.
+/update/api/*  https://github.com/hunterrholderfield/Stackon/releases/latest/download/latest.json  302

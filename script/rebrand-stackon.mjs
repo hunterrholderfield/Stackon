@@ -15,7 +15,8 @@ import fs from "node:fs"
 import path from "node:path"
 
 const root = path.resolve(import.meta.dirname, "..")
-const brandRepo = process.env.STACKON_BRAND_DIR ?? "C:/Users/hunte/Desktop/StackOn"
+// The Stackon brand repo (desktop icons), checked out next to stackon-harness by default.
+const brandRepo = process.env.STACKON_BRAND_DIR ?? path.resolve(root, "../../StackOn")
 const stats = { files: 0, replacements: 0 }
 
 // ---------------------------------------------------------------- 1. display name
@@ -27,6 +28,8 @@ const SKIP_PATHS = [
   "CHANGELOG.md",
   "LICENSE",
   "packages/app/src/voice/search.ts", // credits code ported from OpenCode's iOS app; history, not branding
+  "packages/gui-plugins/src/browser/github-pr.test.ts", // parses real github.com/anomalyco/OpenCode URLs
+  "packages/script/test/highlights.test.ts", // asserts on OpenCode's historical release notes
 ]
 // "OpenCode" as a standalone word, not: an identifier part (OpenCodeClient), namespace access (OpenCode.opencode),
 // an import/export binding, or the name of an OpenCode-hosted service.
@@ -102,6 +105,31 @@ edit("packages/cli/src/commands/commands.ts", [[': "opencode", {', ': "stackon",
 // Self-update must never pull OpenCode releases over a Stackon install. Until stackon.ai serves this feed,
 // `stackon upgrade` fails with "Could not check for Stackon updates" instead of installing something else.
 edit("packages/cli/src/services/updater.ts", [["https://opencode.ai/update/api/", "https://stackon.ai/update/api/"]])
+// curl installs: `curl -fsSL https://stackon.ai/install | bash` puts the binary at ~/.stackon/bin/stackon. The updater
+// detects that path as the "curl" method and upgrades by re-running Stackon's installer, never OpenCode's.
+edit("packages/cli/src/services/updater.ts", [
+  [
+    '    ".opencode",\n    "bin",\n    process.platform === "win32" ? "opencode.exe" : "opencode",',
+    '    ".stackon",\n    "bin",\n    process.platform === "win32" ? "stackon.exe" : "stackon",',
+  ],
+  ['"https://opencode.ai/v2/install"', '"https://stackon.ai/install"'],
+  ['displayCommand: ["opencode", "upgrade", version', 'displayCommand: ["stackon", "upgrade", version'],
+])
+edit("packages/cli/src/services/retained-image.ts", [
+  ['path.resolve(home, ".opencode", "bin", "opencode.exe")', 'path.resolve(home, ".stackon", "bin", "stackon.exe")'],
+])
+edit("packages/cli/src/commands/handlers/uninstall.ts", [
+  ['line.includes(".opencode/bin")', 'line.includes(".stackon/bin")'],
+  ['line.trim() === "# opencode"', 'line.trim() === "# stackon"'],
+])
+edit("packages/cli/test/updater-install.test.ts", [
+  ['"https://opencode.ai/v2/install"]', '"https://stackon.ai/install"]'],
+  ['path.join(home, ".opencode", "bin", "opencode.exe")', 'path.join(home, ".stackon", "bin", "stackon.exe")'],
+  ['path.join(realHome, ".opencode", "bin", "opencode")', 'path.join(realHome, ".stackon", "bin", "stackon")'],
+])
+edit("packages/cli/test/retained-image.test.ts", [
+  ['[path.join(home, ".opencode", "bin", "opencode.exe"), true]', '[path.join(home, ".stackon", "bin", "stackon.exe"), true]'],
+])
 
 // Command hints shown to users ("run opencode upgrade again") name the new command. Source files only;
 // scripts and package.json keep invoking the binary by its file name.
@@ -113,6 +141,14 @@ for (const dir of ["packages/cli/src", "packages/tui/src", "packages/app/src", "
     const next = src.replace(SUBCOMMAND, "stackon ")
     if (next !== src) fs.writeFileSync(file, next)
   }
+}
+// The bundled agent skill tells the model which CLI commands to run; curl installs only ship `stackon`.
+// Its test asserts the `stackon api ...` hint that codemode/fetch.ts now produces.
+for (const rel of ["packages/core/src/plugin/skill/opencode.md", "packages/core/test/tool-execute.test.ts"]) {
+  const file = path.join(root, rel)
+  const src = fs.readFileSync(file, "utf8")
+  const next = src.replace(SUBCOMMAND, "stackon ")
+  if (next !== src) fs.writeFileSync(file, next)
 }
 // The shareable `stackon stats` card is signed with the product URL.
 edit("packages/cli/src/commands/handlers/stats.ts", [['style("opencode.ai", "2", options.color)', 'style("stackon.ai", "2", options.color)']])

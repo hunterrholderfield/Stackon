@@ -229,9 +229,9 @@ const make = Effect.gen(function* () {
 
   const curlPath = path.resolve(
     global.home,
-    ".opencode",
+    ".stackon",
     "bin",
-    process.platform === "win32" ? "opencode.exe" : "opencode",
+    process.platform === "win32" ? "stackon.exe" : "stackon",
   )
   const curlBinary = yield* fs.realPath(curlPath).pipe(Effect.orElseSucceed(() => curlPath))
 
@@ -539,8 +539,8 @@ const make = Effect.gen(function* () {
           const installer = path.join(directory, "install")
           yield* runUpgrade({
             method,
-            command: ["curl", "-fsSL", "-o", installer, "https://opencode.ai/v2/install"],
-            displayCommand: ["curl", "-fsSL", "https://opencode.ai/v2/install"],
+            command: ["curl", "-fsSL", "-o", installer, "https://stackon.ai/install"],
+            displayCommand: ["curl", "-fsSL", "https://stackon.ai/install"],
             title: "Could not download the Stackon installer",
             retry: "Check your network, then run stackon upgrade again.",
           })
@@ -549,7 +549,7 @@ const make = Effect.gen(function* () {
             runUpgrade({
               method,
               command: [bash, installer, "--version", version, "--no-modify-path"],
-              displayCommand: ["opencode", "upgrade", version, "--method", "curl"],
+              displayCommand: ["stackon", "upgrade", version, "--method", "curl"],
               title: "The Stackon installer failed",
             }),
           )

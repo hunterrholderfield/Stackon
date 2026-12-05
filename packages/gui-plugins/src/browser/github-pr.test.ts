@@ -11,7 +11,7 @@ describe("parseGitHubPR", () => {
     })
     expect(parseGitHubPR("https://www.github.com/AnomalyCo/OpenCode/pull/42/files?w=1#diff")).toEqual({
       owner: "AnomalyCo",
-      repo: "Stackon",
+      repo: "OpenCode",
       number: 42,
       key: "anomalyco/opencode#42",
     })

@@ -1,0 +1,118 @@
+name: stackon-release
+run-name: "release v${{ inputs.version }}"
+
+# Stackon's release pipeline (upstream's release.yml targets anomalyco/opencode's AWS/R2/signing setup and never runs
+# here). Builds the CLI for every target and publishes a GitHub release with:
+#   stackon-<target>.tar.gz   the `stackon` binary (stackon.exe on Windows), what https://stackon.ai/install downloads
+#   latest.json               {"version": ..., "metadata": {"package": "stackon"}}, read by the installer and by
+#                             `stackon upgrade` (stackon.ai/update/api/* redirects to it, see site/_redirects)
+#   SHA256SUMS
+# Binaries are not code-signed: macOS users may need `xattr -d com.apple.quarantine ~/.stackon/bin/stackon`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, without the leading v (e.g. 2.4.5)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark as a prerelease (it will not become latest.json for installs)"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: stackon-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    if: github.repository == 'hunterrholderfield/Stackon'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+      OPENCODE_VERSION: ${{ inputs.version }}
+      OPENCODE_CHANNEL: latest
+    steps:
+      - name: Validate version
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::version must look like 1.2.3 or 1.2.3-beta.1 (no leading v), got '$VERSION'"
+            exit 1
+          fi
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::release v$VERSION already exists"
+            exit 1
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Check out
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: 1.4.4
+
+      - name: Fetch models catalog
+        run: bun packages/core/script/update-models-snapshot.ts .cache/models-catalog/api.json
+
+      - name: Build
+        working-directory: packages/cli
+        run: bun run build && rm -rf dist/.bun
+        env:
+          BUN_COMPILE_RELEASE: bun-v1.4.4
+          OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
+
+      - name: Smoke test
+        run: |
+          bin=packages/cli/dist/cli-linux-x64/bin/opencode
+          "$bin" --version | tee /tmp/version.txt
+          grep -q "$VERSION" /tmp/version.txt
+          OPENCODE_MODELS_SNAPSHOT="$GITHUB_WORKSPACE/.cache/models-catalog/api.json" bun packages/cli/script/catalog-smoke.ts "$bin"
+
+      - name: Package
+        run: |
+          out="$GITHUB_WORKSPACE/dist/release"
+          mkdir -p "$out"
+          for dir in packages/cli/dist/cli-*/; do
+            dir="${dir%/}"
+            target="${dir##*/cli-}"
+            exe=""; [[ "$target" == windows-* ]] && exe=".exe"
+            stage="$(mktemp -d)"
+            cp "$dir/bin/opencode$exe" "$stage/stackon$exe"
+            chmod 755 "$stage/stackon$exe"
+            tar --mtime=@0 --owner=0 --group=0 --numeric-owner -czf "$out/stackon-$target.tar.gz" -C "$stage" "stackon$exe"
+            rm -rf "$stage"
+          done
+          printf '{"version":"%s","metadata":{"package":"stackon"}}\n' "$VERSION" > "$out/latest.json"
+          (cd "$out" && sha256sum stackon-*.tar.gz > SHA256SUMS)
+          ls -la "$out"
+          test "$(ls "$out"/stackon-*.tar.gz | wc -l)" -ge 12
+
+      - name: Publish GitHub release
+        run: |
+          flags=(--latest)
+          [[ "${{ inputs.prerelease }}" == "true" ]] && flags=(--prerelease --latest=false)
+          gh release create "v$VERSION" dist/release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Stackon v$VERSION" \
+            --generate-notes \
+            "${flags[@]}"
+        env:
+          GH_TOKEN: ${{ github.token }}

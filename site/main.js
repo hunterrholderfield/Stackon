@@ -1,9 +1,11 @@
 // Stackon site behavior.
-// Set these before launch — any link left as null stays "#".
+// External links. Any link left as null stays "#".
 const LINKS = {
-  github: null,        // e.g. "https://github.com/<your-org>/stackon"
-  contributing: null,  // e.g. "https://github.com/<your-org>/stackon/blob/main/CONTRIBUTING.md"
-  community: null,     // e.g. Discord invite URL
+  github: "https://github.com/hunterrholderfield/Stackon",
+  contributing: "https://github.com/hunterrholderfield/Stackon/blob/main/CONTRIBUTING.md",
+  community: "https://github.com/hunterrholderfield/Stackon/discussions",
+  releases: "https://github.com/hunterrholderfield/Stackon/releases",
+  readme: "https://github.com/hunterrholderfield/Stackon#readme",
 };
 
 document.querySelectorAll("[data-link]").forEach((a) => {
@@ -41,9 +43,10 @@ document.querySelectorAll('[data-menu="dl"]').forEach((b) =>
   b.addEventListener("click", () => (location.href = "/download"))
 );
 
-// Carousel
+// Carousel (home page only)
 const track = document.querySelector(".carousel");
 const [prev, next] = document.querySelectorAll(".cbtn");
+if (track && prev && next) {
 function syncNav() {
   prev.disabled = track.scrollLeft <= 4;
   next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
@@ -57,6 +60,7 @@ document.querySelectorAll(".cbtn").forEach((b) =>
 track.addEventListener("scroll", syncNav, { passive: true });
 window.addEventListener("resize", syncNav);
 syncNav();
+}
 
 // Mobile menu
 const menuBtn = document.querySelector(".menu-toggle");
@@ -83,7 +87,7 @@ themeBtn.addEventListener("click", () => {
 });
 
 // Wordmark: letters stack up in sequence on click
-document.querySelector(".wordmark").addEventListener("click", (e) => {
+document.querySelector(".wordmark")?.addEventListener("click", (e) => {
   const letters = [...e.currentTarget.children];
   letters.forEach((s, i) =>
     setTimeout(() => {

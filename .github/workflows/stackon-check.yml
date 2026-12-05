@@ -1,0 +1,47 @@
+name: stackon-check
+
+# Stackon CI for main. Upstream's check*.yml workflows target the dev/beta branches and Blacksmith runners.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'hunterrholderfield/Stackon'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+
+      - name: Rebrand is up to date
+        run: |
+          node script/rebrand-stackon.mjs
+          git diff --exit-code -- . ':(exclude)packages/desktop/icons' \
+            || { echo "::error::script/rebrand-stackon.mjs changes files; run it and commit the result"; exit 1; }
+
+      - name: Typecheck
+        run: bun run typecheck
+
+      - name: Test CLI
+        working-directory: packages/cli
+        run: bun run test
+
+      - name: Installer syntax
+        run: bash -n site/install
