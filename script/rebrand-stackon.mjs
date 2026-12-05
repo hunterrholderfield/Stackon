@@ -24,12 +24,16 @@ const TEXT_EXT = new Set([".ts", ".tsx", ".js", ".mjs", ".cjs", ".json", ".html"
 const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "out", ".turbo", "target"])
 const SKIP_PATHS = [
   "services/", // OpenCode's own hosted infra + website; stackon.ai replaces the site
+  "site/", // Stackon's own site, written as Stackon; its OpenCode mentions are attribution
   "packages/ai/", // LLM library; its "OpenCode" is the OpenCode Zen provider, a third-party service
   "CHANGELOG.md",
   "LICENSE",
   "packages/app/src/voice/search.ts", // credits code ported from OpenCode's iOS app; history, not branding
   "packages/gui-plugins/src/browser/github-pr.test.ts", // parses real github.com/anomalyco/OpenCode URLs
   "packages/script/test/highlights.test.ts", // asserts on OpenCode's historical release notes
+  "packages/merman/", // diagram renderer; "OpenCode" there is fixed-width layout fixture text
+  "packages/sdk/test/contract-identity.test.ts", // lists the SDK's export keys, which keep the OpenCode identifier
+  "packages/core/test/session-store.test.ts", // fixture title must match its "opencode" search
 ]
 // "OpenCode" as a standalone word, not: an identifier part (OpenCodeClient), namespace access (OpenCode.opencode),
 // an import/export binding, or the name of an OpenCode-hosted service.
@@ -144,7 +148,7 @@ for (const dir of ["packages/cli/src", "packages/tui/src", "packages/app/src", "
 }
 // The bundled agent skill tells the model which CLI commands to run; curl installs only ship `stackon`.
 // Its test asserts the `stackon api ...` hint that codemode/fetch.ts now produces.
-for (const rel of ["packages/core/src/plugin/skill/opencode.md", "packages/core/test/tool-execute.test.ts"]) {
+for (const rel of ["packages/core/src/plugin/skill/opencode.md", "packages/core/test/tool-execute.test.ts", "packages/server/test/process.test.ts"]) {
   const file = path.join(root, rel)
   const src = fs.readFileSync(file, "utf8")
   const next = src.replace(SUBCOMMAND, "stackon ")

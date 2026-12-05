@@ -7,7 +7,7 @@ type Rgb = readonly [number, number, number]
 
 const rgb = (value: Rgb) => RGBA.fromInts(...value)
 
-describe("Stackon diagram palette", () => {
+describe("OpenCode diagram palette", () => {
   test.each([
     {
       name: "dark theme",

@@ -53,7 +53,7 @@ test("re-exports canonical contracts directly from Schema", () => {
     "Integration",
     "Location",
     "Model",
-    "Stackon",
+    "OpenCode",
     "Permission",
     "PermissionSaved",
     "Project",
