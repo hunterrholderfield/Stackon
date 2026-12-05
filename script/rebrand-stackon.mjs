@@ -31,6 +31,7 @@ const SKIP_PATHS = [
   "packages/app/src/voice/search.ts", // credits code ported from OpenCode's iOS app; history, not branding
   "packages/gui-plugins/src/browser/github-pr.test.ts", // parses real github.com/anomalyco/OpenCode URLs
   "packages/script/test/highlights.test.ts", // asserts on OpenCode's historical release notes
+  "packages/app/e2e/utils/", // e2e fixture data; editing it trips upstream's lint:changed on pre-existing warnings
   "packages/merman/", // diagram renderer; "OpenCode" there is fixed-width layout fixture text
   "packages/sdk/test/contract-identity.test.ts", // lists the SDK's export keys, which keep the OpenCode identifier
   "packages/core/test/session-store.test.ts", // fixture title must match its "opencode" search
