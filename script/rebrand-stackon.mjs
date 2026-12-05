@@ -26,6 +26,7 @@ const SKIP_PATHS = [
   "packages/ai/", // LLM library; its "OpenCode" is the OpenCode Zen provider, a third-party service
   "CHANGELOG.md",
   "LICENSE",
+  "packages/app/src/voice/search.ts", // credits code ported from OpenCode's iOS app; history, not branding
 ]
 // "OpenCode" as a standalone word, not: an identifier part (OpenCodeClient), namespace access (OpenCode.opencode),
 // an import/export binding, or the name of an OpenCode-hosted service.
