@@ -1,4 +1,4 @@
-# Stackon: state and next steps
+﻿# Stackon: state and next steps
 
 Last updated 2026-12-06. Start the next session here.
 
@@ -9,7 +9,7 @@ Last updated 2026-12-06. Start the next session here.
   clean.
 - **Release:** **v0.2.0** is the latest GitHub release. It has 12 CLI archives, unsigned desktop installers
   (macOS dmg/zip for arm64 and x64, Windows x64 exe, Linux x64 AppImage/deb/rpm), `latest.json`, `latest.yml`,
-  `latest-linux.yml` and `SHA256SUMS`. It was built by `.github/workflows/stackon-release.yml` (jobs: cli → desktop ×4 →
+  `latest-linux.yml` and `SHA256SUMS`. It was built by `.github/workflows/stackon-release.yml` (jobs: cli â†’ desktop Ã—4 â†’
   publish).
 - **Site:** stackon.ai is served by the static `site/` folder on the Vercel project `stackon-site`. It has the home
   page, 43 docs pages, Download, Pricing (free, bring your own keys), Changelog, Brand and Legal, plus **Console** and
@@ -51,7 +51,7 @@ Console and Mobile architecture (user, 2026-12-06):
 1. **Stackon Console:** the approved design is `docs/stackon-console-design.md`. The code is in the private repo
    `hunterrholderfield/stackon-console` (local: `C:\Users\hunte\Desktop\stackon-harness\stackon-console`). Sign-in,
    provider keys (KMS envelope encryption) and the schema are scaffolded, and lint and the build pass; its README
-   has the status table. Next: the owner sets up Google Cloud, Supabase, the GitHub OAuth app and the Microsoft Entra
+   has the status table. Vercel project `stackon-console` serves it at https://stackon-console.vercel.app/console (CLI deploys; Supabase URL, publishable key and CONSOLE_URL set). Next: the owner adds SUPABASE_SECRET_KEY to stackon-console, grants Vercel's GitHub app access to the repo, and sets up Google Cloud, the GitHub OAuth app and the Microsoft Entra
    app (design doc's setup checklist), then build the `stackon login` device-code flow, devices and key sync. Before
    launch, publish its terms and privacy policy on `/legal` (the page says this will happen), and update the Pricing
    FAQ.
@@ -81,7 +81,7 @@ and the docs generator already have exceptions for them.
 
 ## Routine: release
 
-Run Actions → **stackon-release** → Run workflow with a new version (e.g. `0.2.1`). It takes about 30 minutes. If a
+Run Actions â†’ **stackon-release** â†’ Run workflow with a new version (e.g. `0.2.1`). It takes about 30 minutes. If a
 desktop job fails, nothing is published; fix the problem and re-run with the same version.
 
 ## Routine: site
