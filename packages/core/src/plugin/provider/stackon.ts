@@ -16,7 +16,7 @@ import { ProviderRefresh } from "./refresh.js"
 const integrationID = Integration.ID.make("stackon")
 const methodID = Integration.MethodID.make("device")
 /** Console base URL including its /console path. STACKON_CONSOLE_URL overrides it (for local Console development). */
-const defaultServer = "https://stackon-console.vercel.app/console"
+const defaultServer = "https://stackon.ai/console"
 /** Label of the credentials this plugin manages; keys a person added themselves are never touched. */
 const syncLabel = "Stackon Console"
 const syncInterval = Duration.minutes(15)
