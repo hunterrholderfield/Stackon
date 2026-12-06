@@ -1,0 +1,249 @@
+name: stackon-smoke
+run-name: "smoke test ${{ inputs.version || 'latest release' }}"
+
+# Smoke-tests a published Stackon release on real Linux and macOS machines: the install script, the CLI (a real
+# session with OpenCode Zen's free Big Pickle model, and Stackon Console sign-in), and the desktop installers (install,
+# launch on a display, screenshot). Uses only published release files; nothing is built from source.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version without the v (empty = latest release)"
+        required: false
+        type: string
+# Not triggered by `release: published`: releases made by stackon-release use GITHUB_TOKEN, which can't trigger other
+# workflows. Run this by hand after each release.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stackon-smoke-${{ inputs.version || 'latest' }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: smoke (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: linux-x64, runner: ubuntu-24.04, os: linux, desktop: true }
+          - { name: linux-arm64, runner: ubuntu-24.04-arm, os: linux, desktop: false }
+          - { name: mac-arm64, runner: macos-26, os: mac, arch: arm64, desktop: true }
+          - { name: mac-x64, runner: macos-26-intel, os: mac, arch: x64, desktop: true }
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Resolve version
+        id: version
+        run: |
+          set -euo pipefail
+          v="${{ inputs.version }}"
+          [ -z "$v" ] && v="$(gh release view -R "$REPO" --json tagName --jq .tagName)"
+          v="${v#v}"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "## Stackon v$v on ${{ matrix.name }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # --- CLI -------------------------------------------------------------------------------------------------------
+
+      - name: "CLI: install script"
+        run: |
+          set -euo pipefail
+          curl -fsSL https://stackon.ai/install | bash
+          echo "$HOME/.stackon/bin" >> "$GITHUB_PATH"
+
+      - name: "CLI: version"
+        run: |
+          set -euo pipefail
+          got="$(stackon --version)"
+          echo "$got"
+          echo "- CLI: \`$got\`" >> "$GITHUB_STEP_SUMMARY"
+          # The install script installs the latest release; only compare when testing the latest.
+          latest="$(gh release view -R "$REPO" --json tagName --jq .tagName)"
+          if [ "${latest#v}" = "${{ steps.version.outputs.version }}" ]; then
+            [[ "$got" == *"${{ steps.version.outputs.version }}"* ]] || { echo "::error::expected ${{ steps.version.outputs.version }}"; exit 1; }
+          fi
+
+      - name: "CLI: Stackon Console sign-in starts"
+        run: |
+          set -uo pipefail
+          # Starts the device sign-in and stops before anyone approves it: proves the Stackon Console plugin is in the
+          # build and that stackon.ai/console hands out a code. Exit 124 is the expected timeout.
+          out="$(timeout 60 stackon auth login stackon --standalone 2>&1)"; code=$?
+          echo "$out"
+          if echo "$out" | grep -Eq "https://stackon.ai/console/device\?code=[A-Z]{4}-[A-Z]{4}"; then
+            echo "- Console sign-in: code issued by stackon.ai/console" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "::error::no Stackon Console sign-in link (exit $code)"; exit 1
+          fi
+
+      - name: "CLI: real session (free model)"
+        # OpenCode Zen's free models can rate-limit shared CI machines; report instead of failing the run.
+        continue-on-error: true
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/smoke-project && cd /tmp/smoke-project && git init -q
+          out="$(timeout 300 stackon run --standalone --model opencode/big-pickle "Reply with only the word smoke-ok and nothing else." 2>&1)"; code=$?
+          echo "$out" | tail -40
+          if echo "$out" | grep -qi "smoke-ok"; then
+            echo "- Session with opencode/big-pickle: replied" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- Session with opencode/big-pickle: **no reply** (exit $code); see the log" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+
+      # --- Desktop: Linux --------------------------------------------------------------------------------------------
+
+      - name: "Desktop (Linux): download"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -euo pipefail
+          mkdir -p dl && cd dl
+          gh release download "v${{ steps.version.outputs.version }}" -R "$REPO" \
+            -p 'stackon-desktop-linux-amd64.deb' -p 'stackon-desktop-linux-x86_64.AppImage' \
+            -p 'stackon-desktop-linux-x86_64.rpm' -p 'latest-linux.yml'
+          ls -la
+
+      - name: "Desktop (Linux): update feed"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -euo pipefail
+          feed="$(curl -fsSL https://stackon.ai/update/api/latest/desktop/stackon/latest-linux.yml)"
+          echo "$feed" | head -5
+          echo "$feed" | grep -q "version: ${{ steps.version.outputs.version }}" || echo "::warning::latest-linux.yml isn't ${{ steps.version.outputs.version }} (fine if testing an older release)"
+
+      - name: "Desktop (Linux): install .deb and display tools"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb imagemagick ./dl/stackon-desktop-linux-amd64.deb > /dev/null
+          pkg="$(dpkg-deb -f dl/stackon-desktop-linux-amd64.deb Package)"
+          echo "package: $pkg"
+          dpkg -L "$pkg" | grep -E '^/usr/share/applications/.*\.desktop$'
+          exe="$(grep -h '^Exec=' $(dpkg -L "$pkg" | grep -E '^/usr/share/applications/.*\.desktop$' | grep -v opencode-desktop) | head -1 | sed -E 's/^Exec=//; s/ .*//')"
+          echo "launcher Exec: $exe"
+          echo "EXE=$exe" >> "$GITHUB_ENV"
+          echo "PKG=$pkg" >> "$GITHUB_ENV"
+          echo "- .deb: installed package \`$pkg\`, launcher \`$exe\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Desktop (Linux): bundled CLI"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -euo pipefail
+          cli="$(dpkg -L "$PKG" | grep -E '/(stackon|opencode)$' | while read -r f; do [ -f "$f" ] && [ -x "$f" ] && echo "$f"; done | grep -v '/usr/bin/' | head -1)"
+          [ -n "$cli" ] || { echo "::error::no bundled CLI found"; exit 1; }
+          v="$("$cli" --version)"
+          echo "$cli -> $v"
+          echo "- Desktop bundles \`$v\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Desktop (Linux): launch .deb app"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -uo pipefail
+          mkdir -p shots
+          export DISPLAY=:99
+          Xvfb :99 -screen 0 1440x900x24 > /dev/null 2>&1 &
+          sleep 2
+          "$EXE" > shots/linux-deb.log 2>&1 &
+          pid=$!
+          sleep 40
+          import -window root shots/linux-deb.png || true
+          if kill -0 "$pid" 2>/dev/null; then
+            echo "- .deb app: running after 40s on a virtual display (screenshot in artifacts)" >> "$GITHUB_STEP_SUMMARY"
+            kill "$pid"; sleep 2; pkill -f "$EXE" || true
+          else
+            tail -50 shots/linux-deb.log
+            echo "::error::the desktop app exited within 40s"; exit 1
+          fi
+
+      - name: "Desktop (Linux): AppImage"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -uo pipefail
+          export DISPLAY=:99
+          chmod +x dl/stackon-desktop-linux-x86_64.AppImage
+          # Runners have no FUSE; extract-and-run is the documented fallback.
+          dl/stackon-desktop-linux-x86_64.AppImage --appimage-extract-and-run > shots/linux-appimage.log 2>&1 &
+          pid=$!
+          sleep 40
+          import -window root shots/linux-appimage.png || true
+          if kill -0 "$pid" 2>/dev/null; then
+            echo "- AppImage: running after 40s" >> "$GITHUB_STEP_SUMMARY"
+            kill "$pid" || true
+          else
+            tail -50 shots/linux-appimage.log
+            echo "::error::the AppImage exited within 40s"; exit 1
+          fi
+
+      - name: "Desktop (Linux): .rpm metadata"
+        if: matrix.os == 'linux' && matrix.desktop
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq rpm > /dev/null
+          rpm -qip dl/stackon-desktop-linux-x86_64.rpm | head -12
+          rpm -qip dl/stackon-desktop-linux-x86_64.rpm | grep -q "^Version *: ${{ steps.version.outputs.version }}"
+          echo "- .rpm: metadata reads version ${{ steps.version.outputs.version }}" >> "$GITHUB_STEP_SUMMARY"
+
+      # --- Desktop: macOS --------------------------------------------------------------------------------------------
+
+      - name: "Desktop (macOS): install from .dmg"
+        if: matrix.os == 'mac'
+        run: |
+          set -euo pipefail
+          mkdir -p dl shots
+          gh release download "v${{ steps.version.outputs.version }}" -R "$REPO" -p "stackon-desktop-mac-${{ matrix.arch }}.dmg" -D dl
+          mnt="$(hdiutil attach -nobrowse -readonly "dl/stackon-desktop-mac-${{ matrix.arch }}.dmg" | grep -o '/Volumes/.*' | head -1)"
+          app="$(find "$mnt" -maxdepth 1 -name '*.app' | head -1)"
+          echo "app in dmg: $app"
+          cp -R "$app" /Applications/
+          hdiutil detach "$mnt" -quiet
+          installed="/Applications/$(basename "$app")"
+          exe="$installed/Contents/MacOS/$(defaults read "$installed/Contents/Info" CFBundleExecutable)"
+          echo "APP=$installed" >> "$GITHUB_ENV"
+          echo "EXE=$exe" >> "$GITHUB_ENV"
+          file "$exe"
+          echo "- .dmg: installed \`$(basename "$app")\` ($(file -b "$exe" | grep -oE 'arm64|x86_64' | head -1))" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Signature: $(codesign -dv "$installed" 2>&1 | grep -E 'Signature|Authority' | head -1 || echo none)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Desktop (macOS): bundled CLI"
+        if: matrix.os == 'mac'
+        run: |
+          set -euo pipefail
+          cli="$(find "$APP/Contents/Resources" -type f \( -name stackon -o -name opencode \) -perm -u+x | head -1)"
+          [ -n "$cli" ] || { echo "::error::no bundled CLI found"; exit 1; }
+          v="$("$cli" --version)"
+          echo "$cli -> $v"
+          echo "- Desktop bundles \`$v\`" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: "Desktop (macOS): launch"
+        if: matrix.os == 'mac'
+        run: |
+          set -uo pipefail
+          "$EXE" > shots/mac-${{ matrix.arch }}.log 2>&1 &
+          pid=$!
+          sleep 40
+          screencapture -x shots/mac-${{ matrix.arch }}.png || true
+          if kill -0 "$pid" 2>/dev/null; then
+            echo "- App: running after 40s (screenshot in artifacts if the runner allowed it)" >> "$GITHUB_STEP_SUMMARY"
+            kill "$pid" || true
+          else
+            tail -50 shots/mac-${{ matrix.arch }}.log
+            echo "::error::the desktop app exited within 40s"; exit 1
+          fi
+
+      - name: Upload screenshots and logs
+        if: always() && matrix.desktop
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-${{ matrix.name }}
+          path: shots/
+          if-no-files-found: ignore
+          retention-days: 14
