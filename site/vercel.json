@@ -13,6 +13,10 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    { "source": "/console", "destination": "https://stackon-console.vercel.app/console" },
+    { "source": "/console/:path*", "destination": "https://stackon-console.vercel.app/console/:path*" }
+  ],
   "headers": [
     {
       "source": "/install",

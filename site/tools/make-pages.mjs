@@ -1,10 +1,15 @@
 #!/usr/bin/env node
-// Writes the site's hand-written pages (console and mobile "coming soon", download, pricing, changelog, brand, legal) inside the home page's shell.
+// Writes the site's hand-written pages (mobile "coming soon", download, pricing, changelog, brand, legal, terms,
+// privacy) inside the home page's shell. /console is not here: vercel.json rewrites it to the Console app.
 // Re-run after editing index.html's header, nav or footer:   node site/tools/make-pages.mjs
 // Docs pages come from build-docs.mjs.
 import { writePage } from "./shell.mjs"
 
 const repo = "https://github.com/hunterrholderfield/Stackon"
+// Terms and Privacy Policy: operator, contact and effective date. Change `effective` whenever their text changes.
+const operator = "Hunter Holderfield"
+const contact = "privacy@stackon.ai"
+const effective = "December 6, 2026"
 const latest = (file) => `${repo}/releases/latest/download/${file}`
 const install = "curl -fsSL https://stackon.ai/install | bash"
 
@@ -38,16 +43,6 @@ ${points.map((p) => `        <li>${p}</li>`).join("\n")}
     </section>`
 
 const pages = {
-  console: {
-    title: "Stackon Console",
-    description: "Stackon Console, a hosted Stackon service with free accounts, is coming soon.",
-    main: comingSoon("Stackon Console", "Stackon as a hosted service. Sign up for a free account and bring your own model provider keys.", [
-      "Free accounts, with sign-in through GitHub or Microsoft 365",
-      "Bring your own key: connect Anthropic, OpenAI, Google and other providers with your own API keys, and pay them directly",
-      "Your keys available in every Stackon you sign in to, including Stackon Mobile",
-    ]),
-  },
-
   mobile: {
     title: "Stackon Mobile",
     description: "Stackon Mobile, a native iOS app, is coming soon.",
@@ -142,17 +137,17 @@ const pages = {
       <h2 id="faq-h" class="mono">Questions</h2>
       <dl class="faq">
         <dt>Does Stackon see my prompts or code?</dt>
-        <dd>Not in the desktop, terminal or web apps. They run on your machine and send requests straight to the provider you
-        choose, with no Stackon server in between. Stackon Console will be hosted by Stackon, and its privacy terms will be
-        published before it launches.</dd>
+        <dd>No. The desktop, terminal and web apps run on your machine and send requests straight to the provider you choose,
+        with no Stackon server in between. Stackon Console only stores your provider keys (encrypted) and the devices you
+        sign in; see the <a href="/privacy">Privacy Policy</a>.</dd>
         <dt>What are OpenCode Zen and OpenCode Go?</dt>
         <dd>Stackon is a fork of OpenCode, and it can use OpenCode's hosted model services as providers, including Zen's free
         models, which work without an account. Those services are run, priced and billed by the OpenCode team (Anomaly
         Innovations), not by Stackon. Using them is optional.</dd>
         <dt>What about Stackon Console and Stackon Mobile?</dt>
-        <dd>Both are in development. <a href="/console">Console</a> will be a hosted service with free accounts: you bring
-        your own provider keys and pay the provider directly. <a href="/mobile">Mobile</a> will be a native iOS app. The
-        open source Stackon app stays free.</dd>
+        <dd><a href="/console">Console</a> is free: sign in with GitHub or Microsoft, save your own provider keys once, and
+        every Stackon you sign in to uses them. You pay the providers directly. <a href="/mobile">Mobile</a>, a native iOS
+        app, is in development. The open source Stackon app stays free.</dd>
       </dl>
     </section>`,
   },
@@ -212,17 +207,170 @@ const pages = {
       <p>The OpenCode Zen, OpenCode Go and OpenCode Console model services that Stackon can connect to are third-party
       services operated by Anomaly Innovations, Inc. under their own terms.</p>
 
+      <h2 class="mono">Stackon Console</h2>
+      <p>Stackon Console, the hosted account at <a href="/console">stackon.ai/console</a>, is covered by the
+      <a href="/terms">Terms of Service</a> and the <a href="/privacy">Privacy Policy</a>.</p>
+
       <h2 class="mono">Privacy</h2>
       <p>Stackon runs on your computer. It sends your prompts and the code context you share to the model provider you
-      choose, under that provider's terms, and to no Stackon-operated service. The update check asks stackon.ai for the
-      latest version number, which is served from GitHub.</p>
-      <p>Stackon Console, a hosted service, isn't live yet. Its terms and a privacy policy covering the account data it
-      stores will be published here before it launches.</p>
-      <p>This website sets no cookies and uses no analytics. It loads fonts from Google Fonts, and it's hosted on Vercel,
-      which keeps standard request logs.</p>
+      choose, under that provider's terms. If you sign in to Stackon Console, it also fetches your saved provider keys
+      from the Console; prompts and code never go there. The update check asks stackon.ai for the latest version
+      number, which is served from GitHub. The <a href="/privacy">Privacy Policy</a> has the details.</p>
 
       <h2 class="mono">Contact</h2>
-      <p>Questions or reports: open an issue or discussion on <a data-link="github" href="#">GitHub</a>.</p>
+      <p>Privacy requests and legal notices: <a href="mailto:${contact}">${contact}</a>. Bugs and questions: open an
+      issue or discussion on <a data-link="github" href="#">GitHub</a>.</p>
+    </section>`,
+  },
+
+  terms: {
+    title: "Terms of Service",
+    description: "The terms for using Stackon Console.",
+    main: `${hero("Terms of Service", `These terms cover Stackon Console. Effective ${effective}.`)}
+
+    <section class="block prose" aria-labelledby="terms-h">
+      <h2 id="terms-h" class="mono">1. Who you're agreeing with</h2>
+      <p>Stackon Console (the "Service"), at stackon.ai/console, is operated by ${operator} ("we", "us"). By creating an
+      account or using the Service, you agree to these terms. If you don't agree, don't use the Service.</p>
+
+      <h2 class="mono">2. The Service and the Stackon apps</h2>
+      <p>The Service lets you sign in, store your own model provider API keys, and connect your Stackon installs so they
+      can use those keys. The Stackon desktop, terminal and web apps are open source under the
+      <a href="${repo}/blob/main/LICENSE">MIT License</a>; these terms don't limit your rights under that license.</p>
+      <p>The Service is new. We may change, add or remove features, and we may stop offering the Service with reasonable
+      notice where practical.</p>
+
+      <h2 class="mono">3. Your account</h2>
+      <ul>
+        <li>You must be at least 16 years old and able to form a binding agreement.</li>
+        <li>You sign in with GitHub or Microsoft. You're responsible for keeping those accounts secure and for activity
+        under your Stackon Console account.</li>
+        <li>Only approve device sign-in requests you started yourself. Revoke devices you no longer use.</li>
+      </ul>
+
+      <h2 class="mono">4. Your provider keys and provider charges</h2>
+      <ul>
+        <li>Only add API keys you're authorized to use.</li>
+        <li>Model providers (such as Anthropic, OpenAI or Google) bill you directly under their own terms. You're
+        responsible for all charges on your keys, including usage from devices you connected.</li>
+        <li>We aren't responsible for providers' services, outages, pricing or decisions. If you think a key or device
+        is compromised, revoke the device, remove the key, and rotate the key with the provider.</li>
+      </ul>
+
+      <h2 class="mono">5. Acceptable use</h2>
+      <p>Don't use the Service to break the law or anyone's rights; to access accounts, keys or data that aren't yours;
+      to probe, attack, overload or get around the security or rate limits of the Service; or to resell access to it.</p>
+
+      <h2 class="mono">6. Price</h2>
+      <p>Stackon Console accounts are free. If we ever offer paid features, we'll say so in advance, and you'll choose
+      whether to use them. Nothing you use for free today will start charging you without your agreement.</p>
+
+      <h2 class="mono">7. Ending your use</h2>
+      <p>You can delete your account at any time from the Console account page. We may suspend or close accounts that
+      break these terms or put the Service or other users at risk.</p>
+
+      <h2 class="mono">8. Disclaimers</h2>
+      <p>THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED,
+      INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. We don't promise
+      that the Service will be uninterrupted or error-free.</p>
+
+      <h2 class="mono">9. Limitation of liability</h2>
+      <p>TO THE EXTENT THE LAW ALLOWS, WE WON'T BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE
+      DAMAGES, OR FOR LOST PROFITS, DATA OR PROVIDER CHARGES, ARISING FROM YOUR USE OF THE SERVICE. OUR TOTAL LIABILITY
+      FOR ANY CLAIM ABOUT THE SERVICE IS LIMITED TO US $50. Some places don't allow these limits, so they may not all
+      apply to you.</p>
+
+      <h2 class="mono">10. Governing law</h2>
+      <p>These terms are governed by the laws of the State of Kansas, USA, without regard to its conflict-of-law rules.
+      Disputes will be heard in the state or federal courts located in Kansas, unless the law where you live requires
+      otherwise.</p>
+
+      <h2 class="mono">11. Changes</h2>
+      <p>We may update these terms. We'll post the new version here with a new effective date, and for material changes
+      we'll also tell you in the Console or by email before they apply. Continuing to use the Service after that means
+      you accept the update.</p>
+
+      <h2 class="mono">12. Contact</h2>
+      <p><a href="mailto:${contact}">${contact}</a></p>
+    </section>`,
+  },
+
+  privacy: {
+    title: "Privacy Policy",
+    description: "What Stackon Console and stackon.ai collect, why, and your choices.",
+    main: `${hero("Privacy Policy", `How Stackon Console and stackon.ai handle your information. Effective ${effective}.`)}
+
+    <section class="block prose" aria-labelledby="privacy-h">
+      <h2 id="privacy-h" class="mono">Who we are</h2>
+      <p>Stackon Console and stackon.ai are operated by ${operator}. Contact: <a href="mailto:${contact}">${contact}</a>.</p>
+
+      <h2 class="mono">The short version</h2>
+      <ul>
+        <li>Your prompts, code and model responses never reach us. Stackon sends them from your computer straight to
+        the model provider you choose.</li>
+        <li>If you use Stackon Console, we store your account, your devices, and your provider API keys, encrypted.</li>
+        <li>We don't sell your information, show ads, or use analytics or advertising cookies.</li>
+      </ul>
+
+      <h2 class="mono">What Stackon Console stores</h2>
+      <ul>
+        <li><strong>Account:</strong> your email address, name and account identifiers from GitHub or Microsoft, which
+        you choose to sign in with, and when your account was created.</li>
+        <li><strong>Provider API keys you save:</strong> encrypted with AES-256-GCM using a separate key for each secret;
+        those keys are protected by a hardware security module in Google Cloud Key Management Service. We show only the
+        last 4 characters back to you, and decrypt a key only to send it to a device you signed in.</li>
+        <li><strong>Devices you sign in:</strong> the computer's name, operating system, Stackon version, and when it
+        was connected, last used or revoked. Device sign-in codes and tokens are stored only as one-way hashes.</li>
+        <li><strong>Security data:</strong> hashed IP addresses used for rate limiting, kept for up to a day; and the
+        request logs our hosting providers keep (such as IP address, browser and time).</li>
+      </ul>
+
+      <h2 class="mono">How we use it</h2>
+      <p>To provide the Service (sign-in, storing and syncing your keys, listing your devices), to keep it secure and
+      prevent abuse, and to contact you about your account or changes to these policies. We don't send marketing.</p>
+
+      <h2 class="mono">Cookies</h2>
+      <p>Stackon Console uses only the cookies needed to keep you signed in and to finish signing in. The rest of
+      stackon.ai sets no cookies and uses no analytics.</p>
+
+      <h2 class="mono">Who processes it</h2>
+      <p>We use these service providers, each under its own terms and only to run the Service:</p>
+      <ul>
+        <li>Supabase: database and sign-in (United States).</li>
+        <li>Vercel: hosting for stackon.ai and the Console.</li>
+        <li>Google Cloud: encryption keys for your provider API keys (United States).</li>
+        <li>GitHub and Microsoft: when you choose them to sign in.</li>
+        <li>Google Fonts: web fonts for stackon.ai.</li>
+      </ul>
+      <p>We share information otherwise only if the law requires it, to protect the Service or its users, or as part of
+      a transfer of the Service, in which case this policy continues to apply.</p>
+
+      <h2 class="mono">How long we keep it</h2>
+      <p>Until you delete it. Removing a key or revoking a device takes effect immediately. Deleting your account (from
+      the Console account page) deletes your account, keys and devices right away; copies in our providers' backups
+      are overwritten on their normal schedule. Keys already synced to your devices stay on those devices until you
+      remove them there.</p>
+
+      <h2 class="mono">Your choices and rights</h2>
+      <p>You can see and delete your keys, devices and account yourself in the Console. You can also email
+      <a href="mailto:${contact}">${contact}</a> to ask for a copy of your information, a correction, or deletion.
+      Depending on where you live (for example the EU, the UK or California), you may have further rights, including to
+      object or complain to a data protection authority. We'll answer within 30 days.</p>
+
+      <h2 class="mono">Where it's processed</h2>
+      <p>In the United States. If you use the Service from elsewhere, your information is transferred there.</p>
+
+      <h2 class="mono">Children</h2>
+      <p>The Service isn't for anyone under 16, and we don't knowingly collect their information.</p>
+
+      <h2 class="mono">Security</h2>
+      <p>Keys are encrypted at rest with hardware-protected keys, access to them is limited to the Console's server, and
+      every decryption is logged. No system is perfectly secure, so if you suspect a problem, revoke the device and
+      rotate the key with your provider, and tell us.</p>
+
+      <h2 class="mono">Changes</h2>
+      <p>We'll post updates here with a new effective date, and tell you in the Console or by email before material
+      changes apply.</p>
     </section>`,
   },
 }
