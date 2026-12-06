@@ -1,4 +1,4 @@
-﻿# Stackon: state and next steps
+# Stackon: state and next steps
 
 Last updated 2026-12-06. Start the next session here.
 
