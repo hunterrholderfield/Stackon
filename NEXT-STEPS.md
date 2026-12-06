@@ -48,8 +48,11 @@ Console and Mobile architecture (user, 2026-12-06):
   personal accounts; the app is Next.js on Vercel in its own repo (all confirmed).
 - **Apple Developer Program:** the user is buying a membership for Mobile.
 
-1. **Stackon Console:** the approved design is `docs/stackon-console-design.md`. Work through its setup checklist
-   (Google Cloud, Supabase, GitHub OAuth app and Microsoft Entra app need the owner), then build. Before
+1. **Stackon Console:** the approved design is `docs/stackon-console-design.md`. The code is in the private repo
+   `hunterrholderfield/stackon-console` (local: `C:\Users\hunte\Desktop\stackon-harness\stackon-console`). Sign-in,
+   provider keys (KMS envelope encryption) and the schema are scaffolded, and lint and the build pass; its README
+   has the status table. Next: the owner sets up Google Cloud, Supabase, the GitHub OAuth app and the Microsoft Entra
+   app (design doc's setup checklist), then build the `stackon login` device-code flow, devices and key sync. Before
    launch, publish its terms and privacy policy on `/legal` (the page says this will happen), and update the Pricing
    FAQ.
 2. **Build Stackon Mobile** (Swift). It signs in to Console (see the design doc) and pairs with a user's own server
