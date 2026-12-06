@@ -21,7 +21,7 @@ export default {
   "onboarding.needAnotherDistroHint": "התקנת הפצת Linux מהקטלוג של WSL",
   "onboarding.wslNotInstalled.title": "WSL לא מותקן",
   "onboarding.wslNotInstalled.description":
-    "WSL (מערכת משנה Windows עבור Linux) נדרשת לפני ש-OpenCode יוכל להוסיף שרת WSL",
+    "WSL (מערכת משנה Windows עבור Linux) נדרשת לפני ש-Stackon יוכל להוסיף שרת WSL",
   "onboarding.wslUnavailable.title": "WSL לא זמין",
   "onboarding.wslUnavailable.description": "Stackon לא הצליח לאמת את WSL במחשב זה.",
   "onboarding.installWsl": "התקן את WSL",

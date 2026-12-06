@@ -1,6 +1,6 @@
 [Desktop Entry]
 Name=Stackon
-Exec=/opt/OpenCode/ai.stackon %U
+Exec=/opt/Stackon/ai.stackon %U
 Terminal=false
 Type=Application
 Icon=ai.opencode

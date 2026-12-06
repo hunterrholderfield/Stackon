@@ -10,7 +10,7 @@ export default {
   "toast.latest.description": "אתה מפעיל את הגרסה האחרונה של Stackon.",
   "migration.title": "מעבר מבטא לגרסה יציבה",
   "migration.description":
-    "בשלב זה Stackon Beta עובר ל-OpenCode Stable. יש להוריד את גרסה ⁨{{version}}⁩ ולאחר מכן להתקין את Stackon מתמונת הדיסק כדי להמשיך לקבל עדכונים.",
+    "בשלב זה Stackon Beta עובר ל-Stackon Stable. יש להוריד את גרסה ⁨{{version}}⁩ ולאחר מכן להתקין את Stackon מתמונת הדיסק כדי להמשיך לקבל עדכונים.",
   "section.title": "עדכונים",
   "releaseNotes.title": "הערות שחרור",
   "releaseNotes.description": "הצגת חלונות 'מה חדש' לאחר עדכונים",
