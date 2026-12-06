@@ -73,7 +73,7 @@ jobs:
 
       - name: "CLI: Stackon Console sign-in starts"
         run: |
-          set -uo pipefail
+          set +e -uo pipefail  # GitHub runs bash -e; these steps check exit codes themselves
           # Starts the device sign-in and stops before anyone approves it: proves the Stackon Console plugin is in the
           # build and that stackon.ai/console hands out a code. Exit 124 is the expected timeout.
           out="$(timeout 60 stackon auth login stackon --standalone 2>&1)"; code=$?
@@ -88,7 +88,7 @@ jobs:
         # OpenCode Zen's free models can rate-limit shared CI machines; report instead of failing the run.
         continue-on-error: true
         run: |
-          set -uo pipefail
+          set +e -uo pipefail  # GitHub runs bash -e; these steps check exit codes themselves
           mkdir -p /tmp/smoke-project && cd /tmp/smoke-project && git init -q
           out="$(timeout 300 stackon run --standalone --model opencode/big-pickle "Reply with only the word smoke-ok and nothing else." 2>&1)"; code=$?
           echo "$out" | tail -40
@@ -147,7 +147,7 @@ jobs:
       - name: "Desktop (Linux): launch .deb app"
         if: matrix.os == 'linux' && matrix.desktop
         run: |
-          set -uo pipefail
+          set +e -uo pipefail  # GitHub runs bash -e; these steps check exit codes themselves
           mkdir -p shots
           export DISPLAY=:99
           Xvfb :99 -screen 0 1440x900x24 > /dev/null 2>&1 &
@@ -167,7 +167,7 @@ jobs:
       - name: "Desktop (Linux): AppImage"
         if: matrix.os == 'linux' && matrix.desktop
         run: |
-          set -uo pipefail
+          set +e -uo pipefail  # GitHub runs bash -e; these steps check exit codes themselves
           export DISPLAY=:99
           chmod +x dl/stackon-desktop-linux-x86_64.AppImage
           # Runners have no FUSE; extract-and-run is the documented fallback.
@@ -226,7 +226,7 @@ jobs:
       - name: "Desktop (macOS): launch"
         if: matrix.os == 'mac'
         run: |
-          set -uo pipefail
+          set +e -uo pipefail  # GitHub runs bash -e; these steps check exit codes themselves
           "$EXE" > shots/mac-${{ matrix.arch }}.log 2>&1 &
           pid=$!
           sleep 40
