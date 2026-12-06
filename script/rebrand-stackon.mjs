@@ -25,6 +25,8 @@ const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "out", ".turbo", "tar
 const SKIP_PATHS = [
   "services/", // OpenCode's own hosted infra + website; stackon.ai replaces the site
   "site/", // Stackon's own site, written as Stackon; its OpenCode mentions are attribution
+  "NEXT-STEPS.md", // Stackon's own handoff notes; "OpenCode" there means upstream
+  "docs/", // Stackon's own design docs; "OpenCode" there means upstream
   "packages/ai/", // LLM library; its "OpenCode" is the OpenCode Zen provider, a third-party service
   "packages/core/src/plugin/provider/opencode.ts", // connector for OpenCode's hosted Zen/Go/Console/web search
   "packages/data/", // OpenCode's hosted model-rankings site (OpenCode Data), not part of Stackon
