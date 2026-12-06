@@ -299,3 +299,9 @@ body.docs main { max-width: none; padding-right: 32px; }
 
 /* Generated pages: first section sits closer to the hero than home-page sections do. */
 .hero + .block { padding-top: 8px; }
+
+/* "Soon" tag on nav items for products that are not out yet */
+.soon { font: 10px var(--mono); font-style: normal; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); border: 1px solid currentColor; padding: 0 4px; margin-left: 6px; vertical-align: 2px; }
+.status-pill { display: inline-block; font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; margin-bottom: 20px; }
+.faq-list { color: var(--muted); padding-left: 20px; margin: 0 0 24px; }
+.faq-list li { margin: 6px 0; }

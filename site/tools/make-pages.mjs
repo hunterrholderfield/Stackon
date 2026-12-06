@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Writes the site's hand-written pages (download, pricing, changelog, brand, legal) inside the home page's shell.
+// Writes the site's hand-written pages (console and mobile "coming soon", download, pricing, changelog, brand, legal) inside the home page's shell.
 // Re-run after editing index.html's header, nav or footer:   node site/tools/make-pages.mjs
 // Docs pages come from build-docs.mjs.
 import { writePage } from "./shell.mjs"
@@ -21,7 +21,43 @@ const downloads = (rows) =>
     )
     .join("\n")}\n        </tbody></table>`
 
+const comingSoon = (name, lede, points) => `    <section class="hero">
+      <span class="status-pill">Coming soon</span>
+      <h1 class="mono">${name}<span class="caret" aria-hidden="true"></span></h1>
+      <p class="lede">${lede}</p>
+    </section>
+
+    <section class="block" aria-labelledby="planned-h">
+      <h2 id="planned-h" class="mono">Planned</h2>
+      <ul class="faq-list">
+${points.map((p) => `        <li>${p}</li>`).join("\n")}
+      </ul>
+      <p>It isn't available yet, and plans may change. Watch the <a data-link="github" href="#">GitHub repo</a> for
+      releases, or follow progress in <a data-link="community" href="#">Discussions</a>. Until then, use the
+      <a href="/download">desktop and terminal apps</a>.</p>
+    </section>`
+
 const pages = {
+  console: {
+    title: "Stackon Console",
+    description: "Stackon Console is coming soon.",
+    main: comingSoon("Stackon Console", "A web console for managing Stackon across your projects and team.", [
+      "Manage providers, models and settings in one place",
+      "Shared configuration for teams",
+      "Usage across your sessions",
+    ]),
+  },
+
+  mobile: {
+    title: "Stackon Mobile",
+    description: "Stackon Mobile is coming soon.",
+    main: comingSoon("Stackon Mobile", "Stackon on your phone: follow and steer your coding sessions from anywhere.", [
+      "Check on running sessions and read results",
+      "Approve permissions and reply to the agent",
+      "Pair with Stackon on your computer",
+    ]),
+  },
+
   download: {
     title: "Download",
     description: "Download the Stackon desktop app for macOS, Windows and Linux, or install the CLI with one command.",
@@ -75,7 +111,7 @@ const pages = {
   pricing: {
     title: "Pricing",
     description: "Stackon is free and open source. Bring your own model provider; you pay it directly.",
-    main: `${hero("Pricing", "Stackon is free and open source under the MIT license. There's no Stackon account, subscription or usage fee.")}
+    main: `${hero("Pricing", "Stackon is free and open source under the MIT license. You don't need an account, a subscription or a usage plan to use it.")}
 
     <section class="block" aria-labelledby="plan-h">
       <h2 id="plan-h" class="mono">One plan: free</h2>
@@ -110,8 +146,9 @@ const pages = {
         <dd>Stackon is a fork of OpenCode, and it can use OpenCode's hosted model services as providers, including Zen's free
         models, which work without an account. Those services are run, priced and billed by the OpenCode team (Anomaly
         Innovations), not by Stackon. Using them is optional.</dd>
-        <dt>Is there a paid tier coming?</dt>
-        <dd>Nothing is planned. If that changes, the open source app stays free.</dd>
+        <dt>What about Stackon Console and Stackon Mobile?</dt>
+        <dd>Both are in development (see <a href="/console">Console</a> and <a href="/mobile">Mobile</a>). Their pricing
+        hasn't been set. The open source Stackon app stays free either way.</dd>
       </dl>
     </section>`,
   },
