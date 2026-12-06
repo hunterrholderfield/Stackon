@@ -42,13 +42,17 @@ Console and Mobile architecture (user, 2026-12-06):
   `team_secrets` table, Supabase auth email templates and mobile pairing flow are worth reading before designing the
   new versions.
 
-1. **Build Stackon Console.** Open questions: AWS KMS or Google Cloud KMS; Console's framework and where it runs
-   behind the `/console` rewrite; sign-in methods (email, GitHub, ...); how Console runs sessions (hosted Stackon
-   servers per user, or a proxy to users' providers). Before launch, publish its terms and privacy policy on `/legal`
-   (the page says this will happen), and update the Pricing FAQ.
-2. **Build Stackon Mobile** (Swift). Open questions: the pairing flow with a user's own server, and how it signs in
-   to Console. TestFlight and App Store distribution need an Apple Developer account ($99/year). That is separate
-   from desktop code signing, which stays off.
+- **Sign-in:** GitHub OAuth and Microsoft (Office 365) OAuth.
+- **KMS:** Google Cloud KMS recommended for cost (see the design doc's cost table).
+- **Apple Developer Program:** the user is buying a membership for Mobile.
+
+1. **Stackon Console:** the design draft is `docs/stackon-console-design.md`. Answer its open questions (v1 as a
+   control plane without hosted sessions; personal Microsoft accounts; Next.js on Vercel), then build. Before
+   launch, publish its terms and privacy policy on `/legal` (the page says this will happen), and update the Pricing
+   FAQ.
+2. **Build Stackon Mobile** (Swift). It signs in to Console (see the design doc) and pairs with a user's own server
+   through the existing `stackon pair` flow. Needs the Apple Developer membership for TestFlight and the App Store.
+   That's separate from desktop code signing, which stays off.
 3. When either ships, delete its "Soon" tag from the nav in `site/index.html` and replace its page in
    `site/tools/make-pages.mjs`.
 4. **Smoke-test the macOS and Linux installers.** Windows is confirmed working. On each, install, launch, connect a

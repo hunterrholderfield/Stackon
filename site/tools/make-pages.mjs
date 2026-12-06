@@ -42,9 +42,9 @@ const pages = {
     title: "Stackon Console",
     description: "Stackon Console, a hosted Stackon service with free accounts, is coming soon.",
     main: comingSoon("Stackon Console", "Stackon as a hosted service. Sign up for a free account and bring your own model provider keys.", [
-      "Free accounts",
+      "Free accounts, with sign-in through GitHub or Microsoft 365",
       "Bring your own key: connect Anthropic, OpenAI, Google and other providers with your own API keys, and pay them directly",
-      "Hosted by Stackon, so there's nothing to install",
+      "Your keys available in every Stackon you sign in to, including Stackon Mobile",
     ]),
   },
 
