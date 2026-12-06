@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Permissions · Docs — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Control what Stackon agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands." />
   <link rel="canonical" href="https://stackon.ai/docs/permissions" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Permissions · Docs — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Control what Stackon agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands." />
   <meta property="og:url" content="https://stackon.ai/docs/permissions" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -25,7 +24,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="docs">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -42,24 +41,462 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Permissions<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">This part of the Stackon docs is being written. Until it's up, the README on GitHub is the best place to start.</p>
-      <div class="actions">
-        <a class="btn btn-ghost" data-link="readme" href="#">Read the README</a>
-        <a class="btn btn-ghost" data-link="community" href="#">Discussions</a>
-        <a class="btn btn-ghost" href="/">Back home</a>
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions" aria-current="page">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
       </div>
-    </section>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Permissions</h1>
+        <p class="docs-lede">Control what Stackon agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands.</p>
+<p>Permissions control whether an agent may perform an action on a resource.</p>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<p>A common setup is to ask before running shell commands, allow routine Git
+inspection, and always block pushes. Add these ordered rules to <code>opencode.jsonc</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git status *&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git diff *&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git push *&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>The last matching rule wins, so the specific exceptions follow the broad rule.</p>
+<div class="callout callout-warning"><p>V1 uses different field and action names. In V2, use <code>permissions</code>, <code>shell</code>, and <code>subagent</code> instead of <code>permission</code>,
+<code>bash</code>, and <code>task</code>.</p>
+</div><h2 id="rules"><a class="anchor" href="#rules" aria-hidden="true">#</a>Rules</h2>
+<p>Each rule requires three string fields:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>action</code></td>
+<td>Tool permission action</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>Value being used, such as a path, command, URL, query, skill ID, or agent ID</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>allow</code>, <code>deny</code>, or <code>ask</code></td>
+</tr>
+</tbody></table>
+</div><pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*.env&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>allow</code></td>
+<td>Continue without prompting</td>
+</tr>
+<tr>
+<td><code>deny</code></td>
+<td>Block the operation</td>
+</tr>
+<tr>
+<td><code>ask</code></td>
+<td>Wait for a decision from the client</td>
+</tr>
+</tbody></table>
+</div><p>If no rule matches, Stackon uses <code>ask</code>.</p>
+<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true">#</a>Matching</h2>
+<p>Actions and resources use simple whole-value wildcards:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>*</code></td>
+<td>Zero or more characters, including <code>/</code></td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Exactly one character</td>
+</tr>
+<tr>
+<td>Other</td>
+<td>The literal character</td>
+</tr>
+</tbody></table>
+</div><pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;edit&quot;, &quot;resource&quot;: &quot;packages/docs/*.mdx&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p>This pattern matches the entire normalized path. Backslashes are normalized to
+slashes, and matching is case-insensitive on Windows.</p>
+<p>A shell pattern ending in <code> *</code> also matches the command without arguments:</p>
+<pre><code class="language-jsonc">{ &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git status *&quot;, &quot;effect&quot;: &quot;allow&quot; }
+</code></pre>
+<p>This matches both <code>git status</code> and <code>git status --short</code>.</p>
+<p>Stackon combines rules in order and uses the last match. Lower-priority
+configuration is loaded first, global rules are appended next, and agent rules
+are appended last.</p>
+<pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;secrets/*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>Operations may check several resources, such as a patch that touches multiple
+files. Any <code>deny</code> denies the operation; otherwise any <code>ask</code> asks; otherwise the
+operation is allowed.</p>
+<h2 id="actions"><a class="anchor" href="#actions" aria-hidden="true">#</a>Actions</h2>
+<p>V2 action names are strings, so plugins may define more actions. Built-in tools
+currently use these actions and resources:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Resource</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read</code></td>
+<td>Location-relative internal path or canonical absolute external path</td>
+</tr>
+<tr>
+<td><code>edit</code></td>
+<td>Target path for <code>edit</code>, <code>write</code>, and <code>patch</code></td>
+</tr>
+<tr>
+<td><code>glob</code></td>
+<td>Requested glob pattern</td>
+</tr>
+<tr>
+<td><code>grep</code></td>
+<td>Requested regular expression, not the search path</td>
+</tr>
+<tr>
+<td><code>shell</code></td>
+<td>Scanner-produced command string; compound commands may produce several</td>
+</tr>
+<tr>
+<td><code>subagent</code></td>
+<td>Target agent ID</td>
+</tr>
+<tr>
+<td><code>skill</code></td>
+<td>Skill ID</td>
+</tr>
+<tr>
+<td><code>question</code></td>
+<td><code>*</code></td>
+</tr>
+<tr>
+<td><code>webfetch</code></td>
+<td>Requested URL</td>
+</tr>
+<tr>
+<td><code>websearch</code></td>
+<td>Search query</td>
+</tr>
+<tr>
+<td><code>generate_image</code></td>
+<td>Selected image model as <code>providerID/modelID</code>, plus <code>#variant</code> when set</td>
+</tr>
+<tr>
+<td><code>external_directory</code></td>
+<td>Canonical external directory boundary, normally ending in <code>/*</code></td>
+</tr>
+<tr>
+<td><code>&lt;server&gt;_&lt;tool&gt;</code></td>
+<td><code>*</code> for an MCP tool; both names keep letters, digits, <code>_</code> and <code>-</code>, and any other character becomes <code>_</code></td>
+</tr>
+<tr>
+<td><code>opencode_list_mcp_resources</code></td>
+<td>MCP server name</td>
+</tr>
+<tr>
+<td><code>opencode_read_mcp_resource</code></td>
+<td><code>&lt;server&gt;:&lt;uri&gt;</code></td>
+</tr>
+<tr>
+<td><code>execute</code></td>
+<td><code>*</code>; a deny removes Code Mode and lists its tools directly, while nested tools enforce their rules</td>
+</tr>
+</tbody></table>
+</div><p>MCP actions keep hyphens, so tools from a server named <code>mcp-atlassian</code> match <code>mcp-atlassian_*</code>, not
+<code>mcp_atlassian_*</code>.</p>
+<p>For example, allow one skill and deny all other skills:</p>
+<pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;effect&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p><code>doom_loop</code> and <code>lsp</code> are not current V2 Core permission actions.</p>
+<h2 id="directories"><a class="anchor" href="#directories" aria-hidden="true">#</a>Directories</h2>
+<p>A path outside both the active Location and its non-root project worktree is
+checked against <code>external_directory</code> before its <code>read</code> or <code>edit</code> rules. The
+default policy allows <code>external_directory</code>, so external paths are not prompted
+unless you add a rule. To be asked before any access outside the project:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;external_directory&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+  ],
+}
+</code></pre>
+<p>Narrower rules after it can allow or deny specific directories:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;external_directory&quot;, &quot;resource&quot;: &quot;~/projects/reference/*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;~/projects/reference/*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;edit&quot;, &quot;resource&quot;: &quot;~/projects/reference/*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>This applies to external paths used by <code>read</code>, <code>edit</code>, <code>write</code>, and <code>patch</code>.
+Shell checks its external working directory and directories inferred by its
+scanner before checking <code>shell</code> resources.</p>
+<p>For <code>external_directory</code>, <code>read</code>, and <code>edit</code>, a leading <code>~</code>, <code>~/</code>, <code>$HOME</code>, or
+<code>$HOME/</code> is expanded when configuration loads:</p>
+<pre><code class="language-jsonc">{ &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;$HOME/reference/*&quot;, &quot;effect&quot;: &quot;allow&quot; }
+</code></pre>
+<p>Shell resources remain raw command text and are not home-expanded.</p>
+<div class="callout callout-warning"><p><code>shell</code> runs with the host user&#39;s filesystem, process, and network authority. Directory inference from command text is
+best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.</p>
+</div><p>Relative mutation paths may leave the active Location while remaining inside
+its project worktree. Explicit external paths are canonicalized before matching,
+so authorize only trusted directory boundaries.</p>
+<h2 id="scanner"><a class="anchor" href="#scanner" aria-hidden="true">#</a>Scanner</h2>
+<p>Shell permission checks use Stackon&#39;s built-in shell scanner across Bash, Zsh, POSIX <code>sh</code>, and PowerShell. Some commands can&#39;t be safely analyzed, such as malformed syntax or dynamic evaluation like <code>eval</code>. If any <code>shell</code> deny rule applies, such a command fails with a scanner error, because its subcommands can&#39;t be checked against the deny rule. Otherwise it needs approval for the whole command as one <code>shell</code> resource and for <code>external_directory</code> <code>*</code>. Only a rule allowing every directory, or the user, can grant the second approval, and neither approval is saved as a pattern.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;policies&quot;: [
+    {
+      &quot;permissions&quot;: [
+        { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git status *&quot;, &quot;effect&quot;: &quot;allow&quot; },
+        { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;rm *&quot;, &quot;effect&quot;: &quot;deny&quot; },
+      ],
+    },
+  ],
+}
+</code></pre>
+<p>Permission rules, saved approval patterns, and best-effort directory inference apply to every extracted subcommand and <code>cd</code> target. There is no extra approval mode or blanket restriction for unknown directories.</p>
+<h2 id="defaults"><a class="anchor" href="#defaults" aria-hidden="true">#</a>Defaults</h2>
+<p>Every agent, including custom agents, starts with this ordered base policy:</p>
+<pre><code class="language-jsonc">[
+  { &quot;action&quot;: &quot;*&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*.env&quot;, &quot;effect&quot;: &quot;ask&quot; },
+  { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*.env.*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+  { &quot;action&quot;: &quot;read&quot;, &quot;resource&quot;: &quot;*.env.example&quot;, &quot;effect&quot;: &quot;allow&quot; },
+]
+</code></pre>
+<p>Shipped agents append these policies:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Agent</th>
+<th>Additional policy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>build</code></td>
+<td>Allows questions</td>
+</tr>
+<tr>
+<td><code>plan</code></td>
+<td>Allows questions; denies edits except files under <code>~/.opencode/plan</code></td>
+</tr>
+<tr>
+<td><code>general</code></td>
+<td>Denies questions and launching subagents</td>
+</tr>
+<tr>
+<td><code>explore</code></td>
+<td>Denies everything except shell, reads, globs, grep, web fetches, web searches, and external directories; asks for <code>.env</code> reads</td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Denies all actions</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>Denies all actions</td>
+</tr>
+<tr>
+<td><code>compaction</code></td>
+<td>Keeps the base policy</td>
+</tr>
+</tbody></table>
+</div><p>Because no default rule asks for <code>external_directory</code>, reads and edits outside
+the Location and worktree proceed without a prompt. Add an
+<code>external_directory</code> <code>ask</code> or <code>deny</code> rule, as shown in
+<a href="#directories">Directories</a>, to restore a prompt or block outside access.
+Later global and agent rules override these defaults.</p>
+<h2 id="agents"><a class="anchor" href="#agents" aria-hidden="true">#</a>Agents</h2>
+<p>Put shared rules at the top level and narrower rules under
+<code>agents.&lt;id&gt;.permissions</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+    { &quot;action&quot;: &quot;shell&quot;, &quot;resource&quot;: &quot;git status *&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+  &quot;agents&quot;: {
+    &quot;reviewer&quot;: {
+      &quot;description&quot;: &quot;Review code without changing it&quot;,
+      &quot;mode&quot;: &quot;subagent&quot;,
+      &quot;permissions&quot;: [
+        { &quot;action&quot;: &quot;edit&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+      ],
+    },
+  },
+}
+</code></pre>
+<p>Agent rules are appended after global rules; they do not replace the global
+array. A custom subagent uses its own permissions, not a subset of its parent&#39;s
+permissions.</p>
+<h2 id="approvals"><a class="anchor" href="#approvals" aria-hidden="true">#</a>Approvals</h2>
+<p>When a rule resolves to <code>ask</code>, clients can reply with:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Reply</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Allow once</td>
+<td><code>once</code></td>
+<td>Approve only the pending request</td>
+</tr>
+<tr>
+<td>Allow always</td>
+<td><code>always</code></td>
+<td>Approve it and save the tool&#39;s proposed patterns for the project</td>
+</tr>
+<tr>
+<td>Reject</td>
+<td><code>reject</code></td>
+<td>Reject it and every other pending permission request in that session</td>
+</tr>
+</tbody></table>
+</div><p>For example, choosing <strong>Allow always</strong> for <code>git status --short</code> may save a
+shell prefix that covers later <code>git status</code> commands:</p>
+<pre><code class="language-text">shell: git status * → allow
+</code></pre>
+<p>Saved approvals are durable, project-scoped <code>allow</code> rules. They never override
+a configured <code>deny</code>. Tools choose the proposed saved pattern: some propose <code>*</code>,
+shell proposes command prefixes, web fetches propose the URL&#39;s site (such as
+<code>https://opencode.ai/*</code>), and skills and subagents propose their IDs.
+Review broad approvals and remove those no longer needed.</p>
+<p>Clients may attach feedback when rejecting. Non-interactive clients must decide
+how to handle approval requests; configured <code>deny</code> rules always remain enforced.</p>
+<h2 id="policies"><a class="anchor" href="#policies" aria-hidden="true">#</a>Policies</h2>
+<p>A <a href="/docs/policies">policy</a> can hard-deny a permission check after these rules and saved
+approvals run. It turns <code>allow</code> or <code>ask</code> into <code>deny</code> and never grants access.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:sudo *&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<p>Global and Console-managed policies override project configuration, which is how an
+organization blocks a command that a repository would allow.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/mcp-servers"><span>Previous</span>MCP servers</a><a class="next" href="/docs/policies"><span>Next</span>Policies</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
   </main>
 
   <footer class="footer">
@@ -67,10 +504,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

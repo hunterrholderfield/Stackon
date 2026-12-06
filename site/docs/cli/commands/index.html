@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CLI commands · Docs — Stackon</title>
+  <meta name="description" content="Reference for the stackon command line." />
+  <link rel="canonical" href="https://stackon.ai/docs/cli/commands" />
+  <meta property="og:title" content="CLI commands · Docs — Stackon" />
+  <meta property="og:description" content="Reference for the stackon command line." />
+  <meta property="og:url" content="https://stackon.ai/docs/cli/commands" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands" aria-current="page">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>CLI commands</h1>
+        <p class="docs-lede">Reference for the stackon command line.</p>
+<p>Every command accepts <code>--help</code> for its full flag list, for example <code>stackon run --help</code>. Some server-backed commands accept <code>--standalone</code> to run a private server or <code>--server &lt;url&gt;</code> to target a specific one; check the command&#39;s help for its supported flags.</p>
+<h2 id="run"><a class="anchor" href="#run" aria-hidden="true">#</a>run</h2>
+<p>Sends a message and prints the reply without opening the interactive interface.</p>
+<pre><code class="language-bash">$ stackon run &quot;Explain this repository&quot;
+</code></pre>
+<h3 id="ci"><a class="anchor" href="#ci" aria-hidden="true">#</a>CI</h3>
+<p>In CI, pass a provider API key as a secret and use standalone mode so the private server receives it. For example, this GitHub Actions job reviews the checked-out repository:</p>
+<pre><code class="language-yaml">name: OpenCode review
+on: [pull_request]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -fsSL https://stackon.ai/install | bash
+      - run: stackon run --standalone --model anthropic/claude-sonnet-5-5 &quot;Review this repository for correctness and summarize any issues.&quot;
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+</code></pre>
+<p>Choose a model.</p>
+<pre><code class="language-bash">$ stackon run --model anthropic/claude-sonnet-5-5 &quot;Refactor parseToken&quot;
+</code></pre>
+<p>Continue the last session.</p>
+<pre><code class="language-bash">$ stackon run --continue &quot;Now handle the expired case&quot;
+</code></pre>
+<p>Emit newline-delimited JSON for scripts.</p>
+<pre><code class="language-bash">$ stackon run --format json &quot;List the TODO comments&quot;
+</code></pre>
+<p>Attach files to the message.</p>
+<pre><code class="language-bash">$ stackon run --file src/server.ts --file src/client.ts &quot;Review these for bugs&quot;
+</code></pre>
+<p>Run with a specific agent.</p>
+<pre><code class="language-bash">$ stackon run --agent build &quot;Fix the failing test&quot;
+</code></pre>
+<p>Continue a specific session.</p>
+<pre><code class="language-bash">$ stackon run --session ses_4f2a1c &quot;Check edge cases&quot;
+</code></pre>
+<p>Auto-approve permissions that are not explicitly denied.</p>
+<pre><code class="language-bash">$ stackon run --auto &quot;Fix the failing test&quot;
+</code></pre>
+<p>Create the session archived so scripted or CI runs stay out of session lists and the inbox. The session still exists: <code>stackon session list</code> includes it, and you can open it by ID.</p>
+<pre><code class="language-bash">$ stackon run --archived &quot;Review this diff&quot;
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon run --help
+</code></pre>
+<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>mini</h2>
+<p>Starts the minimal interactive interface instead of the full-screen TUI.</p>
+<pre><code class="language-bash">$ stackon mini
+</code></pre>
+<p>Continue the last session.</p>
+<pre><code class="language-bash">$ stackon mini --continue
+</code></pre>
+<p>Start with a model and an initial prompt.</p>
+<pre><code class="language-bash">$ stackon mini --model anthropic/claude-sonnet-5-5 --prompt &quot;Summarize this repository&quot;
+</code></pre>
+<p>Continue a specific session.</p>
+<pre><code class="language-bash">$ stackon mini --session ses_4f2a1c
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon mini --help
+</code></pre>
+<h2 id="session"><a class="anchor" href="#session" aria-hidden="true">#</a>session</h2>
+<p>Manages sessions.</p>
+<pre><code class="language-bash">$ stackon session list
+</code></pre>
+<p>Limit the list and print JSON.</p>
+<pre><code class="language-bash">$ stackon session list --max-count 20 --format json
+</code></pre>
+<p>Delete a session and its child sessions.</p>
+<pre><code class="language-bash">$ stackon session delete ses_9c1b08
+</code></pre>
+<p>Export session data as JSON.</p>
+<pre><code class="language-bash">$ stackon session export ses_4f2a1c
+</code></pre>
+<p>Redact sensitive transcript and file data when exporting.</p>
+<pre><code class="language-bash">$ stackon session export ses_4f2a1c --sanitize
+</code></pre>
+<p>Import session data from a JSON file or URL.</p>
+<pre><code class="language-bash">$ stackon session import session.json
+</code></pre>
+<p>Import into a specific directory.</p>
+<pre><code class="language-bash">$ stackon session import session.json --directory ~/code/project
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon session --help
+</code></pre>
+<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true">#</a>auth</h2>
+<p>Manages AI providers and credentials.</p>
+<pre><code class="language-bash">$ stackon auth list
+</code></pre>
+<p>List them as JSON.</p>
+<pre><code class="language-bash">$ stackon auth list --format json
+</code></pre>
+<p>Log in to a provider.</p>
+<pre><code class="language-bash">$ stackon auth login anthropic
+</code></pre>
+<p>Log in with a specific authentication method.</p>
+<pre><code class="language-bash">$ stackon auth login anthropic --method key
+</code></pre>
+<p>Log out of a saved account.</p>
+<pre><code class="language-bash">$ stackon auth logout anthropic work
+</code></pre>
+<p>Switch the active account for an integration.</p>
+<pre><code class="language-bash">$ stackon auth switch anthropic work
+</code></pre>
+<p>Export saved credentials and import them on another machine. The file contains secrets.</p>
+<pre><code class="language-bash">$ stackon auth export anthropic &gt; credentials.json
+$ stackon auth import credentials.json
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon auth --help
+</code></pre>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>models</h2>
+<p>Lists every available model.</p>
+<pre><code class="language-bash">$ stackon models
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon models --help
+</code></pre>
+<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true">#</a>mcp</h2>
+<p>Manages MCP (Model Context Protocol) servers.</p>
+<pre><code class="language-bash">$ stackon mcp list
+</code></pre>
+<p>Add a remote server.</p>
+<pre><code class="language-bash">$ stackon mcp add context7 --url https://mcp.context7.com/mcp
+</code></pre>
+<p>Add a local server to the global config.</p>
+<pre><code class="language-bash">$ stackon mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
+</code></pre>
+<p>Add a local server with an environment variable.</p>
+<pre><code class="language-bash">$ stackon mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
+</code></pre>
+<p>Add a remote server with a header.</p>
+<pre><code class="language-bash">$ stackon mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
+</code></pre>
+<p>Authenticate with an OAuth-capable remote server.</p>
+<pre><code class="language-bash">$ stackon mcp auth sentry
+</code></pre>
+<p>Remove stored OAuth credentials for a server.</p>
+<pre><code class="language-bash">$ stackon mcp logout sentry
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon mcp --help
+</code></pre>
+<h2 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true">#</a>plugin</h2>
+<p>Manages plugins.</p>
+<pre><code class="language-bash">$ stackon plugin list
+</code></pre>
+<p>Include built-in server plugins.</p>
+<pre><code class="language-bash">$ stackon plugin list --builtin
+</code></pre>
+<p>Install a plugin and add it to the global configuration.</p>
+<pre><code class="language-bash">$ stackon plugin add @example/opencode-tui
+</code></pre>
+<p>Check package plugins for updates.</p>
+<pre><code class="language-bash">$ stackon plugin check
+</code></pre>
+<p>Update package plugins.</p>
+<pre><code class="language-bash">$ stackon plugin update
+</code></pre>
+<p>Remove a plugin from global configuration.</p>
+<pre><code class="language-bash">$ stackon plugin remove @example/opencode-tui
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon plugin --help
+</code></pre>
+<h2 id="stats"><a class="anchor" href="#stats" aria-hidden="true">#</a>stats</h2>
+<p>Shows shareable usage statistics.</p>
+<pre><code class="language-bash">$ stackon stats
+</code></pre>
+<p>Show the last 7 days.</p>
+<pre><code class="language-bash">$ stackon stats --days 7
+</code></pre>
+<p>Show model usage.</p>
+<pre><code class="language-bash">$ stackon stats --models
+</code></pre>
+<p>Show cost and token details.</p>
+<pre><code class="language-bash">$ stackon stats --cost
+</code></pre>
+<p>Print JSON instead of a report.</p>
+<pre><code class="language-bash">$ stackon stats --json
+</code></pre>
+<p>Show only the current project.</p>
+<pre><code class="language-bash">$ stackon stats --project .
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon stats --help
+</code></pre>
+<h2 id="serve"><a class="anchor" href="#serve" aria-hidden="true">#</a>serve</h2>
+<p>Starts the API and web server. See <a href="/docs/cli/web">Web</a>.</p>
+<pre><code class="language-bash">$ stackon serve
+</code></pre>
+<p>Bind to all interfaces on a fixed port.</p>
+<pre><code class="language-bash">$ stackon serve --hostname 0.0.0.0 --port 4096
+</code></pre>
+<p>Allow a browser client from another origin.</p>
+<pre><code class="language-bash">$ stackon serve --cors https://app.example.com
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon serve --help
+</code></pre>
+<h2 id="pair"><a class="anchor" href="#pair" aria-hidden="true">#</a>pair</h2>
+<p>Prints one-time links, plus a QR code of the first one, that sign a browser or
+app in to the server. Links expire after 5 minutes and work once.</p>
+<pre><code class="language-bash">$ stackon pair
+</code></pre>
+<p>Use an external URL in the links.</p>
+<pre><code class="language-bash">$ stackon pair --url https://dev.example.com
+</code></pre>
+<p>Pair from anywhere through an OpenTunnel remote address. This exposes the
+server to the internet, so the first time it enables remote access it explains
+this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote access</a>.</p>
+<pre><code class="language-bash">$ stackon pair --remote
+</code></pre>
+<p>Accept without a prompt, for example in a script without a terminal.</p>
+<pre><code class="language-bash">$ stackon pair --remote --yes
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon pair --help
+</code></pre>
+<h2 id="service"><a class="anchor" href="#service" aria-hidden="true">#</a>service</h2>
+<p>Manages the background server. See <a href="/docs/cli/web">Web</a>.</p>
+<pre><code class="language-bash">$ stackon service start
+</code></pre>
+<p>Restart it.</p>
+<pre><code class="language-bash">$ stackon service restart
+</code></pre>
+<p>Show its status.</p>
+<pre><code class="language-bash">$ stackon service status
+</code></pre>
+<p>Stop it.</p>
+<pre><code class="language-bash">$ stackon service stop
+</code></pre>
+<p>Read a setting.</p>
+<pre><code class="language-bash">$ stackon service get hostname
+</code></pre>
+<p>Set a setting.</p>
+<pre><code class="language-bash">$ stackon service set hostname 0.0.0.0
+</code></pre>
+<p>Allow an extra CORS origin.</p>
+<pre><code class="language-bash">$ stackon service set cors https://app.example.com
+</code></pre>
+<p>Pass an environment variable to the server process.</p>
+<pre><code class="language-bash">$ stackon service set env OPENCODE_LOG_LEVEL DEBUG
+</code></pre>
+<p>Reset a setting to its default.</p>
+<pre><code class="language-bash">$ stackon service unset hostname
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon service --help
+</code></pre>
+<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true">#</a>reload</h2>
+<p>Reloads configuration without restarting the server. Running sessions continue with fresh services at the next step boundary.</p>
+<pre><code class="language-bash">$ stackon reload
+</code></pre>
+<h2 id="api"><a class="anchor" href="#api" aria-hidden="true">#</a>api</h2>
+<p>Makes a request to the running server.</p>
+<pre><code class="language-bash">$ stackon api GET /api/session
+</code></pre>
+<p>Call an operation ID with a query parameter.</p>
+<pre><code class="language-bash">$ stackon api session.list --param limit=10
+</code></pre>
+<p>Send a JSON body.</p>
+<pre><code class="language-bash">$ stackon api session.create --data &#39;{&quot;title&quot;: &quot;New session&quot;}&#39;
+</code></pre>
+<p>Add a request header.</p>
+<pre><code class="language-bash">$ stackon api GET /api/session -H &quot;accept: application/json&quot;
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon api --help
+</code></pre>
+<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true">#</a>acp</h2>
+<p>Starts an Agent Client Protocol server over stdin and stdout for editor integrations. It runs until the client closes the connection.</p>
+<pre><code class="language-bash">$ stackon acp
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon acp --help
+</code></pre>
+<h2 id="debug"><a class="anchor" href="#debug" aria-hidden="true">#</a>debug</h2>
+<p>Provides debugging and troubleshooting tools.</p>
+<pre><code class="language-bash">$ stackon debug agents
+</code></pre>
+<p>List configuration sources.</p>
+<pre><code class="language-bash">$ stackon debug config
+</code></pre>
+<p>Write a heap snapshot of the running background server and print its path.</p>
+<pre><code class="language-bash">$ stackon debug heap-dump
+</code></pre>
+<p>Write the snapshot into a directory of your choice.</p>
+<pre><code class="language-bash">$ stackon debug heap-dump --directory ./snapshots
+</code></pre>
+<p>Show global paths.</p>
+<pre><code class="language-bash">$ stackon debug paths
+</code></pre>
+<p>Print a single path.</p>
+<pre><code class="language-bash">$ stackon debug paths db
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon debug --help
+</code></pre>
+<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true">#</a>upgrade</h2>
+<p>Upgrades Stackon to the latest or a specific version. Alias: <code>update</code>.</p>
+<pre><code class="language-bash">$ stackon upgrade
+</code></pre>
+<p>Upgrade to a specific version with a specific package manager.</p>
+<pre><code class="language-bash">$ stackon upgrade 2.0.21 --method bun
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon upgrade --help
+</code></pre>
+<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true">#</a>uninstall</h2>
+<p>Stops background services, removes the global cache, and uninstalls Stackon. Session data, configuration, and
+state are not removed.</p>
+<pre><code class="language-bash">$ stackon uninstall
+</code></pre>
+<p>Preview what would be removed.</p>
+<pre><code class="language-bash">$ stackon uninstall --dry-run
+</code></pre>
+<p>View all subcommands and flags.</p>
+<pre><code class="language-bash">$ stackon uninstall --help
+</code></pre>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/cli/providers"><span>Previous</span>Providers</a><a class="next" href="/docs/cli/acp"><span>Next</span>ACP</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

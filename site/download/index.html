@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Download — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Download the Stackon desktop app for macOS, Windows and Linux, or install the CLI with one command." />
   <link rel="canonical" href="https://stackon.ai/download" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Download — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Download the Stackon desktop app for macOS, Windows and Linux, or install the CLI with one command." />
   <meta property="og:url" content="https://stackon.ai/download" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -42,22 +41,54 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
     <section class="hero">
       <h1 class="mono">Download<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">The Stackon terminal app is available now for macOS, Linux and Windows (Git Bash). Desktop installers are coming soon.</p>
-      <div class="actions">
-        <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash">Copy install command</button>
-        <a class="btn btn-ghost" data-link="releases" href="#">GitHub releases</a>
+      <p class="lede">Stackon is free and open source. Get the desktop app, or install the terminal app with one command. Every release is on <a data-link="releases" href="#">GitHub</a>.</p>
+    </section>
+
+    <section class="block" aria-labelledby="desktop-h">
+      <h2 id="desktop-h" class="mono">Desktop</h2>
+      <p>The desktop app bundles the Stackon CLI and server, so there's nothing else to install.</p>
+      <table class="dl-table"><tbody>
+          <tr><th scope="row">macOS</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-arm64.dmg">Apple silicon (.dmg)</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-x64.dmg">Intel (.dmg)</a></td></tr>
+          <tr><th scope="row">Windows</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-win-x64.exe">x64 installer (.exe)</a></td></tr>
+          <tr><th scope="row">Linux</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.AppImage">AppImage</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-amd64.deb">.deb</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.rpm">.rpm</a></td></tr>
+        </tbody></table>
+      <div class="callout callout-note">
+        <p><strong>The installers aren't code-signed yet.</strong> On macOS, the first time you open Stackon, right-click the
+        app in Applications and choose <em>Open</em> (or allow it in System Settings → Privacy &amp; Security). On Windows,
+        choose <em>More info → Run anyway</em> in the SmartScreen prompt. Windows and Linux builds update themselves; on
+        macOS, download new versions from this page.</p>
       </div>
+    </section>
+
+    <section class="block" aria-labelledby="cli-h">
+      <h2 id="cli-h" class="mono">Terminal</h2>
+      <p>Install the <code>stackon</code> CLI on macOS, Linux, or Windows (from Git Bash or WSL):</p>
+      <div class="actions">
+        <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash"><code>curl -fsSL https://stackon.ai/install | bash</code></button>
+      </div>
+      <p>It installs to <code>~/.stackon/bin</code>. Run <code>stackon</code> in a project to start, and <code>stackon upgrade</code> to update.
+      Prefer a manual download? Each platform has an archive with the single <code>stackon</code> binary:</p>
+      <table class="dl-table"><tbody>
+          <tr><th scope="row">macOS</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-arm64.tar.gz">Apple silicon</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-x64.tar.gz">Intel</a></td></tr>
+          <tr><th scope="row">Windows</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-x64.tar.gz">x64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-arm64.tar.gz">ARM64</a></td></tr>
+          <tr><th scope="row">Linux</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64.tar.gz">x64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64.tar.gz">ARM64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64-musl.tar.gz">x64 (musl)</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64-musl.tar.gz">ARM64 (musl)</a></td></tr>
+        </tbody></table>
+      <p>Older CPUs without AVX2 can use the <code>-baseline</code> archives on the <a data-link="releases" href="#">releases page</a>, which also lists <code>SHA256SUMS</code>.</p>
+    </section>
+
+    <section class="block" aria-labelledby="next-h">
+      <h2 id="next-h" class="mono">Next</h2>
+      <p>Connect a model provider with <code>/connect</code>. See <a href="/docs/providers">Providers</a> and the <a href="/docs">docs</a>.</p>
     </section>
   </main>
 
@@ -66,10 +97,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

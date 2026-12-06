@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Skills · Docs — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them." />
   <link rel="canonical" href="https://stackon.ai/docs/skills" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Skills · Docs — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them." />
   <meta property="og:url" content="https://stackon.ai/docs/skills" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -25,7 +24,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="docs">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -42,24 +41,368 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Skills<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">This part of the Stackon docs is being written. Until it's up, the README on GitHub is the best place to start.</p>
-      <div class="actions">
-        <a class="btn btn-ghost" data-link="readme" href="#">Read the README</a>
-        <a class="btn btn-ghost" data-link="community" href="#">Discussions</a>
-        <a class="btn btn-ghost" href="/">Back home</a>
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills" aria-current="page">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
       </div>
-    </section>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Skills</h1>
+        <p class="docs-lede">Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them.</p>
+<p>Create a skill to give an agent reusable instructions for a specific task. Put a <code>SKILL.md</code> file in <code>.opencode/skills/&lt;skill-id&gt;</code> and describe when to use it in <code>description</code>.</p>
+<pre><code class="language-markdown">---
+name: Git Release
+description: Prepare release notes, version bumps, and GitHub releases
+---
+
+## Workflow
+
+1. Read `references/release-policy.md`.
+2. Summarize merged changes since the previous tag.
+3. Propose the version bump before changing files.
+4. Run `scripts/changelog.ts` only after the user approves the version.
+</code></pre>
+<p>Stackon advertises this skill when it is relevant. The agent can then load its instructions with the <code>skill</code> tool instead of adding every skill to every prompt.</p>
+<h2 id="create"><a class="anchor" href="#create" aria-hidden="true">#</a>Create</h2>
+<p>Keep related scripts, references, and templates beside <code>SKILL.md</code>:</p>
+<pre><code class="language-text">.opencode/skills/
+└── git-release/
+    ├── SKILL.md
+    ├── scripts/
+    │   └── changelog.ts
+    └── references/
+        └── release-policy.md
+</code></pre>
+<p>Paths written inside the skill are relative to the directory containing <code>SKILL.md</code>. The directory form is recommended because it gives supporting files a private base directory.</p>
+<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true">#</a>Discovery</h2>
+<p>Stackon automatically searches these locations:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Sources</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Global</td>
+<td><code>~/.config/opencode/skills</code></td>
+</tr>
+<tr>
+<td>Global compatibility</td>
+<td><code>~/.claude/skills</code>, <code>~/.agents/skills</code></td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>.opencode/skills</code></td>
+</tr>
+<tr>
+<td>Project compatibility</td>
+<td><code>.claude/skills</code>, <code>.agents/skills</code></td>
+</tr>
+</tbody></table>
+</div><p>For project sources, Stackon searches from the current directory to the filesystem root and includes matching directories at every level.</p>
+<p>Each source can contain either form:</p>
+<pre><code class="language-text">skills/
+├── review.md
+└── git-release/
+    └── SKILL.md
+</code></pre>
+<ul>
+<li>Markdown files must be at the source root, such as <code>skills/review.md</code>.</li>
+<li>Files named exactly <code>SKILL.md</code> can be nested in grouping directories, such as <code>skills/git-release/SKILL.md</code> or <code>skills/teams/release/SKILL.md</code>.</li>
+<li>A directory containing <code>SKILL.md</code> is one skill. Stackon does not search inside it for more skills.</li>
+<li>Hidden files and directories and <code>node_modules</code> are skipped.</li>
+<li>Search stops six directories below the source root.</li>
+</ul>
+<h2 id="sources"><a class="anchor" href="#sources" aria-hidden="true">#</a>Sources</h2>
+<p>Add more local directories or HTTP catalogs with the <code>skills</code> array in any <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;skills&quot;: [
+    &quot;./team-skills&quot;,
+    &quot;~/shared/opencode-skills&quot;,
+    &quot;/opt/company-skills&quot;,
+    &quot;https://example.com/opencode/skills/&quot;,
+  ],
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relative path</td>
+<td>From the active Stackon working directory, not the config file</td>
+</tr>
+<tr>
+<td><code>~/</code> path</td>
+<td>From the current user&#39;s home directory</td>
+</tr>
+<tr>
+<td>Absolute path</td>
+<td>Used as written</td>
+</tr>
+<tr>
+<td><code>http://</code> or <code>https://</code> URL</td>
+<td>Loaded as an HTTP catalog</td>
+</tr>
+</tbody></table>
+</div><p>Every discovered config file contributes its entries. <code>skills</code> arrays are combined rather than replaced.</p>
+<p>A connected <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace can also share skills.</p>
+<h2 id="catalogs"><a class="anchor" href="#catalogs" aria-hidden="true">#</a>Catalogs</h2>
+<p>An HTTP catalog is a base URL with an <code>index.json</code> file:</p>
+<pre><code class="language-json">{
+  &quot;skills&quot;: [
+    {
+      &quot;name&quot;: &quot;git-release&quot;,
+      &quot;version&quot;: &quot;3&quot;,
+      &quot;files&quot;: [&quot;git-release.md&quot;, &quot;references/release-policy.md&quot;]
+    }
+  ]
+}
+</code></pre>
+<p>For that entry, Stackon downloads each file from <code>&lt;base-url&gt;/git-release/&lt;file&gt;</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Paths</td>
+<td>Must be safe, relative, and same-origin</td>
+</tr>
+<tr>
+<td>Entry file</td>
+<td>Include <code>SKILL.md</code> or <code>&lt;name&gt;.md</code>, such as <code>git-release.md</code></td>
+</tr>
+<tr>
+<td>Updates</td>
+<td>Increment <code>version</code> when files change so Stackon refreshes its cache</td>
+</tr>
+</tbody></table>
+</div><p>Each downloaded skill directory becomes a source root named after the entry, so both <code>git-release.md</code> and <code>SKILL.md</code> have the ID <code>git-release</code>.</p>
+<h2 id="frontmatter"><a class="anchor" href="#frontmatter" aria-hidden="true">#</a>Frontmatter</h2>
+<p>Use frontmatter to name the skill and control where it appears:</p>
+<pre><code class="language-markdown">---
+name: Git Release
+description: Prepare a repository release
+metadata:
+  opencode/autoinvoke: false
+---
+
+Prepare the changelog, version bump, tag, and release notes.
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Display name; defaults to the path-derived ID</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>Summary used to show the skill to the model</td>
+</tr>
+<tr>
+<td><code>metadata.opencode/autoinvoke</code></td>
+<td>Set to <code>false</code> to omit the skill from the model&#39;s available list</td>
+</tr>
+<tr>
+<td><code>disable-model-invocation</code></td>
+<td>Set to <code>true</code> for the same effect as <code>opencode/autoinvoke: false</code></td>
+</tr>
+</tbody></table>
+</div><p>All frontmatter is optional at runtime. Add a clear <code>description</code> when the model should discover the skill; skills without one are not advertised.</p>
+<p><code>opencode/autoinvoke: false</code> only hides the skill from the model&#39;s available list. The skill remains registered and can still be loaded explicitly by ID. When both <code>disable-model-invocation</code> and <code>opencode/autoinvoke</code> are set, <code>opencode/autoinvoke</code> wins. V2 accepts portability fields such as <code>license</code> and <code>compatibility</code> but does not interpret them.</p>
+<h2 id="ids"><a class="anchor" href="#ids" aria-hidden="true">#</a>IDs</h2>
+<p>The file path determines the skill ID. The frontmatter <code>name</code> is only a display label.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>&lt;source&gt;/git-release.md</code></td>
+<td><code>git-release</code></td>
+</tr>
+<tr>
+<td><code>&lt;source&gt;/git-release/SKILL.md</code></td>
+<td><code>git-release</code></td>
+</tr>
+<tr>
+<td><code>&lt;source&gt;/teams/release/SKILL.md</code></td>
+<td><code>release</code></td>
+</tr>
+</tbody></table>
+</div><p>IDs are exact and case-sensitive. For portable skills, use a unique lowercase kebab-case ID of 1–64 characters and keep it aligned with the directory name:</p>
+<pre><code class="language-text">^[a-z0-9]+(-[a-z0-9]+)*$
+</code></pre>
+<p>V2 currently does not enforce this pattern, the 1–64 character recommendation, a match between <code>name</code> and the directory, or a maximum description length.</p>
+<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true">#</a>Precedence</h2>
+<p>Skills are selected by ID. If two sources define <code>git-release</code>, the source registered later supplies the skill that Stackon loads:</p>
+<pre><code class="language-text">~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
+.opencode/skills/git-release/SKILL.md           ← loaded
+</code></pre>
+<p>Sources are registered from lower to higher precedence:</p>
+<ol>
+<li>Built-in skills</li>
+<li><code>.claude/skills</code>, global first and then from the farthest ancestor toward the current directory</li>
+<li><code>.agents/skills</code>, global first and then from the farthest ancestor toward the current directory</li>
+<li><code>~/.config/opencode/skills</code></li>
+<li>Project <code>.opencode/skills</code>, from the farthest ancestor toward the current directory</li>
+<li>Explicit <code>skills</code> config entries, in config priority and array order</li>
+</ol>
+<p>Avoid duplicate IDs unless you intend to override an earlier skill.</p>
+<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true">#</a>Loading</h2>
+<p>At each model step, Stackon lists permitted skills that have a description and do not set <code>opencode/autoinvoke</code> to <code>false</code>. The list includes only the ID, name, and description, not the full Markdown body.</p>
+<p>The model loads a skill by calling the <code>skill</code> tool with its exact ID:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: &quot;git-release&quot;
+}
+</code></pre>
+<p>Stackon then:</p>
+<ol>
+<li>Selects the current definition for that ID.</li>
+<li>Checks the selected agent&#39;s <code>skill</code> permission.</li>
+<li>Adds the Markdown body, without frontmatter, to the conversation.</li>
+<li>Provides the skill&#39;s base directory and a sample of up to ten supporting file paths.</li>
+</ol>
+<p>To load a skill yourself, mention it in your prompt as <code>@skill-id</code>.</p>
+<p>Supporting file contents are not loaded automatically. The agent reads them when the skill directs it to do so. The file sample is available for directory-based <code>SKILL.md</code> skills; flat Markdown skills do not receive a neighboring file list.</p>
+<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h2>
+<p>Use the <code>skill</code> action and the skill ID as the resource. Rules run in order, and the last matching rule wins:</p>
+<pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;internal-*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;experimental-*&quot;, &quot;effect&quot;: &quot;ask&quot; },
+  ],
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>allow</code></td>
+<td>Advertises and loads matching skills without approval</td>
+</tr>
+<tr>
+<td><code>ask</code></td>
+<td>Advertises matching skills and asks before loading them</td>
+</tr>
+<tr>
+<td><code>deny</code></td>
+<td>Hides matching skills from the model and rejects loading</td>
+</tr>
+</tbody></table>
+</div><p>Place the same rules under <code>agents.&lt;id&gt;.permissions</code> to apply them only to one agent.</p>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
+<p>For example, this skill&#39;s ID is <code>release</code>, not its frontmatter name <code>Git Release</code>:</p>
+<pre><code class="language-text">.opencode/skills/release/SKILL.md
+                      └─ ID: release
+</code></pre>
+<p>If a skill is missing or loads the wrong content:</p>
+<ol>
+<li>Confirm the file is either a root-level <code>*.md</code> or a nested file named exactly <code>SKILL.md</code>.</li>
+<li>Check the path-derived, case-sensitive ID rather than the frontmatter <code>name</code>.</li>
+<li>Add a <code>description</code> if the model should discover the skill.</li>
+<li>Check <code>opencode/autoinvoke</code> and the selected agent&#39;s <code>skill</code> permissions.</li>
+<li>Look for a later source that defines the same ID.</li>
+<li>For HTTP catalogs, verify <code>index.json</code>, same-origin file paths, and a changed <code>version</code>.</li>
+</ol>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/models"><span>Previous</span>Models</a><a class="next" href="/docs/themes"><span>Next</span>Themes</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
   </main>
 
   <footer class="footer">
@@ -67,10 +410,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

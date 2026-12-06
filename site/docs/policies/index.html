@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Policies · Docs — Stackon</title>
+  <meta name="description" content="Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration." />
+  <link rel="canonical" href="https://stackon.ai/docs/policies" />
+  <meta property="og:title" content="Policies · Docs — Stackon" />
+  <meta property="og:description" content="Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration." />
+  <meta property="og:url" content="https://stackon.ai/docs/policies" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies" aria-current="page">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Policies</h1>
+        <p class="docs-lede">Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration.</p>
+<p>Policies decide whether Stackon may perform an action on a named resource. They are
+authored under <code>policies</code> and can also be delivered by a connected
+<a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace.</p>
+<p>Policies are separate from <a href="/docs/permissions">permissions</a>. Permissions are per-agent tool
+rules that can <code>allow</code>, <code>deny</code>, or <code>ask</code>. Policies are binary, never prompt, and only
+ever tighten what permissions and providers would otherwise allow.</p>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<p>Deny one provider everywhere by adding a statement to <code>opencode.jsonc</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<p>A denied provider disappears from the catalog and model selection even when it has
+valid credentials.</p>
+<p>Earlier releases read policies from <code>experimental.policies</code>. That key still works and
+merges into <code>policies</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;experimental&quot;: {
+    &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+  },
+}
+</code></pre>
+<h2 id="statements"><a class="anchor" href="#statements" aria-hidden="true">#</a>Statements</h2>
+<p>Each statement has three fields:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Values</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>action</code></td>
+<td><code>provider.use</code>, <code>tool.use</code>, <code>integration.connect</code>, <code>integration.use</code>, <code>mcp.use</code>, <code>skill.use</code>, <code>plugin.use</code>, <code>websearch.use</code></td>
+<td>The operation being controlled</td>
+</tr>
+<tr>
+<td><code>resource</code></td>
+<td>string or wildcard pattern</td>
+<td>What the statement applies to; depends on the action</td>
+</tr>
+<tr>
+<td><code>effect</code></td>
+<td><code>allow</code>, <code>deny</code></td>
+<td>The decision when this statement matches</td>
+</tr>
+</tbody></table>
+</div><p>Statements that fail validation are dropped with a warning in the server log and
+the rest of the list still applies. Check the log after editing a <code>deny</code>.</p>
+<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true">#</a>Matching</h2>
+<p>Resources use the same whole-value wildcards as permissions: <code>*</code> matches zero or
+more characters and <code>?</code> matches one.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;company-*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<p>This denies <code>company-us</code> and <code>company-eu</code>. A pattern ending in <code> *</code> also matches the
+value without arguments, so <code>shell:git push *</code> covers <code>git push</code> on its own.</p>
+<h2 id="order"><a class="anchor" href="#order" aria-hidden="true">#</a>Order</h2>
+<p>When several statements match, the last one wins. There is no specificity rule, so
+put broad statements first and exceptions after them. If nothing matches, the
+action is allowed.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;anthropic&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p>Only Anthropic remains available.</p>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<p><code>provider.use</code> controls whether a provider is usable at all. The resource is the
+provider ID: <code>anthropic</code>, <code>openai</code>, <code>stackon</code>, or a custom ID from
+<a href="/docs/providers"><code>providers</code></a>.</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;company-ai&quot;: {
+      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
+      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://ai.company.example/v1&quot; },
+    },
+  },
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;company-ai&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p>The <code>providers</code> entry configures the endpoint; the statements make it the only
+provider Stackon will use. Policy applies however a provider became known: catalog
+data, environment variables, saved accounts, built-in plugins, or configuration.</p>
+<p>Use <code>provider.use</code> instead of the V1 <code>enabled_providers</code> and <code>disabled_providers</code>
+lists. V1 files still load; see
+<a href="https://opencode.ai/docs/migrate-v1#supported-fields-without-direct-native-equivalents" rel="noopener">Migrate from V1</a>.</p>
+<h2 id="tools"><a class="anchor" href="#tools" aria-hidden="true">#</a>Tools</h2>
+<p><code>tool.use</code> statements hard-deny a <a href="/docs/permissions">permission</a> check. The resource is
+<code>&lt;action&gt;:&lt;value&gt;</code>, matched against every resource the tool checks.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:git push *&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;edit:*.env&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;webfetch:*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>A denied check fails with <code>Blocked by configuration policy</code> instead of prompting. It
+applies after agent rules and saved approvals, so it overrides an <code>ask</code> and an
+&quot;Allow always&quot; approval alike.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Blocks</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>shell:*</code></td>
+<td>Every shell command</td>
+</tr>
+<tr>
+<td><code>read:*/.ssh/*</code></td>
+<td>Reading SSH material</td>
+</tr>
+<tr>
+<td><code>external_directory:*</code></td>
+<td>Any access outside the Location or worktree</td>
+</tr>
+<tr>
+<td><code>subagent:general</code></td>
+<td>Launching one subagent</td>
+</tr>
+<tr>
+<td><code>github_delete_repository:*</code></td>
+<td>One MCP tool</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Everything not already denied</td>
+</tr>
+</tbody></table>
+</div><p>A <code>tool.use</code> statement with <code>allow</code> never grants access. It only lifts an earlier
+broader <code>deny</code>, after which the agent&#39;s own rules decide.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:git status *&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p><code>git status</code> falls back to the agent&#39;s <code>shell</code> rule; every other command is blocked.</p>
+<h2 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true">#</a>Integrations</h2>
+<p>An integration is anything you connect in <code>/connect</code>: the OpenCode Console
+(<code>stackon</code>), a provider such as <code>anthropic</code>, a web search service such as <code>exa</code>,
+or a well-known config origin such as <code>https://ai.acme.com</code>. Signing in to an MCP
+server is not affected by integration policies; use <code>mcp.use</code> to control MCP
+servers.</p>
+<p><code>integration.connect</code> controls which integrations <code>/connect</code> lists and which can be
+connected. The resource is the integration ID.</p>
+<p><code>integration.use</code> controls everything an integration supplies: its providers and
+models, its web search, and the MCP servers and config a Console workspace or
+well-known origin delivers. The resource is <code>&lt;integration&gt;#&lt;account&gt;</code>, where the
+account is the connected organization or account ID, such as
+<code>opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1</code>. Without a connected account it is the
+bare integration ID: the signed-out free tier is <code>stackon</code>, an <code>ANTHROPIC_API_KEY</code>
+environment variable is <code>anthropic</code>, and a provider from <code>opencode.json</code> is its
+provider ID.</p>
+<p>This MDM policy requires one Console workspace and nothing else. See <a href="https://opencode.ai/docs/enterprise" rel="noopener">Enterprise</a> for more examples:</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;integration.connect&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;integration.connect&quot;, &quot;resource&quot;: &quot;opencode&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p><code>/connect</code> offers only the Console so members can sign in. The free tier, personal
+Console accounts, other organizations, environment API keys, and providers from
+<code>opencode.json</code> are all unavailable. The workspace&#39;s providers, MCP servers, and
+web search work, and changing them in the Console needs no new MDM profile.</p>
+<p>Only managed policies can withhold the MCP servers and config an integration
+delivers; its own policies keep applying either way.</p>
+<h2 id="mcp-servers-skills-and-plugins"><a class="anchor" href="#mcp-servers-skills-and-plugins" aria-hidden="true">#</a>MCP servers, skills, and plugins</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Resource</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mcp.use</code></td>
+<td>An <a href="/docs/mcp-servers">MCP server</a> by its configured name</td>
+</tr>
+<tr>
+<td><code>skill.use</code></td>
+<td>A <a href="/docs/skills">skill</a> by its ID</td>
+</tr>
+<tr>
+<td><code>plugin.use</code></td>
+<td>A <a href="/docs/plugins">plugin</a> by unversioned package name or absolute path</td>
+</tr>
+</tbody></table>
+</div><pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;github&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;plugin.use&quot;, &quot;resource&quot;: &quot;opencode-acme-cli&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>A denied MCP server or skill is removed, and a denied plugin is not loaded, however
+it was configured.</p>
+<h3 id="upgrading-from-integrationuse"><a class="anchor" href="#upgrading-from-integrationuse" aria-hidden="true">#</a>Upgrading from <code>integration.use</code></h3>
+<p>Before Stackon 2.2.3, <code>integration.use</code> covered MCP servers, skills, and plugins
+through an <code>mcp:</code>, <code>skill:</code>, or <code>plugin:</code> prefix. Prefixed statements still load and
+are converted to <code>mcp.use</code>, <code>skill.use</code>, or <code>plugin.use</code>.</p>
+<p>A statement without one of those prefixes, including a bare <code>*</code>, now applies to
+integrations instead. A broad deny such as</p>
+<pre><code class="language-jsonc">{ &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }
+</code></pre>
+<p>no longer blocks MCP servers, skills, or plugins. Instead it blocks every provider,
+including the free tier, unless a later statement allows an integration. To keep
+the old meaning, replace it with:</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;skill.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;plugin.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>Exceptions move the same way: <code>integration.use</code> <code>mcp:github</code> becomes <code>mcp.use</code>
+<code>github</code>, and <code>skill:team:review</code> becomes <code>skill.use</code> <code>team:review</code>.</p>
+<p>Clients older than 2.2.3 ignore <code>integration.connect</code>, <code>integration.use</code> (in its new
+meaning), <code>mcp.use</code>, <code>skill.use</code>, and <code>plugin.use</code>, so require 2.2.3 or newer
+wherever you rely on them.</p>
+<h2 id="web-search"><a class="anchor" href="#web-search" aria-hidden="true">#</a>Web search</h2>
+<p><code>websearch.use</code> controls the web search providers the <code>websearch</code> tool can use. The
+resource is the provider ID: <code>stackon</code> for Stackon Web Search from the Console, a
+built-in provider such as <code>exa</code>, <code>firecrawl</code>, <code>parallel</code>, <code>tavily</code>, or <code>tinyfish</code>, or
+the ID of a provider a plugin adds.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;websearch.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;websearch.use&quot;, &quot;resource&quot;: &quot;opencode&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p>Denied providers are removed even when they work without an API key, such as Exa and
+TinyFish. When every provider is denied, the <code>websearch</code> tool is no longer offered.
+Clients older than 2.2.6 ignore <code>websearch.use</code>.</p>
+<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true">#</a>Precedence</h2>
+<p>Ordinary settings let the nearest configuration win. Policies reverse that: statements
+from broader configuration are evaluated later, so they override narrower ones. Managed
+configuration and the connected Console always outrank user and project files.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Authority</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 (highest)</td>
+<td>macOS managed preferences (<code>/Library/Managed Preferences/ai.opencode.managed.plist</code>)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>System <code>opencode.json(c)</code> (<code>/Library/Application Support/opencode</code>, <code>/etc/opencode</code>, <code>%ProgramData%\opencode</code>)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Connected OpenCode Console workspace</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Global <code>~/.config/opencode/opencode.json(c)</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Direct <code>opencode.json(c)</code>; outer directories beat inner ones</td>
+</tr>
+<tr>
+<td>6 (lowest)</td>
+<td><code>.opencode/opencode.json(c)</code>; outer directories beat inner ones</td>
+</tr>
+</tbody></table>
+</div><p>A repository cannot re-enable a provider you deny globally:</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;allow&quot; }],
+}
+</code></pre>
+<p><code>openai</code> stays denied. Within one file, statements keep their written order.</p>
+<h2 id="console"><a class="anchor" href="#console" aria-hidden="true">#</a>Console</h2>
+<p>A workspace on the <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> compiles its Providers and Tools
+policies into regular <code>policies</code> statements in the workspace configuration. Stackon
+merges that configuration like a configuration file that ranks right below managed
+preferences and the system file, so an organization <code>deny</code> cannot be lifted by a
+repository or user <code>allow</code>, and an organization <code>allow</code> lifts a lower-authority <code>deny</code>.
+Managed preferences and the system file still override the workspace.</p>
+<p>Denials from these statements name the workspace:</p>
+<pre><code class="language-text">Blocked by Acme&#39;s policy
+</code></pre>
+<p>Statements follow the connected account.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Console policy changes</td>
+<td>Applied on the next fetch, about every five minutes</td>
+</tr>
+<tr>
+<td>Switch to another workspace</td>
+<td>Statements replaced with that workspace&#39;s</td>
+</tr>
+<tr>
+<td>Disconnect</td>
+<td>Statements cleared</td>
+</tr>
+<tr>
+<td>Console unreachable</td>
+<td>Last statements for that connection stay in effect</td>
+</tr>
+</tbody></table>
+</div><p>The Console plugin and the policy plugin cannot be disabled from <code>plugins</code>; see
+<a href="/docs/plugins#control">plugin control</a>.</p>
+<div class="callout callout-note"><p>Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
+sandbox plugin code: a denied provider is blocked on the normal provider and model path.</p>
+</div>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/permissions"><span>Previous</span>Permissions</a><a class="next" href="/docs/instructions"><span>Next</span>Instructions</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

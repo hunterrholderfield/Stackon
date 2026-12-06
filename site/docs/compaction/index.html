@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Compaction · Docs — Stackon</title>
+  <meta name="description" content="Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit." />
+  <link rel="canonical" href="https://stackon.ai/docs/compaction" />
+  <meta property="og:title" content="Compaction · Docs — Stackon" />
+  <meta property="og:description" content="Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit." />
+  <meta property="og:url" content="https://stackon.ai/docs/compaction" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction" aria-current="page">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Compaction</h1>
+        <p class="docs-lede">Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit.</p>
+<p>Compaction makes room in a long session by replacing older conversation with a
+summary, so the session can keep going past the model&#39;s context limit.</p>
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true">#</a>How it works</h2>
+<p>When a session approaches the model&#39;s context limit, Stackon summarizes the
+entire current conversation. It also keeps the most recent conversation, about
+15,000 tokens by default, beside the summary so exact recent details remain
+available.</p>
+<pre><code class="language-text">before   [ system prompt ][ older conversation ............ ][ recent 15k ][ pending work ]
+request  [ system prompt ][ older conversation ............ ][ recent 15k ][ summary instructions ]
+after    [ system prompt ][ summary of older + recent ][ recent 15k ][ pending work ]
+</code></pre>
+<p>Sending the full conversation lets the summary request reuse the normal request&#39;s
+prompt cache when the provider supports it. Later compactions update the existing
+summary using the conversation since that checkpoint.</p>
+<h2 id="start"><a class="anchor" href="#start" aria-hidden="true">#</a>Start</h2>
+<p>Automatic compaction is on by default:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;compaction&quot;: {
+    &quot;auto&quot;: true,
+    &quot;keep&quot;: { &quot;tokens&quot;: 15000 },
+  },
+}
+</code></pre>
+<p>Compaction is lossy. Increase <code>keep.tokens</code> when exact recent details matter,
+or request compaction yourself before the automatic one.</p>
+<h2 id="manual"><a class="anchor" href="#manual" aria-hidden="true">#</a>Manual</h2>
+<p>Request compaction at any time, even for a short history:</p>
+<pre><code class="language-sh">stackon api post /api/session/ses_example/compact --data &#39;{}&#39;
+</code></pre>
+<p>The <code>api</code> command discovers and authenticates with the background service. Its
+response confirms the request was accepted; it does not wait for the summary.
+Follow <code>session.compaction.*</code> events to learn when it finishes. See the
+<a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for the full operation.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Timing</td>
+<td>Runs at the next safe point, before prompts that are still waiting.</td>
+</tr>
+<tr>
+<td>Repeats</td>
+<td>Requests made while one is pending merge into it.</td>
+</tr>
+<tr>
+<td>Automation</td>
+<td>Works when <code>compaction.auto</code> is <code>false</code>.</td>
+</tr>
+</tbody></table>
+</div><p>Pass an <code>id</code> to make an exact retry idempotent. Reusing that ID for a different
+request returns a conflict.</p>
+<pre><code class="language-sh">stackon api post /api/session/ses_example/compact --data &#39;{&quot;id&quot;:&quot;msg_compact_once&quot;}&#39;
+</code></pre>
+<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true">#</a>Settings</h2>
+<p>Add <code>compaction</code> to any <a href="/docs/config">Stackon configuration file</a>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;compaction&quot;: {
+    &quot;auto&quot;: false,
+    &quot;keep&quot;: { &quot;tokens&quot;: 24000 },
+    &quot;buffer&quot;: &quot;20%&quot;,
+  },
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th align="right">Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>auto</code></td>
+<td align="right"><code>true</code></td>
+<td>Compact automatically near the context limit, and recover once when a provider rejects a request as too long. Manual compaction always works.</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td align="right"><code>true</code></td>
+<td>Write the summary ahead of time so automatic compaction doesn&#39;t wait for it. See <a href="#background-compaction">Background compaction</a>.</td>
+</tr>
+<tr>
+<td><code>keep.tokens</code></td>
+<td align="right"><code>15000</code></td>
+<td>Approximate recent conversation kept beside the summary. Larger values preserve more detail but leave less room for new work.</td>
+</tr>
+<tr>
+<td><code>buffer</code></td>
+<td align="right"><code>&quot;15%&quot;</code>, at least 16k</td>
+<td>Share of the model&#39;s context window kept free. Automatic compaction starts once the conversation reaches the rest. Larger values compact earlier.</td>
+</tr>
+</tbody></table>
+</div><p><code>keep.tokens</code> accepts a non-negative integer.</p>
+<h3 id="buffer"><a class="anchor" href="#buffer" aria-hidden="true">#</a>Buffer</h3>
+<p><code>buffer</code> is a percentage of each model&#39;s window, so one setting fits every model:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th align="right">Model window</th>
+<th align="right"><code>&quot;buffer&quot;: &quot;20%&quot;</code> compacts at</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">128k</td>
+<td align="right">~102k</td>
+</tr>
+<tr>
+<td align="right">1M</td>
+<td align="right">800k</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>It is the room kept free, not the point where compaction starts: <code>&quot;20%&quot;</code> compacts at 80% full.</li>
+<li>Accepts <code>&quot;1%&quot;</code> to <code>&quot;99%&quot;</code>, including decimals such as <code>&quot;12.5%&quot;</code>.</li>
+<li>A token count such as <code>20000</code> also works. The same count is a large share of a small window and a small share of a large one.</li>
+<li>A token count at least as large as the model&#39;s window is ignored and the default applies.</li>
+</ul>
+<h3 id="window"><a class="anchor" href="#window" aria-hidden="true">#</a>Window</h3>
+<p>The window is the model&#39;s input limit (<code>limit.input</code>), capped at its context limit (<code>limit.context</code>). A model with
+only one of the two uses that one. A model with neither has no automatic compaction; Stackon compacts once when the
+provider rejects a request as too long.</p>
+<p>Limit overrides in config replace one field at a time. When the catalog sets both limits, raising only
+<code>limit.context</code> leaves the window at the catalog&#39;s input limit, so set <code>limit.input</code> as well:</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;models&quot;: {
+        &quot;gpt-6.1-sol&quot;: {
+          &quot;limit&quot;: { &quot;context&quot;: 1050000, &quot;input&quot;: 1000000 },
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<h2 id="model"><a class="anchor" href="#model" aria-hidden="true">#</a>Model</h2>
+<p>By default Stackon writes the summary itself, using the session&#39;s model. Set
+<code>agents.compaction.model</code> to use another model for summaries:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;agents&quot;: {
+    &quot;compaction&quot;: { &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot; },
+  },
+}
+</code></pre>
+<p>If that model cannot be resolved, Stackon falls back to the session&#39;s model.</p>
+<h2 id="background-compaction"><a class="anchor" href="#background-compaction" aria-hidden="true">#</a>Background compaction</h2>
+<p>Stackon writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
+Automatic compaction then doesn&#39;t pause the session to write one:</p>
+<pre><code class="language-text">60k tokens before the threshold   summary of the conversation so far starts in the background
+                                  the session keeps going; the summary is held, not applied
+threshold                         the held summary is swapped in; everything since it is kept as is
+</code></pre>
+<p>On small context windows, the summary starts at most halfway between the first response after the last compaction
+and the threshold.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cost</td>
+<td>The summary request reuses the prompt cache. A summary that is never used, for example because the session ends before the threshold, still costs tokens.</td>
+</tr>
+<tr>
+<td>Waits</td>
+<td>If the summary is still being written when compaction is due, the session waits for it to finish.</td>
+</tr>
+<tr>
+<td>Falls back</td>
+<td>Compaction summarizes as usual if the conversation since the held summary grew past about 40% of the threshold, or if the start of the conversation changed.</td>
+</tr>
+<tr>
+<td>Skipped</td>
+<td>Not used for native compaction. Right after a model switch, or after a break longer than the prompt cache lifetime, it starts from the next response instead.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Held summaries live in memory and are lost on restart.</td>
+</tr>
+</tbody></table>
+</div><p>Turn it off to write the summary only when compaction is due:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;compaction&quot;: {
+    &quot;background&quot;: false,
+  },
+}
+</code></pre>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<p>Some providers can compact the conversation on their side instead. Enable it per
+provider or model with <code>settings.compaction</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;native&quot; } },
+      &quot;models&quot;: {
+        &quot;gpt-6.1-sol&quot;: { &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;summary&quot; } } },
+      },
+    },
+  },
+}
+</code></pre>
+<p>A model setting overrides the provider setting. <code>native</code> uses the provider&#39;s
+compaction; <code>summary</code> uses Stackon&#39;s own.</p>
+<p>With native compaction, Stackon sends the conversation to the provider&#39;s
+compaction endpoint. The provider returns an opaque, encrypted item that stands
+in for the older conversation. Your recent messages and attachments, up to
+<code>keep.tokens</code>, are kept alongside it:</p>
+<pre><code class="language-text">before   [ older conversation ........................ ][ recent user messages ]
+after    [ encrypted checkpoint + recent user messages ]
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Support</td>
+<td>OpenAI Responses models. Support varies by deployment and model.</td>
+</tr>
+<tr>
+<td>Threshold</td>
+<td>Same <code>auto</code> and <code>buffer</code> settings as summary compaction. Manual requests work too.</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>An encrypted checkpoint only works with the same provider and model. If you switch models, the session continues from the original conversation instead.</td>
+</tr>
+<tr>
+<td>Too long</td>
+<td>If the provider rejects a compaction as too long, Stackon retries it with a smaller request. It does not switch to a summary.</td>
+</tr>
+</tbody></table>
+</div><h2 id="summaries"><a class="anchor" href="#summaries" aria-hidden="true">#</a>Summaries</h2>
+<p>The summary is structured so another agent could pick the work up from it:</p>
+<pre><code class="language-md">## Objective
+Finish the authentication migration.
+
+## Next Move
+- Update the callback handler.
+- Verify the login flow.
+</code></pre>
+<p>It covers the objective and requirements, decisions, completed and active work,
+blockers and next moves, and relevant files. In the recent conversation kept
+beside it, long tool output is shortened and attachment data is replaced by a
+short description.</p>
+<p>After compaction, the current versions of your instruction files become the
+session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model</td>
+<td>Summary compaction honors <code>agents.compaction.model</code>; otherwise it uses the session&#39;s model. Native compaction always uses the session&#39;s model.</td>
+</tr>
+<tr>
+<td>History</td>
+<td>Compaction needs older conversation to replace. It cannot create room when a request is mostly fixed instructions and tool schemas.</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>If the conversation to compact is itself too long, Stackon sends a shortened text version and may leave out the oldest exchanges.</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>A request rejected as too long is compacted and retried once. A second rejection is returned as an error.</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Earlier messages remain stored even when they are no longer sent to the model.</td>
+</tr>
+</tbody></table>
+</div><p>For example, compaction cannot help here:</p>
+<pre><code class="language-text">128k context = 120k fixed instructions and tools + 8k conversation
+</code></pre>
+<h2 id="migration"><a class="anchor" href="#migration" aria-hidden="true">#</a>Migration</h2>
+<p>V1 used tail-turn and pruning behavior. V2 uses summaries and
+<code>compaction.keep.tokens</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;compaction&quot;: {
+    &quot;keep&quot;: { &quot;tokens&quot;: 15000 }
+  }
+}
+</code></pre>
+<p>The settings and behavior on this page apply to V2.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/snapshots"><span>Previous</span>Snapshots</a><a class="next" href="/docs/formatters"><span>Next</span>Formatters</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

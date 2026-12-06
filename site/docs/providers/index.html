@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Providers · Docs — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
   <link rel="canonical" href="https://stackon.ai/docs/providers" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Providers · Docs — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
   <meta property="og:url" content="https://stackon.ai/docs/providers" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -25,7 +24,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="docs">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -42,24 +41,771 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Providers<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">This part of the Stackon docs is being written. Until it's up, the README on GitHub is the best place to start.</p>
-      <div class="actions">
-        <a class="btn btn-ghost" data-link="readme" href="#">Read the README</a>
-        <a class="btn btn-ghost" data-link="community" href="#">Discussions</a>
-        <a class="btn btn-ghost" href="/">Back home</a>
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers" aria-current="page">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
       </div>
-    </section>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Providers</h1>
+        <p class="docs-lede">Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one.</p>
+<p>Stackon includes a provider and model catalog from <a href="https://models.dev" rel="noopener">models.dev</a>. For most providers, connect an
+account first, then select a model.</p>
+<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true">#</a>Setup</h2>
+<p>Run <code>/connect</code>, choose a provider, and enter its credentials. Then run <code>/models</code> to select one of its models.</p>
+<pre><code class="language-text">/connect
+/models
+</code></pre>
+<h2 id="go"><a class="anchor" href="#go" aria-hidden="true">#</a>Go</h2>
+<p><a href="https://opencode.ai/docs/console/go" rel="noopener">OpenCode Go</a> is an optional subscription for coding models tested by the OpenCode team. Subscribe in the
+<a href="https://opencode.ai/console" rel="noopener">console</a>, then connect your <strong>OpenCode</strong> account.</p>
+<pre><code class="language-text">/connect
+# Select OpenCode, then sign in with your OpenCode account.
+/models
+</code></pre>
+<p>See the <a href="https://opencode.ai/docs/console/go" rel="noopener">Go guide</a> for usage limits, endpoints, and privacy details.</p>
+<h2 id="chatgpt"><a class="anchor" href="#chatgpt" aria-hidden="true">#</a>ChatGPT</h2>
+<p>Use a ChatGPT Plus or Pro plan instead of an OpenAI API key. Connect <strong>OpenAI</strong>, then choose <strong>Sign in with ChatGPT</strong>
+or one of the legacy <strong>Codex</strong> sign-in methods. Usage counts against your plan, so these models show no cost.</p>
+<pre><code class="language-text">/connect
+/models
+</code></pre>
+<h3 id="context-limits"><a class="anchor" href="#context-limits" aria-hidden="true">#</a>Context limits</h3>
+<p>By default, Stackon caps the context window for these sign-ins below each model&#39;s real limit. The caps match the
+defaults in Codex, so your plan usage is consumed at a similar rate as it would be in other OpenAI products.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Input limit</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GPT-6.1 Sol and newer</td>
+<td>500,000</td>
+</tr>
+<tr>
+<td>Older models</td>
+<td>272,000</td>
+</tr>
+</tbody></table>
+</div><p>To opt out, disable the cap plugin in your config. The <code>-</code> prefix turns off a built-in plugin; all other plugins stay
+enabled.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [&quot;-opencode.provider.openai-context-caps&quot;],
+}
+</code></pre>
+<h2 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true">#</a>Claude Agent</h2>
+<p>Use your Claude plan or another Claude Code login. Claude Agent runs Claude Code on your machine, so install Claude Code
+2.1.248 or later and sign in first.</p>
+<pre><code class="language-bash">claude auth login
+</code></pre>
+<p>Then connect <strong>Claude Agent</strong> and choose a model. The model list comes from Claude Code. Effort levels are variants, such
+as <code>claude-agent/opus#high</code>.</p>
+<pre><code class="language-text">/connect
+# Select Claude Agent.
+/models
+</code></pre>
+<p>See <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> for details.</p>
+<h2 id="custom"><a class="anchor" href="#custom" aria-hidden="true">#</a>Custom</h2>
+<p>Add a provider when its API is not already in the catalog. This OpenAI-compatible example defines the credential,
+runtime package, endpoint, and first model together.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;acme&quot;: {
+      &quot;name&quot;: &quot;Acme&quot;,
+      &quot;env&quot;: [&quot;ACME_API_KEY&quot;],
+      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://llm.acme.example/v1&quot;,
+      },
+      &quot;models&quot;: {
+        &quot;qwen3-coder&quot;: {
+          &quot;name&quot;: &quot;Qwen 3 Coder&quot;,
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<p>The <code>providers</code> object is keyed by the provider ID used in model references, such as <code>acme/qwen3-coder</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>name</code></td>
+<td>Display name.</td>
+</tr>
+<tr>
+<td><code>env</code></td>
+<td>Ordered environment variable names that can provide the credential.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Runtime provider package.</td>
+</tr>
+<tr>
+<td><code>canonical</code></td>
+<td>Built-in provider ID whose catalog defaults this provider inherits.</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>API quirks shared by every model of this provider. See <a href="/docs/models#compatibility">Compatibility</a>.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Typed Stackon controls and JSON options passed to the runtime package.</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td>String-valued HTTP headers added to requests.</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>JSON fields merged into request bodies.</td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td>Models to add or override, keyed by the Stackon model ID.</td>
+</tr>
+</tbody></table>
+</div><h2 id="endpoint"><a class="anchor" href="#endpoint" aria-hidden="true">#</a>Endpoint</h2>
+<p>Override <code>settings.baseURL</code> to send a catalog provider through a proxy or compatible endpoint. Its existing package,
+models, and connection still apply.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;anthropic&quot;: {
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://llm-proxy.example.com/anthropic&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p><code>settings</code> is package-specific. A field only has an effect when the selected package supports it.</p>
+<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true">#</a>Requests</h2>
+<p>Use <code>headers</code> for additional HTTP headers and <code>body</code> for JSON fields that should be merged into every request body.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;headers&quot;: {
+        &quot;X-Gateway-Tenant&quot;: &quot;engineering&quot;,
+      },
+      &quot;body&quot;: {
+        &quot;metadata&quot;: {
+          &quot;application&quot;: &quot;opencode&quot;,
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<p>Both fields can also be set on a model or variant when only part of a provider&#39;s traffic needs the override.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;models&quot;: {
+        &quot;gpt-6.1-sol&quot;: {
+          &quot;headers&quot;: { &quot;X-Model-Tier&quot;: &quot;coding&quot; },
+          &quot;variants&quot;: [
+            {
+              &quot;id&quot;: &quot;batch&quot;,
+              &quot;body&quot;: { &quot;service_tier&quot;: &quot;flex&quot; },
+            },
+          ],
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true">#</a>Timeouts</h2>
+<p>HTTP requests wait up to five minutes for response headers (ten minutes for Gemini and DeepSeek models) and up to
+fifteen minutes between streamed response chunks.
+Set the provider&#39;s <code>settings.headerTimeout</code> or <code>settings.chunkTimeout</code> to a number of milliseconds to change a limit,
+or to <code>false</code> to disable it. <code>settings.timeout</code> additionally bounds the whole request from send until the response
+completes; it has no default. These configuration settings apply provider-wide, not per model or variant. On a
+WebSocket transport, <code>chunkTimeout</code> bounds the gap between frames instead and defaults to thirty minutes.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;anthropic&quot;: {
+      &quot;settings&quot;: {
+        &quot;headerTimeout&quot;: 600000,
+        &quot;chunkTimeout&quot;: false,
+      },
+    },
+  },
+}
+</code></pre>
+<p>A request that exceeds either limit fails with a transport error. Stackon retries a timed-out request up to three
+times before giving up.</p>
+<h2 id="request-encoding"><a class="anchor" href="#request-encoding" aria-hidden="true">#</a>Request encoding</h2>
+<p><code>settings.encoding</code> compresses HTTP request bodies with <code>&quot;zstd&quot;</code> or <code>&quot;gzip&quot;</code>, or sends plain JSON with <code>&quot;none&quot;</code>. Set it
+on a provider, model, or variant; the most specific value wins. Only enable an encoding the endpoint decodes: most
+providers and gateways reject compressed bodies. OpenAI defaults to <code>&quot;zstd&quot;</code> when signed in with ChatGPT and no custom
+<code>baseURL</code> is configured; API keys send plain JSON. WebSocket messages are unaffected.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;settings&quot;: { &quot;encoding&quot;: &quot;none&quot; },
+    },
+  },
+}
+</code></pre>
+<h2 id="packages"><a class="anchor" href="#packages" aria-hidden="true">#</a>Packages</h2>
+<p>The <code>package</code> field selects the runtime that communicates with a provider. Use the compatible runtime for APIs that
+implement the OpenAI request format.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;acme&quot;: {
+      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://llm.acme.example/v1&quot;,
+      },
+      &quot;models&quot;: {
+        &quot;qwen3-coder&quot;: {},
+      },
+    },
+  },
+}
+</code></pre>
+<p>Native package options include:</p>
+<ul>
+<li><code>@opencode/ai/providers/openai</code></li>
+<li><code>@opencode/ai/providers/openai/chat</code></li>
+<li><code>@opencode/ai/providers/openai/responses</code></li>
+<li><code>@opencode/ai/providers/openai-compatible</code></li>
+<li><code>@opencode/ai/providers/openai-compatible/responses</code></li>
+<li><code>@opencode/ai/providers/anthropic</code></li>
+<li><code>@opencode/ai/providers/anthropic-compatible</code></li>
+<li><code>@opencode/ai/providers/google</code></li>
+<li><code>@opencode/ai/providers/google-vertex</code></li>
+<li><code>@opencode/ai/providers/google-vertex/gemini</code></li>
+<li><code>@opencode/ai/providers/google-vertex/chat</code></li>
+<li><code>@opencode/ai/providers/google-vertex/responses</code></li>
+<li><code>@opencode/ai/providers/google-vertex/messages</code></li>
+<li><code>@opencode/ai/providers/azure</code></li>
+<li><code>@opencode/ai/providers/azure/chat</code></li>
+<li><code>@opencode/ai/providers/azure/responses</code></li>
+<li><code>@opencode/ai/providers/amazon-bedrock</code></li>
+<li><code>@opencode/ai/providers/amazon-bedrock/mantle</code></li>
+<li><code>@opencode/ai/providers/amazon-bedrock/mantle/chat</code></li>
+<li><code>@opencode/ai/providers/amazon-bedrock/mantle/messages</code></li>
+<li><code>@opencode/ai/providers/amazon-bedrock/mantle/responses</code></li>
+<li><code>@opencode/ai/providers/openrouter</code></li>
+<li><code>@opencode/ai/providers/xai</code></li>
+</ul>
+<p>You can also use an npm package such as <code>@acme/opencode-provider</code> or an absolute <code>file://</code> URL for a local package.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;acme&quot;: {
+      &quot;package&quot;: &quot;@acme/opencode-provider&quot;,
+      &quot;models&quot;: { &quot;acme-coder&quot;: {} },
+    },
+  },
+}
+</code></pre>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>Models</h2>
+<p>Add or override models in a provider&#39;s <code>models</code> map. The map key is the model ID used by Stackon; <code>modelID</code> changes the
+ID sent to the provider.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;openai/coding&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;models&quot;: {
+        &quot;coding&quot;: {
+          &quot;modelID&quot;: &quot;gpt-6.1-sol&quot;,
+          &quot;name&quot;: &quot;GPT-6.1 Sol Coding&quot;,
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>modelID</code></td>
+<td>Model or deployment ID sent to the provider.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>Display name.</td>
+</tr>
+<tr>
+<td><code>family</code></td>
+<td>Model family used for grouping related models.</td>
+</tr>
+<tr>
+<td><code>type</code></td>
+<td>What the model produces: <code>chat</code>, <code>decision</code>, <code>image</code>, <code>video</code>, <code>realtime</code>, <code>embedding</code> or <code>transcription</code>. Defaults to <code>chat</code>; only chat models are offered for sessions. Realtime models that answer in speech are offered for voice, and set to <code>disabled: true</code> they aren&#39;t.</td>
+</tr>
+<tr>
+<td><code>releaseDate</code></td>
+<td>Release date as <code>YYYY-MM-DD</code> or <code>YYYY-MM</code>.</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>Runtime override for this model. A transcription model names its transcription protocol, such as <code>@opencode/ai/protocols/openai-transcription</code>; a realtime model takes none, since voice sessions start through its API.</td>
+</tr>
+<tr>
+<td><code>settings</code></td>
+<td>Model-level Stackon controls and package-specific JSON settings.</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td>Additional string-valued request headers.</td>
+</tr>
+<tr>
+<td><code>body</code></td>
+<td>Additional JSON request body fields.</td>
+</tr>
+<tr>
+<td><code>capabilities</code></td>
+<td>Tool support, accepted input and output media types, temperature support, and reasoning controls.</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>API quirks for this model, overriding the provider&#39;s. See <a href="/docs/models#compatibility">Compatibility</a>.</td>
+</tr>
+<tr>
+<td><code>variants</code></td>
+<td>Named variants with their own <code>settings</code>, <code>headers</code>, and <code>body</code>.</td>
+</tr>
+<tr>
+<td><code>cost</code></td>
+<td>Input, output, and optional cache pricing per million tokens.</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td>Context, input, and output token limits.</td>
+</tr>
+<tr>
+<td><code>disabled</code></td>
+<td>Removes the model from selection when <code>true</code>.</td>
+</tr>
+</tbody></table>
+</div><p>See <a href="/docs/models">Models</a> for selection, defaults, capabilities, limits, costs, and variants.</p>
+<h2 id="azure"><a class="anchor" href="#azure" aria-hidden="true">#</a>Azure</h2>
+<p>Azure&#39;s standard catalog endpoint needs a resource name in addition to its credential. Set <code>settings.resourceName</code>
+once, then connect an API key or use the Microsoft Entra ID session from the Azure CLI as described in
+<a href="/docs/cli/providers">Provider accounts</a>.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;azure&quot;: {
+      &quot;settings&quot;: {
+        &quot;resourceName&quot;: &quot;my-models&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Find the <strong>Resource name</strong> in the <a href="https://portal.azure.com/" rel="noopener">Azure portal</a> or
+<a href="https://ai.azure.com/" rel="noopener">Microsoft Foundry</a>. It is also the first part of endpoints such as
+<code>https://my-models.openai.azure.com/</code> and <code>https://my-models.services.ai.azure.com/</code>.</p>
+<pre><code class="language-bash">az cognitiveservices account list \
+  --query &quot;[].{name:name,resourceGroup:resourceGroup}&quot; \
+  --output table
+</code></pre>
+<p>To use Entra ID, install the <a href="https://learn.microsoft.com/en-us/cli/azure/install-azure-cli" rel="noopener">Azure CLI</a>, sign in, then
+choose <strong>Microsoft Entra ID (Azure CLI)</strong> when connecting Azure.</p>
+<pre><code class="language-bash">az login
+</code></pre>
+<p>Enter the resource name when connecting if it is not already supplied by configuration or the environment. A resource
+name saved with a connection takes precedence over configuration; connect again to change it.</p>
+<p>Azure CLI connections use the account selected in the Azure CLI. For a resource in another tenant or subscription,
+select both explicitly.</p>
+<pre><code class="language-bash">az login --tenant TENANT_ID
+az account set --subscription NAME_OR_ID
+</code></pre>
+<p>Instead of configuration, <code>AZURE_RESOURCE_NAME</code> supplies the resource name to the Stackon server. The legacy
+<code>AZURE_COGNITIVE_SERVICES_RESOURCE_NAME</code> variable also works.</p>
+<h3 id="deployments"><a class="anchor" href="#deployments" aria-hidden="true">#</a>Deployments</h3>
+<p>Azure serves a model only through a deployment, so Stackon lists the deployments of your resource and shows those
+instead of the whole Azure catalog. The list loads in the background after startup, after connecting, and after
+switching accounts. To pick up a deployment added later, restart Stackon or connect again.</p>
+<ul>
+<li>Until the list loads for a connection, or if it fails, the whole catalog stays available.</li>
+<li>A failed reload for the same connection keeps its last complete inventory.</li>
+<li>Switching accounts never shows the previous account&#39;s inventory; the new account starts from the whole catalog.</li>
+<li>Deployments inherit limits, costs, and capabilities from their catalog models.</li>
+</ul>
+<p>Deployment names are their model IDs, in lowercase because Azure ignores case in names, for example
+<code>azure/gpt-production</code>. A deployment named after its model, such as <code>gpt-6-luna</code>, keeps the catalog ID. These IDs stay
+stable when other deployments are added or removed.</p>
+<p>Stackon matches a deployment to the catalog by the model it deploys, or by its name when Azure spells the model
+differently, as with <code>gpt-4</code> for GPT-4 Turbo. A deployment named after another model, such as <code>gpt-6.1-sol</code> deploying
+<code>gpt-6-luna</code>, shows that model&#39;s name, limits, and costs.</p>
+<p>With the Azure CLI, Stackon lists deployments through the Azure management API, which needs read access to the
+resource. If that fails, and always with an API key, it uses the resource&#39;s legacy deployment inventory. Discovery reads
+every page before publishing the list. A custom <code>settings.baseURL</code> keeps the catalog.</p>
+<p>Configure a deployment explicitly when its model is not in the catalog, such as a fine-tuned model, or to map a model ID
+to a deployment yourself. Stackon logs a warning naming such deployments. Explicitly configured models are always
+kept.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;azure&quot;: {
+      &quot;models&quot;: {
+        &quot;gpt-6-luna&quot;: {
+          &quot;modelID&quot;: &quot;gpt-production&quot;,
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<p>Your identity needs one of these roles:</p>
+<ul>
+<li><strong>Cognitive Services OpenAI User</strong> for Azure OpenAI models.</li>
+<li><strong>Cognitive Services User</strong> for other Foundry models.</li>
+</ul>
+<p>If a request uses a token from the wrong tenant, sign in again with the required tenant.</p>
+<pre><code class="language-bash">az login --tenant TENANT_ID
+</code></pre>
+<h2 id="bedrock"><a class="anchor" href="#bedrock" aria-hidden="true">#</a>Bedrock</h2>
+<p>Amazon Bedrock uses the AWS default credential chain. A named AWS profile is the simplest durable setup; Stackon also
+recognizes access-key environments, web identity, and container credentials.</p>
+<pre><code class="language-bash">aws configure sso --profile work
+aws sso login --profile work
+</code></pre>
+<p>Select the profile and region in provider settings. A configured <code>profile</code>, <code>AWS_PROFILE</code>, <code>AWS_ACCESS_KEY_ID</code>, web
+identity token file, or container credential URI activates the provider; a region alone does not.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;amazon-bedrock&quot;: {
+      &quot;settings&quot;: {
+        &quot;profile&quot;: &quot;work&quot;,
+        &quot;region&quot;: &quot;us-west-2&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Without an explicit region, Stackon uses <code>AWS_REGION</code>, then <code>AWS_DEFAULT_REGION</code>, then <code>us-east-1</code>. For a private or
+VPC endpoint, set <code>baseURL</code> while keeping the same profile and region.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;amazon-bedrock&quot;: {
+      &quot;settings&quot;: {
+        &quot;profile&quot;: &quot;work&quot;,
+        &quot;region&quot;: &quot;us-west-2&quot;,
+        &quot;baseURL&quot;: &quot;https://bedrock-runtime.vpce.example.com&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Bedrock API keys use <code>AWS_BEARER_TOKEN_BEDROCK</code>. Other AWS variables feed SigV4 and are not stored as OpenCode API-key
+accounts.</p>
+<h2 id="vertex"><a class="anchor" href="#vertex" aria-hidden="true">#</a>Vertex</h2>
+<p>Google Vertex uses Application Default Credentials (ADC) and needs a project before its models become available.
+Create local ADC, then set the project and location in provider settings.</p>
+<pre><code class="language-bash">gcloud auth application-default login
+</code></pre>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;google-vertex&quot;: {
+      &quot;settings&quot;: {
+        &quot;project&quot;: &quot;my-project&quot;,
+        &quot;location&quot;: &quot;us-central1&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Stackon also resolves the project from <code>GOOGLE_VERTEX_PROJECT</code>, <code>GOOGLE_CLOUD_PROJECT</code>, <code>GCP_PROJECT</code>, or
+<code>GCLOUD_PROJECT</code>, in that order. It resolves the location from <code>GOOGLE_VERTEX_LOCATION</code>, <code>GOOGLE_CLOUD_LOCATION</code>, or
+<code>VERTEX_LOCATION</code>, and defaults to <code>us-central1</code>.</p>
+<pre><code class="language-bash">GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 stackon --standalone
+</code></pre>
+<p>Service accounts work through the same ADC path. Point <code>GOOGLE_APPLICATION_CREDENTIALS</code> at the service-account JSON
+file and still provide a project through settings or one of the project variables above.</p>
+<pre><code class="language-bash">GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
+GOOGLE_CLOUD_PROJECT=my-project \
+stackon --standalone
+</code></pre>
+<p>Use the single <code>google-vertex</code> provider ID for Gemini, Anthropic, and OpenAI-compatible Vertex catalog models. The old
+<code>google-vertex-anthropic</code> provider ID is unavailable in V2.</p>
+<h2 id="copilot"><a class="anchor" href="#copilot" aria-hidden="true">#</a>Copilot</h2>
+<p>GitHub Copilot supports device OAuth rather than manual API-key entry. Connect <strong>GitHub Copilot</strong>, choose GitHub.com or
+GitHub Enterprise, finish the device flow, then open <code>/models</code>.</p>
+<pre><code class="language-text">/connect
+# Select GitHub Copilot, then Login with GitHub Copilot.
+/models
+</code></pre>
+<p>For GitHub Enterprise, enter the deployment URL or domain when prompted. Stackon uses a Copilot API endpoint returned
+by GitHub when available; otherwise it derives the endpoint from the enterprise domain.</p>
+<pre><code class="language-text">company.ghe.com
+</code></pre>
+<p>The connected account needs Copilot Chat access. If GitHub reports no entitlement, sign up for Copilot Free or ask the
+organization to assign a Copilot seat, then connect again. Stackon fetches the account&#39;s current model list after login
+and whenever the active Copilot account changes.</p>
+<h2 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true">#</a>Ollama</h2>
+<p>Start Ollama and pull a model. Stackon probes <code>http://127.0.0.1:11434</code>, discovers completion models, and adds them to
+<code>/models</code> without an account connection.</p>
+<pre><code class="language-bash">ollama serve
+ollama pull qwen3:8b
+</code></pre>
+<p>Point Stackon at a remote or proxied Ollama server with <code>settings.baseURL</code>. Include <code>/v1</code>; Stackon derives the native
+<code>/api/tags</code> and <code>/api/show</code> discovery paths from it. <code>apiKey</code> is optional and is sent as a bearer token to discovery and
+model requests.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;ollama&quot;: {
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://ollama.example.com/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:OLLAMA_API_KEY}&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Discovery refreshes periodically and keeps the last successful inventory during a temporary outage. Embedding-only
+models do not appear because Stackon only adds models whose Ollama metadata includes the <code>completion</code> capability.</p>
+<h2 id="runtimes"><a class="anchor" href="#runtimes" aria-hidden="true">#</a>Runtimes</h2>
+<p>LM Studio and vLLM also have built-in local discovery. Their default endpoints are
+<code>http://127.0.0.1:1234/v1</code> and <code>http://127.0.0.1:8000/v1</code>.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;lmstudio&quot;: {
+      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;http://gpu-host:1234/v1&quot; },
+    },
+    &quot;vllm&quot;: {
+      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;http://gpu-host:8000/v1&quot; },
+    },
+  },
+}
+</code></pre>
+<p>LM Studio discovers language models from <code>/api/v1/models</code>. vLLM checks <code>/health</code> before reading <code>/v1/models</code>; its
+discovery cannot infer tool support, so discovered vLLM models start with tools disabled. For another OpenAI-compatible
+runtime, use the <a href="#custom">custom provider</a> recipe and list its models explicitly.</p>
+<h2 id="gateways"><a class="anchor" href="#gateways" aria-hidden="true">#</a>Gateways</h2>
+<p>OpenRouter uses its native runtime and catalog. Provide <code>OPENROUTER_API_KEY</code> to the Stackon server or connect an
+OpenRouter account, then refer to models with the full OpenRouter model ID after the provider prefix.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;openrouter/anthropic/claude-sonnet-5.5&quot;,
+}
+</code></pre>
+<p>Keep the native OpenRouter package when overriding its endpoint or routing through an OpenRouter-compatible gateway.
+This preserves OpenRouter request and reasoning behavior.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openrouter&quot;: {
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://openrouter-gateway.example.com/api/v1&quot;,
+      },
+      &quot;headers&quot;: {
+        &quot;X-Gateway-Tenant&quot;: &quot;engineering&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>For a gateway that exposes an OpenAI-compatible API but has its own model inventory, define a custom provider instead.
+The configuration key becomes the provider prefix and each <code>models</code> key becomes a selectable model ID.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;company/coder&quot;,
+  &quot;providers&quot;: {
+    &quot;company&quot;: {
+      &quot;env&quot;: [&quot;COMPANY_GATEWAY_KEY&quot;],
+      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://gateway.example.com/v1&quot;,
+      },
+      &quot;models&quot;: {
+        &quot;coder&quot;: { &quot;modelID&quot;: &quot;upstream/coder-v2&quot; },
+      },
+    },
+  },
+}
+</code></pre>
+<h2 id="errors"><a class="anchor" href="#errors" aria-hidden="true">#</a>Errors</h2>
+<p>Provider and model errors usually identify the failed stage. Check the server process environment and the exact model
+ID before changing packages.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Error or symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>No model is available for session ...</code></td>
+<td>No enabled model is currently selectable. Finish the provider-specific setup, then choose a model in <code>/models</code>.</td>
+</tr>
+<tr>
+<td><code>Model unavailable: provider/model</code></td>
+<td>The provider is inactive, the model ID is absent or disabled, or dynamic discovery no longer returns it. For custom aliases, check the <code>models</code> map key rather than <code>modelID</code>.</td>
+</tr>
+<tr>
+<td><code>Cannot initialize provider/model: NAME is required to resolve the provider endpoint</code></td>
+<td>A <code>${NAME}</code> placeholder remains in <code>baseURL</code>. Set that variable on the Stackon server or replace the template with a complete endpoint.</td>
+</tr>
+<tr>
+<td><code>Azure resource name is missing</code></td>
+<td>Set <code>providers.azure.settings.resourceName</code>, <code>AZURE_RESOURCE_NAME</code>, or a complete <code>settings.baseURL</code>.</td>
+</tr>
+<tr>
+<td>Vertex does not appear</td>
+<td>Set a resolvable project in provider settings or a supported project variable. ADC alone does not activate the provider.</td>
+</tr>
+<tr>
+<td>Bedrock does not appear</td>
+<td>Provide a profile or another supported AWS credential-chain input. <code>AWS_REGION</code> by itself only selects a region.</td>
+</tr>
+<tr>
+<td>Ollama has no models</td>
+<td>Confirm the server exposes <code>/api/tags</code> and <code>/api/show</code> at the path derived from <code>baseURL</code>, and that <code>/api/show</code> reports the <code>completion</code> capability.</td>
+</tr>
+<tr>
+<td>Copilot has no models</td>
+<td>Confirm the active OAuth account has Copilot Chat access. A failed model sync is logged as <code>failed to sync GitHub Copilot models</code>.</td>
+</tr>
+<tr>
+<td><code>Claude Code is not installed</code></td>
+<td>Install Claude Code, or set <code>OPENCODE_CLAUDE_PATH</code> to its path.</td>
+</tr>
+<tr>
+<td><code>Claude Code is not logged in</code></td>
+<td>Run <code>claude auth login</code>, then connect Claude Agent again. With <code>configDir</code>, run the command the error shows for that folder.</td>
+</tr>
+<tr>
+<td><code>Claude Code ... is too old</code></td>
+<td>Run <code>claude update</code>.</td>
+</tr>
+</tbody></table>
+</div><p>V2 rejects the retired provider IDs with a direct replacement. Use <code>azure/&lt;model&gt;</code> instead of
+<code>azure-cognitive-services/&lt;model&gt;</code>, and <code>google-vertex/&lt;model&gt;</code> instead of <code>google-vertex-anthropic/&lt;model&gt;</code>.</p>
+<h2 id="websockets"><a class="anchor" href="#websockets" aria-hidden="true">#</a>WebSockets</h2>
+<p>OpenAI, xAI, and supported Azure Responses models can keep one WebSocket connection open per session. Consecutive steps
+reuse the unchanged request prefix and only send content added since the previous response, reducing uploads in long
+sessions.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;settings&quot;: { &quot;transport&quot;: &quot;http&quot; },
+    },
+  },
+}
+</code></pre>
+<p>WebSocket behavior follows these rules:</p>
+<ul>
+<li>Built-in providers opt supported routes in according to their own policy.</li>
+<li>Provider <code>settings.transport: &quot;websocket&quot;</code> enables it; <code>&quot;http&quot;</code> disables it.</li>
+<li><code>&quot;websocket&quot;</code> on a route without a WebSocket channel logs a warning and falls back to HTTP.</li>
+<li>OpenAI provider compaction uses the same connection.</li>
+<li>xAI continues from stored responses only. With its default <code>store: false</code>, each step is sent in full over the reused
+connection.</li>
+<li>A closed socket reconnects on the next step. If the connection cannot open, the session continues over HTTP.</li>
+<li>Provider plugins with <code>http.request</code> or <code>http.response</code> hooks stay on HTTP so each request remains observable.</li>
+</ul>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/plugins"><span>Previous</span>Plugins</a><a class="next" href="/docs/websearch"><span>Next</span>Web search</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
   </main>
 
   <footer class="footer">
@@ -67,10 +813,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

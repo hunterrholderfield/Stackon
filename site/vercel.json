@@ -3,6 +3,11 @@
   "cleanUrls": true,
   "redirects": [
     {
+      "source": "/update/api/latest/desktop/stackon/:file",
+      "destination": "https://github.com/hunterrholderfield/Stackon/releases/latest/download/:file",
+      "permanent": false
+    },
+    {
       "source": "/update/api/:path*",
       "destination": "https://github.com/hunterrholderfield/Stackon/releases/latest/download/latest.json",
       "permanent": false
@@ -12,8 +17,14 @@
     {
       "source": "/install",
       "headers": [
-        { "key": "Content-Type", "value": "text/x-shellscript; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=300" }
+        {
+          "key": "Content-Type",
+          "value": "text/x-shellscript; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=300"
+        }
       ]
     }
   ]

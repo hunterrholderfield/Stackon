@@ -1,0 +1,3499 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GUI · Docs — Stackon</title>
+  <meta name="description" content="Build the GUI part of a Stackon plugin for Stackon Desktop with @opencode/plugin/gui." />
+  <link rel="canonical" href="https://stackon.ai/docs/build/plugins/gui" />
+  <meta property="og:title" content="GUI · Docs — Stackon" />
+  <meta property="og:description" content="Build the GUI part of a Stackon plugin for Stackon Desktop with @opencode/plugin/gui." />
+  <meta property="og:url" content="https://stackon.ai/docs/build/plugins/gui" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui" aria-current="page">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>GUI</h1>
+        <p class="docs-lede">Build the GUI part of a Stackon plugin for Stackon Desktop with @opencode/plugin/gui.</p>
+<p>A GUI plugin adds panels, commands, settings pages, and native integrations to Stackon Desktop with the GUI plugin SDK,
+<code>@opencode/plugin/gui</code>. It is the <code>./gui-experimental</code> part of a <a href="/docs/build/plugins">plugin package</a>, alone or beside a
+<a href="/docs/build/plugins/server">server part</a> and a <a href="/docs/build/plugins/cli">TUI part</a>.</p>
+<div class="callout callout-note"><p>The GUI plugin API is experimental and may change between releases. The <code>-experimental</code> export name says so in your
+package.</p>
+</div><p>The <code>./gui-experimental</code> file default-exports <code>Plugin.define</code>, like the server and TUI parts:</p>
+<pre><code class="language-tsx">import { Command, Plugin } from &quot;@opencode/plugin/gui&quot;
+import { Acme } from &quot;./rpc&quot;
+
+export default Plugin.define({
+  i18n: { en: { &quot;command.open&quot;: &quot;Open Acme&quot; } },
+  setup(ctx) {
+    ctx.add(Command, () =&gt; ({
+      id: &quot;open&quot;,
+      title: ctx.t(&quot;command.open&quot;),
+      run: () =&gt; void ctx.client.rpc(Acme).open({}),
+    }))
+  },
+  main(ctx) {
+    ctx.log.write(&quot;info&quot;, &quot;acme started&quot;)
+  },
+})
+</code></pre>
+<p>A GUI plugin can run in two processes:</p>
+<ul>
+<li><strong><code>setup</code></strong> runs in every desktop app window. It contributes panels, commands, settings pages, slots, server sources,
+link handlers, and styles. See <a href="#the-window">The window</a>.</li>
+<li><strong><code>main</code></strong> runs once, in the Electron main process. It provides typed <code>Ipc</code> contracts, native menu items,
+<code>WebContentsView</code> embeds, and Node and Electron integrations. See <a href="#the-main-process">The main process</a>.</li>
+</ul>
+<h2 id="package"><a class="anchor" href="#package" aria-hidden="true">#</a>Package</h2>
+<p>A plugin package can ship server, TUI, and GUI code from one npm package. Add one <code>./gui-experimental</code> export beside
+<code>./tui</code>, and Stackon Desktop loads it for each plugin on its own background server.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;opencode-acme-plugin&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;exports&quot;: {
+    &quot;.&quot;: &quot;./src/index.ts&quot;,
+    &quot;./tui&quot;: &quot;./src/tui.tsx&quot;,
+    &quot;./gui-experimental&quot;: &quot;./dist/gui-experimental.cjs&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@opencode/plugin&quot;: &quot;latest&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;solid-js&quot;: &quot;^1.9.0&quot;,
+    &quot;vite&quot;: &quot;^7.0.0&quot;,
+    &quot;vite-plugin-solid&quot;: &quot;^2.11.0&quot;
+  }
+}
+</code></pre>
+<p>Users install it like any other plugin; there is no separate GUI install step.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [&quot;opencode-acme-plugin&quot;],
+}
+</code></pre>
+<p>The GUI declares no id: it takes the plugin&#39;s, the server part&#39;s <code>id</code> or, for a package without a server part, the
+package name (a local directory without a <code>name</code> uses the directory name). Read it as <code>ctx.id</code>.</p>
+<h3 id="one-file-two-processes"><a class="anchor" href="#one-file-two-processes" aria-hidden="true">#</a>One file, two processes</h3>
+<p>Each process evaluates the whole <code>./gui-experimental</code> file and reads its default export. Windows run <code>setup</code>, and the
+desktop app&#39;s main process runs <code>main</code>.</p>
+<pre><code class="language-tsx">import { shell } from &quot;electron&quot;
+import { Plugin } from &quot;@opencode/plugin/gui&quot;
+
+export default Plugin.define({
+  setup(ctx) {
+    // Window code: Solid components, ctx.layout, ctx.add(Command, …).
+  },
+  main(ctx) {
+    // Main code: electron, Node built-ins, ctx.windows.
+    ctx.windows.on(&quot;open&quot;, () =&gt; shell.beep())
+  },
+})
+</code></pre>
+<p>Because both processes evaluate the same file, each one stands in inert placeholders for the other process&#39;s modules:</p>
+<ul>
+<li><strong>In a window,</strong> <code>electron</code> and Node built-ins are inert placeholders.</li>
+<li><strong>In the main process,</strong> Solid and the window-only modules are inert placeholders.</li>
+</ul>
+<p>A placeholder accepts any property read, call, or construction at module scope, such as Solid&#39;s hoisted templates or a
+bundler&#39;s hoisted <code>require</code> calls. Keep each process&#39;s code inside its own setup: code that runs in the wrong process
+gets placeholders instead of working values.</p>
+<p><code>Plugin.define</code> and the contract helpers come from one SDK in both processes. In the main process,
+<code>@opencode/plugin/gui</code> resolves to the main SDK, which exports the same <code>Plugin</code>, <code>Store</code>, <code>Ipc</code>, <code>Contract</code>, and
+<code>Registry</code>. One definition serves both processes. Its window-only exports, such as <code>Command</code>, <code>bindPlugin</code>, and
+<code>createKeyed</code>, are <code>undefined</code> in the main process, so use them only inside <code>setup</code>.</p>
+<h2 id="build-the-bundle"><a class="anchor" href="#build-the-bundle" aria-hidden="true">#</a>Build the bundle</h2>
+<p><code>./gui-experimental</code> must be one prebuilt CommonJS file. Build it with the Vite preset from <code>@opencode/plugin/gui/vite</code>:</p>
+<pre><code class="language-ts">import { defineConfig } from &quot;vite&quot;
+import { gui } from &quot;@opencode/plugin/gui/vite&quot;
+
+export default defineConfig({ plugins: [gui()] })
+</code></pre>
+<pre><code class="language-bash">vite build
+</code></pre>
+<p>The preset does the following:</p>
+<ul>
+<li>Compiles Solid JSX with <code>vite-plugin-solid</code>.</li>
+<li>Emits one CommonJS file and inlines every dynamic <code>import()</code>, because the app cannot load a second chunk.</li>
+<li>Keeps the app&#39;s <a href="#shared-modules">shared modules</a>, Electron, and Node built-ins external, and bundles every other
+dependency.</li>
+<li>Fails the build on any other <code>effect/*</code>, <code>solid-js/*</code>, or <code>@opencode/*</code> module. The app does not provide it, and a
+bundled copy would not share the app&#39;s instance.</li>
+</ul>
+<pre><code class="language-text">effect/Schema is not a module the OpenCode app provides to plugin GUIs: effect, @opencode/plugin/gui, …
+</code></pre>
+<p>Import from the shared entry instead, for example <code>import { Schema } from &quot;effect&quot;</code>.</p>
+<h3 id="preset-options"><a class="anchor" href="#preset-options" aria-hidden="true">#</a>Preset options</h3>
+<p>Pass options to <code>gui()</code> to change the entry or the output file.</p>
+<pre><code class="language-ts">export default defineConfig({ plugins: [gui({ entry: &quot;src/desktop.tsx&quot;, outFile: &quot;dist/desktop.cjs&quot; })] })
+</code></pre>
+<ul>
+<li><code>entry</code> is the file that default-exports <code>Plugin.define</code>. It defaults to <code>src/gui.tsx</code>.</li>
+<li><code>outFile</code> is the bundle that the <code>./gui-experimental</code> export points to. It defaults to <code>dist/gui-experimental.cjs</code>.</li>
+</ul>
+<h4 id="reference"><a class="anchor" href="#reference" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">function gui(options?: GuiOptions): Plugin[]
+
+interface GuiOptions {
+  entry?: string
+  outFile?: string
+}
+</code></pre>
+<h3 id="dependencies"><a class="anchor" href="#dependencies" aria-hidden="true">#</a>Dependencies</h3>
+<p>Add the build tools as devDependencies. The app provides <code>@opencode/plugin/gui</code> at runtime, so the bundle only needs its
+types from the <code>@opencode/plugin</code> dependency.</p>
+<pre><code class="language-bash">bun add -d vite vite-plugin-solid solid-js
+</code></pre>
+<p>For the Electron and Node types in <code>main</code>, also add <code>electron</code> and <code>@types/node</code>:</p>
+<pre><code class="language-bash">bun add -d electron @types/node
+</code></pre>
+<h3 id="shared-modules"><a class="anchor" href="#shared-modules" aria-hidden="true">#</a>Shared modules</h3>
+<p>Each process provides these modules to the bundle. Requiring a module that neither process provides fails the plugin&#39;s
+GUI.</p>
+<pre><code class="language-ts">import { Schema } from &quot;effect&quot; // Both processes
+import { createSignal } from &quot;solid-js&quot; // Windows; an inert placeholder in the main process
+import { readFile } from &quot;node:fs/promises&quot; // The main process; an inert placeholder in windows
+</code></pre>
+<ul>
+<li><strong>Both processes:</strong> <code>effect</code>, <code>@opencode/plugin/gui</code>, <code>@opencode/plugin/gui/main</code>, <code>@opencode/plugin/rpc</code>,
+<code>@opencode/schema/rpc</code>, <code>@opencode/client</code>, and <code>@opencode/client/effect</code>.</li>
+<li><strong>Windows only:</strong> <code>solid-js</code>, <code>solid-js/web</code>, <code>solid-js/store</code>, <code>@opencode/client/solid</code>, and
+<code>@opencode/plugin/gui/{file,review,browser}</code>. The main process gets inert placeholders.</li>
+<li><strong>Main process only:</strong> <code>electron</code> and Node built-ins such as <code>node:fs</code>. Windows get inert placeholders.</li>
+</ul>
+<h2 id="where-gui-entries-load"><a class="anchor" href="#where-gui-entries-load" aria-hidden="true">#</a>Where GUI entries load</h2>
+<p>Stackon Desktop loads GUI entries from its own background server, which already loads the plugins from your config, so
+they never add a new source of code. Configure the plugin in the global <code>opencode.json(c)</code> to make its GUI available in
+every window.</p>
+<div class="callout callout-note"><p>The TUI reads its plugins from <code>cli.json</code>, but the desktop app reads only <code>opencode.json(c)</code>. A package that shipped
+only a TUI part, and that users list in <code>cli.json</code>, must also be listed in <code>opencode.json(c)</code> once it adds
+<code>./gui-experimental</code>.</p>
+</div><p>The desktop app&#39;s main process lists the plugins and reads their bundles from its own server, with a credential that
+only it holds, and sends windows the same set. A window cannot supply main-process code.</p>
+<p>A plugin whose server part fails to load has no GUI.</p>
+<h2 id="reload-and-updates"><a class="anchor" href="#reload-and-updates" aria-hidden="true">#</a>Reload and updates</h2>
+<p>Load the plugin from its local directory and rebuild on every change:</p>
+<pre><code class="language-bash">vite build --watch
+</code></pre>
+<ul>
+<li>A local directory whose <code>package.json</code> has a <code>name</code> and <code>exports</code> resolves <code>./gui-experimental</code> through them. Without
+them, it loads <code>gui-experimental.cjs</code> (or <code>.js</code>) at its root. The entry must be <code>.cjs</code> or <code>.js</code>; any other file is
+ignored.</li>
+<li>Each rebuild reloads the plugin&#39;s GUI in every window and in the main process. The server entry does not restart.</li>
+<li>An installed package&#39;s GUI changes only with its version.</li>
+<li>Changing the plugin&#39;s <code>options</code> in <code>opencode.json(c)</code> reloads the plugin.</li>
+<li><code>stackon plugin update</code> replaces a package&#39;s GUI once the update finishes.</li>
+<li><a href="/docs/plugins#desktop"><strong>Settings &gt; Extensions &gt; Plugins</strong></a> lists the plugin with a switch that turns its GUI off. To
+remove it, remove it from <code>opencode.json(c)</code> or run <code>stackon plugin remove &lt;package&gt;</code>.</li>
+</ul>
+<div class="callout callout-note"><p>The app&#39;s own plugins reserve their ids. If your plugin&#39;s id is one of them, nests under one with a <code>.</code>, has one
+nested under it, or is in the <code>stackon</code> namespace, its GUI does not load, and <strong>Settings &gt; Extensions &gt; Plugins</strong>
+lists it as not loaded.</p>
+</div><h2 id="define-the-gui-plugin"><a class="anchor" href="#define-the-gui-plugin" aria-hidden="true">#</a>Define the GUI plugin</h2>
+<p><code>Plugin.define</code> declares the systems the plugin runs on, its stored window state, its icons, and its copy. The host
+reads these declarations before either setup runs.</p>
+<pre><code class="language-ts">import { Schema } from &quot;effect&quot;
+import { Plugin, Store } from &quot;@opencode/plugin/gui&quot;
+
+export const definition = Plugin.define({
+  os: [&quot;macos&quot;, &quot;linux&quot;],
+  stores: {
+    prefs: Store.global(Schema.Struct({ enabled: Schema.Boolean }), { enabled: true }),
+  },
+  i18n: {
+    en: { title: &quot;Acme&quot;, &quot;command.open&quot;: &quot;Open Acme&quot; },
+    de: { title: &quot;Acme&quot;, &quot;command.open&quot;: &quot;Acme öffnen&quot; },
+  },
+})
+</code></pre>
+<ul>
+<li>The host gives the plugin its id, <code>ctx.id</code>: the server part&#39;s <code>id</code>, or the package name for a package without a
+server part (the directory name for a local directory without a <code>name</code>). It prefixes every id the plugin creates: commands (<code>&lt;id&gt;.&lt;command&gt;</code>), panel keys (<code>&lt;id&gt;:&lt;tab&gt;</code>), stored
+keys (<code>plugin.&lt;id&gt;.&lt;key&gt;</code>), and the ids of the <a href="#contracts-and-tokens">contracts and Ipcs</a> it provides.</li>
+<li><code>os</code> limits the plugin to some operating systems. Omit it to run on every OS. A plugin whose <code>os</code> leaves out this
+system does not run, and <strong>Settings &gt; Extensions &gt; Plugins</strong> keeps its row with &quot;Not available on this system.&quot;</li>
+<li><code>stores</code> declares <a href="#stored-state">stored state</a> for windows. Read it as <code>ctx.stores.&lt;key&gt;</code>.</li>
+<li><code>icons</code> declares the plugin&#39;s <a href="#icons">own icons</a>, each an SVG file&#39;s text. Read an icon&#39;s name as
+<code>ctx.icons.&lt;name&gt;</code>.</li>
+<li><code>i18n</code> holds copy by locale. Write every locale inline; English fills every key a locale lacks. Read it with
+<code>ctx.t(key, params)</code> and <code>ctx.plural(key, count)</code>. In a window, <code>ctx.t</code> also reads the app&#39;s shared keys, such as <code>common.*</code>. In <code>main</code>, a missing key returns the key.</li>
+<li>Define <code>setup</code>, <code>main</code>, or both. A GUI without either fails to load.</li>
+<li>Without setups, <code>Plugin.define</code> returns the declarations as a <code>Plugin.Declarations</code>, so setups in other files can be
+typed from them. <code>Plugin.Definition</code> is the type of the full definition.</li>
+<li>A plugin does not declare the contracts it provides or uses. It provides and reads them at runtime; see
+<a href="#contracts-and-tokens">Contracts and tokens</a>.</li>
+</ul>
+<h4 id="reference-1"><a class="anchor" href="#reference-1" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Declarations {
+  os?: (&quot;macos&quot; | &quot;windows&quot; | &quot;linux&quot;)[]
+  stores?: Record&lt;string, StoreDeclaration&gt;
+  icons?: Record&lt;string, string&gt;
+  i18n?: { en: Messages; [locale: string]: Messages }
+}
+
+interface Definition extends Declarations {
+  setup?(ctx: SetupContext&lt;this&gt;): Cleanup | void
+  main?(ctx: MainContext): Cleanup | void | Promise&lt;Cleanup | void&gt;
+}
+
+type Messages = Record&lt;string, string&gt;
+
+type Cleanup = () =&gt; void | Promise&lt;void&gt;
+</code></pre>
+<h3 id="split-across-files"><a class="anchor" href="#split-across-files" aria-hidden="true">#</a>Split across files</h3>
+<p>A small GUI plugin fits in <code>src/gui.tsx</code>. For a larger one, declare the plugin in <code>definition.ts</code>, put shared tokens in
+<code>contract.ts</code>, write each setup in its own file, and combine them in <code>src/gui.tsx</code>.</p>
+<pre><code class="language-text">src/
+├── index.ts            Server part: Plugin.define from @opencode/plugin
+├── rpc.ts              RPC contract between the server part and its clients
+├── gui.tsx             ./gui-experimental entry: export default Plugin.define({ ...definition, setup, main })
+└── gui/
+    ├── definition.ts   Plugin.define: os, stores, icons, i18n
+    ├── contract.ts     Tokens other code may import: Ipc, Contract, Registry
+    ├── window.tsx      Window setup: Plugin.Setup&lt;typeof definition&gt;
+    ├── main.ts         Main setup: Plugin.MainSetup (desktop only)
+    ├── page.tsx        Components that panels and pages render
+    ├── icons/logo.svg  The plugin&#39;s own icons
+    └── i18n/en.ts      English copy
+</code></pre>
+<p>The whole <code>./gui-experimental</code> file evaluates when a window boots, so keep module scope and <code>setup</code> light. Register
+contributions there and do expensive work inside components, <code>createKeyed</code>, or <code>createLatest</code>.</p>
+<p>For a larger plugin, declare the plugin first, type each setup from the declarations, then define the plugin with them.</p>
+<pre><code class="language-ts">import { Schema } from &quot;effect&quot;
+import { Plugin, Store } from &quot;@opencode/plugin/gui&quot;
+
+export const definition = Plugin.define({
+  stores: { notes: Store.global(Schema.Struct({ count: Schema.Number }), { count: 0 }) },
+})
+</code></pre>
+<pre><code class="language-tsx">import type { Plugin } from &quot;@opencode/plugin/gui&quot;
+import { Notes } from &quot;./contract&quot;
+import type { definition } from &quot;./definition&quot;
+
+export const setup: Plugin.Setup&lt;typeof definition&gt; = (ctx) =&gt; {
+  ctx.provide(Notes, { count: () =&gt; ctx.stores.notes.value.count })
+}
+</code></pre>
+<pre><code class="language-ts">import type { Plugin } from &quot;@opencode/plugin/gui&quot;
+
+export const main: Plugin.MainSetup = (ctx) =&gt; {
+  ctx.log.write(&quot;info&quot;, &quot;acme started&quot;)
+}
+</code></pre>
+<pre><code class="language-tsx">import { Plugin } from &quot;@opencode/plugin/gui&quot;
+import { definition } from &quot;./gui/definition&quot;
+import { main } from &quot;./gui/main&quot;
+import { setup } from &quot;./gui/window&quot;
+
+export default Plugin.define({ ...definition, setup, main })
+</code></pre>
+<ul>
+<li><code>Plugin.Setup&lt;typeof definition&gt;</code> is the type of a window setup. It types <code>ctx.stores</code> from the declared stores and
+<code>ctx.icons</code> from the declared icons.</li>
+<li><code>Plugin.MainSetup</code> is the type of a main setup, and <code>Plugin.Cleanup</code> the type of the cleanup function either setup
+may return.</li>
+<li>Import registries, tokens, and helpers such as <code>Command</code>, <code>SettingsPage</code>, <code>Panel</code>, <code>Slot</code>, <code>Contract</code>, <code>Ipc</code>,
+<code>Registry</code>, <code>Store</code>, <code>createKeyed</code>, <code>usePlugin</code>, and <code>bindPlugin</code> from <code>@opencode/plugin/gui</code>.</li>
+<li>Import main-only registries such as <code>MenubarItem</code> from <code>@opencode/plugin/gui/main</code>.</li>
+</ul>
+<h2 id="shared-context"><a class="anchor" href="#shared-context" aria-hidden="true">#</a>Shared context</h2>
+<p>Both setups receive the plugin&#39;s options, a client for the Stackon server, and app metadata, like the server and TUI
+parts.</p>
+<h3 id="options"><a class="anchor" href="#options" aria-hidden="true">#</a>Options</h3>
+<p><code>ctx.options</code> holds the <code>options</code> from the plugin&#39;s <code>opencode.json(c)</code> entry: the same values the server part gets.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [{ &quot;package&quot;: &quot;opencode-acme-plugin&quot;, &quot;options&quot;: { &quot;team&quot;: &quot;core&quot; } }],
+}
+</code></pre>
+<pre><code class="language-ts">setup(ctx) {
+  const team = ctx.options.team
+}
+</code></pre>
+<ul>
+<li>Changing the options reloads the plugin.</li>
+</ul>
+<h3 id="server-client"><a class="anchor" href="#server-client" aria-hidden="true">#</a>Server client</h3>
+<p><code>ctx.client</code> is the Stackon client of the server that runs the plugin: the desktop app&#39;s own server. Use it to call
+your server part through its <a href="/docs/build/plugins/rpc">RPC</a>.</p>
+<pre><code class="language-ts">import { Command } from &quot;@opencode/plugin/gui&quot;
+import { Acme } from &quot;./rpc&quot;
+
+ctx.add(Command, () =&gt; ({
+  id: &quot;search&quot;,
+  title: ctx.t(&quot;command.search&quot;),
+  run: async () =&gt; {
+    const result = await ctx.client.rpc(Acme).search({ query: &quot;todo&quot; })
+    console.log(result)
+  },
+}))
+</code></pre>
+<ul>
+<li>Read <code>ctx.client</code> where you call it. It changes after that server restarts.</li>
+<li>While the server is unreachable, every call rejects.</li>
+</ul>
+<h3 id="app-metadata"><a class="anchor" href="#app-metadata" aria-hidden="true">#</a>App metadata</h3>
+<p><code>ctx.app</code> describes the running app.</p>
+<pre><code class="language-ts">if (!ctx.app.packaged) console.log(`Acme on ${ctx.app.name} ${ctx.app.version} (${ctx.app.channel})`)
+</code></pre>
+<ul>
+<li><code>name</code> is <code>&quot;opencode&quot;</code>, as in a server plugin&#39;s <code>ctx.app.name</code>.</li>
+<li><code>platform</code> is <code>&quot;desktop&quot;</code> in the Electron app and in <code>main</code>, and <code>&quot;web&quot;</code> in a browser tab.</li>
+<li><code>packaged</code> is <code>true</code> when the desktop app runs packaged. It is always <code>false</code> on the web.</li>
+<li>Server plugins get <code>name</code>, <code>version</code>, and <code>channel</code>; TUI plugins get <code>version</code> and <code>channel</code>.</li>
+</ul>
+<h4 id="reference-2"><a class="anchor" href="#reference-2" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface App {
+  name: string
+  version: string
+  channel: &quot;local&quot; | &quot;dev&quot; | &quot;beta&quot; | &quot;prod&quot;
+  platform: &quot;web&quot; | &quot;desktop&quot;
+  packaged: boolean
+}
+</code></pre>
+<h2 id="contracts-and-tokens"><a class="anchor" href="#contracts-and-tokens" aria-hidden="true">#</a>Contracts and tokens</h2>
+<p>Tokens let GUI plugins talk across processes and to each other without importing each other&#39;s runtime code. Put every
+token in <code>contract.ts</code>. A token holds only its kind and id, plus the schemas of an <code>Ipc</code>, so other plugins can import it
+without your runtime code.</p>
+<ul>
+<li><code>ctx.provide(token, impl)</code> provides one of your own tokens: a <code>Contract</code> from the window setup, or an <code>Ipc</code> from
+<code>main</code>.</li>
+<li><code>ctx.use(token)</code> follows a contract or an <code>Ipc</code> that another plugin provides. It returns a
+<a href="#live-dependencies-and-failure-handling"><code>Live</code></a> accessor.</li>
+<li><code>ctx.main(ipc)</code> returns a client for an <code>Ipc</code> that your own <code>main</code> provides.</li>
+</ul>
+<p>A plugin provides only tokens whose id is its own id or starts with it, as <code>&lt;id&gt;.&lt;name&gt;</code>. <code>ctx.provide</code> throws for any
+other id, and <code>ctx.main</code> throws for an <code>Ipc</code> outside your id. The examples on this page use the plugin id <code>acme</code>, so
+their token ids start with <code>acme.</code>.</p>
+<pre><code class="language-ts">Contract.define&lt;AcmeBadge, &quot;acme.badge&quot;&gt;(&quot;acme.badge&quot;) // Plugin acme can provide it.
+Contract.define&lt;AcmeBadge, &quot;badge&quot;&gt;(&quot;badge&quot;) // ctx.provide throws in plugin acme.
+</code></pre>
+<h3 id="contracts"><a class="anchor" href="#contracts" aria-hidden="true">#</a>Contracts</h3>
+<p>Use <code>Contract.define</code> when one plugin&#39;s window setup exposes an API or a Solid component to other plugins&#39; window
+setups.</p>
+<pre><code class="language-ts">import type { JSX } from &quot;solid-js&quot;
+import { Contract } from &quot;@opencode/plugin/gui&quot;
+
+export interface AcmeBadge {
+  Badge(props: { readonly label: string }): JSX.Element
+  count(): number
+}
+
+export const AcmeBadge = Contract.define&lt;AcmeBadge, &quot;acme.badge&quot;&gt;(&quot;acme.badge&quot;)
+</code></pre>
+<p>Provide it from the window setup with <code>ctx.provide</code>. When the contract holds a component, wrap it with <code>bindPlugin</code>
+during setup. Then <code>usePlugin()</code> inside it reads the provider&#39;s context, not the consumer&#39;s.</p>
+<pre><code class="language-tsx">import { bindPlugin, Plugin } from &quot;@opencode/plugin/gui&quot;
+import { AcmeBadge } from &quot;./gui/contract&quot;
+
+export default Plugin.define({
+  i18n: { en: { title: &quot;Acme&quot; } },
+  setup(ctx) {
+    ctx.provide(AcmeBadge, {
+      Badge: bindPlugin((props: { readonly label: string }) =&gt; (
+        &lt;span&gt;
+          {ctx.t(&quot;title&quot;)}: {props.label}
+        &lt;/span&gt;
+      )),
+      count: () =&gt; 42,
+    })
+  },
+})
+</code></pre>
+<ul>
+<li>Annotate the props of a component you wrap with <code>bindPlugin</code>, as in <code>bindPlugin((props: FileTreeProps) =&gt; ...)</code>.
+TypeScript cannot infer them inside <code>ctx.provide</code>.</li>
+<li>Leave data methods, such as <code>count</code>, unwrapped.</li>
+<li><code>ctx.provide</code> returns a function that withdraws the contract early. The host also withdraws it with the current owner,
+else when the plugin stops.</li>
+</ul>
+<h3 id="use-another-plugin39s-contract"><a class="anchor" href="#use-another-plugin39s-contract" aria-hidden="true">#</a>Use another plugin&#39;s contract</h3>
+<p>Export <code>contract.ts</code> from your package, for example as <code>./contract</code>, so other plugins can import its tokens. Another
+plugin follows the contract with <code>ctx.use(token)</code>. The accessor&#39;s value changes as the provider starts, stops, and
+restarts, so read it where you use it.</p>
+<pre><code class="language-tsx">import { Plugin, Slot } from &quot;@opencode/plugin/gui&quot;
+import { AcmeBadge } from &quot;opencode-acme-plugin/contract&quot;
+
+export default Plugin.define({
+  setup(ctx) {
+    const badge = ctx.use(AcmeBadge)
+
+    const count = () =&gt; {
+      const live = badge()
+
+      return live.status === &quot;active&quot; ? live.value.count() : 0
+    }
+
+    ctx.add(Slot, { at: &quot;window.bottom&quot;, render: () =&gt; &lt;span&gt;{count()}&lt;/span&gt; })
+  },
+})
+</code></pre>
+<ul>
+<li><code>ctx.use</code> returns the same accessor for every call with the token.</li>
+<li>The consumer keeps working while the provider is off. See
+<a href="#live-dependencies-and-failure-handling">Live dependencies and failure handling</a>.</li>
+</ul>
+<h3 id="ipc-between-main-and-windows"><a class="anchor" href="#ipc-between-main-and-windows" aria-hidden="true">#</a>IPC between main and windows</h3>
+<p>Use <code>Ipc.define</code> with Effect <code>Schema</code> codecs to define a typed bridge between <code>main</code> and <code>setup</code>. <code>main</code> implements it
+with <code>ctx.provide</code>, and the window calls it through <code>ctx.main</code>.</p>
+<pre><code class="language-ts">import { Schema } from &quot;effect&quot;
+import { Ipc } from &quot;@opencode/plugin/gui&quot;
+
+export const KeepAwake = Ipc.define({
+  id: &quot;acme.awake&quot;,
+  methods: {
+    screenActive: { output: Schema.Boolean },
+    setScreenActive: { input: Schema.Boolean },
+  },
+})
+</code></pre>
+<pre><code class="language-ts">const awake = ctx.main(KeepAwake)
+
+await awake.setScreenActive(true)
+</code></pre>
+<ul>
+<li>Other plugins follow your <code>Ipc</code> with <code>ctx.use(KeepAwake)</code>, like a contract.</li>
+<li>See <a href="#define-and-provide-an-ipc">Define and provide an Ipc</a> for state, events, and the provider.</li>
+</ul>
+<h3 id="registries-your-plugin-owns"><a class="anchor" href="#registries-your-plugin-owns" aria-hidden="true">#</a>Registries your plugin owns</h3>
+<p>Use <code>Registry.define</code> for a list your plugin owns. Other plugins contribute items with <code>ctx.add</code>, and your plugin reads
+them with <code>ctx.list</code>.</p>
+<pre><code class="language-ts">import { Registry } from &quot;@opencode/plugin/gui&quot;
+
+export interface Exporter {
+  readonly id: string
+  readonly title: string
+  run(text: string): void
+}
+
+export const Exporter = Registry.define&lt;Exporter&gt;(&quot;acme.exporter&quot;)
+</code></pre>
+<pre><code class="language-tsx">// Another plugin contributes an item.
+ctx.add(Exporter, () =&gt; ({ id: &quot;gist&quot;, title: ctx.t(&quot;exporter.gist&quot;), run: (text) =&gt; upload(text) }))
+
+// The owner lists every contribution. Reactive: read it in render or in a memo.
+const exporters = () =&gt; ctx.list(Exporter)
+</code></pre>
+<h2 id="the-window"><a class="anchor" href="#the-window" aria-hidden="true">#</a>The window</h2>
+<p>A plugin&#39;s <code>setup</code> runs in every desktop app window. Pass it to <code>Plugin.define</code> from <code>@opencode/plugin/gui</code> in the
+plugin&#39;s <a href="#define-the-gui-plugin"><code>./gui-experimental</code> file</a>. <code>setup</code> is synchronous and may return a
+cleanup function; see <a href="#lifetimes-and-cleanup">Lifetimes and cleanup</a>.</p>
+<pre><code class="language-tsx">import { Command, Plugin } from &quot;@opencode/plugin/gui&quot;
+
+export default Plugin.define({
+  i18n: { en: { open: &quot;Open Acme&quot; } },
+  setup(ctx) {
+    ctx.add(Command, () =&gt; ({
+      id: &quot;open&quot;,
+      title: ctx.t(&quot;open&quot;),
+      run: () =&gt; ctx.system.openExternal(&quot;https://acme.example&quot;),
+    }))
+  },
+})
+</code></pre>
+<h2 id="components"><a class="anchor" href="#components" aria-hidden="true">#</a>Components</h2>
+<p>Inside Solid components, call <code>usePlugin&lt;typeof definition&gt;()</code> for the same context object that <code>setup</code> receives. Type
+it from the declarations in their own file (<a href="#split-across-files">split across files</a>), so the
+component and the definition do not import each other.</p>
+<pre><code class="language-tsx">import { Slot, usePlugin, type Plugin } from &quot;@opencode/plugin/gui&quot;
+import type { definition } from &quot;./definition&quot;
+
+function StatusLabel() {
+  const ctx = usePlugin&lt;typeof definition&gt;()
+
+  return &lt;span&gt;{ctx.t(&quot;title&quot;)}&lt;/span&gt;
+}
+
+export const setup: Plugin.Setup&lt;typeof definition&gt; = (ctx) =&gt; {
+  ctx.add(Slot, { at: &quot;window.bottom&quot;, render: () =&gt; &lt;StatusLabel /&gt; })
+}
+</code></pre>
+<p><code>usePlugin</code> throws outside a plugin contribution. In a component that another plugin renders, it returns that plugin&#39;s
+context, so wrap a component you provide on a contract with <code>bindPlugin</code>; see <a href="#contracts">Contracts</a>.</p>
+<h2 id="icons"><a class="anchor" href="#icons" aria-hidden="true">#</a>Icons</h2>
+<p>Every <code>icon</code> field of the SDK, and <code>ctx.ui.Icon</code>, takes an <code>IconName</code>: the name of one of the app&#39;s own icons, or of
+an icon your plugin declares. Any other string fails to compile.</p>
+<pre><code class="language-ts">ctx.add(TitlebarItem, () =&gt; ({ id: &quot;sync&quot;, label: ctx.t(&quot;sync&quot;), icon: &quot;server&quot;, run: () =&gt; sync() }))
+</code></pre>
+<h3 id="declare-your-own-icons"><a class="anchor" href="#declare-your-own-icons" aria-hidden="true">#</a>Declare your own icons</h3>
+<p>For artwork the app does not have, such as your product&#39;s mark, keep the SVG file in your package and declare it in
+<code>icons</code>. Import the file with <code>?raw</code>, which the <code>gui()</code> preset bundles as text.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/gui&quot;
+import logo from &quot;./icons/logo.svg?raw&quot;
+
+export const definition = Plugin.define({
+  icons: { logo },
+})
+</code></pre>
+<p>Then pass the icon&#39;s name from <code>ctx.icons</code> wherever an <code>IconName</code> goes.</p>
+<pre><code class="language-tsx">import { ComposerPill, Slot, type Plugin } from &quot;@opencode/plugin/gui&quot;
+import type { definition } from &quot;./definition&quot;
+
+export const setup: Plugin.Setup&lt;typeof definition&gt; = (ctx) =&gt; {
+  ctx.add(ComposerPill, {
+    id: &quot;sync&quot;,
+    show: () =&gt; ({ label: ctx.t(&quot;synced&quot;), icon: ctx.icons.logo, tone: &quot;success&quot; }),
+  })
+
+  ctx.add(Slot, { at: &quot;window.bottom&quot;, render: () =&gt; &lt;ctx.ui.Icon name={ctx.icons.logo} size=&quot;small&quot; /&gt; })
+}
+</code></pre>
+<ul>
+<li><code>ctx.icons</code> has one name for each icon you declare. A name you did not declare fails to compile.</li>
+<li>The host registers your icons before <code>setup</code> runs and withdraws them when the plugin goes away.</li>
+<li>A value that is not an SVG document fails the plugin when it starts.</li>
+<li>For the <code>?raw</code> import to type-check, add <code>&quot;vite/client&quot;</code> to <code>types</code> in your <code>tsconfig.json</code>.</li>
+</ul>
+<h3 id="draw-an-icon"><a class="anchor" href="#draw-an-icon" aria-hidden="true">#</a>Draw an icon</h3>
+<p>The host draws your icon as it draws its own: at the size and in the color of the place that shows it.</p>
+<pre><code class="language-xml">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot;&gt;
+  &lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6.5&quot; stroke=&quot;currentColor&quot; /&gt;
+  &lt;path d=&quot;M5 8.5 7 10.5 11 6&quot; stroke=&quot;currentColor&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot; /&gt;
+&lt;/svg&gt;
+</code></pre>
+<ul>
+<li>The <code>viewBox</code> frames the drawing, or the <code>width</code> and <code>height</code> when there is none. The host scales it to 14, 16 or
+20 pixels, so draw on a 16-pixel grid.</li>
+<li>Draw with <code>currentColor</code>. The icon then takes the color of its place, such as a pill&#39;s <code>tone</code> or a menu row&#39;s muted
+icon color.</li>
+<li>An <code>id</code> in the drawing belongs to the whole window. Keep ids unique, or leave them out.</li>
+</ul>
+<h3 id="animate-an-icon"><a class="anchor" href="#animate-an-icon" aria-hidden="true">#</a>Animate an icon</h3>
+<p>An icon can move, for example to show that work is in progress. Use SVG animation elements, such as <code>animate</code> and
+<code>animateTransform</code>, inside the file.</p>
+<pre><code class="language-xml">&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 16 16&quot; fill=&quot;none&quot;&gt;
+  &lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;6.5&quot; stroke=&quot;currentColor&quot; /&gt;
+  &lt;circle cx=&quot;8&quot; cy=&quot;8&quot; r=&quot;2&quot; fill=&quot;currentColor&quot;&gt;
+    &lt;animate attributeName=&quot;r&quot; values=&quot;2;4.5;2&quot; dur=&quot;2.4s&quot; repeatCount=&quot;indefinite&quot; /&gt;
+  &lt;/circle&gt;
+&lt;/svg&gt;
+</code></pre>
+<ul>
+<li>Every place that shows the icon moves in step.</li>
+<li>The animation goes on while the host renders the place again, such as when a pill&#39;s <code>show</code> runs again.</li>
+<li>Under the user&#39;s reduced motion setting, the host holds every icon on its first frame. Make the first frame the
+resting drawing.</li>
+<li>An icon that no place shows costs nothing.</li>
+</ul>
+<h3 id="stored-icon-names"><a class="anchor" href="#stored-icon-names" aria-hidden="true">#</a>Stored icon names</h3>
+<p>An icon&#39;s name is a string, <code>&lt;plugin id&gt;:&lt;name&gt;</code>, so the host stores it like the name of one of its own icons. A
+<a href="#attach-to-the-composer">composer note or quote</a> keeps it with the draft and the sent message, and a
+<a href="#reopen-closed-tabs">closed tab</a> keeps it with the session&#39;s layout.</p>
+<pre><code class="language-ts">ctx.screen.current()?.composer.attach({
+  type: &quot;note&quot;,
+  origin: ctx.id,
+  commentID: crypto.randomUUID(),
+  label: &quot;button#submit&quot;,
+  icon: ctx.icons.logo,
+  subject: &#39;element &lt;button id=&quot;submit&quot;&gt;Save&lt;/button&gt;&#39;,
+  comment: &quot;&quot;,
+})
+</code></pre>
+<ul>
+<li>While your plugin is not active, the icon draws nothing and keeps its size.</li>
+<li>Read the name from <code>ctx.icons</code> where you use it. A name written by hand fails to compile.</li>
+</ul>
+<h4 id="reference-3"><a class="anchor" href="#reference-3" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type IconName = AppIconName | PluginIconName
+
+// One of the app&#39;s own icons, such as &quot;folder&quot;, &quot;github&quot; or &quot;terminal&quot;.
+type AppIconName = string
+
+// The name of an icon the plugin declared, from ctx.icons.
+type PluginIconName = string
+
+interface Declarations {
+  icons?: Record&lt;string, string&gt;
+}
+
+interface SetupContext&lt;D&gt; extends Context {
+  icons: Record&lt;string, PluginIconName&gt;
+}
+</code></pre>
+<h2 id="registries"><a class="anchor" href="#registries" aria-hidden="true">#</a>Registries</h2>
+<p>Pass a registry token and an item to <code>ctx.add</code> to contribute to the window shell. Pass the item as a function,
+<code>() =&gt; item | undefined</code>, when it follows reactive state such as the language. The host runs the function again when
+what it reads changes. Return <code>undefined</code> to withdraw the item until the function returns one again.</p>
+<pre><code class="language-ts">ctx.add(Command, () =&gt; ({ id: &quot;open&quot;, title: ctx.t(&quot;command.open&quot;), run: () =&gt; open() }))
+</code></pre>
+<ul>
+<li>Read labels with <code>ctx.t</code> inside the function. A label read once, in a fixed item, keeps the language it was read in.</li>
+<li>When the item has a field of a literal type, such as <code>hidden: true</code>, a <code>section</code>, an <code>icon</code>, or a menu name, annotate
+the function&#39;s return type: <code>(): Command =&gt; ({ ... })</code>. Without it, TypeScript widens the field to <code>string</code> or
+<code>boolean</code>, and no overload matches.</li>
+<li>Pass a fixed item when it never changes, such as a <a href="#styles">style</a>.</li>
+<li>The host keeps some objects stable: the tabs a panel returns from <code>list</code>, and items with a <code>render</code>, such as panels
+and settings pages. Read their labels from getters, such as <code>get title() { return ctx.t(&quot;title&quot;) }</code>.</li>
+<li><code>ctx.add</code> returns a function that withdraws the item early.</li>
+</ul>
+<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h3>
+<p><code>Command</code> adds an action to the command palette, <strong>Settings &gt; Shortcuts</strong>, and optionally the composer&#39;s <code>/</code> menu. The
+host publishes the command as <code>&lt;plugin id&gt;.&lt;command id&gt;</code>.</p>
+<pre><code class="language-ts">import { Command } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(
+  Command,
+  (): Command =&gt; ({
+    id: &quot;toggle&quot;,
+    title: ctx.t(&quot;command.toggle&quot;),
+    keywords: &quot;notes scratch&quot;,
+    group: ctx.t(&quot;command.category.view&quot;),
+    section: &quot;terminal&quot;,
+    bind: &quot;ctrl+`&quot;,
+    slash: { name: &quot;notes&quot;, after: &quot;open&quot; },
+    featured: true,
+    enabled: !!ctx.sessions.current(),
+    run: () =&gt; {
+      const session = ctx.sessions.current()
+
+      if (session) ctx.layout.toggle(`${ctx.id}:main`, session)
+    },
+  }),
+)
+</code></pre>
+<ul>
+<li><code>title</code> is the palette label, <code>description</code> its second line, and <code>group</code> its category, as translated text.</li>
+<li><code>keywords</code> holds extra words the palette matches, separated by spaces.</li>
+<li><code>section</code> is the <strong>Settings &gt; Shortcuts</strong> section. It defaults to <code>general</code>.</li>
+<li><code>bind</code> is the default keybind, for example <code>mod+shift+t</code>. Users can change it.</li>
+<li><code>slash</code> also offers the command in the <code>/</code> menu. With <code>arguments: true</code>, the text after the name goes to
+<code>run(input)</code>.</li>
+<li><code>hidden</code> keeps the command out of the palette, but its keybind still works.</li>
+<li><code>suggested</code> also lists the command under <strong>Suggested</strong> while it is enabled. <code>featured</code> lists it when the palette opens
+without a query.</li>
+<li><code>enabled: false</code> takes the command out of the palette and turns its keybind off. It is reactive.</li>
+<li><code>scope</code> is a CSS selector that keyboard focus must be inside for the binding to apply. With <code>editable</code>, the binding
+also fires while a text field has focus.</li>
+<li>To run a command from your own code, use <code>ctx.commands.run</code>; see <a href="#run-commands">Run commands</a>.</li>
+</ul>
+<p>From a keybind, <code>run</code> can return <code>false</code> to decline the key. The event then goes on to its target, as if the command
+had no keybind. This command continues the session when the user presses Enter in an empty prompt, and leaves every
+other Enter to the prompt:</p>
+<pre><code class="language-ts">ctx.add(Command, () =&gt; ({
+  id: &quot;continue&quot;,
+  title: ctx.t(&quot;command.continue&quot;),
+  bind: &quot;enter&quot;,
+  editable: true,
+  hidden: true,
+  run: () =&gt; {
+    const composer = ctx.screen.current()?.composer
+    const session = ctx.sessions.current()
+
+    if (!composer?.focused() || composer.text().trim() || !session) return false
+    void session.server.client.session.prompt({ sessionID: session.id, text: ctx.t(&quot;continue&quot;) })
+  },
+}))
+</code></pre>
+<ul>
+<li>Return <code>false</code> synchronously; a promise handles the key.</li>
+<li><code>false</code> from the palette or a slash command does nothing more.</li>
+</ul>
+<h4 id="reference-4"><a class="anchor" href="#reference-4" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Command {
+  id: string
+  title: string
+  description?: string
+  keywords?: string
+  group?: string
+  section?: &quot;general&quot; | &quot;session&quot; | &quot;navigation&quot; | &quot;model&quot; | &quot;terminal&quot; | &quot;prompt&quot;
+  bind?: string
+  slash?: { name: string; arguments?: true; after?: string }
+  hidden?: true
+  suggested?: boolean
+  featured?: true
+  enabled?: boolean
+  scope?: string
+  editable?: true
+  run(input?: string): void | false | Promise&lt;void&gt;
+}
+</code></pre>
+<h3 id="panels"><a class="anchor" href="#panels" aria-hidden="true">#</a>Panels</h3>
+<p><code>Panel</code> contributes tabs to a session&#39;s side region (<code>region: &quot;side&quot;</code>). The user can drag a tab to a bottom pane below
+the timeline.</p>
+<pre><code class="language-tsx">import { Panel, type PanelTab } from &quot;@opencode/plugin/gui&quot;
+
+const mainTab: PanelTab = {
+  id: &quot;main&quot;,
+  get title() {
+    return ctx.t(&quot;panel.title&quot;)
+  },
+  closable: &quot;compact&quot;,
+  fallback: true,
+}
+
+ctx.add(Panel, {
+  id: &quot;main&quot;,
+  region: &quot;side&quot;,
+  mobile: {
+    get title() {
+      return ctx.t(&quot;panel.title&quot;)
+    },
+    order: 45,
+    kind: &quot;menu&quot;,
+    icon: &quot;file-tree&quot;,
+  },
+  list: (input) =&gt; (input.open.includes(&quot;main&quot;) ? [mainTab] : []),
+  render: (props) =&gt; &lt;NotesView session={props.session} screen={props.screen} tab={props.tab} /&gt;,
+})
+</code></pre>
+<p>All panel callbacks (<code>list</code>, <code>render</code>, <code>focus</code>, <code>enter</code>, <code>close</code>, <code>closed</code>, <code>restore</code>, <code>normalize</code>) receive a single
+input object:</p>
+<ul>
+<li>Read <code>props.session</code> and <code>props.tab</code> as reactive getters where you use them. Never destructure them at the top of
+<code>render</code>: when the user switches from session A to session B, the panel stays mounted and <code>props.session</code> updates in
+place.</li>
+<li><code>props.screen</code> is the constant owning <code>SessionScreen</code> (<code>file</code>, <code>comment</code>, <code>composer</code>). Its actions always target the
+session that is routed.</li>
+<li>Return the same <code>PanelTab</code> object from <code>list</code> while a tab is unchanged, so the host does not remount its trigger.
+Read its labels from getters, so they follow the language without a new object.</li>
+</ul>
+<p>A panel&#39;s callbacks:</p>
+<ul>
+<li><code>list</code> returns the tabs to show. <code>input.open</code> holds this plugin&#39;s tab ids stored in the session. It is reactive.</li>
+<li><code>render</code> renders a tab&#39;s content once.</li>
+<li><code>focus</code> runs when a tab is selected. <code>restored</code> is <code>true</code> for the selection the region mounts with.</li>
+<li><code>enter</code> runs when the user opens the side region on the tab with its toggle, once the tab is on screen. Move keyboard
+focus to the tab&#39;s own target, such as a text field. When focus is still outside the region, the host focuses the
+region.</li>
+<li><code>close</code> runs after the host removes a tab.</li>
+<li><code>closed</code> and <code>restore</code> let the user reopen a closed tab; see <a href="#reopen-closed-tabs">Reopen closed tabs</a>.</li>
+<li><code>normalize</code> returns the canonical form of a stored tab id that can be stored more than one way.</li>
+</ul>
+<p>A panel&#39;s options:</p>
+<ul>
+<li><code>mobile</code> adds a narrow-screen view of the panel. With <code>cached: true</code>, the view stays mounted while the user shows
+another view. By default, the view mounts each time it shows.</li>
+<li><code>wide</code> asks for the wider session minimum while the side region is open.</li>
+<li><code>width</code> gives the panel a side region width of its own; see <a href="#panel-width">Panel width</a>.</li>
+<li><code>transient</code> panels&#39; tabs are not restored.</li>
+</ul>
+<h4 id="panel-width"><a class="anchor" href="#panel-width" aria-hidden="true">#</a>Panel width</h4>
+<p>By default, every tab in the side region shares the conversation&#39;s width. Set <code>width</code> when your panel needs less room
+than a review or a browser, or more. Pass CSS pixels, or <code>&quot;narrow&quot;</code> for the narrowest the region goes.</p>
+<pre><code class="language-ts">ctx.add(Panel, {
+  id: &quot;quota&quot;,
+  region: &quot;side&quot;,
+  width: &quot;narrow&quot;,
+  list: (input) =&gt; (input.open.includes(&quot;quota&quot;) ? [tab] : []),
+  render: () =&gt; &lt;Quota /&gt;,
+})
+</code></pre>
+<ul>
+<li>The width applies while the side pane shows one of the panel&#39;s tabs. Other tabs keep the conversation&#39;s width.</li>
+<li>When the user drags the divider on one of the panel&#39;s tabs, the host keeps that width for the panel, app-wide, in place
+of <code>width</code>.</li>
+<li>The host keeps the conversation at its minimum width and the region at least <code>&quot;narrow&quot;</code>.</li>
+<li><code>ctx.layout.side.width(panel)</code> reads the stored width, and <code>ctx.layout.side.resize(panel, width)</code> stores one, as a drag
+does. A stored width applies even to a panel without <code>width</code>.</li>
+</ul>
+<p>A tab&#39;s options:</p>
+<ul>
+<li><code>id</code> is the tab id; its host key is <code>&lt;plugin id&gt;:&lt;id&gt;</code>. <code>title</code> is its accessible name, and <code>label</code> renders custom
+trigger content.</li>
+<li><code>pinned</code> tabs are listed without being opened, come first, and are never closed or dragged.</li>
+<li><code>draggable</code> lets the user reorder the tab. It defaults to <code>true</code>.</li>
+<li><code>closable</code> sets the close button&#39;s look: <code>&quot;compact&quot;</code>, <code>&quot;hover&quot;</code>, or <code>false</code> for none.</li>
+<li><code>transient</code> marks a launcher tab, such as <strong>Open file</strong>, that the next preview replaces.</li>
+<li><code>fallback</code> opts into fallback selection when the stored selection is missing.</li>
+<li>Tabs in one <code>group</code> share one render that stays mounted.</li>
+<li><code>missing</code> strikes the tab through, for example for a file that no longer exists.</li>
+<li><code>hidden</code> keeps a restored tab listed and selectable but not drawn, while its content is not known yet.</li>
+<li><code>file</code> is the workspace path the tab shows, listed as one of the session&#39;s open files.</li>
+<li><code>tabbable</code> puts the tab panel in the tab order, for content without focusable elements.</li>
+</ul>
+<h4 id="reference-5"><a class="anchor" href="#reference-5" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Panel {
+  id: string
+  region: &quot;side&quot;
+  mobile?: MobileView
+  wide?: boolean
+  width?: number | &quot;narrow&quot;
+  transient?: boolean
+  list(input: { session: MountedSession; screen: SessionScreen; open: string[] }): PanelTab[]
+  render(props: PanelProps): JSX.Element
+  focus?(input: PanelProps &amp; { restored: boolean }): void
+  enter?(input: PanelProps): void
+  close?(input: PanelProps): void
+  closed?(input: PanelProps): ClosedPanelTab | false | undefined
+  restore?(input: { session: MountedSession; screen: SessionScreen; id: string; data?: string }): void
+  normalize?(input: { id: string; session: MountedSession; screen: SessionScreen }): string
+}
+
+interface PanelProps {
+  tab: PanelTab
+  session: MountedSession
+  screen: SessionScreen
+}
+
+interface PanelTab {
+  id: string
+  title: string
+  label?(state: { active: boolean; preview: boolean; session: MountedSession }): JSX.Element
+  pinned?: boolean
+  draggable?: boolean
+  closable?: &quot;compact&quot; | &quot;hover&quot; | false
+  transient?: boolean
+  fallback?: boolean
+  group?: string
+  missing?: boolean
+  hidden?: boolean
+  file?: string
+  tabbable?: boolean
+}
+
+interface MobileView {
+  title: string
+  order: number
+  kind: &quot;tab&quot; | &quot;menu&quot; | &quot;drawer&quot;
+  icon?: IconName
+  cached?: boolean
+}
+</code></pre>
+<h3 id="reopen-closed-tabs"><a class="anchor" href="#reopen-closed-tabs" aria-hidden="true">#</a>Reopen closed tabs</h3>
+<p>The host keeps an entry for each side tab the user closes. While focus is in the side region, ⌘⇧T reopens the newest
+one. The side region&#39;s <strong>New tab</strong> view lists closed tabs that show a <code>file</code> under <strong>Recently closed</strong>. Add <code>closed</code> and
+<code>restore</code> to control how a tab reads there and how it comes back.</p>
+<pre><code class="language-tsx">ctx.add(Panel, {
+  id: &quot;page&quot;,
+  region: &quot;side&quot;,
+  list: (input) =&gt; input.open.map(pageTab),
+  render: (props) =&gt; &lt;PageView tab={props.tab} /&gt;,
+  closed: (input) =&gt; {
+    const url = pages.get(input.tab.id)
+
+    return url ? { icon: &quot;globe&quot;, detail: new URL(url).host, data: url } : false
+  },
+  restore: (input) =&gt; {
+    if (input.data) openPage(input.session, input.data)
+  },
+})
+</code></pre>
+<ul>
+<li><code>closed</code> runs as the user closes a tab. Capture what reopening needs now: return how the row reads and the <code>data</code>
+that <code>restore</code> needs, or <code>false</code> when the tab cannot come back.</li>
+<li><code>title</code> defaults to the tab&#39;s title, and <code>icon</code> to the panel&#39;s mobile icon. A tab with a <code>file</code> shows its file icon,
+and its folder as <code>detail</code>.</li>
+<li>The host stores the entry, so keep <code>data</code> small, such as a URL.</li>
+<li><code>restore</code> receives the closed tab&#39;s <code>id</code> and the <code>data</code> that <code>closed</code> returned. Without <code>restore</code>, the host opens the
+same key again.</li>
+<li>Without <code>closed</code>, a tab that is not <code>transient</code> lists under its title and reopens under the same key.</li>
+</ul>
+<h4 id="reference-6"><a class="anchor" href="#reference-6" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface ClosedPanelTab {
+  title?: string
+  icon?: IconName
+  detail?: string
+  data?: string
+}
+</code></pre>
+<h3 id="settings-pages"><a class="anchor" href="#settings-pages" aria-hidden="true">#</a>Settings pages</h3>
+<p><code>SettingsPage</code> contributes a page to <strong>Settings</strong>, a section on a host page (<code>page: &quot;general&quot;</code> or <code>page: &quot;servers&quot;</code>), or
+rows in the host&#39;s General section (<code>page: &quot;general&quot;, section: &quot;general&quot;</code>).</p>
+<pre><code class="language-tsx">import { SettingsPage } from &quot;@opencode/plugin/gui&quot;
+import { AcmeSettings } from &quot;./settings&quot;
+
+ctx.add(SettingsPage, {
+  id: &quot;acme&quot;,
+  icon: &quot;server&quot;,
+  get title() {
+    return ctx.t(&quot;title&quot;)
+  },
+  get entries() {
+    return [{ id: &quot;sync&quot;, title: ctx.t(&quot;settings.sync&quot;), keywords: &quot;sync remote&quot; }]
+  },
+  render: (input) =&gt; &lt;AcmeSettings highlight={input.target} /&gt;,
+})
+</code></pre>
+<ul>
+<li><code>id</code> is the page&#39;s settings tab value (<code>/settings?tab=&lt;id&gt;</code>) and the argument to <code>ctx.layout.settings</code>.</li>
+<li><code>page</code> adds a section to a host page instead of a page. With <code>section: &quot;general&quot;</code>, it adds rows to that page&#39;s General
+section.</li>
+<li><code>title</code> and <code>icon</code> are a page&#39;s navigation label and icon.</li>
+<li><code>entries</code> is search metadata, indexed without mounting the page. When search reveals an entry, <code>render</code> receives its
+id as <code>target</code>.</li>
+<li>A settings page has a <code>render</code>, so the host keeps it stable. Read its labels and entries from getters.</li>
+</ul>
+<p>Render the page with the app&#39;s settings components, so it looks like the app&#39;s own pages and search can reveal its
+rows:</p>
+<pre><code class="language-tsx">const ui = ctx.ui
+
+const AcmeSettings = () =&gt; (
+  &lt;ui.SettingsLayout title={ctx.t(&quot;title&quot;)} description={ctx.t(&quot;description&quot;)}&gt;
+    &lt;ui.SettingsSection title={ctx.t(&quot;settings.section&quot;)}&gt;
+      &lt;ui.SettingsRow id=&quot;sync&quot; title={ctx.t(&quot;settings.sync&quot;)} description={ctx.t(&quot;settings.sync.description&quot;)}&gt;
+        &lt;ui.Switch label={ctx.t(&quot;settings.sync&quot;)} hideLabel checked={sync()} onChange={setSync} /&gt;
+      &lt;/ui.SettingsRow&gt;
+    &lt;/ui.SettingsSection&gt;
+  &lt;/ui.SettingsLayout&gt;
+)
+</code></pre>
+<ul>
+<li>A page of your own renders <code>SettingsLayout</code>, a section on a host page (<code>page</code>) renders <code>SettingsSection</code>, and rows
+in a host section (<code>section</code>) render <code>SettingsRow</code>s.</li>
+<li>A row&#39;s <code>id</code> is the <code>SettingEntry.id</code> that reveals it: search scrolls to the row and highlights it.</li>
+<li>See <a href="#settings-components">Settings components</a> for their props.</li>
+</ul>
+<h4 id="reference-7"><a class="anchor" href="#reference-7" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface SettingsPage {
+  id: string
+  page?: &quot;general&quot; | &quot;servers&quot;
+  section?: &quot;general&quot;
+  title: string
+  icon?: IconName
+  entries?: SettingEntry[]
+  render(input: { target?: string }): JSX.Element
+}
+
+interface SettingEntry {
+  id: string
+  title: string
+  description?: string
+  keywords?: string
+}
+</code></pre>
+<h3 id="slots"><a class="anchor" href="#slots" aria-hidden="true">#</a>Slots</h3>
+<p><code>Slot</code> renders UI into one of four window slots.</p>
+<pre><code class="language-tsx">import { Slot } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(Slot, {
+  at: &quot;session.header&quot;,
+  order: 10,
+  render: (input) =&gt; &lt;UsageRing session={input.session} active={input.active} /&gt;,
+})
+</code></pre>
+<ul>
+<li><code>window.bottom</code> is a full-width strip at the bottom of the window, above toasts.</li>
+<li><code>session.header</code> is the session timeline&#39;s title row. A cached timeline stays mounted while hidden, with <code>active</code>
+<code>false</code>.</li>
+<li><code>session.location.menu</code> adds items to the project menu, after its location details.</li>
+<li><code>session.panel.end</code> holds actions at the trailing end of the side region&#39;s tab strip.</li>
+<li><code>order</code> sorts the items in one slot.</li>
+</ul>
+<p><code>session.location.menu</code> receives <code>shown</code>, which is <code>true</code> while the project menu is open. Subscribe to location data
+only while it is <code>true</code>:</p>
+<pre><code class="language-tsx">ctx.add(Slot, {
+  at: &quot;session.location.menu&quot;,
+  render: (input) =&gt; &lt;BranchStatus session={input.session} screen={input.screen} shown={input.shown} /&gt;,
+})
+</code></pre>
+<p>The project menu is a host menu: render its rows with <code>ctx.ui.MenuItem</code>, <code>MenuSub</code>, <code>MenuGroup</code>, and <code>MenuSeparator</code>,
+so they navigate with the keyboard and close the menu like the host&#39;s rows. See <a href="#menu-rows">Menu rows</a>.</p>
+<pre><code class="language-tsx">ctx.add(Slot, {
+  at: &quot;session.location.menu&quot;,
+  render: (input) =&gt; &lt;ctx.ui.MenuItem label={ctx.t(&quot;usage&quot;)} icon=&quot;status&quot; onSelect={() =&gt; openUsage(input.session)} /&gt;,
+})
+</code></pre>
+<h4 id="reference-8"><a class="anchor" href="#reference-8" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type Slot = {
+  [At in keyof SlotMap]: { at: At; order?: number; render(input: SlotMap[At]): JSX.Element }
+}[keyof SlotMap]
+
+interface SlotMap {
+  &quot;window.bottom&quot;: Record&lt;string, never&gt;
+  &quot;session.header&quot;: { screen: SessionScreen; session: MountedSession; active: boolean }
+  &quot;session.location.menu&quot;: { screen: SessionScreen; session: MountedSession; shown: boolean }
+  &quot;session.panel.end&quot;: { screen: SessionScreen; session: MountedSession }
+}
+</code></pre>
+<h3 id="menu-items"><a class="anchor" href="#menu-items" aria-hidden="true">#</a>Menu items</h3>
+<p><code>MenuItem</code> adds an entry to the side panel&#39;s <strong>+</strong> menu (<code>&quot;session.panel&quot;</code>), the <strong>Add server</strong> menu (<code>&quot;server.add&quot;</code>),
+or each server&#39;s row menu in Settings (<code>&quot;server.row&quot;</code>).</p>
+<pre><code class="language-ts">import { MenuItem } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(MenuItem, (): MenuItem =&gt; {
+  const session = ctx.sessions.current()
+
+  return {
+    menu: &quot;session.panel&quot;,
+    id: &quot;open&quot;,
+    title: ctx.t(&quot;menu.open&quot;),
+    icon: &quot;folder&quot;,
+    keybind: `${ctx.id}.open`,
+    opened: !!session &amp;&amp; ctx.layout.state(`${ctx.id}:main`, session) !== &quot;closed&quot;,
+    run: () =&gt; {
+      if (session) ctx.layout.open(`${ctx.id}:main`, session)
+    },
+  }
+})
+</code></pre>
+<ul>
+<li><code>order</code> sorts the items in ascending order. It defaults to <code>0</code>.</li>
+<li>A <code>server.row</code> item&#39;s <code>run</code> receives the row&#39;s server key. <code>when</code> lists the item only on some rows, and <code>enabled</code>
+shows it disabled on others.</li>
+</ul>
+<p>A <code>session.panel</code> item is also a launcher. When the user opens the side region with no tabs, or clicks <strong>+</strong> while no
+item is <code>primary</code>, the host shows a <strong>New tab</strong> view that lists the launchers.</p>
+<ul>
+<li><code>icon</code> is the item&#39;s icon, and <code>keybind</code> a published command id whose shortcut the item shows.</li>
+<li><code>description</code> is a short muted detail after the title in a launcher row, such as a count.</li>
+<li><code>opened: true</code> means the tab the item opens is already open. Launcher lists leave the item out, and the <strong>+</strong> menu
+still lists it.</li>
+<li><code>primary: true</code> makes <strong>+</strong> run the item directly instead of showing the launchers. The first primary item in <code>order</code>
+wins. Opening the side region with no tabs still shows the <strong>New tab</strong> view, which lists the items that are not
+primary and not open.</li>
+<li><code>ctx.layout.side.menu()</code> lists every plugin&#39;s <code>session.panel</code> items, for a launcher of your own; see
+<a href="#layout">Layout</a>.</li>
+</ul>
+<h4 id="reference-9"><a class="anchor" href="#reference-9" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type MenuItem = SessionPanelMenuItem | ServerAddMenuItem | ServerRowMenuItem
+
+interface SessionPanelMenuItem {
+  menu: &quot;session.panel&quot;
+  id: string
+  title: string
+  order?: number
+  icon?: IconName
+  keybind?: string
+  description?: string
+  opened?: boolean
+  primary?: true
+  run(): void
+}
+
+interface ServerAddMenuItem {
+  menu: &quot;server.add&quot;
+  id: string
+  title: string
+  order?: number
+  run(): void
+}
+
+interface ServerRowMenuItem {
+  menu: &quot;server.row&quot;
+  id: string
+  title: string
+  order?: number
+  when?(server: string): boolean
+  enabled?(server: string): boolean
+  run(server: string): void
+}
+</code></pre>
+<h3 id="titlebar-items"><a class="anchor" href="#titlebar-items" aria-hidden="true">#</a>Titlebar items</h3>
+<p><code>TitlebarItem</code> renders a pill button in the window titlebar or tabs footer. Its label shows on hover.</p>
+<pre><code class="language-ts">import { TitlebarItem } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(TitlebarItem, (): TitlebarItem | undefined =&gt;
+  syncing() ? { id: &quot;sync&quot;, label: ctx.t(&quot;syncing&quot;), icon: &quot;server&quot;, busy: true, run: () =&gt; sync() } : undefined,
+)
+</code></pre>
+<ul>
+<li><code>title</code> is the accessible name when it differs from <code>label</code>.</li>
+<li><code>busy</code> shows a spinner and disables the pill. <code>pressed</code> shows it pressed.</li>
+<li><code>run</code> runs on click. Omit it for an item that only shows.</li>
+</ul>
+<h4 id="reference-10"><a class="anchor" href="#reference-10" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface TitlebarItem {
+  id: string
+  label: string
+  title?: string
+  icon?: IconName
+  busy?: boolean
+  pressed?: boolean
+  run?(): void
+}
+</code></pre>
+<h3 id="composer-pills"><a class="anchor" href="#composer-pills" aria-hidden="true">#</a>Composer pills</h3>
+<p><code>ComposerPill</code> adds a pill to the row above a session&#39;s composer, beside the app&#39;s background work and todo pills.
+Use it for status that belongs to the session the user is working in, such as the pull requests of its branch. Pills
+float over the timeline, so a pill that comes or goes never resizes the composer. The row follows the user&#39;s background
+activity alignment, and it does not show in a subagent&#39;s session.</p>
+<p><code>show</code> returns the pill for one session, or <code>undefined</code> to show none there. The host runs it for each mounted
+composer, and again when what it reads changes. This plugin lists the open pull requests of each session&#39;s directory
+through its server part&#39;s <a href="/docs/build/plugins/rpc">RPC</a>, and shows them as one pill:</p>
+<pre><code class="language-tsx">import { createStore } from &quot;solid-js/store&quot;
+import { ComposerPill, createKeyed } from &quot;@opencode/plugin/gui&quot;
+import { GitHub, type Pull } from &quot;./rpc&quot;
+
+const [pulls, setPulls] = createStore&lt;Record&lt;string, readonly Pull[]&gt;&gt;({})
+
+createKeyed(
+  () =&gt; ctx.sessions.current()?.directory,
+  (directory) =&gt;
+    void ctx.client
+      .rpc(GitHub)
+      .pulls({ directory })
+      .then((list) =&gt; setPulls(directory, list)),
+)
+
+ctx.add(ComposerPill, {
+  id: &quot;pulls&quot;,
+  show: (input) =&gt; {
+    const list = pulls[input.session.directory] ?? []
+
+    if (list.length === 0) return undefined
+
+    return {
+      icon: &quot;github&quot;,
+      label: ctx.plural(&quot;pulls&quot;, list.length),
+      tone: list.some((pull) =&gt; pull.checks === &quot;failure&quot;) ? &quot;danger&quot; : undefined,
+      title: ctx.t(&quot;pulls.title&quot;),
+      rows: list.map((pull) =&gt; ({
+        id: String(pull.number),
+        label: `#${pull.number} ${pull.title}`,
+        icon: pull.checks === &quot;failure&quot; ? &quot;circle-x&quot; : &quot;circle-check&quot;,
+        tone: pull.checks === &quot;failure&quot; ? &quot;danger&quot; : &quot;success&quot;,
+        detail: pull.branch,
+        run: () =&gt; ctx.system.openExternal(pull.url),
+      })),
+    }
+  },
+})
+</code></pre>
+<ul>
+<li><code>label</code> is the pill&#39;s text and truncates when long. <code>icon</code> is optional.</li>
+<li><code>tone</code> colors the icon: <code>&quot;success&quot;</code>, <code>&quot;warning&quot;</code> or <code>&quot;danger&quot;</code>.</li>
+<li>For a glyph the app does not have, such as a status mark that moves, <a href="#icons">declare your own icon</a> and pass
+<code>ctx.icons.&lt;name&gt;</code>. It takes the <code>tone</code> like any icon, and its animation goes on while <code>show</code> runs again.</li>
+<li><code>rows</code> make the pill open a menu under the heading <code>title</code>, or <code>label</code> without one. Each row has its own <code>icon</code>,
+<code>tone</code> and muted <code>detail</code>, and runs <code>run</code> when picked; a row without <code>run</code> only shows.</li>
+<li>Without <code>rows</code>, the pill runs <code>run</code> on click.</li>
+<li><code>title</code> is also the pill&#39;s accessible name when it differs from <code>label</code>.</li>
+<li><code>order</code> sorts your pills among other plugins&#39; pills, lowest first. The app&#39;s own pills come first.</li>
+<li>A <code>show</code> that throws fails only your plugin&#39;s contribution.</li>
+</ul>
+<h4 id="reference-11"><a class="anchor" href="#reference-11" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface ComposerPill {
+  id: string
+  order?: number
+  show(input: ComposerPillProps): ComposerPillView | undefined
+}
+
+interface ComposerPillProps {
+  session: MountedSession
+  screen: SessionScreen
+}
+
+interface ComposerPillView {
+  label: string
+  icon?: IconName
+  tone?: ComposerPillTone
+  title?: string
+  rows?: ComposerPillRow[]
+  run?(): void
+}
+
+interface ComposerPillRow {
+  id: string
+  label: string
+  icon?: IconName
+  tone?: ComposerPillTone
+  detail?: string
+  run?(): void
+}
+
+type ComposerPillTone = &quot;success&quot; | &quot;warning&quot; | &quot;danger&quot;
+</code></pre>
+<h3 id="code-blocks"><a class="anchor" href="#code-blocks" aria-hidden="true">#</a>Code blocks</h3>
+<p><code>CodeBlock</code> renders the fenced code blocks of the languages you list as your own UI, in place of the highlighted code.
+Use it for content that reads better drawn than as source, such as a <code>```csv</code> table or a <code>```latex</code>
+formula:</p>
+<pre><code class="language-tsx">import { For } from &quot;solid-js&quot;
+import { CodeBlock } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(CodeBlock, {
+  languages: [&quot;csv&quot;],
+  render: (props) =&gt; {
+    const rows = props.code.split(&quot;\n&quot;).map((line) =&gt; line.split(&quot;,&quot;))
+
+    if (rows.length &lt; 2) return undefined
+
+    return (
+      &lt;table&gt;
+        &lt;tbody&gt;
+          &lt;For each={rows}&gt;
+            {(row) =&gt; (
+              &lt;tr&gt;
+                &lt;For each={row}&gt;{(cell) =&gt; &lt;td&gt;{cell}&lt;/td&gt;}&lt;/For&gt;
+              &lt;/tr&gt;
+            )}
+          &lt;/For&gt;
+        &lt;/tbody&gt;
+      &lt;/table&gt;
+    )
+  },
+})
+</code></pre>
+<ul>
+<li><code>languages</code> are compared with the first word of the fence&#39;s info string, lowercased: <code>```CSV title=&quot;Q3&quot;</code>
+matches <code>csv</code>. The host resolves no aliases, so list each name you accept.</li>
+<li><code>render</code> receives the block&#39;s <code>code</code>, its <code>language</code> and the <code>session</code> that shows it. Return <code>undefined</code> or <code>null</code> to
+keep the highlighted code, for example when the source does not parse.</li>
+<li>A render that throws records the error under your plugin, and the block shows its code. Your other contributions
+keep working.</li>
+<li>When several plugins list a language, the first contributed renders it. Your renderer also replaces the app&#39;s own
+Mermaid diagram when you list <code>mermaid</code>.</li>
+</ul>
+<h4 id="streaming"><a class="anchor" href="#streaming" aria-hidden="true">#</a>Streaming</h4>
+<p>The host renders a block only once its closing fence arrives. While the block streams, and in a message that stopped
+mid-block, the user sees the highlighted code; then your UI replaces it in place. Your render never sees half a block.</p>
+<h4 id="where-it-applies"><a class="anchor" href="#where-it-applies" aria-hidden="true">#</a>Where it applies</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Surface</th>
+<th>Code block content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Timeline: assistant text and tool output</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Side panels on the session screen, e.g. the Markdown preview</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>ctx.ui.Markdown</code> rendered on the session screen</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>ctx.ui.Code</code>, and Markdown inside your own <code>CodeBlock</code> render</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Settings pages, dialogs and other surfaces off the screen</td>
+<td>No</td>
+</tr>
+</tbody></table>
+</div><h4 id="layout-and-performance"><a class="anchor" href="#layout-and-performance" aria-hidden="true">#</a>Layout and performance</h4>
+<ul>
+<li>Blocks of languages no plugin lists cost nothing; only a block of a listed language renders your UI, and only while
+its timeline row is on screen.</li>
+<li>The block grows and shrinks with your UI. Give asynchronous content a minimum height, so the timeline shifts less
+when it arrives.</li>
+<li>The block keeps its Copy button, which copies the source, and your <code>CodeBlockAction</code> buttons over its top end corner.</li>
+</ul>
+<h3 id="code-block-actions"><a class="anchor" href="#code-block-actions" aria-hidden="true">#</a>Code block actions</h3>
+<p><code>CodeBlockAction</code> adds a button beside the Copy button of the code blocks of the languages you list. <code>run</code> receives the
+same block a <code>CodeBlock</code> render receives:</p>
+<pre><code class="language-ts">import { CodeBlockAction } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(CodeBlockAction, {
+  id: &quot;run&quot;,
+  languages: [&quot;sh&quot;, &quot;bash&quot;, &quot;shell&quot;, &quot;zsh&quot;],
+  icon: &quot;terminal&quot;,
+  get title() {
+    return ctx.t(&quot;run&quot;)
+  },
+  run: (input) =&gt; runInTerminal(input.code, input.session),
+})
+</code></pre>
+<ul>
+<li>The button shows once the block&#39;s closing fence arrives, so it never acts on half a command.</li>
+<li>Buttons reveal with Copy on hover or keyboard focus, before it, in ascending <code>order</code>.</li>
+<li>Read <code>title</code> from a getter so it follows the locale.</li>
+<li>A <code>run</code> that throws or rejects is logged under your plugin and changes nothing else.</li>
+</ul>
+<h4 id="reference-12"><a class="anchor" href="#reference-12" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface CodeBlock {
+  languages: string[]
+  render(props: CodeBlockProps): JSX.Element | undefined
+}
+
+interface CodeBlockAction {
+  id: string
+  languages: string[]
+  icon: IconName
+  title: string
+  order?: number
+  run(input: CodeBlockProps): void | Promise&lt;void&gt;
+}
+
+interface CodeBlockProps {
+  code: string
+  language: string
+  session?: MountedSession
+}
+</code></pre>
+<h3 id="link-handlers"><a class="anchor" href="#link-handlers" aria-hidden="true">#</a>Link handlers</h3>
+<p><code>LinkHandler</code> opens local file or custom links that users click in messages or composer chips. The handler with the
+highest <code>priority</code> whose <code>match</code> returns true opens the link.</p>
+<pre><code class="language-ts">import { LinkHandler } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(LinkHandler, {
+  priority: 10,
+  match: (link) =&gt; link.href.endsWith(&quot;.acme&quot;),
+  open: (link) =&gt; openAcmeFile(link.href, link.session),
+  exists: (link) =&gt; acmeFileExists(link.href),
+})
+</code></pre>
+<ul>
+<li><code>href</code> is the target: a path, a URL, or a <code>file://</code> link.</li>
+<li><code>origin</code> is the plugin that produced the linked item.</li>
+<li><code>exact</code> means the path is a known workspace file, not a guess from text.</li>
+<li>A <code>background</code> link must not switch the narrow-screen view.</li>
+<li><code>base</code> is the workspace-relative directory the link was written in.</li>
+<li>Without <code>exists</code>, <code>ctx.links.exists</code> answers <code>false</code>, so text never looks like a link the handler cannot open.</li>
+</ul>
+<h4 id="reference-13"><a class="anchor" href="#reference-13" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface LinkHandler {
+  priority?: number
+  match(link: Link): boolean
+  open(link: Link): void
+  exists?(link: Link): boolean | Promise&lt;boolean&gt;
+}
+
+interface Link {
+  href: string
+  origin?: string
+  exact?: boolean
+  background?: boolean
+  base?: string
+  session?: SessionRef
+}
+</code></pre>
+<h3 id="servers"><a class="anchor" href="#servers" aria-hidden="true">#</a>Servers</h3>
+<p><code>Server</code> contributes a list of server connections, such as servers your plugin starts on other machines.</p>
+<pre><code class="language-ts">import { Server } from &quot;@opencode/plugin/gui&quot;
+
+ctx.add(
+  Server,
+  (): Server =&gt; ({
+    ready: loaded(),
+    entries: machines().map((machine) =&gt; ({
+      id: machine.id,
+      name: machine.name,
+      label: &quot;Acme&quot;,
+      state: machine.url ? &quot;ready&quot; : &quot;starting&quot;,
+      http: machine.url ? { url: machine.url } : undefined,
+    })),
+  }),
+)
+</code></pre>
+<ul>
+<li>Startup waits for every source to be <code>ready</code>. A ready source&#39;s entries are its complete inventory.</li>
+<li><code>order</code> sorts the sources in ascending order.</li>
+<li>Each entry&#39;s key is <code>&lt;plugin id&gt;:&lt;id&gt;</code>. <code>label</code> is a short badge beside its <code>name</code>.</li>
+<li><code>auth</code> means the server waits for the user to sign in, and <code>incompatible</code> that it runs a version this app does not
+support.</li>
+<li><code>listed: false</code> keeps the entry out of the app&#39;s server list. Settings still shows it.</li>
+<li><code>http</code> is the endpoint, once the server is <code>ready</code>.</li>
+<li><code>reconnect</code> resolves a dropped endpoint again, <code>connect</code> prepares a server that is not ready, and <code>remove</code> runs before
+the entry is removed.</li>
+<li><code>row</code> renders the server&#39;s settings row, and <code>cover</code> covers the routed session while the server is not ready.</li>
+<li>A <code>row</code> receives the host&#39;s status <code>Indicator</code>, the latest <code>health()</code> check, and the row&#39;s <code>server.row</code> menu <code>Items</code>.
+Its <code>remove()</code> runs the entry&#39;s <code>remove</code>, then closes the server&#39;s tabs.</li>
+</ul>
+<h4 id="reference-14"><a class="anchor" href="#reference-14" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Server {
+  ready: boolean
+  order?: number
+  entries: ServerEntry[]
+}
+
+interface ServerEntry {
+  id: string
+  name: string
+  label?: string
+  state: &quot;stopped&quot; | &quot;starting&quot; | &quot;auth&quot; | &quot;ready&quot; | &quot;failed&quot; | &quot;incompatible&quot;
+  listed?: boolean
+  http?: { url: string; password?: string }
+  reconnect?(signal: AbortSignal): Promise&lt;{ url: string; password?: string }&gt;
+  connect?(): Promise&lt;boolean&gt;
+  remove?(): Promise&lt;void&gt;
+  row?(row: ServerRow): JSX.Element
+  cover?(input: { tab: string }): JSX.Element
+}
+
+interface ServerRow {
+  key: string
+  health(): ServerHealth | undefined
+  Indicator(props: { health?: ServerHealth; connecting?: boolean; auth?: boolean }): JSX.Element
+  remove(): Promise&lt;void&gt;
+  Items(): JSX.Element
+}
+
+interface ServerHealth {
+  healthy: boolean
+  version?: string
+  incompatible?: boolean
+  checking?: boolean
+}
+</code></pre>
+<h3 id="styles"><a class="anchor" href="#styles" aria-hidden="true">#</a>Styles</h3>
+<p><code>Style</code> injects a CSS string into the document while the contribution is active.</p>
+<pre><code class="language-ts">import { Style } from &quot;@opencode/plugin/gui&quot;
+import css from &quot;./panel.css?inline&quot;
+
+ctx.add(Style, css)
+</code></pre>
+<h3 id="themes"><a class="anchor" href="#themes" aria-hidden="true">#</a>Themes</h3>
+<p><code>Theme</code> adds a color theme to Settings › Appearance › Theme. It takes the same format as the app&#39;s own theme files, so
+a theme file imports as it is.</p>
+<pre><code class="language-ts">import { Theme } from &quot;@opencode/plugin/gui&quot;
+import midnight from &quot;./midnight.json&quot;
+
+ctx.add(Theme, midnight)
+</code></pre>
+<p>A theme file names itself and gives a light and a dark variant. Each variant starts from a <code>palette</code> or from <code>seeds</code>,
+never both, and can pin single tokens with <code>overrides</code>.</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/desktop-theme.json&quot;,
+  &quot;name&quot;: &quot;Midnight&quot;,
+  &quot;id&quot;: &quot;midnight&quot;,
+  &quot;light&quot;: {
+    &quot;palette&quot;: {
+      &quot;neutral&quot;: &quot;#eceff4&quot;,
+      &quot;ink&quot;: &quot;#2e3440&quot;,
+      &quot;primary&quot;: &quot;#5e81ac&quot;,
+      &quot;success&quot;: &quot;#8fbcbb&quot;,
+      &quot;warning&quot;: &quot;#d08770&quot;,
+      &quot;error&quot;: &quot;#bf616a&quot;,
+      &quot;info&quot;: &quot;#81a1c1&quot;
+    }
+  },
+  &quot;dark&quot;: {
+    &quot;palette&quot;: {
+      &quot;neutral&quot;: &quot;#1b1f27&quot;,
+      &quot;ink&quot;: &quot;#e5e9f0&quot;,
+      &quot;primary&quot;: &quot;#88c0d0&quot;,
+      &quot;success&quot;: &quot;#a3be8c&quot;,
+      &quot;warning&quot;: &quot;#d08770&quot;,
+      &quot;error&quot;: &quot;#bf616a&quot;,
+      &quot;info&quot;: &quot;#81a1c1&quot;
+    },
+    &quot;overrides&quot;: { &quot;syntax-keyword&quot;: &quot;#88c0d0&quot; }
+  }
+}
+</code></pre>
+<ul>
+<li>The picker lists plugin themes among the app&#39;s themes, alphabetically by <code>name</code>.</li>
+<li>The host keys each theme as <code>&lt;plugin id&gt;:&lt;theme id&gt;</code>, so it never replaces an app theme or another plugin&#39;s.</li>
+<li>Withdrawing the theme, or disabling the plugin, takes it out of the picker. A user who picked it keeps the choice: the
+window shows the default theme until the theme returns.</li>
+<li>At startup, the window shows the colors cached from the last run until the plugin contributes the theme again.</li>
+</ul>
+<h2 id="host-apis"><a class="anchor" href="#host-apis" aria-hidden="true">#</a>Host APIs</h2>
+<p>Host APIs are properties of <code>ctx</code>. None of them throw before the app interface mounts: reads return their documented
+defaults, and early writes, such as <code>ctx.layout.open</code>, <code>ctx.dialogs.open</code>, and store updates, wait and apply in call
+order once the first route renders.</p>
+<pre><code class="language-ts">ctx.add(Command, () =&gt; ({
+  id: &quot;copy-directory&quot;,
+  title: ctx.t(&quot;command.copyDirectory&quot;),
+  run: () =&gt; {
+    const session = ctx.sessions.current()
+
+    if (session) void ctx.system.copy(session.directory)
+  },
+}))
+</code></pre>
+<p>The sections below cover each API. <code>ctx.options</code>, <code>ctx.client</code>, and <code>ctx.app</code> are the
+<a href="#shared-context">shared context</a>, <code>ctx.provide</code>, <code>ctx.use</code>, and <code>ctx.main</code> work with
+<a href="#contracts-and-tokens">contracts and tokens</a>, <code>ctx.stores</code> holds the stores the plugin
+<a href="#define-the-gui-plugin">declares</a>, and <code>ctx.icons</code> holds the names of the <a href="#icons">icons</a> it declares.</p>
+<h4 id="reference-15"><a class="anchor" href="#reference-15" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface SetupContext&lt;D&gt; extends Context {
+  stores: Record&lt;string, Persisted&lt;unknown&gt; | ((session: SessionRef) =&gt; Persisted&lt;unknown&gt;)&gt;
+  icons: Record&lt;string, PluginIconName&gt;
+}
+
+interface Context {
+  id: string
+  options: PluginOptions
+  client: OpenCodeClient
+  app: App
+  signal: AbortSignal
+  add&lt;T&gt;(registry: Registry&lt;T&gt;, item: () =&gt; T | undefined): Cleanup
+  add&lt;T&gt;(registry: Registry&lt;T&gt;, item: T): Cleanup
+  list&lt;T&gt;(registry: Registry&lt;T&gt;): T[]
+  provide&lt;T&gt;(token: Contract&lt;T&gt;, impl: T): Cleanup
+  use&lt;T&gt;(token: Contract&lt;T&gt;): () =&gt; Live&lt;T&gt;
+  use&lt;S extends IpcSpec&gt;(token: Ipc&lt;S&gt;): () =&gt; Live&lt;IpcClient&lt;S&gt;&gt;
+  main&lt;S extends IpcSpec&gt;(token: Ipc&lt;S&gt;): IpcClient&lt;S&gt;
+  t(key: string, params?: Record&lt;string, string | number | boolean&gt;): string
+  plural(key: string, count: number, params?: Record&lt;string, string | number | boolean&gt;): string
+  layout: Layout
+  sessions: Sessions
+  screen: Screen
+  servers: Servers
+  storage: Storage
+  dialogs: Dialogs
+  toast: Toasts
+  attention: Attention
+  tabs: Tabs
+  keybinds: Keybinds
+  commands: Commands
+  links: Links
+  embeds: Embeds
+  ui: Ui
+  system: System
+  desktop: Desktop | undefined
+  locale: Locale
+  appearance: Appearance
+  router: Router
+  workspaces: Workspaces
+}
+</code></pre>
+<h3 id="layout"><a class="anchor" href="#layout" aria-hidden="true">#</a>Layout</h3>
+<p><code>ctx.layout.open(key, session, options?)</code> opens a panel tab by its key, <code>&lt;plugin id&gt;:&lt;tab id&gt;</code>. It works for sessions
+that are not mounted.</p>
+<pre><code class="language-ts">const session = ctx.sessions.current()
+
+if (session) ctx.layout.open(`${ctx.id}:main`, session, { tab: &quot;select&quot;, background: true })
+</code></pre>
+<ul>
+<li><code>tab: &quot;open&quot;</code>, the default, selects the tab in the preview slot. <code>&quot;preview&quot;</code> makes it the new preview, <code>&quot;append&quot;</code> adds
+it without selecting it, and <code>&quot;select&quot;</code> adds and selects it, keeping the preview.</li>
+<li><code>background: true</code> keeps the current view on narrow screens and opens the side region, for an action the user did
+not start from the panel.</li>
+<li><code>close(key, session)</code> removes the tab and calls its panel&#39;s <code>close</code>. <code>toggle(key, session)</code> closes a visible tab, else
+opens it.</li>
+<li><code>hide(key, session)</code> hides the pane that shows a visible tab, without closing the tab: the side region, or the bottom
+pane for a tab the user moved there. Opening the tab again shows its pane.</li>
+<li><code>state(key, session)</code> is <code>&quot;closed&quot;</code> when the tab is not in the strip, <code>&quot;open&quot;</code> when it is but its pane shows another
+tab, <code>&quot;active&quot;</code> when its pane shows it but the pane is hidden (the side region is closed, or the bottom pane is
+hidden), and <code>&quot;visible&quot;</code> when it is on screen.</li>
+<li><code>stored(session)</code> is this plugin&#39;s tab ids stored in the session&#39;s side strip.</li>
+<li><code>ready()</code> is <code>true</code> once the stored layout has loaded, and <code>narrow()</code> while the viewport is under 768px.</li>
+<li><code>side.opened(session)</code> is <code>true</code> while the side region is open, and <code>side.toggle(session)</code> opens or closes it.</li>
+<li><code>side.menu()</code> lists every plugin&#39;s <code>session.panel</code> <a href="#menu-items">menu items</a> in <code>order</code>, for a launcher of your own.</li>
+<li><code>side.width(panel)</code> and <code>side.resize(panel, width)</code> read and store the side region width of one of your panels; see
+<a href="#panel-width">Panel width</a>.</li>
+<li><code>sidebar.opened()</code> is the inner sidebar preference that every side panel shares.</li>
+<li><code>scroll</code> stores scroll offsets per session and key.</li>
+<li><code>settings(page?)</code> opens Settings. <code>project(server, title)</code> opens a project&#39;s directory picker and a new draft.</li>
+<li><code>draft({ server, directory, prompt })</code> opens a new draft session in its own tab, with the prompt filled in for the
+user to review and send.</li>
+</ul>
+<pre><code class="language-ts">const session = ctx.sessions.current()
+const launchers = () =&gt; ctx.layout.side.menu().filter((item) =&gt; !item.primary &amp;&amp; !item.opened)
+
+if (session) {
+  ctx.layout.draft({ server: session.server.id, directory: session.directory, prompt: ctx.t(&quot;setup.prompt&quot;) })
+}
+</code></pre>
+<h4 id="reference-16"><a class="anchor" href="#reference-16" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Layout {
+  open(key: string, session: SessionRef, options?: OpenOptions): void
+  close(key: string, session: SessionRef): void
+  toggle(key: string, session: SessionRef): void
+  hide(key: string, session: SessionRef): void
+  state(key: string, session: SessionRef): PanelState
+  stored(session: SessionRef): string[]
+  ready(): boolean
+  narrow(): boolean
+  side: {
+    opened(session: SessionRef): boolean
+    toggle(session: SessionRef): void
+    menu(): SessionPanelMenuItem[]
+    width(panel: string): number | undefined
+    resize(panel: string, width: number): void
+  }
+  sidebar: {
+    opened(): boolean
+  }
+  scroll: {
+    get(session: SessionRef, key: string): { x: number; y: number } | undefined
+    set(session: SessionRef, key: string, value: { x: number; y: number }): void
+  }
+  settings(page?: string): void
+  project(server: string, title: string): void
+  draft(input: { server: string; directory: string; prompt: string }): void
+}
+
+type PanelState = &quot;closed&quot; | &quot;open&quot; | &quot;active&quot; | &quot;visible&quot;
+
+interface OpenOptions {
+  tab?: &quot;open&quot; | &quot;preview&quot; | &quot;append&quot; | &quot;select&quot;
+  background?: boolean
+}
+</code></pre>
+<h3 id="sessions-and-the-session-screen"><a class="anchor" href="#sessions-and-the-session-screen" aria-hidden="true">#</a>Sessions and the session screen</h3>
+<p><code>ctx.sessions.current()</code> is the routed session, and <code>ctx.screen.current()</code> is its screen. Both are <code>undefined</code> on Home
+and on a draft. Read them where you act, never once in <code>setup</code>.</p>
+<pre><code class="language-ts">const session = ctx.sessions.current()
+const file = ctx.screen.current()?.file
+
+if (session &amp;&amp; file) void file.sync(&quot;README.md&quot;)
+</code></pre>
+<ul>
+<li><code>key</code> is <code>&lt;server id&gt;\n&lt;session id&gt;</code>, unique across servers. Key per-session state by it.</li>
+<li><code>tab</code> is the key of the shell tab that owns the session. <code>pending</code> is <code>true</code> while the server still creates it.</li>
+<li><code>directory</code> is the session&#39;s workspace directory, and <code>local</code> is <code>true</code> when that is the project root.</li>
+<li><code>listedProject</code> is the sidebar project the session belongs to.</li>
+<li><code>visit</code> is a new object each time the session is routed.</li>
+<li><code>background</code> lists the session&#39;s running subagents and shell commands.</li>
+<li><code>ctx.sessions.list()</code> returns the sessions of the open shell tabs.</li>
+<li>The screen&#39;s <code>file</code> reads the workspace&#39;s files, and <code>comment</code> holds the line comments of the next prompt.
+<code>composer</code> is the next prompt: its text, attached parts, and model; see
+<a href="#attach-to-the-composer">Attach to the composer</a>.</li>
+<li><code>file.sync(path)</code> loads a file and asks the server to watch it for changes. Call <code>file.unwatch(path)</code> when the file&#39;s
+tab closes.</li>
+</ul>
+<h4 id="reference-17"><a class="anchor" href="#reference-17" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Sessions {
+  list(): SessionRef[]
+  current(): MountedSession | undefined
+}
+
+interface SessionRef {
+  key: string
+  id: string
+  tab: string
+  server: ServerRef
+  pending: boolean
+  location: LocationRef | undefined
+}
+
+interface MountedSession extends SessionRef {
+  visit: object
+  project: Project | undefined
+  listedProject: { worktree: string; name?: string; icon?: Project[&quot;icon&quot;] } | undefined
+  directory: string
+  local: boolean
+  background: BackgroundTask[]
+}
+
+interface Screen {
+  current(): SessionScreen | undefined
+}
+
+interface SessionScreen {
+  file: Files
+  comment: Comments
+  composer: Composer
+}
+
+interface Files {
+  root: string
+  ready(): boolean
+  resolve(path: string): string
+  absolute(path: string): boolean
+  get(path: string): FileState | undefined
+  missing(path: string): boolean
+  sync(path: string, options?: { force?: boolean; silent?: boolean }): Promise&lt;void&gt;
+  unwatch(path: string): void
+  exists(path: string): Promise&lt;boolean&gt;
+  search(query: string, options?: { kind?: &quot;file&quot; | &quot;any&quot;; limit?: number; signal?: AbortSignal }): Promise&lt;string[]&gt;
+  selection: {
+    get(path: string): LineRange | null | undefined
+    set(path: string, range: LineRange | null): void
+  }
+  scroll: {
+    get(path: string): { top?: number; left?: number }
+    set(path: string, value: { top?: number; left?: number }): void
+  }
+  tree: {
+    list(path: string): FileNode[]
+    state(path: string): { expanded: boolean; loaded?: boolean; loading?: boolean; error?: string } | undefined
+    sync(path: string, options?: { force?: boolean }): Promise&lt;void&gt;
+    expand(path: string, options?: { list?: boolean }): void
+    collapse(path: string): void
+  }
+}
+
+interface Comments {
+  list(file?: string): Comment[]
+  add(input: Omit&lt;Comment, &quot;id&quot; | &quot;time&quot;&gt;): Comment
+  update(id: string, comment: string): void
+  remove(id: string): void
+  focus: {
+    current(): { file: string; id: string } | null
+    set(value: { file: string; id: string } | null): void
+  }
+  active: {
+    current(): { file: string; id: string } | null
+    set(value: { file: string; id: string } | null): void
+  }
+}
+</code></pre>
+<h3 id="attach-to-the-composer"><a class="anchor" href="#attach-to-the-composer" aria-hidden="true">#</a>Attach to the composer</h3>
+<p>Use <code>ctx.screen.current()?.composer</code> in an event handler or command to attach a file, a note, or a quote to the user&#39;s
+next prompt.</p>
+<pre><code class="language-ts">const composer = ctx.screen.current()?.composer
+
+composer?.attach({
+  type: &quot;note&quot;,
+  origin: ctx.id,
+  commentID: crypto.randomUUID(),
+  label: &quot;button#submit&quot;,
+  icon: &quot;globe&quot;,
+  subject: &#39;element &lt;button id=&quot;submit&quot;&gt;Save&lt;/button&gt;&#39;,
+  comment: &quot;Make this button primary and disable it while saving.&quot;,
+  href: &quot;http://localhost:3000/settings&quot;,
+})
+</code></pre>
+<ul>
+<li><code>attach</code> leaves keyboard focus where it is. Call <code>focus()</code> to move it to the prompt.</li>
+<li><code>update(commentID, { comment?, preview? })</code> changes an attached part; a note or a quote takes only a new <code>comment</code>.</li>
+<li><code>detach(commentID)</code> removes an attached part.</li>
+<li>A note&#39;s <code>live</code> replaces its <code>subject</code> and <code>href</code> while the note stays in this app process, for references only this
+process can resolve, such as a page element. A stored draft drops it, and so does a sent message that a revert or a
+fork restores.</li>
+</ul>
+<p>A quote is text the user quoted from something your plugin shows, such as log output, with an optional comment. It
+renders like a quote from the session timeline, under the source&#39;s icon and label. Check <code>quotable()</code> first: it is
+<code>false</code> in a subagent&#39;s session, which has no composer, and while the composer runs shell commands.</p>
+<pre><code class="language-ts">const composer = ctx.screen.current()?.composer
+
+if (composer?.quotable()) {
+  const commentID = crypto.randomUUID()
+
+  composer.attach({
+    type: &quot;quote&quot;,
+    commentID,
+    text: selection,
+    source: { label: ctx.t(&quot;source.label&quot;), icon: &quot;console&quot;, subject: &quot;the Acme log&quot; },
+  })
+  composer.focus(commentID)
+}
+</code></pre>
+<ul>
+<li><code>source.subject</code> names the source for the model, for example <code>the terminal</code>. It is not localized.</li>
+<li>Omit <code>comment</code> to let the user add one from the chip.</li>
+<li><code>focus(commentID)</code> opens the comment editor of an attached quote. While the composer is not shown, such as on a narrow
+screen that shows a panel, the editor opens once the composer shows.</li>
+<li>The model reads <code>The user quoted the following from &lt;subject&gt;:</code>, then the text with each line prefixed with <code>&gt; </code>,
+then the comment, if any.</li>
+</ul>
+<h4 id="reference-18"><a class="anchor" href="#reference-18" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface ComposerFile {
+  type: &quot;file&quot;
+  path: string
+  selection?: { startLine: number; endLine: number; startChar: number; endChar: number }
+  preview?: string
+  comment?: string
+  commentID?: string
+  commentOrigin?: &quot;review&quot; | &quot;file&quot;
+}
+
+interface ComposerNote {
+  type: &quot;note&quot;
+  origin: string
+  commentID: string
+  label: string
+  icon: IconName
+  subject: string
+  comment: string
+  href?: string
+  live?: { subject: string; href?: string }
+}
+
+interface ComposerQuote {
+  type: &quot;quote&quot;
+  commentID: string
+  text: string
+  comment?: string
+  source: { label: string; icon: IconName; subject: string }
+}
+</code></pre>
+<h3 id="read-and-write-the-prompt"><a class="anchor" href="#read-and-write-the-prompt" aria-hidden="true">#</a>Read and write the prompt</h3>
+<p>Read what the user typed with <code>text()</code>, and whether they are typing with <code>focused()</code>:</p>
+<pre><code class="language-ts">const composer = ctx.screen.current()?.composer
+const empty = !composer?.text().trim()
+</code></pre>
+<ul>
+<li><code>text()</code> is the prompt as plain text: a mention reads as its <code>@</code> text, and attachments and attached parts are left
+out. In shell mode, it is the shell command. It is <code>&quot;&quot;</code> until the session&#39;s draft loads, and in a subagent&#39;s session,
+which has no composer. It is reactive.</li>
+<li><code>focused()</code> is <code>true</code> while keyboard focus is in the prompt. It is not reactive, so read it where you act, such as in
+a command&#39;s <code>run</code>.</li>
+</ul>
+<p><code>insert(text)</code> types text into the prompt for the user to review and send. Nothing on the composer sends the prompt.</p>
+<pre><code class="language-ts">const composer = ctx.screen.current()?.composer
+
+composer?.insert(`Explain ${path}`)
+composer?.focus()
+</code></pre>
+<ul>
+<li><code>insert</code> adds the text at the cursor the user last left in the prompt, else at the end, and moves the cursor after
+it. It does not replace selected text.</li>
+<li>The text is not parsed: <code>@path</code> stays text, not a mention.</li>
+<li><code>setText(text)</code> replaces the prompt&#39;s text, mentions included. Attachments and attached parts stay. <code>setText(&quot;&quot;)</code>
+clears the text.</li>
+<li>Both leave keyboard focus where it is. Call <code>focus()</code> to move it to the prompt.</li>
+<li>A write made before the session&#39;s stored draft loads (<code>insert</code>, <code>setText</code>, <code>attach</code>, <code>update</code>, or <code>detach</code>) waits for
+it. It then applies to the session that was routed when you called it, in call order. It never replaces the stored
+draft.</li>
+<li>In a subagent&#39;s session, which has no composer, the writes do nothing.</li>
+</ul>
+<h3 id="choose-the-model"><a class="anchor" href="#choose-the-model" aria-hidden="true">#</a>Choose the model</h3>
+<p><code>model()</code> is the model the next prompt is sent with, and <code>setModel</code> selects one as the model picker does:</p>
+<pre><code class="language-ts">const composer = ctx.screen.current()?.composer
+
+if (composer &amp;&amp; !composer.setModel({ providerID: &quot;anthropic&quot;, modelID: &quot;claude-sonnet-4-5&quot;, variant: &quot;high&quot; })) {
+  ctx.toast.show({ variant: &quot;error&quot;, title: ctx.t(&quot;model.unavailable&quot;) })
+}
+</code></pre>
+<ul>
+<li><code>model()</code> is the user&#39;s choice for the routed session, else the agent&#39;s default, else the app&#39;s default. It is
+<code>undefined</code> while the model catalog loads, when no connected provider offers the model, and in a subagent&#39;s session.
+It is reactive.</li>
+<li><code>setModel</code> makes the model the session&#39;s choice and its first recent model. Without <code>variant</code>, the model keeps the
+variant the picker would show for it.</li>
+<li><code>setVariant(variant)</code> selects a variant of the current model. <code>undefined</code> selects the model&#39;s default variant.</li>
+<li><code>setModel</code> returns <code>false</code>, and changes nothing, while the catalog loads, when no connected provider offers the
+model, or when the model has no such variant.</li>
+<li><code>setVariant</code> returns <code>false</code>, and changes nothing, when there is no current model or the model has no such variant.</li>
+<li>Both return <code>false</code> in a subagent&#39;s session.</li>
+</ul>
+<h4 id="reference-19"><a class="anchor" href="#reference-19" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Composer {
+  text(): string
+  insert(text: string): void
+  setText(text: string): void
+  model(): ComposerModel | undefined
+  setModel(model: ComposerModel): boolean
+  setVariant(variant: string | undefined): boolean
+  attach(part: ComposerFile | ComposerNote | ComposerQuote): void
+  quotable(): boolean
+  focus(commentID?: string): void
+  update(id: string, patch: { comment?: string; preview?: string }): void
+  detach(id: string): void
+  focused(): boolean
+}
+
+interface ComposerModel {
+  providerID: string
+  modelID: string
+  variant?: string
+}
+</code></pre>
+<h3 id="servers-and-server-events"><a class="anchor" href="#servers-and-server-events" aria-hidden="true">#</a>Servers and server events</h3>
+<p><code>ctx.servers.get(id)</code> returns a live <code>ServerRef</code>. The desktop app&#39;s own server, which runs your plugin, has the id
+<code>&quot;sidecar&quot;</code>. React to its events with <code>data.on</code>:</p>
+<pre><code class="language-ts">import { onCleanup } from &quot;solid-js&quot;
+import { createKeyed } from &quot;@opencode/plugin/gui&quot;
+
+createKeyed(
+  () =&gt; ctx.servers.get(&quot;sidecar&quot;)?.data,
+  (data) =&gt; onCleanup(data.on(&quot;session.created&quot;, (event) =&gt; console.log(event))),
+)
+</code></pre>
+<ul>
+<li><code>id</code> is the host key: <code>&quot;sidecar&quot;</code>, an http URL, or <code>&lt;plugin id&gt;:&lt;id&gt;</code> for a <a href="#servers">contributed server</a>.</li>
+<li><code>data</code> is the server&#39;s synced data, such as sessions and projects, and <code>on(type, handler)</code> for its events. It is
+reactive.</li>
+<li><code>builtin</code> is <code>true</code> for the app&#39;s own server.</li>
+<li><code>compatible</code> is <code>true</code> when the server&#39;s version works with this app, and <code>connected</code> while its event connection is
+up.</li>
+<li><code>password</code> is the HTTP basic password the user configured, if any.</li>
+<li>Read <code>client</code>, <code>data</code>, and <code>url</code> from the live <code>ServerRef</code> each time: a restarted server gets a new client under the
+same id.</li>
+<li><code>ctx.servers.list()</code> returns the ids of the servers the app lists.</li>
+</ul>
+<h4 id="reference-20"><a class="anchor" href="#reference-20" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Servers {
+  list(): string[]
+  get(id: string): ServerRef | undefined
+}
+
+interface ServerRef {
+  id: string
+  name: string
+  url: string
+  password?: string
+  client: OpenCodeClient
+  data: Data
+  local: boolean
+  builtin: boolean
+  compatible: boolean
+  connected: boolean
+}
+</code></pre>
+<h3 id="dialogs"><a class="anchor" href="#dialogs" aria-hidden="true">#</a>Dialogs</h3>
+<p><code>ctx.dialogs.open(render, { replace? })</code> opens a dialog above the open ones and returns a handle whose <code>close()</code> closes
+it. The dialog also closes when its owning scope ends.</p>
+<pre><code class="language-tsx">const handle = ctx.dialogs.open((dialog) =&gt; &lt;ConfirmDialog onDone={dialog.close} /&gt;)
+</code></pre>
+<ul>
+<li><code>replace: true</code> closes every open dialog first, including the host&#39;s and other plugins&#39; dialogs.</li>
+<li><code>ctx.dialogs.active()</code> is <code>true</code> while any dialog is open.</li>
+<li>Render the content in <code>ctx.ui.Dialog</code> for the app&#39;s dialog frame; see <a href="#app-components">App components</a>.</li>
+</ul>
+<h3 id="ask-the-user"><a class="anchor" href="#ask-the-user" aria-hidden="true">#</a>Ask the user</h3>
+<p><code>confirm</code>, <code>alert</code>, <code>prompt</code>, and <code>select</code> ask in the app&#39;s own dialogs, so your plugin needs no dialog UI of its own.
+Each returns a promise of the answer.</p>
+<pre><code class="language-ts">const ok = await ctx.dialogs.confirm({ title: ctx.t(&quot;end.title&quot;), confirm: ctx.t(&quot;end&quot;), danger: true })
+</code></pre>
+<ul>
+<li><code>confirm</code> resolves <code>true</code> only when the user confirms. <code>danger</code> styles the confirm button as destructive and starts
+focus on Cancel.</li>
+<li>Each dialog opens as <code>open</code> does, and closes with the owner that asked, else with your plugin.</li>
+<li>Cancelling, pressing Escape, clicking outside, a replacing dialog, or the owner ending resolves <code>false</code> from <code>confirm</code>
+and <code>undefined</code> from <code>prompt</code> and <code>select</code>.</li>
+</ul>
+<p><code>alert</code> tells the user something they must acknowledge, with one button. It resolves once the dialog closes, however it
+closes:</p>
+<pre><code class="language-ts">await ctx.dialogs.alert({ title: ctx.t(&quot;export.done&quot;), description: path })
+</code></pre>
+<p><code>prompt</code> asks for one line of text. Its initial <code>value</code> is selected, so typing replaces it. It never resolves an empty
+string: submitting does nothing while the field is empty. <code>secret: true</code> hides what the user types, for a password or a
+token:</p>
+<pre><code class="language-ts">const token = await ctx.dialogs.prompt({ title: ctx.t(&quot;token.title&quot;), placeholder: &quot;ghp_…&quot;, secret: true })
+</code></pre>
+<p><code>select</code> lists options in a searchable list, like the command palette, and resolves the picked option&#39;s <code>value</code>:</p>
+<pre><code class="language-ts">const url = await ctx.dialogs.select({
+  title: ctx.t(&quot;links.title&quot;),
+  options: links.map((link) =&gt; ({ title: link.title, description: link.url, value: link.url, group: link.host })),
+})
+
+if (url) ctx.system.openExternal(url)
+</code></pre>
+<ul>
+<li>Search matches each option&#39;s <code>title</code> and <code>description</code>.</li>
+<li>Options with the same <code>group</code> list together under that heading.</li>
+<li><code>current</code> is the value of the option to highlight first.</li>
+</ul>
+<h4 id="reference-21"><a class="anchor" href="#reference-21" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Dialogs {
+  open(render: (dialog: DialogHandle) =&gt; JSX.Element, options?: { replace?: boolean }): DialogHandle
+  confirm(options: ConfirmOptions): Promise&lt;boolean&gt;
+  alert(options: AlertOptions): Promise&lt;void&gt;
+  prompt(options: PromptOptions): Promise&lt;string | undefined&gt;
+  select&lt;T&gt;(options: SelectOptions&lt;T&gt;): Promise&lt;T | undefined&gt;
+  active(): boolean
+}
+
+interface DialogHandle {
+  close(): void
+}
+
+interface ConfirmOptions {
+  title: string
+  description?: string
+  confirm?: string
+  cancel?: string
+  danger?: boolean
+}
+
+interface AlertOptions {
+  title: string
+  description?: string
+  ok?: string
+}
+
+interface PromptOptions {
+  title: string
+  description?: string
+  placeholder?: string
+  value?: string
+  secret?: boolean
+  submit?: string
+}
+
+interface SelectOptions&lt;T&gt; {
+  title: string
+  placeholder?: string
+  options: { title: string; value: T; description?: string; group?: string }[]
+  current?: T
+}
+</code></pre>
+<h3 id="app-components"><a class="anchor" href="#app-components" aria-hidden="true">#</a>App components</h3>
+<p>A plugin bundle cannot import <code>@opencode/ui</code>, so <code>ctx.ui</code> gives it the app&#39;s own components. They render in the
+user&#39;s theme, fonts, and language, so your plugin&#39;s UI looks and behaves like the app&#39;s.</p>
+<pre><code class="language-tsx">import { Show } from &quot;solid-js&quot;
+import { createLatest, Panel } from &quot;@opencode/plugin/gui&quot;
+
+const ui = ctx.ui
+const summary = createLatest(
+  () =&gt; ctx.sessions.current()?.directory,
+  (directory, signal) =&gt; fetchSummary(directory, signal),
+)
+
+ctx.add(Panel, {
+  id: &quot;summary&quot;,
+  region: &quot;side&quot;,
+  list: () =&gt; [summaryTab],
+  render: () =&gt; (
+    &lt;div&gt;
+      &lt;ui.Tooltip value={ctx.t(&quot;copy&quot;)}&gt;
+        &lt;ui.IconButton icon=&quot;copy&quot; label={ctx.t(&quot;copy&quot;)} onClick={() =&gt; void ctx.system.copy(summary.latest ?? &quot;&quot;)} /&gt;
+      &lt;/ui.Tooltip&gt;
+      &lt;Show when={summary.latest} fallback={&lt;ui.Loader size=&quot;large&quot; /&gt;}&gt;
+        {(text) =&gt; &lt;ui.Markdown text={text()} /&gt;}
+      &lt;/Show&gt;
+    &lt;/div&gt;
+  ),
+})
+</code></pre>
+<ul>
+<li><code>Icon</code>, <code>Button</code>, and <code>IconButton</code> take any <code>IconName</code>, as every <code>icon</code> field of the SDK does: one of the app&#39;s
+icons, or one of <a href="#icons">your own</a> from <code>ctx.icons</code>. An <code>IconButton</code>&#39;s <code>label</code> is its accessible name; wrap it in
+<code>Tooltip</code> to show it on hover.</li>
+<li><code>busy</code> on a button replaces its icon with the loading indicator and disables it until it is <code>false</code> again.</li>
+<li>Use <code>Loader</code> for every loading state that is not the AI working, such as a pane, a search, or a connection that
+loads.</li>
+<li><code>Menu</code> opens a list of <code>items</code>: actions, <code>{ type: &quot;separator&quot; }</code>, and <code>{ type: &quot;group&quot;, label, items }</code>.</li>
+<li><code>Switch</code> and <code>TextInput</code> keep no state: pass the value from <code>onChange</code> or <code>onInput</code> back to <code>checked</code> or <code>value</code>.</li>
+<li><code>Keybind</code> shows keys as chips, such as <code>ctx.keybinds.keybind(command)</code>.</li>
+<li><code>Markdown</code> renders as the timeline renders a message, and <code>Code</code> shows a highlighted, read-only code block. Both fill
+in shortly after they mount.</li>
+</ul>
+<p><code>Dialog</code> is the app&#39;s dialog frame: a title, content, and buttons. Render it from <code>ctx.dialogs.open</code>; elsewhere it
+renders nothing useful.</p>
+<pre><code class="language-tsx">const ui = ctx.ui
+
+ctx.dialogs.open((dialog) =&gt; (
+  &lt;ui.Dialog
+    title={ctx.t(&quot;rename.title&quot;)}
+    footer={
+      &lt;ui.Button variant=&quot;contrast&quot; onClick={dialog.close}&gt;
+        {ctx.t(&quot;done&quot;)}
+      &lt;/ui.Button&gt;
+    }
+  &gt;
+    &lt;ui.TextInput label={ctx.t(&quot;rename.label&quot;)} value={name()} onInput={setName} onSubmit={dialog.close} autofocus /&gt;
+  &lt;/ui.Dialog&gt;
+))
+</code></pre>
+<ul>
+<li><code>size</code> is <code>&quot;fit&quot;</code> by default: 480px wide and as tall as its content. <code>&quot;normal&quot;</code>, <code>&quot;large&quot;</code>, and <code>&quot;x-large&quot;</code> are fixed
+sizes.</li>
+<li>Escape and a click outside close the dialog. <code>closable: false</code> hides the header&#39;s close button.</li>
+</ul>
+<h4 id="menu-rows"><a class="anchor" href="#menu-rows" aria-hidden="true">#</a>Menu rows</h4>
+<p><code>MenuItem</code>, <code>MenuSub</code>, <code>MenuGroup</code>, and <code>MenuSeparator</code> are rows for a menu the host renders, such as the
+<code>session.location.menu</code> slot. They navigate with the keyboard, show the host&#39;s muted icons and shortcut chips, and close
+the menu on a pick.</p>
+<pre><code class="language-tsx">import { For } from &quot;solid-js&quot;
+
+const ui = ctx.ui
+
+ctx.add(Slot, {
+  at: &quot;session.location.menu&quot;,
+  render: (input) =&gt; (
+    &lt;&gt;
+      &lt;ui.MenuItem
+        label={ctx.t(&quot;usage&quot;)}
+        icon=&quot;status&quot;
+        keys={[&quot;Ctrl&quot;, &quot;U&quot;]}
+        onSelect={() =&gt; openUsage(input.session)}
+      /&gt;
+      &lt;ui.MenuSub label={ctx.t(&quot;openIn&quot;)} icon=&quot;outline-share&quot;&gt;
+        &lt;For each={apps()}&gt;{(app) =&gt; &lt;ui.MenuItem label={app.name} onSelect={() =&gt; launch(app, input.session)} /&gt;}&lt;/For&gt;
+      &lt;/ui.MenuSub&gt;
+    &lt;/&gt;
+  ),
+})
+</code></pre>
+<ul>
+<li><code>MenuItem</code> takes the same fields as an entry of <code>Menu</code>&#39;s <code>items</code>.</li>
+<li><code>MenuSub</code> opens its children in a submenu beside the row. <code>onOpenChange</code> tells you when, so you can load its rows
+only while it is open.</li>
+<li><code>MenuGroup</code> puts rows under a heading, and <code>MenuSeparator</code> draws a line between rows.</li>
+<li><code>MenuItem</code>, <code>MenuSub</code>, and <code>MenuGroup</code> throw outside a menu: the host records the error and renders nothing of that
+contribution.</li>
+</ul>
+<h4 id="selects"><a class="anchor" href="#selects" aria-hidden="true">#</a>Selects</h4>
+<p><code>Select</code> picks one of a list of choices, as the app&#39;s settings rows pick a language. Its value is a string; the type of
+<code>options</code> narrows it.</p>
+<pre><code class="language-tsx">const [period, setPeriod] = createSignal&lt;&quot;day&quot; | &quot;month&quot;&gt;(&quot;day&quot;)
+
+&lt;ui.Select
+  label={ctx.t(&quot;period&quot;)}
+  options={[
+    { value: &quot;day&quot;, label: ctx.t(&quot;period.day&quot;) },
+    { value: &quot;month&quot;, label: ctx.t(&quot;period.month&quot;) },
+  ]}
+  value={period()}
+  onChange={setPeriod}
+/&gt;
+</code></pre>
+<ul>
+<li><code>label</code> is the select&#39;s accessible name; the selected option&#39;s <code>label</code> is what it shows.</li>
+<li>A <code>value</code> that no option has shows <code>placeholder</code>. Picking the selected choice again does not call <code>onChange</code>.</li>
+</ul>
+<h4 id="settings-components"><a class="anchor" href="#settings-components" aria-hidden="true">#</a>Settings components</h4>
+<p><code>SettingsLayout</code>, <code>SettingsSection</code>, and <code>SettingsRow</code> render a <a href="#settings-pages">settings page</a> the way the app renders
+its own: the page header, sections with headings over bordered lists, and rows with a title, a description, and a
+control at the end.</p>
+<pre><code class="language-tsx">&lt;ui.SettingsLayout title={ctx.t(&quot;title&quot;)} description={ctx.t(&quot;description&quot;)} actions={&lt;HelpButton /&gt;}&gt;
+  &lt;ui.SettingsSection title={ctx.t(&quot;section.display&quot;)} footer={&lt;Show when={error()}&gt;{ctx.t(&quot;error&quot;)}&lt;/Show&gt;}&gt;
+    &lt;ui.SettingsRow id=&quot;acme-period&quot; title={ctx.t(&quot;period&quot;)} description={ctx.t(&quot;period.description&quot;)}&gt;
+      &lt;ui.Select label={ctx.t(&quot;period&quot;)} options={periods()} value={period()} onChange={setPeriod} /&gt;
+    &lt;/ui.SettingsRow&gt;
+  &lt;/ui.SettingsSection&gt;
+&lt;/ui.SettingsLayout&gt;
+</code></pre>
+<ul>
+<li>Use <code>SettingsLayout</code> for a page of your own, <code>SettingsSection</code> for a section on a host page, and <code>SettingsRow</code> alone
+for rows in a host section. Rows line up with the host&#39;s rows in every case.</li>
+<li><code>id</code> on a row is the <code>SettingEntry.id</code> that reveals it. Search that reveals the page&#39;s own id highlights the header.</li>
+<li><code>actions</code> sits at the end of the title row. A section&#39;s <code>footer</code> sits under its list, outside the border.</li>
+<li>They take their look from the Settings screen&#39;s styles, so render them from a <code>SettingsPage</code>.</li>
+</ul>
+<h4 id="reference-22"><a class="anchor" href="#reference-22" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Ui {
+  Icon(props: UiIconProps): JSX.Element
+  Button(props: UiButtonProps): JSX.Element
+  IconButton(props: UiIconButtonProps): JSX.Element
+  Tooltip(props: UiTooltipProps): JSX.Element
+  Menu(props: UiMenuProps): JSX.Element
+  MenuItem(props: UiMenuItem): JSX.Element
+  MenuSeparator(): JSX.Element
+  MenuGroup(props: UiMenuGroupProps): JSX.Element
+  MenuSub(props: UiMenuSubProps): JSX.Element
+  Loader(props: UiLoaderProps): JSX.Element
+  Dialog(props: UiDialogProps): JSX.Element
+  Switch(props: UiSwitchProps): JSX.Element
+  TextInput(props: UiTextInputProps): JSX.Element
+  Select&lt;T extends string&gt;(props: UiSelectProps&lt;T&gt;): JSX.Element
+  Keybind(props: UiKeybindProps): JSX.Element
+  Markdown(props: UiMarkdownProps): JSX.Element
+  Code(props: UiCodeProps): JSX.Element
+  SettingsLayout(props: UiSettingsLayoutProps): JSX.Element
+  SettingsSection(props: UiSettingsSectionProps): JSX.Element
+  SettingsRow(props: UiSettingsRowProps): JSX.Element
+}
+
+interface UiIconProps {
+  name: IconName
+  size?: &quot;small&quot; | &quot;normal&quot; | &quot;large&quot;
+  class?: string
+}
+
+interface UiButtonProps {
+  children: JSX.Element
+  onClick?: (event: MouseEvent) =&gt; void
+  variant?: &quot;neutral&quot; | &quot;contrast&quot; | &quot;ghost&quot; | &quot;ghost-muted&quot; | &quot;danger&quot;
+  size?: &quot;small&quot; | &quot;normal&quot; | &quot;large&quot;
+  icon?: IconName
+  disabled?: boolean
+  busy?: boolean
+  type?: &quot;button&quot; | &quot;submit&quot;
+  autofocus?: boolean
+  class?: string
+}
+
+interface UiIconButtonProps {
+  icon: IconName
+  label: string
+  onClick?: (event: MouseEvent) =&gt; void
+  variant?: &quot;neutral&quot; | &quot;ghost&quot; | &quot;ghost-muted&quot;
+  size?: &quot;small&quot; | &quot;normal&quot; | &quot;large&quot;
+  disabled?: boolean
+  pressed?: boolean
+  busy?: boolean
+  class?: string
+}
+
+interface UiTooltipProps {
+  value: JSX.Element
+  keys?: string[]
+  placement?: &quot;top&quot; | &quot;bottom&quot; | &quot;left&quot; | &quot;right&quot;
+  children: JSX.Element
+}
+
+interface UiMenuProps {
+  label: string
+  items: UiMenuEntry[]
+  trigger?: &quot;icon&quot; | &quot;button&quot;
+  icon?: IconName
+  placement?: &quot;bottom-start&quot; | &quot;bottom-end&quot; | &quot;top-start&quot; | &quot;top-end&quot;
+  disabled?: boolean
+}
+
+type UiMenuEntry = UiMenuItem | UiMenuSeparator | UiMenuGroup
+
+interface UiMenuItem {
+  type?: &quot;item&quot;
+  label: string
+  icon?: IconName
+  keys?: string[]
+  disabled?: boolean
+  onSelect(): void
+}
+
+interface UiMenuSeparator {
+  type: &quot;separator&quot;
+}
+
+interface UiMenuGroup {
+  type: &quot;group&quot;
+  label: string
+  items: UiMenuItem[]
+}
+
+interface UiMenuGroupProps {
+  label: string
+  children: JSX.Element
+}
+
+interface UiMenuSubProps {
+  label: string
+  icon?: IconName
+  disabled?: boolean
+  onOpenChange?: (open: boolean) =&gt; void
+  children: JSX.Element
+}
+
+interface UiLoaderProps {
+  size?: &quot;small&quot; | &quot;normal&quot; | &quot;large&quot;
+  class?: string
+}
+
+interface UiDialogProps {
+  title: string
+  description?: string
+  children?: JSX.Element
+  footer?: JSX.Element
+  size?: &quot;fit&quot; | &quot;normal&quot; | &quot;large&quot; | &quot;x-large&quot;
+  closable?: boolean
+}
+
+interface UiSwitchProps {
+  checked: boolean
+  onChange: (checked: boolean) =&gt; void
+  label: string
+  hideLabel?: boolean
+  description?: string
+  disabled?: boolean
+}
+
+interface UiTextInputProps {
+  value: string
+  onInput: (value: string) =&gt; void
+  label: string
+  placeholder?: string
+  onSubmit?: (value: string) =&gt; void
+  type?: &quot;text&quot; | &quot;password&quot; | &quot;search&quot; | &quot;url&quot;
+  size?: &quot;normal&quot; | &quot;large&quot;
+  disabled?: boolean
+  invalid?: boolean
+  autofocus?: boolean
+  class?: string
+}
+
+interface UiKeybindProps {
+  keys: string[]
+  class?: string
+}
+
+interface UiMarkdownProps {
+  text: string
+  class?: string
+}
+
+interface UiCodeProps {
+  content: string
+  language?: string
+  class?: string
+}
+
+interface UiSelectProps&lt;T extends string&gt; {
+  options: UiSelectOption&lt;T&gt;[]
+  value: T | undefined
+  onChange: (value: T) =&gt; void
+  label: string
+  placeholder?: string
+  disabled?: boolean
+  invalid?: boolean
+  placement?: &quot;bottom-start&quot; | &quot;bottom-end&quot; | &quot;top-start&quot; | &quot;top-end&quot;
+  class?: string
+}
+
+interface UiSelectOption&lt;T extends string&gt; {
+  value: T
+  label: string
+}
+
+interface UiSettingsLayoutProps {
+  title: string
+  description?: string
+  actions?: JSX.Element
+  children: JSX.Element
+}
+
+interface UiSettingsSectionProps {
+  title?: string
+  children: JSX.Element
+  footer?: JSX.Element
+}
+
+interface UiSettingsRowProps {
+  title: JSX.Element
+  description?: JSX.Element
+  id?: string
+  children?: JSX.Element
+}
+</code></pre>
+<h3 id="toasts"><a class="anchor" href="#toasts" aria-hidden="true">#</a>Toasts</h3>
+<p><code>ctx.toast.show</code> shows a short message in the corner of the window and returns a handle whose <code>dismiss()</code> closes it.</p>
+<pre><code class="language-ts">ctx.toast.show({ variant: &quot;success&quot;, title: ctx.t(&quot;invite.copied&quot;) })
+</code></pre>
+<ul>
+<li><code>variant</code> is <code>&quot;default&quot;</code>, <code>&quot;success&quot;</code>, <code>&quot;error&quot;</code>, or <code>&quot;loading&quot;</code>. A <code>success</code> toast shows a check icon unless you set
+<code>icon</code>.</li>
+<li><code>duration</code> is how long the toast shows, in milliseconds. It defaults to 5 seconds.</li>
+<li><code>persistent: true</code> keeps the toast until the user or <code>dismiss()</code> closes it, and ignores <code>duration</code>.</li>
+<li>A toast equal to one still showing replaces it instead of stacking a copy.</li>
+<li>Your plugin&#39;s toasts close when it stops, so no button outlives the code it runs. A toast does not close with the
+component or <code>createKeyed</code> run that showed it.</li>
+</ul>
+<p>Show a <code>loading</code> toast while work runs, and dismiss it when the work ends:</p>
+<pre><code class="language-ts">const saving = ctx.toast.show({ variant: &quot;loading&quot;, title: ctx.t(&quot;saving&quot;), persistent: true })
+await save()
+saving.dismiss()
+</code></pre>
+<p><code>actions</code> adds buttons. A click runs the action and closes the toast:</p>
+<pre><code class="language-ts">ctx.toast.show({
+  variant: &quot;error&quot;,
+  title: ctx.t(&quot;sync.failed&quot;),
+  actions: [{ label: ctx.t(&quot;retry&quot;), run: () =&gt; void sync() }],
+})
+</code></pre>
+<h4 id="reference-23"><a class="anchor" href="#reference-23" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Toasts {
+  show(options: ToastOptions): ToastHandle
+}
+
+interface ToastHandle {
+  dismiss(): void
+}
+
+interface ToastOptions {
+  title: string
+  description?: string
+  variant?: &quot;default&quot; | &quot;success&quot; | &quot;error&quot; | &quot;loading&quot;
+  icon?: IconName
+  duration?: number
+  persistent?: boolean
+  actions?: ToastAction[]
+}
+
+interface ToastAction {
+  label: string
+  run(): void
+}
+</code></pre>
+<h3 id="notifications"><a class="anchor" href="#notifications" aria-hidden="true">#</a>Notifications</h3>
+<p><code>ctx.attention.notify</code> gets the user&#39;s attention while they look elsewhere: a system notification and a sound, with
+the same rules as the app&#39;s own notifications.</p>
+<pre><code class="language-ts">const session = ctx.sessions.current()
+
+if (session) {
+  void ctx.attention.notify({
+    title: ctx.t(&quot;tests.done&quot;),
+    message: ctx.t(&quot;tests.summary&quot;, { failed: 0 }),
+    session: { server: session.server.id, id: session.id },
+    id: run.id,
+  })
+}
+</code></pre>
+<ul>
+<li>The system notification shows only while no app window has focus. The sound plays either way.</li>
+<li>Both follow <strong>Settings &gt; Notifications</strong>. <code>variant: &quot;default&quot;</code> follows the <strong>Agent</strong> rows, and <code>variant: &quot;error&quot;</code> the
+<strong>Errors</strong> rows. Desktop notifications for both are off by default; their sounds are on.</li>
+<li><code>sound: false</code> never plays a sound.</li>
+<li>Clicking the notification brings the app forward and opens <code>session</code>, when you give one.</li>
+<li>Each app window runs its own copy of your plugin. Pass an <code>id</code> of the event, such as a run&#39;s id, so only the first
+window to send it notifies and plays the sound. Without <code>id</code>, every call notifies.</li>
+<li>Before the app interface mounts, <code>notify</code> waits for it.</li>
+</ul>
+<p><code>notify</code> never rejects. It resolves what it did: <code>notification</code> is <code>true</code> when the app asked the system to show the
+notification, and <code>sound</code> is <code>true</code> when the sound started.</p>
+<pre><code class="language-ts">const result = await ctx.attention.notify({ title: ctx.t(&quot;deploy.failed&quot;), variant: &quot;error&quot; })
+
+if (!result.notification) ctx.toast.show({ variant: &quot;error&quot;, title: ctx.t(&quot;deploy.failed&quot;) })
+</code></pre>
+<ul>
+<li><code>notification</code> is <code>false</code> when the user turned it off, an app window has focus, or another window already sent
+<code>id</code>. The system can still hide a notification the app asked it to show, for example when the user denied a
+browser&#39;s permission.</li>
+</ul>
+<h4 id="reference-24"><a class="anchor" href="#reference-24" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Attention {
+  notify(options: NotifyOptions): Promise&lt;NotifyResult&gt;
+}
+
+interface NotifyOptions {
+  title: string
+  message?: string
+  variant?: &quot;default&quot; | &quot;error&quot;
+  session?: { server: string; id: string }
+  sound?: boolean
+  id?: string
+}
+
+interface NotifyResult {
+  notification: boolean
+  sound: boolean
+}
+</code></pre>
+<h3 id="usage-data"><a class="anchor" href="#usage-data" aria-hidden="true">#</a>Usage data</h3>
+<p>A session&#39;s token, cost and plan figures are in its server&#39;s data, the same reactive store the app reads for the
+header&#39;s &quot;28k · $0.28&quot;. Read them there rather than from opencode&#39;s database.</p>
+<pre><code class="language-ts">import { lastAssistantWithUsage } from &quot;@opencode/client/solid&quot;
+
+const data = session.server.data
+const info = () =&gt; data.session.get(session.id)
+
+const tokens = () =&gt; info()?.tokens // this session&#39;s tokens by kind
+const cost = () =&gt; data.session.cost(session.id) // USD, with subagent sessions
+const step = () =&gt; lastAssistantWithUsage(data.session.message.list(session.id), info()?.revert?.messageID)
+const limits = () =&gt; (session.location ? data.location.usage.limits(session.location) : undefined)
+</code></pre>
+<ul>
+<li><code>step()</code> is the assistant step whose tokens fill the context window now, as the app&#39;s context ring uses. Compare its
+<code>tokens</code> with the model&#39;s <code>limit.context</code> from <code>data.location.model.list</code>.</li>
+<li><code>limits()</code> holds the OpenCode Console budgets and Go plan allowance once <code>data.location.usage.sync(location)</code> has
+loaded them. It is <code>null</code> when the server reports none.</li>
+</ul>
+<h3 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true">#</a>Tabs</h3>
+<p><code>ctx.tabs</code> reads and changes the shell&#39;s tab strip: the sessions and drafts open as tabs. This moves a session&#39;s tab to
+the front when its run finishes:</p>
+<pre><code class="language-ts">import { onCleanup } from &quot;solid-js&quot;
+import { createKeyed } from &quot;@opencode/plugin/gui&quot;
+
+createKeyed(
+  () =&gt; ctx.servers.get(&quot;sidecar&quot;)?.data,
+  (data) =&gt;
+    onCleanup(
+      data.on(&quot;session.execution.succeeded&quot;, (event) =&gt; {
+        const tab = ctx.tabs.list().find((item) =&gt; item.session?.id === event.data.sessionID)
+
+        if (tab) ctx.tabs.move(tab.key, 0)
+      }),
+    ),
+)
+</code></pre>
+<ul>
+<li><code>list()</code> returns the open tabs in strip order. It is reactive. A tab&#39;s <code>session</code> is <code>undefined</code> for a draft, and
+<code>active</code> is <code>true</code> for the tab on screen.</li>
+<li><code>open({ server, id }, { focus? })</code> opens a session as a tab at the end of the strip, in the background unless <code>focus</code>
+is <code>true</code>. A session that is already open keeps its tab, as does a subagent that its parent&#39;s tab shows.</li>
+<li><code>focus(key)</code> shows a tab, <code>move(key, index)</code> moves it, and <code>close(key)</code> closes it as the user does.</li>
+<li>A key that no open tab has does nothing. Writes made before the app interface mounts wait for it.</li>
+</ul>
+<h4 id="reference-25"><a class="anchor" href="#reference-25" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Tabs {
+  list(): ShellTab[]
+  open(session: { server: string; id: string }, options?: { focus?: boolean }): void
+  focus(key: string): void
+  move(key: string, index: number): void
+  close(key: string): void
+}
+
+interface ShellTab {
+  key: string
+  session: SessionRef | undefined
+  active: boolean
+}
+</code></pre>
+<h3 id="keybinds"><a class="anchor" href="#keybinds" aria-hidden="true">#</a>Keybinds</h3>
+<p><code>ctx.keybinds</code> reads the user&#39;s shortcut for a published command id.</p>
+<pre><code class="language-ts">const label = ctx.keybinds.keybind(`${ctx.id}.open`)
+const chord = ctx.keybinds.keys(&quot;mod+k&quot;)
+const pressed = (event: KeyboardEvent) =&gt; ctx.keybinds.matches(`${ctx.id}.open`, event)
+</code></pre>
+<ul>
+<li><code>keybind(command)</code> returns the display parts of the command&#39;s effective keybind, for example <code>[&quot;Ctrl&quot;, &quot;K&quot;]</code>. It is
+empty when the command is unbound.</li>
+<li><code>keys(bind)</code> returns the display parts of a chord the app does not own, such as one a page handles itself.</li>
+<li><code>matches(command, event)</code> is <code>true</code> when the event matches the command&#39;s effective keybind.</li>
+</ul>
+<h4 id="reference-26"><a class="anchor" href="#reference-26" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Keybinds {
+  keybind(command: string): string[]
+  keys(bind: string): string[]
+  matches(command: string, event: KeyboardEvent): boolean
+}
+</code></pre>
+<h3 id="run-commands"><a class="anchor" href="#run-commands" aria-hidden="true">#</a>Run commands</h3>
+<p><code>ctx.commands.run(id)</code> runs a command as choosing it in the command palette does. It returns <code>false</code> when the command
+cannot run:</p>
+<pre><code class="language-ts">if (!ctx.commands.run(&quot;terminal.toggle&quot;)) ctx.toast.show({ title: ctx.t(&quot;terminal.unavailable&quot;) })
+</code></pre>
+<ul>
+<li><code>id</code> is a published plugin command, <code>&lt;plugin id&gt;.&lt;command id&gt;</code>, of any plugin, or one of the app&#39;s own commands,
+such as <code>command.palette</code>.</li>
+<li>The app&#39;s command ids are not a stable API and can change between releases.</li>
+<li><code>run</code> returns <code>false</code> when no enabled command has the id. A listed but disabled command does not run.</li>
+<li>Before the app interface mounts, no command is registered, so <code>run</code> returns <code>false</code>.</li>
+<li><code>run</code> does not wait for a command&#39;s async work.</li>
+</ul>
+<h4 id="reference-27"><a class="anchor" href="#reference-27" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Commands {
+  run(id: string): boolean
+}
+</code></pre>
+<h3 id="system-and-environment"><a class="anchor" href="#system-and-environment" aria-hidden="true">#</a>System and environment</h3>
+<p><code>ctx.system</code> works on every platform. <code>ctx.desktop</code> adds desktop-only abilities and is <code>undefined</code> on the web.</p>
+<pre><code class="language-ts">const show = async (path: string) =&gt; {
+  if (ctx.desktop &amp;&amp; (await ctx.desktop.reveal(path))) return
+  await ctx.system.copy(path)
+}
+</code></pre>
+<ul>
+<li><code>system.save</code> shows a save dialog on desktop and downloads on the web. It returns <code>false</code> when the user cancels the
+dialog.</li>
+<li><code>system.openExternal</code> opens a URL in the system browser. For links inside the app, use <code>ctx.links.open</code>, which routes
+a <code>Link</code> to its <a href="#link-handlers">link handler</a>.</li>
+<li><code>desktop.launch(path, app?)</code> opens a path with an app, or with the default app. <code>desktop.reveal(path)</code> shows it in the
+file manager.</li>
+<li><code>ctx.embeds</code> renders a main-process web view in a window; see
+<a href="#embedded-web-views">Embedded web views</a>.</li>
+<li><code>ctx.locale</code> reads the interface language and its writing direction. <code>ctx.appearance.font(&quot;mono&quot;)</code> is the CSS font
+family of the user&#39;s terminal font.</li>
+<li><code>ctx.router</code> reads the current route path and whether a route transition is in progress.</li>
+<li><code>ctx.workspaces.on(&quot;remove&quot;, handler)</code> runs when the user removes a workspace directory from a server, so you can
+clean up stores scoped to it.</li>
+</ul>
+<p><code>desktop.pick(options)</code> asks the user for files or folders with the system&#39;s open dialog, and resolves their absolute
+paths:</p>
+<pre><code class="language-ts">const [folder] = (await ctx.desktop?.pick({ directory: true, title: ctx.t(&quot;pick.folder&quot;) })) ?? []
+
+if (folder) await ctx.client.rpc(Acme).index({ directory: folder })
+</code></pre>
+<ul>
+<li><code>directory: true</code> picks folders instead of files, and <code>multiple: true</code> lets the user pick more than one.</li>
+<li><code>extensions</code> limits the files offered, without the dot, such as <code>[&quot;json&quot;]</code>. Folders ignore it.</li>
+<li><code>title</code> is the dialog&#39;s title. Not every system shows it.</li>
+<li>The paths are empty when the user cancels. <code>pick</code> rejects when the dialog cannot open.</li>
+<li><code>pick</code> is desktop only: a browser never tells the page where a picked file is.</li>
+</ul>
+<p><code>ctx.appearance.mode()</code> is the color scheme the interface shows, <code>&quot;light&quot;</code> or <code>&quot;dark&quot;</code>. It is reactive:</p>
+<pre><code class="language-ts">const background = () =&gt; (ctx.appearance.mode() === &quot;dark&quot; ? &quot;#000&quot; : &quot;#fff&quot;)
+</code></pre>
+<ul>
+<li>It follows the user&#39;s choice in <strong>Settings &gt; Appearance</strong>, with <strong>System</strong> resolved to the system&#39;s current scheme.</li>
+<li>Before the app interface mounts, it is the system&#39;s scheme.</li>
+</ul>
+<h4 id="reference-28"><a class="anchor" href="#reference-28" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface System {
+  copy(text: string): Promise&lt;void&gt;
+  save(file: { name: string; content: string }): Promise&lt;boolean&gt;
+  openExternal(url: string): void
+}
+
+interface Desktop {
+  os: &quot;macos&quot; | &quot;windows&quot; | &quot;linux&quot;
+  zoom(): number
+  launch(path: string, app?: string): Promise&lt;void&gt;
+  reveal(path: string): Promise&lt;boolean&gt;
+  installed(app: string): Promise&lt;boolean&gt;
+  pick(options?: PickOptions): Promise&lt;string[]&gt;
+}
+
+interface PickOptions {
+  directory?: boolean
+  multiple?: boolean
+  title?: string
+  extensions?: string[]
+}
+
+interface Links {
+  open(link: Link): boolean
+  exists(link: Link): boolean | Promise&lt;boolean&gt;
+}
+
+interface Locale {
+  locale(): string
+  direction(): &quot;ltr&quot; | &quot;rtl&quot;
+}
+
+interface Appearance {
+  font(kind: &quot;mono&quot;): string
+  mode(): &quot;light&quot; | &quot;dark&quot;
+}
+
+interface Router {
+  path(): string
+  routing(): boolean
+}
+
+interface Workspaces {
+  on(event: &quot;remove&quot;, handler: (value: { server: string; directory: string }) =&gt; void): Cleanup
+}
+</code></pre>
+<h2 id="stored-state"><a class="anchor" href="#stored-state" aria-hidden="true">#</a>Stored state</h2>
+<p>Desktop windows load stored state over IPC, while the web reads <code>localStorage</code> at once. Declare stores in
+<code>Plugin.define({ stores })</code>, so the host loads them for you.</p>
+<ul>
+<li><strong><code>Store.global</code></strong> keeps one value for the app. It loads before <code>setup</code> runs, so <code>ctx.stores.name.value</code> is never
+<code>undefined</code>.</li>
+<li><strong><code>Store.session</code></strong> keeps one value per session. It loads when the session mounts; <code>ctx.stores.name(session).value</code>
+is <code>undefined</code> until then.</li>
+</ul>
+<p>Declared stores are for windows. <code>main</code> opens its state with <code>ctx.storage.store</code>, which reads synchronously; see
+<a href="#main-context">Main context</a>.</p>
+<p>Mutate a value in place with <code>update(draft =&gt; …)</code>, which must return nothing, or replace it with <code>set(next)</code>:</p>
+<pre><code class="language-ts">const enabled = ctx.stores.prefs.value.enabled
+
+ctx.stores.prefs.update((draft) =&gt; {
+  draft.enabled = !draft.enabled
+})
+</code></pre>
+<ul>
+<li><code>ready()</code> is <code>true</code> once the value has loaded. Writes made before then wait and apply in call order.</li>
+<li><code>from</code> names other stored keys to import the value from once, while the store holds none, such as the key of a
+store you renamed: <code>&quot;plugin.acme.settings&quot;</code>. Pass a list to try several keys, newest first. The other key keeps its
+copy until the store is removed.</li>
+</ul>
+<pre><code class="language-ts">stores: {
+  prefs: Store.global(Prefs, { enabled: true }, [&quot;plugin.acme.settings.v2&quot;, &quot;plugin.acme.settings&quot;]),
+}
+</code></pre>
+<h4 id="reference-29"><a class="anchor" href="#reference-29" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">const Store: {
+  global(schema: Schema, initial: T, from?: string | string[]): StoreDeclaration
+  session(schema: Schema, initial: T, from?: string | string[]): StoreDeclaration
+}
+
+interface Persisted&lt;T, V = T | undefined&gt; {
+  value: V
+  ready(): boolean
+  update(mutate: (draft: T) =&gt; undefined): void
+  set(next: T): void
+}
+</code></pre>
+<h3 id="runtime-stores"><a class="anchor" href="#runtime-stores" aria-hidden="true">#</a>Runtime stores</h3>
+<p><code>ctx.storage.store(key, options)</code> opens a store for a key known only at runtime. <code>scope</code> keeps one value per server,
+directory, or session.</p>
+<pre><code class="language-tsx">import { Schema } from &quot;effect&quot;
+import { usePlugin, type MountedSession } from &quot;@opencode/plugin/gui&quot;
+import type { definition } from &quot;./definition&quot;
+
+function DraftView(props: { readonly session: MountedSession }) {
+  const ctx = usePlugin&lt;typeof definition&gt;()
+
+  const draft = ctx.storage.store(&quot;draft&quot;, {
+    schema: Schema.Struct({ text: Schema.String }),
+    initial: { text: &quot;&quot; },
+    scope: { server: props.session.server.id, directory: props.session.directory },
+  })
+
+  return &lt;p&gt;{draft.value?.text}&lt;/p&gt;
+}
+</code></pre>
+<ul>
+<li><code>scope: &quot;global&quot;</code>, the default, keeps one value for the app.</li>
+<li><code>scope: { server, directory? }</code> keeps one value per server, or per workspace directory on it.</li>
+<li><code>scope: { session }</code> keeps one value per session, opened again when the session moves to a new directory.</li>
+<li>A runtime store&#39;s <code>value</code> is <code>undefined</code> until it loads.</li>
+<li><code>ctx.storage.memory(key, { initial })</code> keeps window-local state that survives plugin reloads but not window reloads.</li>
+<li><code>ctx.storage.remove(key, { scope, from })</code> deletes the value, so the key reads as <code>initial</code> again.</li>
+</ul>
+<h4 id="reference-30"><a class="anchor" href="#reference-30" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Storage {
+  store(key: string, options: StoreOptions): Persisted&lt;T&gt;
+  memory(key: string, options: { initial: T }): [Store&lt;T&gt;, (mutation: (draft: T) =&gt; void) =&gt; void]
+  remove(key: string, options?: { scope?: StorageScope; from?: string | string[] }): void
+}
+
+interface StoreOptions {
+  schema: Schema
+  initial: T
+  scope?: StorageScope
+  from?: string | string[]
+}
+
+type StorageScope = &quot;global&quot; | { server: string; directory?: string } | { session: SessionRef }
+</code></pre>
+<h2 id="reactive-primitives"><a class="anchor" href="#reactive-primitives" aria-hidden="true">#</a>Reactive primitives</h2>
+<p>Prefer these helpers to raw <code>createEffect</code>, <code>createRenderEffect</code>, and <code>createComputed</code>. They follow a plugin&#39;s lifetime
+and its dependencies&#39; restarts, which hand-written effects tend to get wrong.</p>
+<h3 id="createkeyed"><a class="anchor" href="#createkeyed" aria-hidden="true">#</a>createKeyed</h3>
+<p><code>createKeyed(source, fn, { otherwise?, equals? })</code> runs <code>fn</code> in a fresh owner for each key: each active generation of a
+<code>ctx.use</code> accessor, or each value of a plain accessor. Anything registered inside <code>fn</code> ends with that run.</p>
+<pre><code class="language-tsx">import { onCleanup } from &quot;solid-js&quot;
+import { createKeyed, usePlugin, type SessionScreen } from &quot;@opencode/plugin/gui&quot;
+import { Changes } from &quot;@opencode/plugin/gui/review&quot;
+
+function ChangedFiles(props: { readonly screen: SessionScreen }) {
+  const ctx = usePlugin()
+
+  // Each active generation of Changes keeps this view&#39;s changes loaded; the watch ends with it.
+  createKeyed(ctx.use(Changes), (changes) =&gt; onCleanup(changes.watch(props.screen, &quot;files&quot;)))
+
+  return &lt;FileMarkers screen={props.screen} /&gt;
+}
+</code></pre>
+<ul>
+<li><code>otherwise</code> runs while the source has no key: a <code>Live</code> accessor that is not active, or a plain accessor whose value
+is <code>undefined</code>, <code>null</code>, or <code>false</code>.</li>
+<li><code>equals</code> decides whether a plain accessor&#39;s new value is the same key, so <code>fn</code> does not run again. Use it when the
+source builds a new object each time. A <code>Live</code> accessor always keys by generation.</li>
+</ul>
+<h4 id="reference-31"><a class="anchor" href="#reference-31" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">function createKeyed&lt;T&gt;(
+  source: () =&gt; Live&lt;T&gt; | T,
+  fn: (value: T) =&gt; void,
+  options?: { otherwise?(): void; equals?(previous: T, next: T): boolean },
+): void
+</code></pre>
+<h3 id="createlatest"><a class="anchor" href="#createlatest" aria-hidden="true">#</a>createLatest</h3>
+<p><code>createLatest(source, (value, signal) =&gt; promise)</code> fetches whenever <code>source</code> changes, aborts stale requests, and never
+suspends.</p>
+<pre><code class="language-ts">const summary = createLatest(
+  () =&gt; ctx.sessions.current()?.directory,
+  (directory, signal) =&gt; fetchSummary(directory, signal),
+)
+const text = () =&gt; summary.latest ?? &quot;&quot;
+</code></pre>
+<ul>
+<li><code>latest</code> is the last result, kept while a newer request runs. It is <code>undefined</code> before the first.</li>
+<li><code>loading</code> is <code>true</code> while a request for the current value is in flight.</li>
+<li><code>error</code> is the current request&#39;s rejection, if any.</li>
+</ul>
+<h4 id="reference-32"><a class="anchor" href="#reference-32" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">function createLatest&lt;S, T&gt;(
+  source: () =&gt; Live&lt;S&gt; | S,
+  fetch: (value: S, signal: AbortSignal) =&gt; Promise&lt;T&gt;,
+): { latest: T | undefined; loading: boolean; error: unknown }
+</code></pre>
+<h3 id="createvisitstate"><a class="anchor" href="#createvisitstate" aria-hidden="true">#</a>createVisitState</h3>
+<p><code>createVisitState(initial)</code> creates a <code>[value, setValue]</code> signal that resets whenever the user leaves the session and
+returns.</p>
+<pre><code class="language-ts">const [expanded, setExpanded] = createVisitState(false)
+</code></pre>
+<h4 id="reference-33"><a class="anchor" href="#reference-33" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">function createVisitState&lt;T&gt;(initial: T): [value: () =&gt; T, set: (next: T) =&gt; void]
+</code></pre>
+<h3 id="usepanel-and-usedrawer"><a class="anchor" href="#usepanel-and-usedrawer" aria-hidden="true">#</a>usePanel and useDrawer</h3>
+<p><code>usePanel()</code> reads the surrounding panel frame, and throws outside a panel render. <code>useDrawer()</code> returns the mobile
+drawer around a contribution, or <code>undefined</code> outside one.</p>
+<pre><code class="language-ts">const panel = usePanel()
+const drawer = useDrawer()
+const compact = () =&gt; panel.placement() === &quot;mobile&quot;
+const close = () =&gt; drawer?.close()
+</code></pre>
+<ul>
+<li><code>placement()</code> is <code>&quot;side&quot;</code> in the side region and <code>&quot;mobile&quot;</code> in a narrow-screen view.</li>
+<li><code>visible()</code> is <code>true</code> while the region is open and this tab is selected. <code>present()</code> stays <code>true</code> while the region
+animates closed.</li>
+<li><code>reserve()</code> asks you to leave room at the end of a header for the host&#39;s region toggle.</li>
+<li><code>sidebar</code> is the inner sidebar preference that every side panel shares. A panel with a sidebar renders its own
+toggle.</li>
+<li><code>drawer.open(view)</code> shows content in place of the drawer&#39;s view, with a back control.</li>
+</ul>
+<h4 id="reference-34"><a class="anchor" href="#reference-34" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">function usePanel(): PanelFrame
+function useDrawer(): { close(): void; open(view: DrawerView): void } | undefined
+
+interface PanelFrame {
+  visible(): boolean
+  present(): boolean
+  placement(): &quot;side&quot; | &quot;mobile&quot;
+  reserve(): boolean
+  animate(): boolean
+  open(): string[]
+  sidebar: {
+    opened(): boolean
+    width(): number
+    transition(): boolean
+    resize(width: number): void
+    toggle(): void
+  }
+}
+
+interface DrawerView {
+  title: string
+  content: JSX.Element
+  trigger: HTMLElement
+}
+</code></pre>
+<h2 id="app-contracts"><a class="anchor" href="#app-contracts" aria-hidden="true">#</a>App contracts</h2>
+<p>The app provides these contracts to every plugin. Follow one with <code>ctx.use(token)</code>, and handle it while it is not
+<code>active</code>, as for any other plugin&#39;s contract. For example, <code>Browser</code> is <code>inactive</code> on the web.</p>
+<h3 id="files"><a class="anchor" href="#files" aria-hidden="true">#</a>Files</h3>
+<p><code>@opencode/plugin/gui/file</code> exports the app&#39;s file tree and <strong>Open in</strong> button, and the <code>FileViewer</code> registry.</p>
+<pre><code class="language-tsx">import { bindPlugin } from &quot;@opencode/plugin/gui&quot;
+import { FileViewer, type FileViewerProps } from &quot;@opencode/plugin/gui/file&quot;
+
+// A viewer for a kind of file the file view does not render itself.
+ctx.add(FileViewer, {
+  kinds: [&quot;document&quot;],
+  View: bindPlugin((props: FileViewerProps) =&gt; &lt;AcmeDoc bytes={props.bytes} onError={props.onError} /&gt;),
+})
+</code></pre>
+<ul>
+<li><strong><code>FileTree</code></strong> is a contract. <code>Tree</code> and <code>List</code> render a virtualized tree or list of workspace files with change
+markers. Read it with <code>ctx.use(FileTree)</code>. A tree&#39;s <code>labels</code> adds text after a folder&#39;s name, such as how many
+entries it has.</li>
+<li><strong><code>OpenInApp</code></strong> is a contract. <code>Button</code> is the desktop <strong>Open in</strong> button for a session&#39;s workspace.</li>
+<li><strong><code>FileViewer</code></strong> is a registry. A viewer lists the <code>kinds</code> it renders, can reject bytes with <code>problem</code>, and renders a
+<code>View</code> that reports <code>onDetails</code> and <code>onError</code>.</li>
+</ul>
+<h4 id="reference-35"><a class="anchor" href="#reference-35" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface FileTree {
+  Tree(props: FileTreeProps): JSX.Element
+  List(props: FileListProps): JSX.Element
+}
+
+interface FileTreeProps {
+  screen: SessionScreen
+  session: MountedSession
+  allowed: string[]
+  kinds?: Map&lt;string, ChangeKind&gt;
+  labels?: Map&lt;string, string&gt;
+  active?: string
+  onFileClick(path: string): void
+}
+
+interface FileListProps {
+  screen: SessionScreen
+  session: MountedSession
+  files: string[]
+  kinds?: Map&lt;string, ChangeKind&gt;
+  active?: string
+  highlighted?: string
+  onFileClick(path: string): void
+}
+
+interface OpenInApp {
+  Button(props: { screen: SessionScreen; session: MountedSession }): JSX.Element
+}
+
+interface FileViewer {
+  kinds: ArtifactKind[]
+  problem?(bytes: Uint8Array): string | undefined
+  View: Component&lt;FileViewerProps&gt;
+}
+
+interface FileViewerProps {
+  bytes: Uint8Array
+  onDetails(details: string[]): void
+  onError(reason?: string): void
+}
+</code></pre>
+<h3 id="review-changes"><a class="anchor" href="#review-changes" aria-hidden="true">#</a>Review changes</h3>
+<p><code>@opencode/plugin/gui/review</code> exports <code>Changes</code>, the app&#39;s view of a session&#39;s changes, and <code>ChangeKind</code>
+(<code>&quot;add&quot;</code>, <code>&quot;del&quot;</code>, or <code>&quot;mix&quot;</code>).</p>
+<pre><code class="language-ts">import { Changes } from &quot;@opencode/plugin/gui/review&quot;
+
+const changes = ctx.use(Changes)
+
+const count = () =&gt; {
+  const live = changes()
+  const session = ctx.sessions.current()
+
+  return live.status === &quot;active&quot; &amp;&amp; session ? live.value.diffs(session).length : 0
+}
+</code></pre>
+<ul>
+<li><code>diffs(session)</code> is the current review mode&#39;s diffs, and <code>ready(session)</code> is <code>true</code> once they have loaded. Both are
+reactive. Only the routed session has changes; other sessions read as empty.</li>
+<li><code>kinds(session)</code> maps each changed file and directory to its <code>ChangeKind</code>.</li>
+<li><code>active(session)</code> is the file the review panel shows.</li>
+<li><code>details(session)</code> is the session directory&#39;s uncommitted changes, whatever the review mode.</li>
+<li><code>focus(session, path)</code> shows a file in the review panel, and <code>open(session)</code> shows all changes.</li>
+<li><code>watch(screen, source)</code> keeps the changes of a view loaded while it shows them, across the view&#39;s session switches.
+Pass the owning screen from the panel or slot input. It returns a function that stops watching; see
+<a href="#createkeyed">createKeyed</a>.</li>
+<li>A <code>tree</code> watch is a persistent change list: opening the side region refreshes it. A <code>details</code> watch loads
+<code>details(session)</code>.</li>
+</ul>
+<h4 id="reference-36"><a class="anchor" href="#reference-36" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Changes {
+  diffs(session: SessionRef): FileDiffInfo[]
+  ready(session: SessionRef): boolean
+  kinds(session: SessionRef): Map&lt;string, ChangeKind&gt;
+  active(session: SessionRef): string | undefined
+  details(session: SessionRef): FileDiffInfo[] | undefined
+  focus(session: SessionRef, path: string): void
+  open(session: SessionRef): void
+  watch(screen: SessionScreen, source: &quot;tree&quot; | &quot;files&quot; | &quot;details&quot;): () =&gt; void
+}
+
+type ChangeKind = &quot;add&quot; | &quot;del&quot; | &quot;mix&quot;
+</code></pre>
+<h3 id="browser"><a class="anchor" href="#browser" aria-hidden="true">#</a>Browser</h3>
+<p><code>@opencode/plugin/gui/browser</code> exports <code>Browser</code>, the desktop browser pane of a session.</p>
+<pre><code class="language-ts">import { Browser } from &quot;@opencode/plugin/gui/browser&quot;
+
+const session = ctx.sessions.current()
+const live = ctx.use(Browser)()
+const url = &quot;http://localhost:3000&quot;
+
+if (session &amp;&amp; live.status === &quot;active&quot; &amp;&amp; live.value.canOpen(session, url)) live.value.open(session, url)
+</code></pre>
+<ul>
+<li><code>attached(session)</code> is <code>true</code> when the session has a browser pane.</li>
+<li><code>canOpen(session, path?)</code> is <code>true</code> when a workspace file or an http(s) URL can open in the pane.</li>
+<li><code>open(session, url)</code> opens a URL as a browser tab in the session&#39;s side panel.</li>
+<li><code>openFile(session, path)</code> opens a workspace file as a <code>file://</code> tab.</li>
+</ul>
+<h4 id="reference-37"><a class="anchor" href="#reference-37" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface Browser {
+  attached(session: SessionRef): boolean
+  canOpen(session: SessionRef, path?: string): boolean
+  open(session: SessionRef, url: string): void
+  openFile(session: SessionRef, path: string): void
+}
+</code></pre>
+<h2 id="the-main-process"><a class="anchor" href="#the-main-process" aria-hidden="true">#</a>The main process</h2>
+<p>On Stackon Desktop, a plugin&#39;s <code>main</code> setup runs once in the Electron main process as an app-wide singleton. It has
+full access to Node.js built-ins, <code>electron</code>, and the main host APIs. Pass it to <code>Plugin.define</code> in the plugin&#39;s
+<a href="#define-the-gui-plugin"><code>./gui-experimental</code> file</a>, beside the window <code>setup</code> or on its own.</p>
+<pre><code class="language-tsx">import { Schema } from &quot;effect&quot;
+import { powerSaveBlocker } from &quot;electron&quot;
+import { Plugin } from &quot;@opencode/plugin/gui&quot;
+import { KeepAwake } from &quot;./gui/contract&quot;
+
+export default Plugin.define({
+  main(ctx) {
+    const stored = ctx.storage.store(&quot;keepScreenActive&quot;, { schema: Schema.Boolean, initial: false })
+    let blockerId: number | undefined
+
+    const release = () =&gt; {
+      if (blockerId === undefined) return
+      powerSaveBlocker.stop(blockerId)
+      blockerId = undefined
+    }
+
+    const setActive = (enabled: boolean) =&gt; {
+      if (enabled &amp;&amp; blockerId === undefined) blockerId = powerSaveBlocker.start(&quot;prevent-display-sleep&quot;)
+      if (!enabled) release()
+      stored.set(enabled)
+    }
+
+    if (stored.value) setActive(true)
+
+    ctx.provide(KeepAwake, {
+      screenActive: () =&gt; blockerId !== undefined &amp;&amp; powerSaveBlocker.isStarted(blockerId),
+      setScreenActive: (enabled) =&gt; setActive(enabled),
+    })
+
+    return release
+  },
+})
+</code></pre>
+<p>In a window, <code>electron</code> is an inert placeholder, so the import is safe in the shared <code>./gui-experimental</code> file. See
+<a href="#one-file-two-processes">One file, two processes</a>.</p>
+<h2 id="main-context"><a class="anchor" href="#main-context" aria-hidden="true">#</a>Main context</h2>
+<p><code>main</code> receives a <code>MainContext</code>. Unlike the window <code>setup</code>, <code>main</code> may be <code>async</code>, and it may return, or resolve to, a
+cleanup function.</p>
+<pre><code class="language-ts">main(ctx) {
+  ctx.log.write(&quot;info&quot;, &quot;acme started&quot;, { version: ctx.app.version })
+}
+</code></pre>
+<ul>
+<li><code>ctx.options</code>, <code>ctx.client</code>, and <code>ctx.app</code> are the <a href="#shared-context">shared context</a>. In <code>main</code>,
+<code>ctx.app.platform</code> is always <code>&quot;desktop&quot;</code>.</li>
+<li><code>ctx.storage.store(key, { schema, initial })</code> opens a store synchronously in the plugin&#39;s namespace. Its <code>value</code> is
+always defined, and each <code>set</code> or <code>update</code> reaches the database before it returns. <code>ctx.storage.remove(key)</code> deletes
+the value.</li>
+<li><code>ctx.signal</code> aborts when the plugin is disabled, reloaded, or removed, or the app quits. <code>ctx.onCleanup(fn)</code> runs <code>fn</code>
+then; see <a href="#lifetimes-and-cleanup">Lifetimes and cleanup</a>.</li>
+<li><code>ctx.provide</code> implements an <code>Ipc</code> under the plugin&#39;s id; see <a href="#define-and-provide-an-ipc">Define and provide an Ipc</a>.</li>
+<li><code>ctx.add</code> contributes to main-process registries such as <a href="#native-app-menu"><code>MenubarItem</code></a>.</li>
+<li><code>ctx.windows</code> lists the app&#39;s windows and reports when one opens or closes.</li>
+<li><code>ctx.embeds</code> places a <code>WebContentsView</code> in a window&#39;s layout; see <a href="#embedded-web-views">Embedded web views</a>.</li>
+<li><code>ctx.serverEndpoints.get(id)</code> returns a server&#39;s URL and credentials. The desktop app&#39;s own server is <code>&quot;sidecar&quot;</code>.</li>
+<li><code>ctx.cli</code> describes the Stackon CLI the desktop app runs.</li>
+<li><code>ctx.log.write</code> writes to the desktop log file.</li>
+</ul>
+<h4 id="reference-38"><a class="anchor" href="#reference-38" aria-hidden="true">#</a>Reference</h4>
+<p><code>@opencode/plugin/gui/main</code> exports <code>MainStorage</code> and <code>MainEmbeds</code> below as <code>Storage</code> and <code>Embeds</code>.</p>
+<pre><code class="language-ts">interface MainContext {
+  id: string
+  options: PluginOptions
+  client: OpenCodeClient
+  app: App
+  signal: AbortSignal
+  onCleanup(fn: Cleanup): void
+  storage: MainStorage
+  provide&lt;S extends IpcSpec&gt;(token: Ipc&lt;S&gt;, impl: IpcImpl&lt;S&gt;): IpcProvider&lt;S&gt;
+  add&lt;T&gt;(registry: Registry&lt;T&gt;, item: () =&gt; T | undefined): Cleanup
+  add&lt;T&gt;(registry: Registry&lt;T&gt;, item: T): Cleanup
+  list&lt;T&gt;(registry: Registry&lt;T&gt;): T[]
+  t(key: string, params?: Record&lt;string, string | number | boolean&gt;): string
+  plural(key: string, count: number, params?: Record&lt;string, string | number | boolean&gt;): string
+  windows: Windows
+  embeds: MainEmbeds
+  serverEndpoints: { get(id: string): ServerEndpoint | undefined }
+  cli: { version: string; command: string[]; binary?: string; development: boolean }
+  log: { write(level: &quot;debug&quot; | &quot;info&quot; | &quot;warn&quot; | &quot;error&quot;, message: string, data?: Record&lt;string, unknown&gt;): void }
+}
+
+interface MainStorage {
+  store(key: string, options: { schema: Schema; initial: T }): Persisted&lt;T, T&gt;
+  remove(key: string): void
+}
+
+interface Windows {
+  get(id: number): BrowserWindow | undefined
+  list(): BrowserWindow[]
+  focused(): BrowserWindow | undefined
+  on(event: &quot;open&quot; | &quot;close&quot;, handler: (window: BrowserWindow) =&gt; void): Cleanup
+}
+
+interface ServerEndpoint {
+  id: string
+  url: string
+  headers: Record&lt;string, string&gt;
+  sameMachine: boolean
+  password?: string
+}
+</code></pre>
+<h2 id="define-and-provide-an-ipc"><a class="anchor" href="#define-and-provide-an-ipc" aria-hidden="true">#</a>Define and provide an Ipc</h2>
+<p>An <code>Ipc</code> spec can declare per-window <code>state</code>, callable <code>methods</code>, and pushed <code>events</code>. Effect <code>Schema</code> validates and
+encodes every value that crosses the bridge.</p>
+<pre><code class="language-ts">import { Schema } from &quot;effect&quot;
+import { Ipc } from &quot;@opencode/plugin/gui&quot;
+
+export const Counter = Ipc.define({
+  id: &quot;acme.counter&quot;,
+  state: Schema.Struct({ count: Schema.Number }),
+  methods: {
+    increment: {
+      input: Schema.Number,
+      output: Schema.Number,
+    },
+    reset: {},
+  },
+  events: {
+    overflow: Schema.Struct({ limit: Schema.Number }),
+  },
+})
+</code></pre>
+<ul>
+<li>The id is your plugin&#39;s id or starts with it, as <code>acme.counter</code>. <code>ctx.provide</code> in <code>main</code> and <code>ctx.main</code> in a window
+throw for any other id.</li>
+<li>Omit <code>input</code> for a method that takes no argument, and <code>output</code> for a method that returns nothing.</li>
+</ul>
+<h4 id="reference-39"><a class="anchor" href="#reference-39" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface IpcSpec {
+  id: string
+  state?: Schema
+  methods: Record&lt;string, { input?: Schema; output?: Schema }&gt;
+  events?: Record&lt;string, Schema&gt;
+}
+</code></pre>
+<h3 id="implement-the-provider-in-main"><a class="anchor" href="#implement-the-provider-in-main" aria-hidden="true">#</a>Implement the provider in main</h3>
+<p>Each method receives the decoded input and a <code>Caller</code> (<code>{ window, signal }</code>). Call <code>provider.changed(window?)</code> when
+<code>state</code> changes to push the new snapshot to subscribed windows, or <code>provider.emit(name, payload, window?)</code> to send an
+event.</p>
+<pre><code class="language-ts">import type { Plugin } from &quot;@opencode/plugin/gui&quot;
+import { Counter } from &quot;./contract&quot;
+
+export const main: Plugin.MainSetup = (ctx) =&gt; {
+  const counts = new Map&lt;number, number&gt;()
+
+  const provider = ctx.provide(Counter, {
+    state: (window: number) =&gt; ({ count: counts.get(window) ?? 0 }),
+    increment: (step, caller) =&gt; {
+      const next = (counts.get(caller.window) ?? 0) + step
+      counts.set(caller.window, next)
+      provider.changed(caller.window)
+
+      if (next &gt; 100) provider.emit(&quot;overflow&quot;, { limit: 100 }, caller.window)
+
+      return next
+    },
+    reset: (_input, caller) =&gt; {
+      counts.set(caller.window, 0)
+      provider.changed(caller.window)
+    },
+  })
+}
+</code></pre>
+<ul>
+<li>A spec with <code>state</code> also needs <code>state(window)</code> in the implementation. Main reads it when a window subscribes and on
+every <code>changed</code>.</li>
+<li>A method that throws rejects the window&#39;s call.</li>
+<li><code>changed</code> and <code>emit</code> reach every window when you omit <code>window</code>.</li>
+<li><code>dispose()</code> withdraws the <code>Ipc</code> early. Windows see it <code>pending</code>, and <code>ctx.main</code> calls wait, until the plugin provides
+it again or stops. The host also withdraws it when the plugin stops.</li>
+</ul>
+<h4 id="reference-40"><a class="anchor" href="#reference-40" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type IpcImpl&lt;S extends IpcSpec&gt; = {
+  [Name in keyof S[&quot;methods&quot;]]: (input: Input&lt;Name&gt;, caller: Caller) =&gt; Output&lt;Name&gt; | Promise&lt;Output&lt;Name&gt;&gt;
+} &amp; { state(window: number): State }
+
+interface Caller {
+  window: number
+  signal: AbortSignal
+}
+
+interface IpcProvider&lt;S extends IpcSpec&gt; {
+  changed(window?: number): void
+  emit(name: keyof S[&quot;events&quot;], data: EventData, window?: number): void
+  dispose(): void
+}
+</code></pre>
+<h3 id="use-the-ipc-in-a-window"><a class="anchor" href="#use-the-ipc-in-a-window" aria-hidden="true">#</a>Use the Ipc in a window</h3>
+<p>In a window, <code>ctx.main(Counter)</code> returns the client of the <code>Ipc</code> your <code>main</code> provides. A method without an <code>input</code>
+schema takes only optional <code>{ signal }</code> call options. Do not pass <code>undefined</code> as its first argument.</p>
+<pre><code class="language-tsx">import { Command, type Plugin } from &quot;@opencode/plugin/gui&quot;
+import { Counter } from &quot;./contract&quot;
+import type { definition } from &quot;./definition&quot;
+
+export const setup: Plugin.Setup&lt;typeof definition&gt; = (ctx) =&gt; {
+  const counter = ctx.main(Counter)
+
+  // Follows main across restarts; removed when the plugin stops.
+  counter.on(&quot;overflow&quot;, (data) =&gt; console.log(`Counter exceeded ${data.limit}`))
+
+  ctx.add(Command, () =&gt; ({
+    id: &quot;increment&quot;,
+    title: ctx.t(&quot;command.increment&quot;),
+    enabled: ctx.app.platform === &quot;desktop&quot;,
+    run: async () =&gt; {
+      await counter.increment(1, { signal: ctx.signal })
+      await counter.reset({ signal: ctx.signal })
+    },
+  }))
+}
+</code></pre>
+<ul>
+<li>A call waits while <code>main</code> starts. It rejects when <code>main</code> cannot answer: on the web, while the plugin&#39;s <code>main</code> is off
+or failed, or when the method throws. Catch the rejection where the user needs feedback.</li>
+<li><code>state()</code> and <code>on()</code> follow <code>main</code> across restarts. A listener ends with the current owner, else with the plugin.</li>
+<li><code>ctx.main</code> returns the same client for every call with the token.</li>
+</ul>
+<p>Read this window&#39;s <code>state</code> with <code>client.state()</code>. It is <code>undefined</code> until the first snapshot arrives, and updates each
+time <code>main</code> calls <code>changed</code>.</p>
+<pre><code class="language-tsx">const count = () =&gt; ctx.main(Counter).state()?.count ?? 0
+</code></pre>
+<h4 id="reference-41"><a class="anchor" href="#reference-41" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type IpcClient&lt;S extends IpcSpec&gt; = {
+  [Name in keyof S[&quot;methods&quot;]]: S[&quot;methods&quot;][Name] extends { input: Schema }
+    ? (input: Input&lt;Name&gt;, options?: { signal?: AbortSignal }) =&gt; Promise&lt;Output&lt;Name&gt;&gt;
+    : (options?: { signal?: AbortSignal }) =&gt; Promise&lt;Output&lt;Name&gt;&gt;
+} &amp; {
+  state(): State | undefined
+  on(name: keyof S[&quot;events&quot;], listener: (data: EventData) =&gt; void): Cleanup
+}
+</code></pre>
+<p>Define the plugin with both setups in <code>src/gui.tsx</code>: <code>Plugin.define({ ...definition, setup, main })</code>.</p>
+<h3 id="other-plugins"><a class="anchor" href="#other-plugins" aria-hidden="true">#</a>Other plugins</h3>
+<p>Another plugin follows your <code>Ipc</code> with <code>ctx.use(Counter)</code>, as it follows a contract. While it is <code>active</code>, its value is
+the same <code>IpcClient</code>.</p>
+<pre><code class="language-ts">const counter = ctx.use(Counter)
+
+const count = () =&gt; {
+  const live = counter()
+
+  return live.status === &quot;active&quot; ? (live.value.state()?.count ?? 0) : 0
+}
+</code></pre>
+<ul>
+<li>Every <code>Ipc</code> is <code>inactive</code> on the web, where no main process runs.</li>
+</ul>
+<h2 id="native-app-menu"><a class="anchor" href="#native-app-menu" aria-hidden="true">#</a>Native app menu</h2>
+<p><code>main</code> adds items to the native menus (the macOS app menu, File, Edit, View, Go, Window, and Help) and to the in-app
+menu on Windows and Linux with <code>MenubarItem</code> from <code>@opencode/plugin/gui/main</code>:</p>
+<pre><code class="language-ts">import { MenubarItem } from &quot;@opencode/plugin/gui/main&quot;
+
+ctx.add(
+  MenubarItem,
+  (): MenubarItem =&gt; ({
+    menu: &quot;help&quot;,
+    id: &quot;diagnostics&quot;,
+    after: &quot;logs.export&quot;,
+    label: ctx.t(&quot;menu.diagnostics&quot;),
+    enabled: () =&gt; true,
+    run: (focusedWindow) =&gt; {
+      focusedWindow?.webContents.focus()
+    },
+  }),
+)
+</code></pre>
+<ul>
+<li><code>after</code> names the item it follows: one of this plugin&#39;s items by its id, or a built-in item by its command, else its
+action, else its role, for example <code>logs.export</code>, <code>edit.copy</code>, or <code>about</code>. When nothing matches, the item goes at the
+end of the menu.</li>
+<li><code>app</code> items appear only on macOS.</li>
+<li><code>run</code> receives the focused window, if any.</li>
+<li>Main reads the function each time it builds the menu, so the label follows the language.</li>
+</ul>
+<h4 id="reference-42"><a class="anchor" href="#reference-42" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface MenubarItem {
+  menu: &quot;app&quot; | &quot;file&quot; | &quot;edit&quot; | &quot;view&quot; | &quot;go&quot; | &quot;window&quot; | &quot;help&quot;
+  id: string
+  label: string
+  after?: string
+  enabled?(): boolean
+  run(window: BrowserWindow | undefined): void
+}
+</code></pre>
+<h2 id="embedded-web-views"><a class="anchor" href="#embedded-web-views" aria-hidden="true">#</a>Embedded web views</h2>
+<p>To embed an isolated <code>WebContentsView</code> in a panel, create it in <code>main</code> and render its box from the window.</p>
+<pre><code class="language-ts">import { type BrowserWindow, WebContentsView } from &quot;electron&quot;
+import type { Plugin } from &quot;@opencode/plugin/gui&quot;
+
+export const main: Plugin.MainSetup = (ctx) =&gt; {
+  const attach = (window: BrowserWindow) =&gt; {
+    const view = new WebContentsView()
+    const embed = ctx.embeds.create(view, window)
+    void view.webContents.loadURL(&quot;https://acme.example&quot;)
+    embed.show(true)
+    // Send embed.id to the window over your Ipc.
+  }
+  ctx.windows.list().forEach(attach)
+  ctx.windows.on(&quot;open&quot;, attach)
+}
+</code></pre>
+<pre><code class="language-tsx">&lt;ctx.embeds.View id={embedId} visible radius={8} /&gt;
+</code></pre>
+<ul>
+<li><code>&quot;open&quot;</code> fires only for windows that open later, so attach to <code>ctx.windows.list()</code> first.</li>
+<li>A window passes the embed&#39;s <code>id</code> to <code>ctx.embeds.View</code> and <code>ctx.embeds.capture</code>.</li>
+<li><code>show(visible)</code> is the page&#39;s side of visibility: the view shows only while the window lays it out and <code>show(true)</code>
+holds.</li>
+<li><code>on(&quot;visible&quot;, handler)</code> runs when the view goes on or off screen, including when the window paints a still in its
+place.</li>
+<li><code>capture()</code> returns a still of the page, or <code>undefined</code> while it is hidden.</li>
+<li><code>dispose()</code> removes the view from the window, but does not close its page; call <code>view.webContents.close()</code> when
+you are done with it. The host also disposes the embed when the plugin goes away.</li>
+<li>In the window, <code>View</code> fills its box with the embed. The host keeps the view&#39;s bounds, zoom, rounded corners, and
+dialog occlusion in step, and hides it while the window is hidden or a dialog is open.</li>
+<li><code>frozen</code> paints a still in place of the live view, so DOM content can float above it. <code>radius</code> rounds the bottom
+corners, and <code>background</code> is the color the corners show.</li>
+<li><code>page</code> is what the embed shows, such as its URL. While a panel moves, the host paints a still of the embed in its
+place, and drops a still taken while <code>page</code> had another value.</li>
+<li>The window&#39;s <code>capture(id)</code> returns a JPEG still, or <code>undefined</code> while the embed is hidden and always on the web.</li>
+</ul>
+<h4 id="reference-43"><a class="anchor" href="#reference-43" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface MainEmbeds {
+  create(view: WebContentsView, window: BrowserWindow): Embed
+}
+
+interface Embed {
+  id: string
+  show(visible: boolean): void
+  on(event: &quot;visible&quot;, handler: (visible: boolean) =&gt; void): Cleanup
+  capture(): Promise&lt;NativeImage | undefined&gt;
+  dispose(): void
+}
+
+interface Embeds {
+  View(props: EmbedProps): JSX.Element
+  capture(id: string): Promise&lt;Uint8Array | undefined&gt;
+}
+
+interface EmbedProps {
+  id: string | undefined
+  visible: boolean
+  frozen?: boolean
+  page?: string
+  radius?: number
+  background?: string
+  class?: string
+  children?: JSX.Element
+}
+</code></pre>
+<h2 id="live-dependencies-and-failure-handling"><a class="anchor" href="#live-dependencies-and-failure-handling" aria-hidden="true">#</a>Live dependencies and failure handling</h2>
+<p><code>ctx.use(token)</code> returns an accessor of a reactive <code>Live&lt;T&gt;</code>: the state of the plugin that provides the token. Your
+plugin keeps running while that provider is off, so handle the states that are not <code>active</code>. No control should be dead,
+and no spinner should run forever.</p>
+<pre><code class="language-ts">import { Browser } from &quot;@opencode/plugin/gui/browser&quot;
+
+const browser = ctx.use(Browser)
+
+ctx.add(Command, () =&gt; {
+  const live = browser()
+  const session = ctx.sessions.current()
+
+  return {
+    id: &quot;preview&quot;,
+    title: ctx.t(&quot;command.preview&quot;),
+    enabled: live.status === &quot;active&quot; &amp;&amp; !!session,
+    run: () =&gt; {
+      if (live.status === &quot;active&quot; &amp;&amp; session) live.value.open(session, &quot;http://localhost:3000&quot;)
+    },
+  }
+})
+</code></pre>
+<ul>
+<li><strong><code>pending</code>:</strong> the provider has not started yet, for example while its plugin loads or restarts. Show a loading
+state, or hide optional controls.</li>
+<li><strong><code>active</code>:</strong> the provider runs, and <code>value</code> is its contract or <code>Ipc</code> client. <code>generation</code> counts activations, so a
+provider that restarts comes back with a new one.</li>
+<li><strong><code>inactive</code>, <code>disabled</code>:</strong> the provider is turned off, absent, or not available on this platform, as every
+<code>Ipc</code> is on the web. Show an unavailable state, or omit the control.</li>
+<li><strong><code>inactive</code>, <code>failed</code>:</strong> the provider&#39;s setup threw an error. Show an unavailable state.</li>
+<li>Your own <code>main</code> has no <code>Live</code> state. Calls through <a href="#use-the-ipc-in-a-window"><code>ctx.main</code></a> wait while it starts, and
+reject when it cannot answer.</li>
+</ul>
+<h4 id="reference-44"><a class="anchor" href="#reference-44" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">type Live&lt;T&gt; =
+  | { status: &quot;pending&quot; }
+  | { status: &quot;active&quot;; value: T; generation: number }
+  | { status: &quot;inactive&quot;; reason: &quot;disabled&quot; | &quot;failed&quot; }
+</code></pre>
+<h2 id="lifetimes-and-cleanup"><a class="anchor" href="#lifetimes-and-cleanup" aria-hidden="true">#</a>Lifetimes and cleanup</h2>
+<p>Everything registered through <code>ctx</code> (<code>ctx.add</code>, <code>ctx.provide</code>, <code>ctx.dialogs.open</code>, <code>ctx.embeds.create</code>, and <code>Ipc</code>
+event listeners) is withdrawn when its owning scope ends:</p>
+<ul>
+<li>Inside a component or a <code>createKeyed</code> callback, registrations end when that component or <code>createKeyed</code> run disposes.</li>
+<li>At the top level of <code>setup</code>, registrations end when the plugin is disabled, reloaded, or removed, or its window
+closes.</li>
+<li>In <code>main</code>, registrations end when the plugin is disabled, reloaded, or removed, or the app quits. An embed also ends
+when its window closes.</li>
+</ul>
+<p>For other resources, such as timers or sockets, return a cleanup function from the setup. It runs at the same time.</p>
+<ul>
+<li><strong>Window <code>setup</code></strong> cannot be <code>async</code>, because it runs under a Solid owner. Return a cleanup function, or use
+<code>onCleanup</code> or <code>ctx.signal</code>.</li>
+<li><strong><code>main</code></strong> may be <code>async</code>. Return, or resolve to, a cleanup function, or use <code>ctx.onCleanup(fn)</code>.</li>
+</ul>
+<h3 id="window-setup"><a class="anchor" href="#window-setup" aria-hidden="true">#</a>Window setup</h3>
+<p>Window <code>setup</code> must be synchronous. Start asynchronous work inside <code>createKeyed</code> or <code>createLatest</code>.</p>
+<pre><code class="language-tsx">import { Command, createKeyed, Plugin } from &quot;@opencode/plugin/gui&quot;
+import { Changes } from &quot;@opencode/plugin/gui/review&quot;
+
+export default Plugin.define({
+  i18n: { en: { changes: &quot;Show changes&quot; } },
+  setup(ctx) {
+    // Runs once per active generation of Changes; the command is withdrawn with it.
+    createKeyed(ctx.use(Changes), (changes) =&gt; {
+      ctx.add(Command, () =&gt; ({
+        id: &quot;changes&quot;,
+        title: ctx.t(&quot;changes&quot;),
+        run: () =&gt; {
+          const session = ctx.sessions.current()
+
+          if (session) changes.open(session)
+        },
+      }))
+    })
+
+    const timer = setInterval(() =&gt; console.log(&quot;still here&quot;), 60_000)
+
+    return () =&gt; clearInterval(timer)
+  },
+})
+</code></pre>
+<h3 id="main-setup"><a class="anchor" href="#main-setup" aria-hidden="true">#</a>Main setup</h3>
+<p><code>main</code> may be <code>async</code>. Return, or resolve to, a cleanup function for resources it opens, or register it with
+<code>ctx.onCleanup(fn)</code>.</p>
+<pre><code class="language-ts">async main(ctx) {
+  const socket = await connect(ctx.options)
+
+  ctx.onCleanup(() =&gt; socket.close())
+}
+</code></pre>
+<ul>
+<li><code>ctx.onCleanup</code> runs its functions when the plugin is disabled, reloaded, or removed, or the app quits, last
+registered first. It runs a function at once when the plugin is already gone.</li>
+<li>After an <code>await</code>, return if <code>ctx.signal</code> aborted, before you register or change anything.</li>
+<li>An <code>async</code> cleanup delays quitting until it settles, for at most 3 seconds.</li>
+</ul>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/cli"><span>Previous</span>TUI</a><a class="next" href="/docs/build/plugins/rpc"><span>Next</span>RPC</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

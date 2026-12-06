@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building plugins · Docs — Stackon</title>
+  <meta name="description" content="Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination." />
+  <link rel="canonical" href="https://stackon.ai/docs/build/plugins" />
+  <meta property="og:title" content="Building plugins · Docs — Stackon" />
+  <meta property="og:description" content="Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination." />
+  <meta property="og:url" content="https://stackon.ai/docs/build/plugins" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins" aria-current="page">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Building plugins</h1>
+        <p class="docs-lede">Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination.</p>
+<p>Plugins modify Stackon&#39;s behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
+part, or any combination.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin&quot;
+
+export default Plugin.define({
+  id: &quot;example&quot;,
+  async setup(ctx) {
+    await ctx.storage.set(&quot;loaded&quot;, true)
+  },
+})
+</code></pre>
+<p>Migrating an existing Stackon 1 plugin? Follow the <a href="https://opencode.ai/docs/build/plugins/migrate-v1" rel="noopener">V1 plugin migration guide</a>.</p>
+<h2 id="parts"><a class="anchor" href="#parts" aria-hidden="true">#</a>Parts</h2>
+<p>Each part is an export of the package. Every part&#39;s SDK comes from the one <code>@opencode/plugin</code> dependency.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;opencode-acme-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;exports&quot;: {
+    &quot;.&quot;: &quot;./src/index.ts&quot;,
+    &quot;./tui&quot;: &quot;./src/tui.tsx&quot;,
+    &quot;./gui-experimental&quot;: &quot;./dist/gui-experimental.cjs&quot;,
+    &quot;./rpc&quot;: &quot;./src/rpc.ts&quot;
+  },
+  &quot;files&quot;: [&quot;src&quot;, &quot;dist&quot;],
+  &quot;dependencies&quot;: {
+    &quot;@opencode/plugin&quot;: &quot;latest&quot;
+  }
+}
+</code></pre>
+<ul>
+<li><strong>Server</strong> (<code>.</code> or <code>./server</code>) runs in the Stackon server with <code>@opencode/plugin</code>. It adds tools, hooks,
+integrations, commands, and agents. See <a href="/docs/build/plugins/server">Server</a>, or <a href="/docs/build/plugins/effect">Effect plugins</a>
+for the Effect API.</li>
+<li><strong>TUI</strong> (<code>./tui</code>) runs in the terminal UI with <code>@opencode/plugin/tui</code>. See <a href="/docs/build/plugins/cli">TUI</a>.</li>
+<li><strong>GUI</strong> (<code>./gui-experimental</code>) runs its <code>setup</code> in every Stackon Desktop window and its <code>main</code> in the desktop app&#39;s
+main process, with <code>@opencode/plugin/gui</code>. See <a href="/docs/build/plugins/gui">GUI</a>.</li>
+<li><strong>RPC</strong> (<code>./rpc</code>) is a typed contract that the server part implements and the other parts and clients call. See
+<a href="/docs/build/plugins/rpc">RPC</a>.</li>
+</ul>
+<p>The plugin&#39;s <code>id</code> comes from its server part&#39;s <code>Plugin.define</code>. A package with a GUI part and no server part takes its
+package name (or a local directory&#39;s name) as its <code>id</code>. A TUI part declares its own <code>id</code>; a GUI part declares none and
+takes the plugin&#39;s.</p>
+<h2 id="load"><a class="anchor" href="#load" aria-hidden="true">#</a>Load</h2>
+<p>Plugins under <code>.opencode/plugins/</code> load automatically, like the local example above. To load published packages or
+plugin directories from other locations, add them to <code>plugins</code> in <code>opencode.json(c)</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;plugins&quot;: [
+    &quot;opencode-acme-plugin&quot;,
+    &quot;opencode-acme-plugin@1.2.0&quot;,
+    &quot;@acme/opencode-plugin&quot;,
+    &quot;./plugins/local&quot;,
+    &quot;../shared/plugin&quot;,
+    &quot;/absolute/path/plugin&quot;,
+    &quot;file:///home/me/plugins/local&quot;,
+    {
+      &quot;package&quot;: &quot;@acme/opencode-plugin&quot;,
+      &quot;options&quot;: {
+        &quot;agent&quot;: &quot;reviewer&quot;,
+        &quot;strict&quot;: true,
+      },
+    },
+  ],
+}
+</code></pre>
+<ul>
+<li>One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and Stackon Desktop loads
+the GUI parts of the plugins in your global <code>opencode.json(c)</code>.</li>
+<li>A package with only a TUI part goes in <a href="/docs/cli/plugins"><code>cli.json</code></a> instead.</li>
+<li>A local plugin directory with a <code>package.json</code> <code>name</code> and <code>exports</code> loads its parts through them, like the published
+package. Without them, it uses file names at its root: <code>server</code> (else <code>index</code>), <code>tui</code>, and <code>rpc</code> with a <code>.ts</code>,
+<code>.tsx</code>, or <code>.js</code> extension, and <code>gui-experimental.cjs</code> (or <code>.js</code>).</li>
+<li>See <a href="/docs/plugins">Configure plugins</a> for more loading and configuration options.</li>
+</ul>
+<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true">#</a>Publish</h2>
+<p>A published plugin is an npm package with the <code>package.json</code> above. Its parts use the same default exports as a local
+plugin.</p>
+<pre><code class="language-bash">npm publish
+</code></pre>
+<ul>
+<li>Export <code>./rpc</code> when other plugins and clients should import your <a href="/docs/build/plugins/rpc">RPC contract</a> without loading
+your implementation.</li>
+<li>Build the GUI bundle before you publish, and include it through <code>files</code>. See
+<a href="/docs/build/plugins/gui#build-the-bundle">Build the bundle</a>.</li>
+<li>Use versions compatible with the Stackon release you target, and test the installed package, not only a
+workspace-linked copy. Publish a compatible plugin update when you adopt a newer API contract.</li>
+</ul>
+<div class="doc-cards">
+<a class="doc-card" href="/docs/build/plugins/server"><strong>Server</strong><span>Add tools, hooks, integrations, commands, and agents in the Stackon server.</span></a>
+  <a class="doc-card" href="/docs/build/plugins/cli"><strong>TUI</strong><span>Add commands, routes, slots, and Markdown renderers to the terminal UI.</span></a>
+  <a class="doc-card" href="/docs/build/plugins/gui"><strong>GUI</strong><span>Add panels, commands, settings pages, and native integrations to Stackon Desktop.</span></a>
+  <a class="doc-card" href="/docs/build/plugins/rpc"><strong>RPC</strong><span>Expose typed methods and events from the server part to the other parts and to clients.</span></a>
+</div>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/build"><span>Previous</span>Intro</a><a class="next" href="/docs/build/plugins/server"><span>Next</span>Server</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

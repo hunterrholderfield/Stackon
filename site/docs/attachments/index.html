@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Attachments · Docs — Stackon</title>
+  <meta name="description" content="Attach files, directories, and images to Stackon prompts, and see what the model receives for each format." />
+  <link rel="canonical" href="https://stackon.ai/docs/attachments" />
+  <meta property="og:title" content="Attachments · Docs — Stackon" />
+  <meta property="og:description" content="Attach files, directories, and images to Stackon prompts, and see what the model receives for each format." />
+  <meta property="og:url" content="https://stackon.ai/docs/attachments" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments" aria-current="page">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Attachments</h1>
+        <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
+<h2 id="attach"><a class="anchor" href="#attach" aria-hidden="true">#</a>Attach</h2>
+<p>Attach a local file, then ask Stackon to use it in your prompt. In the desktop
+or web client, choose <strong>Attach file</strong>, paste a file, or drag it into the prompt.</p>
+<pre><code class="language-text">Summarize the attached README.md and list the required setup steps.
+</code></pre>
+<p>Desktop file-picker selections can total up to 20 MiB. Other interfaces may
+apply lower client-side limits.</p>
+<div class="callout callout-warning"><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
+provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the
+request.</p>
+</div><h2 id="syntax"><a class="anchor" href="#syntax" aria-hidden="true">#</a>Syntax</h2>
+<p>V2 prompt and command inputs describe an attachment with a <code>uri</code> and optional
+<code>name</code> and <code>description</code>:</p>
+<pre><code class="language-json">{
+  &quot;uri&quot;: &quot;file:///home/me/project/src/server.ts&quot;,
+  &quot;name&quot;: &quot;server.ts&quot;,
+  &quot;description&quot;: &quot;HTTP server entrypoint&quot;
+}
+</code></pre>
+<p>Use an absolute <code>file:</code> URL for a file or directory that is available to the
+server. For text files, positive <code>start</code> and <code>end</code> parameters select one-based
+lines.</p>
+<pre><code class="language-text">file:///home/me/project/src/server.ts?start=20&amp;end=60
+</code></pre>
+<p>Use a <code>data:</code> URL to send content inline:</p>
+<pre><code class="language-json">{
+  &quot;uri&quot;: &quot;data:text/plain;base64,SGVsbG8sIE9wZW5Db2RlIQ==&quot;,
+  &quot;name&quot;: &quot;greeting.txt&quot;
+}
+</code></pre>
+<p>HTTP and HTTPS attachment URLs are not supported. See the generated
+<a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for programmatic prompt submission.</p>
+<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true">#</a>Formats</h2>
+<p>Current V2 sessions make these attachment types visible to the model:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Model receives</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>UTF-8 text file</td>
+<td>Filename and decoded text</td>
+<td><code>README.md</code></td>
+</tr>
+<tr>
+<td>Directory</td>
+<td>Non-recursive listing of immediate files and directories</td>
+<td><code>file:///home/me/</code></td>
+</tr>
+<tr>
+<td>PNG, JPEG, GIF, or WebP</td>
+<td>Image media</td>
+<td><code>diagram.png</code></td>
+</tr>
+<tr>
+<td>PDF</td>
+<td>Document media</td>
+<td><code>report.pdf</code></td>
+</tr>
+</tbody></table>
+</div><p>PDFs need a model with PDF input. If the model does not support an attachment&#39;s
+type, Stackon sends a short note in its place.</p>
+<p>SVG is treated as text. AVIF, BMP, audio, video, and other binary prompt
+attachments are not included in the model request. Convert an unsupported
+binary to text or a supported image first; for example, convert a BMP image to
+PNG before attaching it.</p>
+<p>Stackon reads each attachment before admitting the prompt. It rejects invalid
+URLs, unreadable paths, paths other than files or directories, and decoded
+attachments over 20 MiB. Media type is detected from the bytes, so changing a
+filename or <code>data:</code> URL media type does not make an unsupported binary visible.</p>
+<h2 id="images"><a class="anchor" href="#images" aria-hidden="true">#</a>Images</h2>
+<p>Configure image normalization in <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;media&quot;: {
+    &quot;image&quot;: {
+      &quot;auto_resize&quot;: true,
+      &quot;max_width&quot;: 2000,
+      &quot;max_height&quot;: 2000,
+      &quot;max_base64_bytes&quot;: 5242880,
+    },
+  },
+}
+</code></pre>
+<p>All fields are optional:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>auto_resize</code></td>
+<td><code>true</code></td>
+<td>Resize an image over a configured limit; when <code>false</code>, reject the image.</td>
+</tr>
+<tr>
+<td><code>max_width</code></td>
+<td><code>2000</code></td>
+<td>Maximum width in pixels; must be a positive integer.</td>
+</tr>
+<tr>
+<td><code>max_height</code></td>
+<td><code>2000</code></td>
+<td>Maximum height in pixels; must be a positive integer.</td>
+</tr>
+<tr>
+<td><code>max_base64_bytes</code></td>
+<td><code>5242880</code></td>
+<td>Maximum bytes in the Base64-encoded image; must be a positive integer.</td>
+</tr>
+</tbody></table>
+</div><p>For example, this rejects rather than resizes an image wider than 1200 pixels:</p>
+<pre><code class="language-jsonc">{
+  &quot;media&quot;: {
+    &quot;image&quot;: {
+      &quot;auto_resize&quot;: false,
+      &quot;max_width&quot;: 1200,
+    },
+  },
+}
+</code></pre>
+<p>These settings apply both to supported images attached to prompts and to images
+returned by the built-in <code>read</code> tool.</p>
+<h2 id="processing"><a class="anchor" href="#processing" aria-hidden="true">#</a>Processing</h2>
+<p>The <code>read</code> tool recognizes PNG, JPEG, GIF, and WebP by their contents and reads
+up to 20 MiB of source image data. It checks width, height, and Base64 length
+against the configured image limits.</p>
+<p>With <code>auto_resize: true</code>, Stackon preserves the aspect ratio and scales down
+to the dimension limits. It then tries progressively smaller PNG and JPEG
+encodings until the Base64 limit is met, so the output media type can change.</p>
+<pre><code class="language-text">Input:  4000 × 2000 WebP
+Limits: 2000 × 2000
+Output: 2000 × 1000 PNG or JPEG
+</code></pre>
+<p>If no encoding fits, processing fails. With <code>auto_resize: false</code>, an image that
+exceeds any limit fails without modification; an image that cannot be decoded
+also fails.</p>
+<pre><code class="language-text">Input:  2400 × 1600 JPEG
+Limit:  max_width = 2000, auto_resize = false
+Result: Image processing fails
+</code></pre>
+<p>If the image resizer is unavailable, Stackon passes the original image through
+unchanged. Image settings are therefore processing limits, not an upload or
+security boundary.</p>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Limit</th>
+<th>Value or behavior</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Direct attachment</td>
+<td>20 MiB decoded per item; clients may impose lower limits</td>
+<td>Two 12 MiB files pass the per-item limit</td>
+</tr>
+<tr>
+<td>Desktop picker selection</td>
+<td>20 MiB total</td>
+<td>Two 12 MiB files exceed the selection limit</td>
+</tr>
+<tr>
+<td><code>max_base64_bytes</code></td>
+<td>Encoded Base64 only, excluding the complete <code>data:</code> URL</td>
+<td><code>SGVsbG8=</code> counts as 8 bytes</td>
+</tr>
+<tr>
+<td>Provider image limits</td>
+<td>Apply after Stackon processing</td>
+<td>A provider may reject an accepted image</td>
+</tr>
+<tr>
+<td>Text attachment model support</td>
+<td>Does not require a multimodal model</td>
+<td><code>notes.txt</code> is inserted as prompt text</td>
+</tr>
+<tr>
+<td><code>read</code> text limits</td>
+<td>Uses separate paging and truncation limits</td>
+<td>Read a large log in pages</td>
+</tr>
+</tbody></table>
+</div><p>A client accepting a file does not guarantee that its contents reach the
+model. The attachment must use a model-visible format and satisfy both Stackon
+and provider limits.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/references"><span>Previous</span>References</a><a class="next" href="/docs/tools"><span>Next</span>Tools</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

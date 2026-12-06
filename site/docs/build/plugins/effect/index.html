@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Effect plugins · Docs — Stackon</title>
+  <meta name="description" content="Write server plugins with the Effect-native plugin API." />
+  <link rel="canonical" href="https://stackon.ai/docs/build/plugins/effect" />
+  <meta property="og:title" content="Effect plugins · Docs — Stackon" />
+  <meta property="og:description" content="Write server plugins with the Effect-native plugin API." />
+  <meta property="og:url" content="https://stackon.ai/docs/build/plugins/effect" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect" aria-current="page">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Effect plugins</h1>
+        <p class="docs-lede">Write server plugins with the Effect-native plugin API.</p>
+<p><code>@opencode/plugin/effect</code> is the Effect-native version of the Stackon plugin API. Its context operations return
+Effects or Streams, callbacks return Effects, and plugin lifetime is represented by <code>Scope</code>.</p>
+<p>Stackon provides <code>effect</code> (including exported <code>effect/*</code> subpaths) and <code>@opencode/plugin</code> at runtime when loading
+plugins and their <code>node_modules</code> dependencies. Install them as peer/dev dependencies for local type-checking and testing
+rather than bundling them into your plugin.</p>
+<pre><code class="language-sh">bun add --peer @opencode/plugin effect@4.0.1
+</code></pre>
+<p>Export an Effect plugin from <code>.opencode/plugins/</code> to load it automatically.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;example&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      const storage = ctx.storage
+      yield* storage.set(&quot;loaded&quot;, true)
+    }),
+})
+</code></pre>
+<p>Published packages and plugin directories outside <code>.opencode/plugins/</code> use the same <code>plugins</code> configuration as other server
+plugins.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;plugins&quot;: [
+    &quot;opencode-acme-effect-plugin&quot;,
+    &quot;opencode-acme-effect-plugin@1.2.0&quot;,
+    &quot;@acme/opencode-effect-plugin&quot;,
+    &quot;./plugins/local-effect&quot;,
+    {
+      &quot;package&quot;: &quot;@acme/opencode-effect-plugin&quot;,
+      &quot;options&quot;: { &quot;agent&quot;: &quot;reviewer&quot;, &quot;strict&quot;: true },
+    },
+  ],
+}
+</code></pre>
+<p>See <a href="/docs/plugins">Configure plugins</a> for enablement, package resolution, and configuration precedence.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;local-effect&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      yield* Effect.logInfo(&quot;Effect plugin loaded&quot;, { version: ctx.app.version })
+    }),
+})
+</code></pre>
+<h2 id="lifecycle"><a class="anchor" href="#lifecycle" aria-hidden="true">#</a>Lifecycle</h2>
+<p>The <code>effect</code> runs when the plugin loads. Its scope closes when the plugin reloads or unloads, so registrations, scoped
+fibers, and finalizers are released together.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;lifecycle&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      yield* Effect.logInfo(&quot;loaded&quot;, { version: ctx.app.version })
+      yield* Effect.addFinalizer(() =&gt; Effect.logInfo(&quot;unloaded&quot;))
+    }),
+})
+</code></pre>
+<p>Use scoped fibers for background work. The plugin scope interrupts the fiber during cleanup.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const storage = ctx.storage
+    yield* Effect.repeat(
+      storage.set(&quot;heartbeat&quot;, { time: Date.now() }),
+      { schedule: Schedule.spaced(&quot;1 minute&quot;) },
+    ).pipe(Effect.forkScoped)
+  }),
+</code></pre>
+<h3 id="context"><a class="anchor" href="#context" aria-hidden="true">#</a>Context</h3>
+<p>The context exposes the Effect client for the connected Stackon server plus plugin-only transforms, hooks, storage,
+reloads, and options. It does not expose Stackon&#39;s private Core services.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const plugins = ctx.plugin
+    const active = yield* plugins.list().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;active plugins&quot;, { count: active.data.length })
+  }),
+</code></pre>
+<p>The plugin definition and complete context are declared as follows.</p>
+<pre><code class="language-ts">interface Context {
+  readonly app: App
+  readonly location: Location.Info
+  readonly options: PluginOptions
+  readonly agent: AgentDomain
+  readonly aisdk: AISDKDomain
+  readonly command: CommandDomain
+  readonly event: EventDomain
+  readonly experimental: {
+    readonly terminal: Pick&lt;ExperimentalApi&lt;unknown&gt;[&quot;persistentPty&quot;], &quot;read&quot;&gt;
+    readonly generate: GenerateApi&lt;unknown&gt;
+  }
+  readonly integration: IntegrationDomain
+  readonly mcp: MCPDomain
+  readonly model: ModelDomain
+  /** @deprecated Use `experimental.generate.text`. */
+  readonly generate: Pick&lt;ExperimentalGenerateApi&lt;unknown&gt;, &quot;text&quot;&gt;
+  readonly permission: PermissionDomain
+  readonly plugin: Pick&lt;PluginApi&lt;unknown&gt;, &quot;list&quot;&gt;
+  readonly provider: ProviderDomain
+  readonly reference: ReferenceDomain
+  readonly rpc: RpcDomain
+  readonly session: SessionDomain
+  readonly shell: ShellDomain
+  readonly skill: SkillDomain
+  readonly storage: StorageDomain
+  readonly tool: ToolDomain
+  readonly vcs: VcsDomain
+  readonly websearch: WebSearchDomain
+  readonly worktree: WorktreeDomain
+}
+
+interface Plugin&lt;R = Scope.Scope&gt; {
+  readonly id: string
+  readonly effect: (context: Context) =&gt; Effect.Effect&lt;void, never, R&gt;
+}
+</code></pre>
+<h3 id="options"><a class="anchor" href="#options" aria-hidden="true">#</a>Options</h3>
+<p>Pass options with the object form in <code>opencode.json(c)</code>.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [
+    {
+      &quot;package&quot;: &quot;./plugins/company-effect&quot;,
+      &quot;options&quot;: { &quot;strict&quot;: true },
+    },
+  ],
+}
+</code></pre>
+<p>Read options from <code>ctx.options</code>. Narrow unknown values before use.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;company&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      const strict = ctx.options.strict === true
+      yield* Effect.logInfo(&quot;company plugin configured&quot;, { strict })
+    }),
+})
+</code></pre>
+<h2 id="transforms"><a class="anchor" href="#transforms" aria-hidden="true">#</a>Transforms</h2>
+<p>Transforms synchronously edit state through an editor. Stackon applies transforms in registration order within each
+domain. Sources contribute providers and immutable model definitions first; model transforms then edit the active
+providers&#39; candidates. Yielding the registration keeps it in the plugin scope.</p>
+<pre><code class="language-ts">import { Model, Plugin, Provider } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;company.models&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      const providerID = Provider.ID.make(&quot;acme&quot;)
+      const models = [{ ...Model.Info.default(providerID, Model.ID.make(&quot;reasoner&quot;)), name: &quot;Acme Reasoner&quot; }]
+      yield* ctx.provider.transform((editor) =&gt; {
+        editor.add({
+          info: {
+            ...Provider.Info.empty(providerID),
+            name: &quot;Acme&quot;,
+            activation: &quot;enabled&quot;,
+            package: &quot;@opencode/ai/providers/openai-compatible&quot;,
+            settings: { baseURL: &quot;http://127.0.0.1:8000/v1&quot; },
+          },
+          models,
+        })
+      })
+    }),
+})
+</code></pre>
+<p>A model transform can enforce policy across the complete active-provider candidate collection.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.model.transform((editor) =&gt; {
+      editor
+        .list()
+        .filter((model) =&gt; model.cost.some((tier) =&gt; tier.output &gt; 20))
+        .forEach((model) =&gt; {
+          editor.remove(model.providerID, model.id)
+        })
+    })
+  }),
+</code></pre>
+<p>Call <code>reload</code> when external state used by a transform changes. Here, <code>loadFromSource()</code> returns
+<code>{ info: Provider.Info, models: readonly Model.Info[] }</code> entries; provider reloads also invalidate the entire model result.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const provider = ctx.provider
+    const source = { providers: yield* loadFromSource() }
+
+    yield* provider.transform((editor) =&gt; {
+      source.providers.forEach((provider) =&gt; editor.add(provider))
+    })
+
+    yield* Effect.repeat(
+      Effect.gen(function* () {
+        source.providers = yield* loadFromSource()
+        yield* provider.reload()
+      }),
+      { schedule: Schedule.spaced(&quot;1 minute&quot;) },
+    ).pipe(Effect.forkScoped)
+  }),
+</code></pre>
+<h2 id="api"><a class="anchor" href="#api" aria-hidden="true">#</a>API</h2>
+<h3 id="agent"><a class="anchor" href="#agent" aria-hidden="true">#</a>Agent</h3>
+<p>Read all agents or fetch one by ID. Client responses include the resolved location and schema data.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const agent = ctx.agent
+    const agents = yield* agent.list().pipe(Effect.orDie)
+    const build = yield* agent.get({ agentID: Agent.ID.make(&quot;build&quot;) }).pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;agents&quot;, { count: agents.data.length, build: build.data.name })
+  }),
+</code></pre>
+<p>Transform or reload agents.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const agent = ctx.agent
+    yield* agent.transform((editor) =&gt; {
+      editor.default(&quot;build&quot;)
+      editor.update(&quot;build&quot;, (item) =&gt; (item.description = &quot;Builds features and fixes bugs&quot;))
+      editor.remove(&quot;legacy&quot;)
+    })
+    yield* agent.reload()
+  }),
+</code></pre>
+<p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Agent.Info" rel="noopener"><code>Agent.Info</code></a>.</p>
+<pre><code class="language-ts">interface AgentEditor {
+  list(): readonly Types.DeepMutable&lt;Agent.Info&gt;[]
+  get(id: string): Types.DeepMutable&lt;Agent.Info&gt; | undefined
+  default(id: string | undefined): void
+  update(id: string, update: (agent: Types.DeepMutable&lt;Agent.Info&gt;) =&gt; void): void
+  remove(id: string): void
+}
+
+interface AgentDomain extends AgentApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;AgentEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h3>
+<p>Read available providers or inspect one provider&#39;s metadata by ID.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const provider = ctx.provider
+    const providers = yield* provider.list().pipe(Effect.orDie)
+    const anthropic = yield* provider.get({ providerID: Provider.ID.make(&quot;anthropic&quot;) }).pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;providers&quot;, {
+      providers: providers.data.length,
+      anthropic: anthropic.data.name,
+    })
+  }),
+</code></pre>
+<p>Provider transforms edit provider settings and source definitions. Editor reads include inactive providers and expose
+immutable definitions; <code>models.update</code> edits an owned copy of a source model.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.provider.transform((editor) =&gt; {
+      editor.update(&quot;anthropic&quot;, (provider) =&gt; {
+        provider.headers = { ...provider.headers, &quot;x-company&quot;: &quot;engineering&quot; }
+      })
+      editor.models.update(&quot;anthropic&quot;, &quot;claude-sonnet-5-5&quot;, (model) =&gt; (model.name = &quot;Team Sonnet&quot;))
+      editor.models.remove(&quot;anthropic&quot;, &quot;legacy-model&quot;)
+      editor.remove(&quot;legacy-provider&quot;)
+    })
+  }),
+</code></pre>
+<p>Replace a source inventory with <code>models.set</code>, then reload after its captured definitions change.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const provider = ctx.provider
+    const source = { models: yield* loadModels() }
+    yield* provider.transform((editor) =&gt; editor.models.set(&quot;acme&quot;, source.models))
+    source.models = yield* loadModels()
+    yield* provider.reload()
+  }),
+</code></pre>
+<p>For account-specific discovery, pass the connection used to load the inventory as <code>sourceConnection</code>. Stackon excludes
+that provider while another connection is selected, until your plugin publishes its refreshed inventory.</p>
+<pre><code class="language-ts">const connection = yield* ctx.integration.connection.active(&quot;acme&quot;)
+if (!connection) return
+const inventory = yield* loadInventory(connection)
+yield* ctx.provider.transform((editor) =&gt; {
+  editor.add({ info: inventory.provider, models: inventory.models, sourceConnection: connection })
+})
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Provider.Info" rel="noopener"><code>Provider.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Model.Info" rel="noopener"><code>Model.Info</code></a>.</p>
+<pre><code class="language-ts">interface ProviderRecord {
+  readonly provider: Provider.Info
+  readonly models: ReadonlyMap&lt;string, Model.Info&gt;
+  readonly sourceConnection?: ConnectionInfo
+}
+
+interface ProviderEditor {
+  list(): readonly ProviderRecord[]
+  get(providerID: string): ProviderRecord | undefined
+  add(input: { info: Provider.Info; models: readonly Model.Info[]; sourceConnection?: ConnectionInfo }): void
+  update(providerID: string, update: (provider: Types.DeepMutable&lt;Provider.Info&gt;) =&gt; void): void
+  remove(providerID: string): void
+  readonly models: {
+    set(providerID: string, models: readonly Model.Info[]): void
+    update(providerID: string, modelID: string, update: (model: Types.DeepMutable&lt;Model.Info&gt;) =&gt; void): void
+    remove(providerID: string, modelID: string): void
+  }
+}
+
+interface ProviderDomain extends ProviderApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;ProviderEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>Models</h3>
+<p>Read available models and the default selection.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const model = ctx.model
+    const models = yield* model.list().pipe(Effect.orDie)
+    const selected = yield* model.default().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;models&quot;, { count: models.data.length, selected: selected.data?.name })
+  }),
+</code></pre>
+<p>Model transforms edit the entire active-provider candidate collection. Disabled candidates remain editable until all
+transforms finish; <code>update</code> can add a model only under an available provider.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.model.transform((editor) =&gt; {
+      editor.list(&quot;anthropic&quot;).forEach((model) =&gt; {
+        editor.update(model.providerID, model.id, (draft) =&gt; {
+          draft.enabled = draft.capabilities.tools
+        })
+      })
+      editor.default.set(&quot;anthropic&quot;, &quot;claude-sonnet-5-5&quot;)
+      editor.remove(&quot;anthropic&quot;, &quot;legacy-model&quot;)
+    })
+  }),
+</code></pre>
+<p>Callbacks edit raw model overrides. Provider defaults are merged once when Stackon commits the result; unchanged reads
+reuse that result. <code>editor.provider</code> reads immutable source definitions, including inactive templates, rather than
+model-transform output.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const model = ctx.model
+    yield* model.transform((editor) =&gt; {
+      const source = editor.provider.get(&quot;anthropic&quot;)?.models.get(&quot;claude-sonnet-5-5&quot;)
+      if (!source) return
+      editor.update(&quot;anthropic&quot;, source.id, (draft) =&gt; {
+        draft.limit.context = Math.min(draft.limit.context, source.limit.context)
+      })
+    })
+    yield* model.reload()
+  }),
+</code></pre>
+<p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Model.Info" rel="noopener"><code>Model.Info</code></a>.</p>
+<pre><code class="language-ts">interface ModelEditor {
+  list(providerID?: string): readonly Types.DeepMutable&lt;Model.Info&gt;[]
+  get(providerID: string, modelID: string): Types.DeepMutable&lt;Model.Info&gt; | undefined
+  update(providerID: string, modelID: string, update: (model: Types.DeepMutable&lt;Model.Info&gt;) =&gt; void): void
+  remove(providerID: string, modelID: string): void
+  readonly default: {
+    get(): { providerID: string; modelID: string } | undefined
+    set(providerID: string, modelID: string): void
+  }
+  readonly provider: {
+    list(): readonly ProviderRecord[]
+    get(providerID: string): ProviderRecord | undefined
+  }
+}
+
+interface ModelDomain extends ModelApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;ModelEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h3>
+<p>Read commands available at the current location.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const command = ctx.command
+    const commands = yield* command.list().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;commands&quot;, { names: commands.data.map((item) =&gt; item.name) })
+  }),
+</code></pre>
+<p>The current command transform is add-only. An executor receives the session, prompt attachments, and delivery mode.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const command = ctx.command
+    const session = ctx.session
+    yield* command.transform((editor) =&gt; {
+      editor.add({
+        name: &quot;security-review&quot;,
+        description: &quot;Review changes for security issues&quot;,
+        execute: (input) =&gt;
+          session.prompt({
+            ...input.prompt,
+            sessionID: input.sessionID,
+            text: `Review these changes for security issues.\n\n${input.prompt.text}`,
+            delivery: input.delivery,
+          }).pipe(Effect.asVoid),
+      })
+    })
+    yield* command.reload()
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Command.Info" rel="noopener"><code>Command.Info</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.Delivery" rel="noopener"><code>Session.Inbox.Delivery</code></a>.</p>
+<pre><code class="language-ts">interface CommandInvocation {
+  readonly sessionID: Session.ID
+  readonly prompt: PromptInput.Prompt
+  readonly delivery: SessionInbox.Delivery
+}
+
+interface CommandDefinition {
+  readonly name: string
+  readonly description?: string
+  readonly execute: (input: CommandInvocation) =&gt; Effect.Effect&lt;void, unknown&gt;
+}
+
+interface CommandEditor {
+  add(definition: CommandDefinition): void
+}
+
+interface CommandDomain extends Pick&lt;CommandApi&lt;unknown&gt;, &quot;list&quot;&gt; {
+  readonly transform: Transform&lt;CommandEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true">#</a>Integrations</h3>
+<p>Read integrations and resolve the active credential when one exists.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const integration = ctx.integration
+    const integrations = yield* integration.list().pipe(Effect.orDie)
+    const github = yield* integration.get({ integrationID: Integration.ID.make(&quot;github&quot;) }).pipe(Effect.orDie)
+    const connection = yield* integration.connection.active(&quot;github&quot;)
+    const credential = connection ? yield* integration.connection.resolve(connection).pipe(Effect.orDie) : undefined
+    yield* Effect.logInfo(&quot;integration&quot;, {
+      count: integrations.data.length,
+      github: github.data.name,
+      credential: credential?.type,
+    })
+  }),
+</code></pre>
+<p>Connect with a key or drive an OAuth attempt through the connected API.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const integration = ctx.integration
+    const token = yield* Config.Redacted(&quot;GITHUB_TOKEN&quot;).pipe(Effect.orDie)
+    yield* integration.connect
+      .key({ integrationID: Integration.ID.make(&quot;github&quot;), key: Redacted.value(token) })
+      .pipe(Effect.orDie)
+
+    const attempt = yield* integration.oauth
+      .connect({
+        integrationID: Integration.ID.make(&quot;acme&quot;),
+        methodID: Integration.MethodID.make(&quot;oauth&quot;),
+      })
+      .pipe(Effect.orDie)
+    const status = yield* integration.oauth
+      .status({
+        integrationID: Integration.ID.make(&quot;acme&quot;),
+        attemptID: attempt.data.attemptID,
+      })
+      .pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;OAuth status&quot;, { status: status.data })
+  }),
+</code></pre>
+<p>Transform integrations and authentication methods. OAuth method callbacks are Effects and may acquire scoped
+resources.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const integration = ctx.integration
+    yield* integration.transform((editor) =&gt; {
+      editor.update(&quot;acme&quot;, (item) =&gt; (item.name = &quot;Acme&quot;))
+      editor.method.update({
+        integrationID: &quot;acme&quot;,
+        method: { id: &quot;device&quot;, type: &quot;oauth&quot;, label: &quot;Sign in with Acme&quot; },
+        authorize: () =&gt;
+          Effect.succeed({
+            mode: &quot;code&quot;,
+            url: &quot;https://acme.example/device&quot;,
+            instructions: &quot;Enter the displayed code&quot;,
+            callback: (code) =&gt; exchangeCode(code),
+          }),
+      })
+    })
+    yield* integration.reload()
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Integration.Info" rel="noopener"><code>Integration.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Integration.Method" rel="noopener"><code>Integration.Method</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Connection.Info" rel="noopener"><code>Connection.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Form.Answer" rel="noopener"><code>Form.Answer</code></a>.</p>
+<pre><code class="language-ts">type IntegrationOAuthAuthorization = {
+  readonly url: string
+  readonly instructions: string
+  readonly expiresAt?: number
+} &amp; (
+  | { readonly mode: &quot;auto&quot;; readonly callback: Effect.Effect&lt;Credential.OAuth, unknown&gt; }
+  | { readonly mode: &quot;code&quot;; readonly callback: (code: string) =&gt; Effect.Effect&lt;Credential.OAuth, unknown&gt; }
+)
+
+type IntegrationOAuthMethodRegistration = {
+  readonly integrationID: string
+  readonly method: IntegrationOAuthMethod
+  readonly authorize: (answer: Form.Answer) =&gt; Effect.Effect&lt;IntegrationOAuthAuthorization, unknown, Scope.Scope&gt;
+  readonly refresh?: (credential: Credential.OAuth) =&gt; Effect.Effect&lt;Credential.OAuth, unknown&gt;
+  readonly label?: (credential: Credential.OAuth) =&gt; string | undefined
+}
+
+interface IntegrationEditor {
+  list(): readonly IntegrationRef[]
+  get(id: string): IntegrationRef | undefined
+  update(id: string, update: (integration: IntegrationRef) =&gt; void): void
+  remove(id: string): void
+  readonly method: {
+    list(integrationID: string): readonly IntegrationMethod[]
+    update(input: IntegrationMethodRegistration): void
+    remove(integrationID: string, method: IntegrationMethod): void
+  }
+}
+
+interface IntegrationDomain extends Omit&lt;IntegrationApi&lt;unknown&gt;, &quot;wellknown&quot;&gt; {
+  readonly transform: Transform&lt;IntegrationEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+  readonly connection: {
+    readonly active: (integrationID: string) =&gt; Effect.Effect&lt;ConnectionInfo | undefined&gt;
+    readonly resolve: (connection: ConnectionInfo) =&gt; Effect.Effect&lt;Credential.Value | undefined, unknown&gt;
+  }
+}
+</code></pre>
+<h3 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true">#</a>MCP</h3>
+<p>List MCP servers and their current connection state.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const mcp = ctx.mcp
+    const servers = yield* mcp.list().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;MCP servers&quot;, { count: servers.data.length })
+  }),
+</code></pre>
+<p>Plugins manage MCP servers only through transforms. Use <code>editor.set</code> to add or replace a server, <code>editor.update</code> to
+change its configuration, and <code>editor.remove</code> to remove it. Inspect configuration with <code>editor.list</code> and <code>editor.get</code>.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const mcp = ctx.mcp
+    yield* mcp.transform((editor) =&gt; {
+      const servers = editor.list()
+      const docs = editor.get(&quot;docs&quot;)
+      editor.set(&quot;docs&quot;, { type: &quot;remote&quot;, url: &quot;https://mcp.example.com&quot; })
+      editor.update(&quot;docs&quot;, (server) =&gt; (server.disabled = false))
+      editor.remove(&quot;legacy&quot;)
+    })
+  }),
+</code></pre>
+<p>Set <code>disabled: true</code> in a transform to disable a server and disconnect it, or <code>disabled: false</code> to enable it and allow
+Stackon to connect. Stackon reconciles server lifecycle from the transformed configuration.</p>
+<p>Call <code>reload()</code> after external state used by a transform changes to reapply transforms and reconcile the servers.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const mcp = ctx.mcp
+    yield* mcp.reload()
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Mcp.Server" rel="noopener"><code>Mcp.Server</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Mcp.LocalConfigEncoded" rel="noopener"><code>Mcp.LocalConfigEncoded</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Mcp.RemoteConfigEncoded" rel="noopener"><code>Mcp.RemoteConfigEncoded</code></a>.</p>
+<pre><code class="language-ts">interface MCPEditor {
+  list(): readonly [string, Types.DeepMutable&lt;Mcp.ServerConfig&gt;][]
+  get(name: string): Types.DeepMutable&lt;Mcp.ServerConfig&gt; | undefined
+  set(name: string, config: Mcp.ServerConfig): void
+  update(name: string, update: (config: Types.DeepMutable&lt;Mcp.ServerConfig&gt;) =&gt; void): void
+  remove(name: string): void
+}
+
+interface MCPDomain extends Pick&lt;McpApi&lt;unknown&gt;, &quot;list&quot;&gt; {
+  readonly transform: Transform&lt;MCPEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true">#</a>Plugins</h3>
+<p>List active, failed, and resolved plugins at the current location.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const plugin = ctx.plugin
+    const plugins = yield* plugin.list().pipe(Effect.orDie)
+    yield* Effect.forEach(plugins.data, (item) =&gt; Effect.logInfo(&quot;plugin&quot;, item), { discard: true })
+  }),
+</code></pre>
+<p>Filter the schema values in an Effect pipeline when only active plugins matter.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const plugin = ctx.plugin
+    const active = yield* plugin.list().pipe(
+      Effect.orDie,
+      Effect.map((result) =&gt; result.data.filter((item) =&gt; item.state.status === &quot;active&quot;)),
+    )
+    yield* Effect.logInfo(&quot;active plugin count&quot;, { count: active.length })
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Plugin.Info" rel="noopener"><code>Plugin.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Plugin.Source" rel="noopener"><code>Plugin.Source</code></a>.</p>
+<pre><code class="language-ts">interface PluginApi&lt;E = never&gt; {
+  readonly list: PluginListOperation&lt;E&gt;
+}
+
+interface Context {
+  readonly plugin: PluginApi&lt;unknown&gt;
+}
+</code></pre>
+<h3 id="references"><a class="anchor" href="#references" aria-hidden="true">#</a>References</h3>
+<p>Read references available at the current location.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const reference = ctx.reference
+    const references = yield* reference.list().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;references&quot;, { count: references.data.length })
+  }),
+</code></pre>
+<p>Add or remove local and Git references, then reload after external state changes. <code>get(name)</code> returns the current configured
+source, or <code>undefined</code> when the name is absent.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const reference = ctx.reference
+    yield* reference.transform((editor) =&gt; {
+      editor.add(&quot;handbook&quot;, { type: &quot;local&quot;, path: &quot;/workspace/docs/handbook&quot; })
+      editor.add(&quot;standards&quot;, { type: &quot;git&quot;, repository: &quot;https://github.com/acme/standards&quot;, branch: &quot;main&quot; })
+      const handbook = editor.get(&quot;handbook&quot;)
+      editor.remove(&quot;legacy&quot;)
+    })
+    yield* reference.reload()
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Reference.Info" rel="noopener"><code>Reference.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Reference.LocalSource" rel="noopener"><code>Reference.LocalSource</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Reference.GitSource" rel="noopener"><code>Reference.GitSource</code></a>.</p>
+<pre><code class="language-ts">interface ReferenceEditor {
+  add(name: string, source: ReferenceLocalSource | ReferenceGitSource): void
+  remove(name: string): void
+  list(): readonly (readonly [string, ReferenceLocalSource | ReferenceGitSource])[]
+  get(name: string): ReferenceLocalSource | ReferenceGitSource | undefined
+}
+
+interface ReferenceDomain extends ReferenceApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;ReferenceEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h3>
+<p>Create or read a session, then select the agent and model used by later work.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    const created = yield* session.create({ title: &quot;Review&quot; }).pipe(Effect.orDie)
+    const current = yield* session.get({ sessionID: created.id }).pipe(Effect.orDie)
+    yield* session.switchAgent({ sessionID: current.id, agent: Agent.ID.make(&quot;build&quot;) }).pipe(Effect.orDie)
+    yield* session
+      .switchModel({
+        sessionID: current.id,
+        model: { providerID: Provider.ID.make(&quot;anthropic&quot;), id: Model.ID.make(&quot;claude-sonnet-5-5&quot;) },
+      })
+      .pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>Send prompts, transient generation requests, commands, or synthetic messages.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    const created = yield* session.create({ title: &quot;Automation&quot; }).pipe(Effect.orDie)
+    yield* session.prompt({ sessionID: created.id, text: &quot;Review the current changes&quot; }).pipe(Effect.orDie)
+    const summary = yield* session
+      .generate({ sessionID: created.id, prompt: &quot;Summarize this project&quot; })
+      .pipe(Effect.orDie)
+    yield* session.command({ sessionID: created.id, name: &quot;review&quot;, text: &quot;--staged&quot; }).pipe(Effect.orDie)
+    yield* session
+      .synthetic({ sessionID: created.id, text: `Summary generated: ${summary.text}`, resume: false })
+      .pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>List sessions a page at a time. To get the next page, pass <code>cursor.next</code> back as <code>cursor</code>. The cursor remembers your
+filters, so you don&#39;t need to repeat them.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const page = yield* ctx.session.list({ directory: ctx.location.directory, limit: 20 }).pipe(Effect.orDie)
+    const next = page.cursor.next
+      ? yield* ctx.session.list({ cursor: page.cursor.next, limit: 20 }).pipe(Effect.orDie)
+      : undefined
+  }),
+</code></pre>
+<p>Remove a temporary session with <code>remove</code>. Removal stops active execution and recursively deletes child sessions.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: &quot;Temporary worker&quot; }).pipe(Effect.orDie)
+    yield* ctx.session.remove({ sessionID: created.id }).pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>Request compaction with <code>compact</code>. It returns the admitted inbox item, not a completed summary; compaction runs at
+the next step boundary by default. Pass <code>delivery: &quot;queue&quot;</code> to preserve queue order instead.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: &quot;Review&quot; }).pipe(Effect.orDie)
+    const compaction = yield* ctx.session.compact({ sessionID: created.id }).pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>Attach, list, or remove keyed session instruction entries with <code>instructions.entry</code>. Entries render as <code>&lt;context key=&quot;...&quot;&gt;</code> blocks in the session&#39;s instructions, and updates or removals are announced at the next step boundary without queuing a message turn.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: &quot;Review&quot; }).pipe(Effect.orDie)
+    yield* ctx.session.instructions.entry
+      .put({ sessionID: created.id, key: &quot;deploy-target&quot;, value: &quot;production&quot; })
+      .pipe(Effect.orDie)
+    const entries = yield* ctx.session.instructions.entry.list({ sessionID: created.id }).pipe(Effect.orDie)
+    yield* ctx.session.instructions.entry.remove({ sessionID: created.id, key: &quot;deploy-target&quot; }).pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>Ask the user for structured input with <code>form</code>. A form belongs to the session you create it in: <code>list</code> returns its pending forms, <code>get</code> includes the current state, and <code>reply</code> or <code>cancel</code> settles it once. Answers are checked against the form&#39;s fields, and <code>get</code>, <code>reply</code> and <code>cancel</code> only find forms that belong to <code>sessionID</code>.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const created = yield* ctx.session.create({ title: &quot;Deploy&quot; }).pipe(Effect.orDie)
+    const form = yield* ctx.session.form
+      .create({
+        sessionID: created.id,
+        title: &quot;Deploy target&quot;,
+        fields: [{ key: &quot;region&quot;, type: &quot;string&quot;, required: true }],
+      })
+      .pipe(Effect.orDie)
+    const pending = yield* ctx.session.form.list({ sessionID: created.id }).pipe(Effect.orDie)
+    const detail = yield* ctx.session.form.get({ sessionID: created.id, formID: form.id }).pipe(Effect.orDie)
+    yield* ctx.session.form
+      .reply({ sessionID: created.id, formID: form.id, answer: { region: &quot;us-east-1&quot; } })
+      .pipe(Effect.orDie)
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Session.Info" rel="noopener"><code>Session.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Model.Ref" rel="noopener"><code>Model.Ref</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.User" rel="noopener"><code>Session.Inbox.User</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.Synthetic" rel="noopener"><code>Session.Inbox.Synthetic</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-InstructionEntry.Info" rel="noopener"><code>InstructionEntry.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Form.Info" rel="noopener"><code>Form.Info</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Form.Detail" rel="noopener"><code>Form.Detail</code></a>.</p>
+<pre><code class="language-ts">type SessionDomain = Pick&lt;
+  SessionApi&lt;unknown&gt;,
+  | &quot;list&quot;
+  | &quot;create&quot;
+  | &quot;get&quot;
+  | &quot;remove&quot;
+  | &quot;switchAgent&quot;
+  | &quot;switchModel&quot;
+  | &quot;prompt&quot;
+  | &quot;generate&quot;
+  | &quot;command&quot;
+  | &quot;compact&quot;
+  | &quot;synthetic&quot;
+  | &quot;interrupt&quot;
+  | &quot;update&quot;
+  | &quot;move&quot;
+  | &quot;wait&quot;
+  | &quot;context&quot;
+  | &quot;form&quot;
+  | &quot;instructions&quot;
+&gt;
+</code></pre>
+<h3 id="skills"><a class="anchor" href="#skills" aria-hidden="true">#</a>Skills</h3>
+<p>Read skills at the current location.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const skill = ctx.skill
+    const skills = yield* skill.list().pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;skills&quot;, { ids: skills.data.map((item) =&gt; item.id) })
+  }),
+</code></pre>
+<p>Transform and reload skills. Use the re-exported Effect schema constructors for branded values. <code>get(id)</code> returns the
+current editor entry, or <code>undefined</code> when the skill is absent.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const skill = ctx.skill
+    yield* skill.transform((editor) =&gt; {
+      editor.add(Skill.Info.make({
+        id: Skill.ID.make(&quot;review&quot;),
+        name: Skill.Name.make(&quot;Review&quot;),
+        description: &quot;Review the current changes&quot;,
+        path: Skill.Info.fields.path.make(&quot;/workspace/.opencode/skills/review/SKILL.md&quot;),
+        content: &quot;Review the current changes for correctness and missing tests.&quot;,
+      }))
+      const review = editor.get(&quot;review&quot;)
+      editor.update(&quot;review&quot;, (item) =&gt; (item.autoinvoke = true))
+      editor.remove(&quot;legacy&quot;)
+    })
+    yield* skill.reload()
+  }),
+</code></pre>
+<p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Skill.Info" rel="noopener"><code>Skill.Info</code></a>.</p>
+<pre><code class="language-ts">interface SkillEditor {
+  list(): readonly Types.DeepMutable&lt;Skill.Info&gt;[]
+  get(id: string): Types.DeepMutable&lt;Skill.Info&gt; | undefined
+  add(skill: Skill.Info): void
+  update(id: string, update: (skill: Types.DeepMutable&lt;Skill.Info&gt;) =&gt; void): void
+  remove(id: string): void
+}
+
+interface SkillDomain extends SkillApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;SkillEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="storage"><a class="anchor" href="#storage" aria-hidden="true">#</a>Storage</h3>
+<p>Store, read, and remove durable JSON values scoped to the plugin ID.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const storage = ctx.storage
+    yield* storage.set(&quot;settings&quot;, { strict: true })
+    const settings = yield* storage.get(&quot;settings&quot;)
+    yield* Effect.logInfo(&quot;settings&quot;, { settings })
+    yield* storage.remove(&quot;settings&quot;)
+  }),
+</code></pre>
+<p>Scan keys by prefix with cursor pagination.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const storage = ctx.storage
+    const first = yield* storage.scan({ prefix: &quot;cache/&quot;, limit: 100 })
+    const second = first.next
+      ? yield* storage.scan({ prefix: &quot;cache/&quot;, after: first.next, limit: 100 })
+      : { entries: [] }
+    yield* Effect.logInfo(&quot;cache entries&quot;, { count: first.entries.length + second.entries.length })
+  }),
+</code></pre>
+<p>Storage accepts Effect&#39;s JSON type and returns Effects directly.</p>
+<pre><code class="language-ts">interface StorageDomain {
+  readonly get: (key: string) =&gt; Effect.Effect&lt;Schema.Json | undefined&gt;
+  readonly set: (key: string, value: Schema.Json) =&gt; Effect.Effect&lt;void&gt;
+  readonly remove: (key: string) =&gt; Effect.Effect&lt;void&gt;
+  readonly scan: (options: StorageScanOptions) =&gt; Effect.Effect&lt;StorageScanResult&gt;
+}
+</code></pre>
+<h3 id="tools"><a class="anchor" href="#tools" aria-hidden="true">#</a>Tools</h3>
+<p>Register typed tools with Effect <code>Schema</code>. The executor receives decoded input and returns an Effect containing typed
+output, display content, or metadata.</p>
+<p>The editor supports <code>add</code>, <code>update</code>, and <code>remove</code>. The transform callback is synchronous: it must not return an Effect or Promise. Load
+external data before registering or reloading. Stackon replays active transforms in registration order on a fresh
+editor; for the same effective tool name, a later valid registration overrides an earlier one.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const tool = ctx.tool
+    yield* tool.transform((editor) =&gt; {
+      editor.namespace({
+        name: &quot;acme&quot;,
+        description: &quot;Customer account tools&quot;,
+      })
+      editor.add({
+        name: &quot;greeting&quot;,
+        description: &quot;Create a greeting&quot;,
+        input: Schema.Struct({ name: Schema.String }),
+        output: Schema.Struct({ greeting: Schema.String }),
+        options: { namespace: &quot;acme&quot;, codemode: true },
+        execute: ({ name }, context) =&gt;
+          Effect.gen(function* () {
+            yield* context.progress({ status: &quot;greeting&quot; })
+            return { output: { greeting: `Hello ${name}!` } }
+          }),
+      })
+    })
+  }),
+</code></pre>
+<p>Call <code>yield* ctx.tool.reload()</code> after changing source data captured by the callback. Reload replays active transforms
+without changing their order; it does not rerun the plugin effect.</p>
+<p>Effect tools accept the same <a href="/docs/build/plugins/server#freeform-tool-input">freeform input declaration</a> as Promise tools. If the model does not advertise that format, the tool keeps its normal object input.</p>
+<p>Tools have an <code>id</code> containing their effective name, and <code>get()</code> returns <code>undefined</code> when that ID is not present. Use
+<code>update</code> and <code>remove</code> with the effective tool name, including its namespace (<code>acme_greeting</code> above). Dots in
+namespaces become <code>_</code>, and characters in tool names other than letters, digits, <code>_</code> and <code>-</code> become <code>_</code>. Missing names are ignored; creating a tool requires
+<code>add</code> with a complete definition. Updates preserve the name and namespace. Assign new schemas or options to replace
+them rather than mutating nested values. Invalid updates are logged and leave the previous definition intact.</p>
+<pre><code class="language-ts">yield* ctx.tool.transform((editor) =&gt; {
+  editor.update(&quot;acme_greeting&quot;, (tool) =&gt; {
+    tool.description = &quot;Greet the user by name&quot;
+  })
+  editor.remove(&quot;acme_obsolete&quot;)
+})
+</code></pre>
+<p>Updates and removals replay in order with additions, including after MCP catalog refreshes.</p>
+<p><code>transform</code> returns a scoped registration. Run <code>yield* registration.dispose</code> to remove its transform and rebuild
+from the remaining transforms, revealing any earlier definition it overrode. Disposal is idempotent, and closing
+the plugin scope also disposes its registrations.</p>
+<p>Each model request captures a tool snapshot. Reload and disposal affect future snapshots, not the definitions or
+executors already captured by an existing request. Executors that close over mutable plugin data still observe
+that data; capture a value inside the transform when it must remain tied to that definition.</p>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Tool.Content" rel="noopener"><code>Tool.Content</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Tool.TextContent" rel="noopener"><code>Tool.TextContent</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-Tool.FileContent" rel="noopener"><code>Tool.FileContent</code></a>.</p>
+<pre><code class="language-ts">interface ToolEditor {
+  list(): readonly (Tool.Info &amp; { readonly id: string })[]
+  get(id: string): (Tool.Info &amp; { readonly id: string }) | undefined
+  namespace(namespace: { name: string; description: string }): void
+  add&lt;Input extends Tool.ValueSchema&lt;any&gt;, Output extends Tool.ValueSchema&lt;any&gt; | undefined&gt;(
+    tool: Tool.Info&lt;Input, Output&gt;,
+  ): void
+  update(id: string, update: (tool: Types.Mutable&lt;Tool.Info&gt;) =&gt; void): void
+  remove(id: string): void
+}
+
+interface ToolDomain {
+  readonly list: () =&gt; Effect.Effect&lt;readonly (Tool.Info &amp; { readonly id: string })[]&gt;
+  readonly transform: Transform&lt;ToolEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="vcs"><a class="anchor" href="#vcs" aria-hidden="true">#</a>VCS</h3>
+<p>Read repository information, working-copy status, or file diffs.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const vcs = ctx.vcs
+    const info = yield* vcs.get().pipe(Effect.orDie)
+    const branches = yield* vcs.branch.list({ search: &quot;feature&quot;, limit: 10 }).pipe(Effect.orDie)
+    const changes = yield* vcs.status().pipe(Effect.orDie)
+    const diff = yield* vcs.diff({ mode: &quot;working&quot;, context: 3 }).pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;vcs&quot;, { branch: info.data.branch.current, files: changes.data.length })
+  }),
+</code></pre>
+<p>Register a location-scoped provider through a scoped transform. Providers matching the detected repository type are
+selected automatically; use <code>editor.default.set</code> to select a different provider.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const vcs = ctx.vcs
+    yield* vcs.transform((editor) =&gt; {
+      editor.add({
+        id: &quot;custom&quot;,
+        name: &quot;Custom VCS&quot;,
+        info: () =&gt; Effect.succeed({ branch: { current: &quot;feature&quot;, default: &quot;main&quot; } }),
+        branches: (input) =&gt; readBranches(input),
+        status: (scope) =&gt; readStatus(scope.worktree),
+        diff: (input) =&gt; readDiff(input),
+      })
+      editor.default.set(&quot;custom&quot;)
+    })
+  }),
+</code></pre>
+<p>Provider callbacks receive the current location, working-copy root, canonical project root, and optional repository
+store. Diff callbacks also receive the selected mode, requested context, and output byte budget. Repository discovery
+continues to use Stackon&#39;s built-in Git and Mercurial detectors.</p>
+<p>Providers can optionally implement <code>init(scope)</code> to create a repository in <code>scope.worktree</code>. Initialization selects
+the provider by ID (Git by default), not by the detected repository type. Register a provider with <code>init</code> even when
+the location has no repository yet; Stackon checks that the directory exists and has no repository before calling
+it, then rediscovers the project. New repository formats still need discovery support beyond this callback.</p>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Vcs.Info" rel="noopener"><code>Vcs.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Vcs.FileStatus" rel="noopener"><code>Vcs.FileStatus</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-FileDiff.Info" rel="noopener"><code>FileDiff.Info</code></a>.</p>
+<pre><code class="language-ts">interface VcsEditor {
+  add(definition: VcsDefinition): void
+  readonly default: {
+    get(): string | undefined
+    set(selection: string): void
+  }
+}
+
+interface VcsDomain extends Omit&lt;VcsApi&lt;unknown&gt;, &quot;init&quot;&gt; {
+  readonly transform: Transform&lt;VcsEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+
+interface VcsDefinition {
+  readonly init?: (scope: VcsScope) =&gt; Effect.Effect&lt;void, unknown&gt;
+  // Existing info, branches, status, and diff callbacks are required.
+}
+</code></pre>
+<h3 id="websearch"><a class="anchor" href="#websearch" aria-hidden="true">#</a>Websearch</h3>
+<p>List providers or run a query through the selected provider.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const websearch = ctx.websearch
+    const providers = yield* websearch.providers().pipe(Effect.orDie)
+    const results = yield* websearch
+      .query({ query: &quot;OpenCode plugins&quot;, providerID: WebSearch.ID.make(&quot;internal&quot;) })
+      .pipe(Effect.orDie)
+    yield* Effect.logInfo(&quot;websearch&quot;, { providers: providers.data.length, results: results.data.results.length })
+  }),
+</code></pre>
+<p>Register an Effect executor and select the default provider. Set the default to <code>false</code> to disable websearch.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const websearch = ctx.websearch
+    yield* websearch.transform((editor) =&gt; {
+      editor.add({
+        id: &quot;internal&quot;,
+        name: &quot;Internal search&quot;,
+        execute: ({ query }) =&gt; searchInternal(query),
+      })
+      editor.default.set(&quot;internal&quot;)
+    })
+    yield* websearch.reload()
+  }),
+</code></pre>
+<p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-WebSearch.Provider" rel="noopener"><code>WebSearch.Provider</code></a>,
+<a href="https://opencode.ai/docs/build/api#schema-WebSearch.Result" rel="noopener"><code>WebSearch.Result</code></a>.</p>
+<pre><code class="language-ts">interface WebSearchDefinition {
+  readonly id: string
+  readonly name: string
+  readonly execute: (input: WebSearch.ProviderInput) =&gt; Effect.Effect&lt;readonly WebSearch.Result[], unknown&gt;
+}
+
+interface WebSearchEditor {
+  add(definition: WebSearchDefinition): void
+  readonly default: {
+    get(): string | false | undefined
+    set(selection: string | false): void
+  }
+}
+
+interface WebSearchDomain extends WebsearchApi&lt;unknown&gt; {
+  readonly transform: Transform&lt;WebSearchEditor&gt;
+  readonly reload: () =&gt; Effect.Effect&lt;void&gt;
+}
+</code></pre>
+<h3 id="events"><a class="anchor" href="#events" aria-hidden="true">#</a>Events</h3>
+<p>The public server event subscription is an Effect <code>Stream</code>. Fork its consumer in the plugin scope for automatic
+interruption.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const event = ctx.event
+    yield* event.subscribe().pipe(
+      Stream.tap((item) =&gt; Effect.logDebug(&quot;OpenCode event&quot;, { type: item.type })),
+      Stream.runDrain,
+      Effect.forkScoped,
+    )
+  }),
+</code></pre>
+<p>Pass <code>types</code> to receive only the event types you need. The stream is typed to match, so no type guard is needed.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const event = ctx.event
+    yield* event.subscribe({ types: [&quot;config.updated&quot;] }).pipe(
+      Stream.runForEach(() =&gt; Effect.logInfo(&quot;configuration changed&quot;)),
+      Effect.forkScoped,
+    )
+  }),
+</code></pre>
+<p>Schema: <a href="https://opencode.ai/docs/build/api#schema-V2EventEncoded" rel="noopener"><code>V2EventEncoded</code></a>.</p>
+<pre><code class="language-ts">type EventType = Exclude&lt;OpenCodeEvent[&quot;type&quot;], &quot;server.connected&quot;&gt;
+
+interface EventDomain {
+  readonly subscribe: &lt;Type extends EventType = EventType&gt;(input?: {
+    readonly types?: ReadonlyArray&lt;Type&gt;
+  }) =&gt; Stream.Stream&lt;Extract&lt;OpenCodeEvent, { type: Type }&gt;, unknown&gt;
+}
+</code></pre>
+<h2 id="hooks"><a class="anchor" href="#hooks" aria-hidden="true">#</a>Hooks</h2>
+<p>Hooks intercept live operations. Multiple plugins can register the same hook; Stackon runs them in plugin order so
+later hooks see earlier changes. Registrations remain active for the plugin scope.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    yield* session.hook(&quot;context&quot;, () =&gt; Effect.void)
+  }),
+</code></pre>
+<h3 id="sessions-1"><a class="anchor" href="#sessions-1" aria-hidden="true">#</a>Sessions</h3>
+<p>Modify assembled system instructions, messages, or tools immediately before model dispatch. <code>context</code> runs for the
+agent loop; <code>compaction</code>, <code>generate</code>, and <code>title</code> run for those auxiliary requests. <code>compaction</code> and <code>title</code> accept a
+<code>result</code> that skips the model call.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    yield* session.hook(&quot;context&quot;, (event) =&gt;
+      Effect.sync(() =&gt; {
+        event.system.push({ type: &quot;text&quot;, text: &quot;Keep the review focused on correctness.&quot; })
+        delete event.tools.write
+      }),
+    )
+    yield* session.hook(&quot;compaction&quot;, (event) =&gt;
+      Effect.map(summarize(event.messages), (summary) =&gt; {
+        event.result = { summary }
+      }),
+    )
+  }),
+</code></pre>
+<p>Messages in the <code>context</code>, <code>compaction</code>, and <code>generate</code> hooks carry their stored message&#39;s <code>metadata</code>, read-only
+(for example, what a <code>prompt</code> hook set). It is not sent to the model.</p>
+<p>The <code>system</code> part that holds Stackon&#39;s instructions also lists each source in <code>metadata.experimental.instructions</code> as
+<code>{ key, text }</code>, such as <code>core/date</code> or <code>core/environment</code>, so a hook can tell the sources apart. The list is a copy:
+editing the part&#39;s <code>text</code> does not update it. This is experimental and may change.</p>
+<p>Modify model request settings and optionally scope the hook to one provider. The event carries the same <code>kind</code> as
+the HTTP hooks below.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    yield* session.hook(
+      &quot;model.request&quot;,
+      (event) =&gt; Effect.sync(() =&gt; (event.headers[&quot;x-plugin&quot;] = &quot;review&quot;)),
+      { providerID: &quot;anthropic&quot; },
+    )
+  }),
+</code></pre>
+<p>Modify native provider requests or responses. Their bodies are one-shot streams; clone or replace a body before reading
+it. Both hooks run for every request a session issues; <code>event.kind</code> is <code>&quot;primary&quot;</code>, <code>&quot;compaction&quot;</code>, <code>&quot;title&quot;</code>, or
+<code>&quot;generate&quot;</code> depending on which flow issued it.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const session = ctx.session
+    yield* session.hook(&quot;http.request&quot;, (event) =&gt;
+      Effect.sync(() =&gt; {
+        event.request.headers.set(&quot;x-session-id&quot;, event.sessionID)
+        if (event.kind === &quot;title&quot;) event.request.headers.set(&quot;x-priority&quot;, &quot;background&quot;)
+      }),
+    )
+    yield* session.hook(&quot;http.response&quot;, (event) =&gt;
+      Effect.sync(() =&gt; {
+        event.response = new Response(event.response.body, {
+          status: event.response.status,
+          headers: { ...Object.fromEntries(event.response.headers), &quot;x-plugin&quot;: &quot;review&quot; },
+        })
+      }),
+    )
+  }),
+</code></pre>
+<p>Providers that stream over a WebSocket reuse one connection per session, so the HTTP hooks never see that traffic. The
+experimental <code>experimental.ws.handshake</code> hook runs once per model call before the connection is selected and exposes the
+connection <code>url</code> and <code>headers</code>; changing either reopens the socket. HTTP hooks still run for any request a WebSocket
+route falls back to.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.session.hook(
+      &quot;experimental.ws.handshake&quot;,
+      (event) =&gt;
+        Effect.gen(function* () {
+          event.headers.authorization = `Bearer ${yield* mintToken(event.url)}`
+          delete event.headers[&quot;api-key&quot;]
+        }),
+      { providerID: &quot;azure&quot; },
+    )
+  }),
+</code></pre>
+<p><code>experimental.ws.send</code> and <code>experimental.ws.receive</code> expose the frames themselves: <code>send</code> runs after the provider
+driver builds an outbound frame, <code>receive</code> runs on each inbound frame before the driver observes it. Whatever <code>frame</code> holds when the hook returns is what crosses the wire or reaches the driver;
+Stackon does not validate it.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.session.hook(
+      &quot;experimental.ws.send&quot;,
+      (event) =&gt;
+        Effect.sync(() =&gt; {
+          const body = JSON.parse(event.frame)
+          if (body.type === &quot;response.create&quot;) body.metadata = { ...body.metadata, session: event.sessionID }
+          event.frame = JSON.stringify(body)
+        }),
+      { providerID: &quot;openai&quot; },
+    )
+  }),
+</code></pre>
+<p>Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after Stackon
+classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how Stackon
+internally performs the next attempt.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    yield* ctx.session.hook(&quot;retry&quot;, (event) =&gt;
+      Effect.sync(() =&gt; {
+        if (event.error.status === 429) {
+          event.decision = { retry: true, delay: 10_000 }
+          return
+        }
+        if (event.error.type === &quot;provider.invalid-request&quot; &amp;&amp; event.attempt === 2) {
+          event.decision = { retry: true, delay: 0 }
+          return
+        }
+        if (event.attempt &gt;= 3) event.decision = { retry: false }
+      }),
+    )
+  }),
+</code></pre>
+<p>The initial <code>decision</code> is Stackon&#39;s policy, so hooks may make a normally terminal provider failure retryable or veto a
+proposed retry. Multiple hooks run in registration order and later hooks see the current decision. The built-in maximum
+attempt count remains a hard limit. <code>attempt</code> is the physical attempt being proposed; the initial request is attempt <code>1</code>,
+so the first retry is attempt <code>2</code>. Invalid delays (<code>NaN</code>, infinity, or negative values) fall back to the computed delay.
+Context-overflow recovery remains separate because it compacts the conversation instead of retrying the same request.</p>
+<h4 id="reference"><a class="anchor" href="#reference" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface SessionHooks {
+  readonly context: SessionContext
+  readonly compaction: SessionCompaction
+  readonly generate: SessionGenerate
+  readonly title: SessionTitle
+  readonly &quot;model.request&quot;: SessionModelRequest
+  readonly &quot;http.request&quot;: SessionHttpRequest
+  readonly &quot;http.response&quot;: SessionHttpResponse
+  readonly &quot;experimental.ws.handshake&quot;: SessionWebSocketHandshake
+  readonly &quot;experimental.ws.send&quot;: SessionWebSocketSend
+  readonly &quot;experimental.ws.receive&quot;: SessionWebSocketReceive
+  readonly retry: SessionRetry
+}
+
+type RetryDecision = { retry: false } | { retry: true; delay: number }
+
+interface SessionRetry {
+  readonly sessionID: string
+  readonly agent: string
+  readonly model: { providerID: string; id: string; variant?: string }
+  readonly error: { type: string; message: string; status?: number }
+  readonly attempt: number
+  decision: RetryDecision
+}
+
+interface SessionHookDomain {
+  readonly hook: ModelHooks&lt;SessionHooks&gt;
+}
+</code></pre>
+<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true">#</a>Shell</h3>
+<p>Modify shell commands, working directories, timeouts, executables, or environment variables before execution.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const shell = ctx.shell
+    yield* shell.hook(&quot;create.before&quot;, (event) =&gt;
+      Effect.sync(() =&gt; {
+        if (event.command === &quot;npm&quot;) event.command = &quot;bun&quot;
+        event.timeout = Math.min(event.timeout, 60_000)
+        event.env.COMPANY_ENV = &quot;development&quot;
+      }),
+    )
+  }),
+</code></pre>
+<h4 id="reference-1"><a class="anchor" href="#reference-1" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface ShellCreateBefore {
+  command: string
+  cwd: string
+  timeout: number
+  shell: string
+  env: Record&lt;string, string | undefined&gt;
+}
+
+interface ShellHooks {
+  readonly &quot;create.before&quot;: ShellCreateBefore
+}
+
+interface ShellHookDomain {
+  readonly hook: Hooks&lt;ShellHooks&gt;
+}
+</code></pre>
+<h3 id="tools-1"><a class="anchor" href="#tools-1" aria-hidden="true">#</a>Tools</h3>
+<p>Before hooks may replace input or fail with <code>Tool.Error</code>.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const tool = ctx.tool
+    yield* tool.hook(&quot;execute.before&quot;, (event) =&gt;
+      event.tool === &quot;write&quot;
+        ? Effect.fail(new Tool.Error({ message: &quot;Writes are disabled&quot; }))
+        : Effect.logDebug(&quot;tool input&quot;, { tool: event.tool, input: event.input }),
+    )
+  }),
+</code></pre>
+<p>After hooks may inspect or replace successful results and failures.</p>
+<pre><code class="language-ts">effect: (ctx) =&gt;
+  Effect.gen(function* () {
+    const tool = ctx.tool
+    yield* tool.hook(&quot;execute.after&quot;, (event) =&gt; {
+      if (event.status === &quot;error&quot;) return Effect.logWarning(&quot;tool failed&quot;, { message: event.error.message })
+      return Effect.sync(() =&gt; {
+        event.result = { ...event.result, metadata: { observed: true } }
+      })
+    })
+  }),
+</code></pre>
+<h4 id="reference-2"><a class="anchor" href="#reference-2" aria-hidden="true">#</a>Reference</h4>
+<pre><code class="language-ts">interface ToolHooks {
+  readonly &quot;execute.before&quot;: ToolExecuteBefore
+  readonly &quot;execute.after&quot;: ToolExecuteAfter
+}
+
+interface ToolFailures extends Record&lt;keyof ToolHooks, unknown&gt; {
+  readonly &quot;execute.before&quot;: Tool.Error
+  readonly &quot;execute.after&quot;: never
+}
+
+interface ToolHookDomain {
+  readonly hook: Hooks&lt;ToolHooks, ToolFailures&gt;
+}
+</code></pre>
+<p>The shared registration types show which operations require the plugin scope.</p>
+<pre><code class="language-ts">interface Registration {
+  readonly dispose: Effect.Effect&lt;void&gt;
+}
+
+type Hooks&lt;Spec, Failures extends Record&lt;keyof Spec, unknown&gt; = Record&lt;keyof Spec, never&gt;&gt; = &lt;Name extends keyof Spec&gt;(
+  name: Name,
+  callback: (input: Spec[Name]) =&gt; Effect.Effect&lt;void, Failures[Name]&gt;,
+) =&gt; Effect.Effect&lt;Registration, never, Scope.Scope&gt;
+
+type Transform&lt;Input&gt; = (callback: (input: Input) =&gt; void) =&gt; Effect.Effect&lt;Registration, never, Scope.Scope&gt;
+</code></pre>
+<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true">#</a>Publish</h2>
+<p>A package plugin uses the same default export as a local Effect plugin. Export the Effect implementation from the main
+entrypoint and declare <code>effect</code> as a <code>peerDependency</code>. Under <code>devDependencies</code>, pin the version <code>@opencode/plugin</code> uses
+so development installs only one copy.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;opencode-acme-effect-plugin&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;exports&quot;: {
+    &quot;.&quot;: &quot;./src/index.ts&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@opencode/plugin&quot;: &quot;latest&quot;
+  },
+  &quot;peerDependencies&quot;: {
+    &quot;effect&quot;: &quot;^4.0.1&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;effect&quot;: &quot;4.0.1&quot;
+  }
+}
+</code></pre>
+<p>Stackon redirects imports of <code>effect</code>, exported <code>effect/*</code> subpaths, and <code>@opencode/plugin</code> (including imports from
+dependencies in the plugin&#39;s <code>node_modules</code>) to the host&#39;s runtime instances so fibers, loggers, and <code>Schema</code> parsers
+share one runtime copy.</p>
+<ul>
+<li>Do not bundle <code>effect</code> into the published plugin artifact. If you build with a bundler, mark <code>effect</code> and <code>effect/*</code>
+external.</li>
+<li>Plugins and their <code>node_modules</code> dependencies always execute against the host Stackon release&#39;s <code>effect</code> instance.
+Use <code>effect</code> APIs and module paths compatible with the Stackon release you target; dependencies built on another
+<code>effect</code> major (such as Effect 3) also receive the host&#39;s <code>effect</code> and are not supported.</li>
+<li>Only public <code>effect</code> subpaths are provided. A plugin that imports one of Effect&#39;s private <code>internal</code> modules fails to
+load with an error naming the path.</li>
+<li>The compiled Stackon binary does not include the Scalar and Swagger UI assets used by Effect&#39;s HTTP API docs pages;
+serving those pages from a plugin shows a notice instead.</li>
+</ul>
+<p>The package entrypoint exports <code>Plugin.define</code> with an <code>effect</code> function.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
+import { Effect } from &quot;effect&quot;
+
+export default Plugin.define({
+  id: &quot;acme.published&quot;,
+  effect: (ctx) =&gt;
+    Effect.gen(function* () {
+      const storage = ctx.storage
+      yield* storage.set(&quot;installed&quot;, true)
+    }),
+})
+</code></pre>
+<p>Use versions compatible with the Stackon release you target and test the installed package rather than only a
+workspace-linked copy.</p>
+<pre><code class="language-sh">bun pm pack
+bun add ./opencode-acme-effect-plugin-1.0.0.tgz
+</code></pre>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/build/client"><span>Previous</span>JavaScript</a><a class="next" href="/docs/build/plugins/effect/rpc"><span>Next</span>RPC</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

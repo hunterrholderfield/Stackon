@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Keybinds · Docs — Stackon</title>
+  <meta name="description" content="Customize Stackon CLI keybinds in cli.json, and look up each command's ID and default binding." />
+  <link rel="canonical" href="https://stackon.ai/docs/cli/keybinds" />
+  <meta property="og:title" content="Keybinds · Docs — Stackon" />
+  <meta property="og:description" content="Customize Stackon CLI keybinds in cli.json, and look up each command's ID and default binding." />
+  <meta property="og:url" content="https://stackon.ai/docs/cli/keybinds" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds" aria-current="page">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Keybinds</h1>
+        <p class="docs-lede">Customize Stackon CLI keybinds in cli.json, and look up each command's ID and default binding.</p>
+<p>Customize bindings in <code>cli.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;leader&quot;: &quot;ctrl+space&quot;,
+    &quot;command.palette.show&quot;: &quot;ctrl+k&quot;,
+    &quot;app.exit&quot;: [&quot;ctrl+c&quot;, &quot;ctrl+d&quot;],
+    &quot;app.debug&quot;: false
+  },
+  &quot;leader&quot;: {
+    &quot;timeout&quot;: 1500
+  }
+}
+</code></pre>
+<p>Use a string for one key:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;command.palette.show&quot;: &quot;ctrl+k&quot;
+  }
+}
+</code></pre>
+<p>Separate alternatives with commas:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;app.exit&quot;: &quot;ctrl+c,ctrl+d&quot;
+  }
+}
+</code></pre>
+<p>Disable a binding with <code>&quot;none&quot;</code> or <code>false</code>:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;app.debug&quot;: &quot;none&quot;,
+    &quot;help.show&quot;: false
+  }
+}
+</code></pre>
+<p>Use an object for event behavior:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;prompt.paste&quot;: {
+      &quot;key&quot;: &quot;ctrl+v&quot;,
+      &quot;preventDefault&quot;: false
+    }
+  }
+}
+</code></pre>
+<p><code>leader</code> defaults to <code>ctrl+x</code>. <code>&lt;leader&gt;</code> in another binding refers to that key.</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;leader&quot;: &quot;ctrl+space&quot;,
+    &quot;model.list&quot;: &quot;&lt;leader&gt;m&quot;
+  },
+  &quot;leader&quot;: {
+    &quot;timeout&quot;: 2000
+  }
+}
+</code></pre>
+<p>Unknown command IDs are ignored.</p>
+<h2 id="application"><a class="anchor" href="#application" aria-hidden="true">#</a>Application</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>leader</code></td>
+<td><code>ctrl+x</code></td>
+<td>Leader key for keybind combinations</td>
+</tr>
+<tr>
+<td><code>app.exit</code></td>
+<td><code>ctrl+c,ctrl+d,&lt;leader&gt;q</code></td>
+<td>Exit the application</td>
+</tr>
+<tr>
+<td><code>app.debug</code></td>
+<td><code>none</code></td>
+<td>Toggle debug panel</td>
+</tr>
+<tr>
+<td><code>app.console</code></td>
+<td><code>none</code></td>
+<td>Toggle console</td>
+</tr>
+<tr>
+<td><code>app.scrap</code></td>
+<td><code>none</code></td>
+<td>Open scrap screen</td>
+</tr>
+<tr>
+<td><code>app.toggle.animations</code></td>
+<td><code>none</code></td>
+<td>Toggle animations</td>
+</tr>
+<tr>
+<td><code>app.toggle.file_context</code></td>
+<td><code>none</code></td>
+<td>Toggle file context</td>
+</tr>
+<tr>
+<td><code>app.toggle.diffwrap</code></td>
+<td><code>none</code></td>
+<td>Toggle diff wrapping</td>
+</tr>
+<tr>
+<td><code>app.toggle.paste_summary</code></td>
+<td><code>none</code></td>
+<td>Toggle paste summary</td>
+</tr>
+<tr>
+<td><code>command.palette.show</code></td>
+<td><code>ctrl+p</code></td>
+<td>List available commands</td>
+</tr>
+<tr>
+<td><code>help.show</code></td>
+<td><code>none</code></td>
+<td>Open help dialog</td>
+</tr>
+<tr>
+<td><code>docs.open</code></td>
+<td><code>none</code></td>
+<td>Open documentation</td>
+</tr>
+<tr>
+<td><code>opencode.settings</code></td>
+<td><code>none</code></td>
+<td>Open settings</td>
+</tr>
+<tr>
+<td><code>server.pair</code></td>
+<td><code>none</code></td>
+<td>Pair device</td>
+</tr>
+<tr>
+<td><code>service.restart</code></td>
+<td><code>none</code></td>
+<td>Restart service</td>
+</tr>
+<tr>
+<td><code>location.reload</code></td>
+<td><code>none</code></td>
+<td>Reload configuration</td>
+</tr>
+</tbody></table>
+</div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>Mini</h2>
+<p>The <code>app.clear</code> command works only in <a href="/docs/cli"><code>stackon mini</code></a>. Press <code>ctrl+l</code> to clear the visible screen and draw the prompt again. The terminal keeps the scrollback.</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;app.clear&quot;: &quot;ctrl+l&quot;
+  }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app.clear</code></td>
+<td><code>ctrl+l</code></td>
+<td>Clear the screen</td>
+</tr>
+</tbody></table>
+</div><h2 id="diff-viewer"><a class="anchor" href="#diff-viewer" aria-hidden="true">#</a>Diff viewer</h2>
+<p>Press <code>d</code> (<code>diff.switch_source</code>) to choose <strong>All</strong>, <strong>Committed</strong>, <strong>Uncommitted</strong>, or <strong>Last turn</strong> (inside a session), or select <strong>Base</strong> to change the comparison branch. Choices are remembered until the TUI exits. Set the initial scope with <a href="/docs/cli/config#diffs"><code>diffs.source</code> in <code>cli.json</code></a>.</p>
+<p>Scrolling, paging, and start/end shortcuts always control the diff. There is no keyboard focus switch: click files to open them, click folders to expand or collapse them, and use the mouse wheel to scroll the file tree.</p>
+<p>Use <code>n</code> / <code>p</code> or <code>alt+down</code> / <code>alt+up</code> (Option on macOS) to move between files. Inside the diff viewer, the Alt shortcuts navigate files rather than session tabs.</p>
+<p>Press <code>m</code> to mark a file reviewed and collapse its patch body. In all-files view, press <code>m</code> again to unmark it and reopen the patch. Single-file view automatically advances to the next file when marking reviewed, but stays on the last file rather than wrapping. Unmarking a file never advances.</p>
+<p>Right-click a file in the sidebar or its diff heading for <strong>Mark complete</strong> (or <strong>Mark incomplete</strong>). This changes the same reviewed state as <code>m</code>. Completing a different file from its menu does not select it or advance the file currently being read.</p>
+<p>The shifted <code>diff.help</code> alternatives support terminals that report the Shift modifier when you press <code>?</code>.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>diff.open</code></td>
+<td><code>none</code></td>
+<td>Open diff viewer</td>
+</tr>
+<tr>
+<td><code>diff.close</code></td>
+<td><code>escape,q</code></td>
+<td>Close diff viewer</td>
+</tr>
+<tr>
+<td><code>diff.down</code></td>
+<td><code>j,down</code></td>
+<td>Move diff viewer down</td>
+</tr>
+<tr>
+<td><code>diff.up</code></td>
+<td><code>k,up</code></td>
+<td>Move diff viewer up</td>
+</tr>
+<tr>
+<td><code>diff.page.down</code></td>
+<td><code>pagedown,ctrl+f</code></td>
+<td>Page diff viewer down</td>
+</tr>
+<tr>
+<td><code>diff.page.up</code></td>
+<td><code>pageup,ctrl+b</code></td>
+<td>Page diff viewer up</td>
+</tr>
+<tr>
+<td><code>diff.half_page.down</code></td>
+<td><code>ctrl+d</code></td>
+<td>Scroll diff viewer down half a page</td>
+</tr>
+<tr>
+<td><code>diff.half_page.up</code></td>
+<td><code>ctrl+u</code></td>
+<td>Scroll diff viewer up half a page</td>
+</tr>
+<tr>
+<td><code>diff.first</code></td>
+<td><code>gg,home</code></td>
+<td>Go to the start of the diff</td>
+</tr>
+<tr>
+<td><code>diff.last</code></td>
+<td><code>shift+g,end</code></td>
+<td>Go to the end of the diff</td>
+</tr>
+<tr>
+<td><code>diff.next_hunk</code></td>
+<td><code>]</code></td>
+<td>Jump to next diff hunk</td>
+</tr>
+<tr>
+<td><code>diff.previous_hunk</code></td>
+<td><code>[</code></td>
+<td>Jump to previous diff hunk</td>
+</tr>
+<tr>
+<td><code>diff.next_file</code></td>
+<td><code>n,alt+down</code></td>
+<td>Jump to next diff file</td>
+</tr>
+<tr>
+<td><code>diff.previous_file</code></td>
+<td><code>p,alt+up</code></td>
+<td>Jump to previous diff file</td>
+</tr>
+<tr>
+<td><code>diff.toggle_file_tree</code></td>
+<td><code>b</code></td>
+<td>Toggle diff viewer file tree</td>
+</tr>
+<tr>
+<td><code>diff.single_patch</code></td>
+<td><code>s</code></td>
+<td>Toggle single patch view</td>
+</tr>
+<tr>
+<td><code>diff.switch_source</code></td>
+<td><code>d</code></td>
+<td>Choose the diff review scope</td>
+</tr>
+<tr>
+<td><code>diff.toggle_view</code></td>
+<td><code>v</code></td>
+<td>Toggle diff viewer split or unified view</td>
+</tr>
+<tr>
+<td><code>diff.toggle_fullscreen</code></td>
+<td><code>f</code></td>
+<td>Toggle diff viewer full screen</td>
+</tr>
+<tr>
+<td><code>diff.mark_reviewed</code></td>
+<td><code>m</code></td>
+<td>Toggle selected diff file reviewed</td>
+</tr>
+<tr>
+<td><code>diff.help</code></td>
+<td><code>?,shift+?,shift+/</code></td>
+<td>Show more diff viewer shortcuts</td>
+</tr>
+</tbody></table>
+</div><p>The retired <code>diff.toggle</code>, <code>diff.expand</code>, <code>diff.expand_all</code>, <code>diff.collapse</code>, and <code>diff.switch_focus</code> configuration entries are still accepted, but no longer register shortcuts.</p>
+<h2 id="appearance-and-navigation"><a class="anchor" href="#appearance-and-navigation" aria-hidden="true">#</a>Appearance and navigation</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prompt.editor</code></td>
+<td><code>&lt;leader&gt;e</code></td>
+<td>Open external editor</td>
+</tr>
+<tr>
+<td><code>theme.switch</code></td>
+<td><code>none</code></td>
+<td>List available themes</td>
+</tr>
+<tr>
+<td><code>theme.switch_mode</code></td>
+<td><code>none</code></td>
+<td>Switch between light and dark theme mode</td>
+</tr>
+<tr>
+<td><code>theme.mode.lock</code></td>
+<td><code>none</code></td>
+<td>Lock or unlock theme mode</td>
+</tr>
+<tr>
+<td><code>session.sidebar.toggle</code></td>
+<td><code>&lt;leader&gt;b</code></td>
+<td>Toggle sidebar</td>
+</tr>
+<tr>
+<td><code>pane.focus.left</code></td>
+<td><code>&lt;leader&gt;left</code></td>
+<td>Focus session pane</td>
+</tr>
+<tr>
+<td><code>pane.focus.right</code></td>
+<td><code>&lt;leader&gt;right</code></td>
+<td>Focus right pane</td>
+</tr>
+<tr>
+<td><code>terminal.select</code></td>
+<td><code>&lt;leader&gt;down</code></td>
+<td>Select terminal</td>
+</tr>
+<tr>
+<td><code>terminal.toggle</code></td>
+<td><code>&lt;leader&gt;t</code></td>
+<td>Toggle terminal pane</td>
+</tr>
+<tr>
+<td><code>terminal.close</code></td>
+<td><code>&lt;leader&gt;up</code></td>
+<td>Close terminal pane</td>
+</tr>
+<tr>
+<td><code>session.toggle.scrollbar</code></td>
+<td><code>none</code></td>
+<td>Toggle session scrollbar</td>
+</tr>
+<tr>
+<td><code>opencode.status</code></td>
+<td><code>&lt;leader&gt;s</code></td>
+<td>View status</td>
+</tr>
+<tr>
+<td><code>opencode.debug</code></td>
+<td><code>none</code></td>
+<td>View debug info</td>
+</tr>
+</tbody></table>
+</div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session.export</code></td>
+<td><code>&lt;leader&gt;x</code></td>
+<td>Export session to editor</td>
+</tr>
+<tr>
+<td><code>session.copy</code></td>
+<td><code>none</code></td>
+<td>Copy session transcript</td>
+</tr>
+<tr>
+<td><code>session.copy.id</code></td>
+<td><code>none</code></td>
+<td>Copy session ID</td>
+</tr>
+<tr>
+<td><code>session.move</code></td>
+<td><code>none</code></td>
+<td>Move session</td>
+</tr>
+<tr>
+<td><code>session.new</code></td>
+<td><code>&lt;leader&gt;n</code></td>
+<td>Create a new session</td>
+</tr>
+<tr>
+<td><code>session.list</code></td>
+<td><code>&lt;leader&gt;l</code></td>
+<td>List all sessions</td>
+</tr>
+<tr>
+<td><code>open.menu</code></td>
+<td><code>ctrl+o</code></td>
+<td>Open recent sessions and projects</td>
+</tr>
+<tr>
+<td><code>session.tab.next</code></td>
+<td><code>ctrl+tab,alt+down</code></td>
+<td>Switch to next open session tab</td>
+</tr>
+<tr>
+<td><code>session.tab.previous</code></td>
+<td><code>ctrl+shift+tab,alt+up</code></td>
+<td>Switch to previous open session tab</td>
+</tr>
+<tr>
+<td><code>session.tab.history.back</code></td>
+<td><code>none</code></td>
+<td>Go back in session tab history</td>
+</tr>
+<tr>
+<td><code>session.tab.history.forward</code></td>
+<td><code>ctrl+i</code></td>
+<td>Go forward in session tab history</td>
+</tr>
+<tr>
+<td><code>session.tab.next_unread</code></td>
+<td><code>alt+shift+down</code></td>
+<td>Switch to next unread session tab</td>
+</tr>
+<tr>
+<td><code>session.tab.previous_unread</code></td>
+<td><code>alt+shift+up</code></td>
+<td>Switch to previous unread session tab</td>
+</tr>
+<tr>
+<td><code>session.tab.close</code></td>
+<td><code>&lt;leader&gt;w</code></td>
+<td>Close current session tab</td>
+</tr>
+<tr>
+<td><code>session.tab.reopen</code></td>
+<td><code>ctrl+shift+t</code></td>
+<td>Reopen last closed session tab</td>
+</tr>
+<tr>
+<td><code>session.timeline</code></td>
+<td><code>&lt;leader&gt;g</code></td>
+<td>Show session timeline</td>
+</tr>
+<tr>
+<td><code>session.find</code></td>
+<td><code>&lt;leader&gt;f,super+f</code></td>
+<td>Find in session</td>
+</tr>
+<tr>
+<td><code>session.fork</code></td>
+<td><code>none</code></td>
+<td>Fork session from message</td>
+</tr>
+<tr>
+<td><code>session.rename</code></td>
+<td><code>ctrl+r</code></td>
+<td>Rename session</td>
+</tr>
+<tr>
+<td><code>session.delete</code></td>
+<td><code>ctrl+d</code></td>
+<td>Delete session</td>
+</tr>
+<tr>
+<td><code>session.interrupt</code></td>
+<td><code>escape</code></td>
+<td>Interrupt current session</td>
+</tr>
+<tr>
+<td><code>session.background</code></td>
+<td><code>ctrl+b</code></td>
+<td>Background blocking session tools</td>
+</tr>
+<tr>
+<td><code>session.compact</code></td>
+<td><code>&lt;leader&gt;c</code></td>
+<td>Compact the session</td>
+</tr>
+<tr>
+<td><code>session.aside</code></td>
+<td><code>none</code></td>
+<td>Ask a side question</td>
+</tr>
+<tr>
+<td><code>session.cd</code></td>
+<td><code>none</code></td>
+<td>Change working directory</td>
+</tr>
+<tr>
+<td><code>session.queued_prompts</code></td>
+<td><code>&lt;leader&gt;q</code></td>
+<td>Manage queued prompts</td>
+</tr>
+<tr>
+<td><code>queued_prompt.undo</code></td>
+<td><code>ctrl+u</code></td>
+<td>Undo queued prompt</td>
+</tr>
+<tr>
+<td><code>queued_prompt.delete</code></td>
+<td><code>ctrl+d</code></td>
+<td>Delete queued prompt</td>
+</tr>
+<tr>
+<td><code>session.toggle.exploration_grouping</code></td>
+<td><code>none</code></td>
+<td>Toggle related tool call grouping</td>
+</tr>
+<tr>
+<td><code>session.verbosity.cycle</code></td>
+<td><code>none</code></td>
+<td>Cycle transcript verbosity</td>
+</tr>
+<tr>
+<td><code>session.child.first</code></td>
+<td><code>down</code></td>
+<td>Toggle subagent picker</td>
+</tr>
+<tr>
+<td><code>session.child.next</code></td>
+<td><code>right</code></td>
+<td>Go to next child session</td>
+</tr>
+<tr>
+<td><code>session.child.previous</code></td>
+<td><code>left</code></td>
+<td>Go to previous child session</td>
+</tr>
+<tr>
+<td><code>session.parent</code></td>
+<td><code>up</code></td>
+<td>Go to parent session</td>
+</tr>
+<tr>
+<td><code>session.pin.toggle</code></td>
+<td><code>ctrl+f</code></td>
+<td>Pin or unpin session in the session list</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.1</code></td>
+<td><code>&lt;leader&gt;1</code></td>
+<td>Switch to session in quick slot 1</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.2</code></td>
+<td><code>&lt;leader&gt;2</code></td>
+<td>Switch to session in quick slot 2</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.3</code></td>
+<td><code>&lt;leader&gt;3</code></td>
+<td>Switch to session in quick slot 3</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.4</code></td>
+<td><code>&lt;leader&gt;4</code></td>
+<td>Switch to session in quick slot 4</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.5</code></td>
+<td><code>&lt;leader&gt;5</code></td>
+<td>Switch to session in quick slot 5</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.6</code></td>
+<td><code>&lt;leader&gt;6</code></td>
+<td>Switch to session in quick slot 6</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.7</code></td>
+<td><code>&lt;leader&gt;7</code></td>
+<td>Switch to session in quick slot 7</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.8</code></td>
+<td><code>&lt;leader&gt;8</code></td>
+<td>Switch to session in quick slot 8</td>
+</tr>
+<tr>
+<td><code>session.quick_switch.9</code></td>
+<td><code>&lt;leader&gt;9</code></td>
+<td>Switch to session in quick slot 9</td>
+</tr>
+<tr>
+<td><code>session.tab.select.1</code></td>
+<td><code>&lt;leader&gt;1,ctrl+1</code></td>
+<td>Switch to session tab 1</td>
+</tr>
+<tr>
+<td><code>session.tab.select.2</code></td>
+<td><code>&lt;leader&gt;2,ctrl+2</code></td>
+<td>Switch to session tab 2</td>
+</tr>
+<tr>
+<td><code>session.tab.select.3</code></td>
+<td><code>&lt;leader&gt;3,ctrl+3</code></td>
+<td>Switch to session tab 3</td>
+</tr>
+<tr>
+<td><code>session.tab.select.4</code></td>
+<td><code>&lt;leader&gt;4,ctrl+4</code></td>
+<td>Switch to session tab 4</td>
+</tr>
+<tr>
+<td><code>session.tab.select.5</code></td>
+<td><code>&lt;leader&gt;5,ctrl+5</code></td>
+<td>Switch to session tab 5</td>
+</tr>
+<tr>
+<td><code>session.tab.select.6</code></td>
+<td><code>&lt;leader&gt;6,ctrl+6</code></td>
+<td>Switch to session tab 6</td>
+</tr>
+<tr>
+<td><code>session.tab.select.7</code></td>
+<td><code>&lt;leader&gt;7,ctrl+7</code></td>
+<td>Switch to session tab 7</td>
+</tr>
+<tr>
+<td><code>session.tab.select.8</code></td>
+<td><code>&lt;leader&gt;8,ctrl+8</code></td>
+<td>Switch to session tab 8</td>
+</tr>
+<tr>
+<td><code>session.tab.select.9</code></td>
+<td><code>&lt;leader&gt;9,ctrl+9</code></td>
+<td>Switch to session tab 9</td>
+</tr>
+<tr>
+<td><code>session.tab.select.10</code></td>
+<td><code>&lt;leader&gt;0,ctrl+0</code></td>
+<td>Switch to session tab 10</td>
+</tr>
+</tbody></table>
+</div><h2 id="models-and-agents"><a class="anchor" href="#models-and-agents" aria-hidden="true">#</a>Models and agents</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>stash.delete</code></td>
+<td><code>ctrl+d</code></td>
+<td>Delete stash entry</td>
+</tr>
+<tr>
+<td><code>model.dialog.provider</code></td>
+<td><code>ctrl+a</code></td>
+<td>Open provider list from model dialog</td>
+</tr>
+<tr>
+<td><code>model.dialog.favorite</code></td>
+<td><code>ctrl+f</code></td>
+<td>Toggle model favorite status</td>
+</tr>
+<tr>
+<td><code>model.dialog.usage</code></td>
+<td><code>ctrl+u</code></td>
+<td>Open usage limits from model dialog</td>
+</tr>
+<tr>
+<td><code>model.list</code></td>
+<td><code>&lt;leader&gt;m</code></td>
+<td>List available models</td>
+</tr>
+<tr>
+<td><code>model.cycle_recent</code></td>
+<td><code>f2</code></td>
+<td>Next recently used model</td>
+</tr>
+<tr>
+<td><code>model.cycle_recent_reverse</code></td>
+<td><code>shift+f2</code></td>
+<td>Previous recently used model</td>
+</tr>
+<tr>
+<td><code>model.cycle_favorite</code></td>
+<td><code>none</code></td>
+<td>Next favorite model</td>
+</tr>
+<tr>
+<td><code>model.cycle_favorite_reverse</code></td>
+<td><code>none</code></td>
+<td>Previous favorite model</td>
+</tr>
+<tr>
+<td><code>mcp.list</code></td>
+<td><code>none</code></td>
+<td>List MCP servers</td>
+</tr>
+<tr>
+<td><code>usage.show</code></td>
+<td><code>none</code></td>
+<td>View usage limits</td>
+</tr>
+<tr>
+<td><code>provider.connect</code></td>
+<td><code>none</code></td>
+<td>Connect integration</td>
+</tr>
+<tr>
+<td><code>agent.list</code></td>
+<td><code>&lt;leader&gt;a</code></td>
+<td>List agents</td>
+</tr>
+<tr>
+<td><code>agent.cycle</code></td>
+<td><code>shift+tab</code></td>
+<td>Next agent</td>
+</tr>
+<tr>
+<td><code>agent.cycle.reverse</code></td>
+<td><code>none</code></td>
+<td>Previous agent</td>
+</tr>
+<tr>
+<td><code>variant.cycle</code></td>
+<td><code>ctrl+t</code></td>
+<td>Cycle model variants</td>
+</tr>
+<tr>
+<td><code>variant.list</code></td>
+<td><code>none</code></td>
+<td>List model variants</td>
+</tr>
+<tr>
+<td><code>speed.cycle</code></td>
+<td><code>none</code></td>
+<td>Cycle model speeds</td>
+</tr>
+<tr>
+<td><code>speed.list</code></td>
+<td><code>none</code></td>
+<td>List model speeds</td>
+</tr>
+</tbody></table>
+</div><h2 id="session-navigation"><a class="anchor" href="#session-navigation" aria-hidden="true">#</a>Session navigation</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session.page.up</code></td>
+<td><code>pageup,ctrl+alt+b</code></td>
+<td>Scroll messages up by one page</td>
+</tr>
+<tr>
+<td><code>session.page.down</code></td>
+<td><code>pagedown,ctrl+alt+f</code></td>
+<td>Scroll messages down by one page</td>
+</tr>
+<tr>
+<td><code>session.line.up</code></td>
+<td><code>ctrl+alt+y</code></td>
+<td>Scroll messages up by one line</td>
+</tr>
+<tr>
+<td><code>session.line.down</code></td>
+<td><code>ctrl+alt+e</code></td>
+<td>Scroll messages down by one line</td>
+</tr>
+<tr>
+<td><code>session.half.page.up</code></td>
+<td><code>ctrl+alt+u</code></td>
+<td>Scroll messages up by half page</td>
+</tr>
+<tr>
+<td><code>session.half.page.down</code></td>
+<td><code>ctrl+alt+d</code></td>
+<td>Scroll messages down by half page</td>
+</tr>
+<tr>
+<td><code>session.first</code></td>
+<td><code>ctrl+g,home,alt+home</code></td>
+<td>Navigate to first message</td>
+</tr>
+<tr>
+<td><code>session.last</code></td>
+<td><code>ctrl+alt+g,end</code></td>
+<td>Navigate to last message</td>
+</tr>
+<tr>
+<td><code>session.message.next</code></td>
+<td><code>none</code></td>
+<td>Navigate to next message</td>
+</tr>
+<tr>
+<td><code>session.message.previous</code></td>
+<td><code>none</code></td>
+<td>Navigate to previous message</td>
+</tr>
+<tr>
+<td><code>session.message.user.next</code></td>
+<td><code>none</code></td>
+<td>Navigate to next user message</td>
+</tr>
+<tr>
+<td><code>session.message.user.previous</code></td>
+<td><code>none</code></td>
+<td>Navigate to previous user message</td>
+</tr>
+<tr>
+<td><code>session.messages_last_user</code></td>
+<td><code>alt+end</code></td>
+<td>Navigate to last user message</td>
+</tr>
+<tr>
+<td><code>messages.copy</code></td>
+<td><code>&lt;leader&gt;y</code></td>
+<td>Copy message</td>
+</tr>
+<tr>
+<td><code>session.undo</code></td>
+<td><code>&lt;leader&gt;u</code></td>
+<td>Undo message</td>
+</tr>
+<tr>
+<td><code>session.redo</code></td>
+<td><code>&lt;leader&gt;r</code></td>
+<td>Redo message</td>
+</tr>
+<tr>
+<td><code>session.toggle.thinking</code></td>
+<td><code>none</code></td>
+<td>Toggle thinking blocks visibility</td>
+</tr>
+</tbody></table>
+</div><h2 id="prompt-commands"><a class="anchor" href="#prompt-commands" aria-hidden="true">#</a>Prompt commands</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prompt.submit</code></td>
+<td><code>none</code></td>
+<td>Submit prompt</td>
+</tr>
+<tr>
+<td><code>prompt.queue</code></td>
+<td><code>&lt;leader&gt;return</code></td>
+<td>Queue prompt</td>
+</tr>
+<tr>
+<td><code>prompt.editor_context.clear</code></td>
+<td><code>none</code></td>
+<td>Clear editor context</td>
+</tr>
+<tr>
+<td><code>prompt.images.view</code></td>
+<td><code>&lt;leader&gt;i</code></td>
+<td>View image attachments</td>
+</tr>
+<tr>
+<td><code>prompt.skills</code></td>
+<td><code>none</code></td>
+<td>Open skill selector</td>
+</tr>
+<tr>
+<td><code>prompt.stash</code></td>
+<td><code>none</code></td>
+<td>Stash prompt</td>
+</tr>
+<tr>
+<td><code>prompt.stash.pop</code></td>
+<td><code>none</code></td>
+<td>Pop stashed prompt</td>
+</tr>
+<tr>
+<td><code>prompt.stash.list</code></td>
+<td><code>none</code></td>
+<td>List stashed prompts</td>
+</tr>
+</tbody></table>
+</div><h2 id="input-editing"><a class="anchor" href="#input-editing" aria-hidden="true">#</a>Input editing</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prompt.clear</code></td>
+<td><code>ctrl+c</code></td>
+<td>Clear input field</td>
+</tr>
+<tr>
+<td><code>prompt.paste</code></td>
+<td><code>{&quot;key&quot;:&quot;ctrl+v&quot;,&quot;preventDefault&quot;:false}</code> (<code>ctrl+v</code>; <code>preventDefault: false</code>)</td>
+<td>Paste from clipboard</td>
+</tr>
+<tr>
+<td><code>input.submit</code></td>
+<td><code>return</code></td>
+<td>Submit input</td>
+</tr>
+<tr>
+<td><code>input.newline</code></td>
+<td><code>shift+return,ctrl+return,alt+return,ctrl+j</code></td>
+<td>Insert newline in input</td>
+</tr>
+<tr>
+<td><code>input.move.left</code></td>
+<td><code>left,ctrl+b</code></td>
+<td>Move cursor left in input</td>
+</tr>
+<tr>
+<td><code>input.move.right</code></td>
+<td><code>right,ctrl+f</code></td>
+<td>Move cursor right in input</td>
+</tr>
+<tr>
+<td><code>input.move.up</code></td>
+<td><code>up</code></td>
+<td>Move cursor up in input</td>
+</tr>
+<tr>
+<td><code>input.move.down</code></td>
+<td><code>down</code></td>
+<td>Move cursor down in input</td>
+</tr>
+<tr>
+<td><code>input.select.left</code></td>
+<td><code>shift+left</code></td>
+<td>Select left in input</td>
+</tr>
+<tr>
+<td><code>input.select.right</code></td>
+<td><code>shift+right</code></td>
+<td>Select right in input</td>
+</tr>
+<tr>
+<td><code>input.select.up</code></td>
+<td><code>shift+up</code></td>
+<td>Select up in input</td>
+</tr>
+<tr>
+<td><code>input.select.down</code></td>
+<td><code>shift+down</code></td>
+<td>Select down in input</td>
+</tr>
+<tr>
+<td><code>input.line.home</code></td>
+<td><code>ctrl+a</code></td>
+<td>Move to start of line in input</td>
+</tr>
+<tr>
+<td><code>input.line.end</code></td>
+<td><code>ctrl+e</code></td>
+<td>Move to end of line in input</td>
+</tr>
+<tr>
+<td><code>input.select.line.home</code></td>
+<td><code>ctrl+shift+a</code></td>
+<td>Select to start of line in input</td>
+</tr>
+<tr>
+<td><code>input.select.line.end</code></td>
+<td><code>ctrl+shift+e</code></td>
+<td>Select to end of line in input</td>
+</tr>
+<tr>
+<td><code>input.visual.line.home</code></td>
+<td><code>alt+a</code></td>
+<td>Move to start of visual line in input</td>
+</tr>
+<tr>
+<td><code>input.visual.line.end</code></td>
+<td><code>alt+e</code></td>
+<td>Move to end of visual line in input</td>
+</tr>
+<tr>
+<td><code>input.select.visual.line.home</code></td>
+<td><code>alt+shift+a</code></td>
+<td>Select to start of visual line in input</td>
+</tr>
+<tr>
+<td><code>input.select.visual.line.end</code></td>
+<td><code>alt+shift+e</code></td>
+<td>Select to end of visual line in input</td>
+</tr>
+<tr>
+<td><code>input.buffer.home</code></td>
+<td><code>none</code></td>
+<td>Move to start of buffer in input</td>
+</tr>
+<tr>
+<td><code>input.buffer.end</code></td>
+<td><code>none</code></td>
+<td>Move to end of buffer in input</td>
+</tr>
+<tr>
+<td><code>input.select.buffer.home</code></td>
+<td><code>shift+home</code></td>
+<td>Select to start of buffer in input</td>
+</tr>
+<tr>
+<td><code>input.select.buffer.end</code></td>
+<td><code>shift+end</code></td>
+<td>Select to end of buffer in input</td>
+</tr>
+<tr>
+<td><code>input.delete.line</code></td>
+<td><code>ctrl+shift+d</code></td>
+<td>Delete line in input</td>
+</tr>
+<tr>
+<td><code>input.delete.to.line.end</code></td>
+<td><code>ctrl+k</code></td>
+<td>Delete to end of line in input</td>
+</tr>
+<tr>
+<td><code>input.delete.to.line.start</code></td>
+<td><code>ctrl+u</code></td>
+<td>Delete to start of line in input</td>
+</tr>
+<tr>
+<td><code>input.backspace</code></td>
+<td><code>backspace,shift+backspace</code></td>
+<td>Backspace in input</td>
+</tr>
+<tr>
+<td><code>input.delete</code></td>
+<td><code>ctrl+d,delete,shift+delete</code></td>
+<td>Delete character in input</td>
+</tr>
+<tr>
+<td><code>input.undo</code></td>
+<td><code>ctrl+-,super+z</code></td>
+<td>Undo in input</td>
+</tr>
+<tr>
+<td><code>input.redo</code></td>
+<td><code>ctrl+.,super+shift+z</code></td>
+<td>Redo in input</td>
+</tr>
+<tr>
+<td><code>input.word.forward</code></td>
+<td><code>alt+f,alt+right,ctrl+right</code></td>
+<td>Move word forward in input</td>
+</tr>
+<tr>
+<td><code>input.word.backward</code></td>
+<td><code>alt+b,alt+left,ctrl+left</code></td>
+<td>Move word backward in input</td>
+</tr>
+<tr>
+<td><code>input.select.word.forward</code></td>
+<td><code>alt+shift+f,alt+shift+right</code></td>
+<td>Select word forward in input</td>
+</tr>
+<tr>
+<td><code>input.select.word.backward</code></td>
+<td><code>alt+shift+b,alt+shift+left</code></td>
+<td>Select word backward in input</td>
+</tr>
+<tr>
+<td><code>input.delete.word.forward</code></td>
+<td><code>alt+d,alt+delete,ctrl+delete</code></td>
+<td>Delete word forward in input</td>
+</tr>
+<tr>
+<td><code>input.delete.word.backward</code></td>
+<td><code>ctrl+w,ctrl+backspace,alt+backspace</code></td>
+<td>Delete word backward in input</td>
+</tr>
+<tr>
+<td><code>input.select.all</code></td>
+<td><code>super+a</code></td>
+<td>Select all in input</td>
+</tr>
+<tr>
+<td><code>prompt.history.previous</code></td>
+<td><code>up</code></td>
+<td>Previous history item</td>
+</tr>
+<tr>
+<td><code>prompt.history.next</code></td>
+<td><code>down</code></td>
+<td>Next history item</td>
+</tr>
+</tbody></table>
+</div><h2 id="composer"><a class="anchor" href="#composer" aria-hidden="true">#</a>Composer</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>composer.subagent.up</code></td>
+<td><code>up</code></td>
+<td>Previous subagent</td>
+</tr>
+<tr>
+<td><code>composer.subagent.down</code></td>
+<td><code>down</code></td>
+<td>Next subagent</td>
+</tr>
+<tr>
+<td><code>composer.subagent.select</code></td>
+<td><code>return</code></td>
+<td>Navigate to subagent</td>
+</tr>
+<tr>
+<td><code>composer.subagent.interrupt</code></td>
+<td><code>ctrl+d</code></td>
+<td>Interrupt subagent</td>
+</tr>
+<tr>
+<td><code>composer.shell.up</code></td>
+<td><code>up</code></td>
+<td>Previous shell</td>
+</tr>
+<tr>
+<td><code>composer.shell.down</code></td>
+<td><code>down</code></td>
+<td>Next shell</td>
+</tr>
+<tr>
+<td><code>composer.shell.select</code></td>
+<td><code>return</code></td>
+<td>View shell output</td>
+</tr>
+<tr>
+<td><code>composer.shell.kill</code></td>
+<td><code>ctrl+d</code></td>
+<td>Kill shell command</td>
+</tr>
+<tr>
+<td><code>composer.terminal.up</code></td>
+<td><code>up,k</code></td>
+<td>Previous terminal</td>
+</tr>
+<tr>
+<td><code>composer.terminal.down</code></td>
+<td><code>down,j</code></td>
+<td>Next terminal</td>
+</tr>
+<tr>
+<td><code>composer.terminal.select</code></td>
+<td><code>return</code></td>
+<td>Select terminal</td>
+</tr>
+</tbody></table>
+</div><p>Select a running command in the <strong>Shell</strong> tab and press <strong>Enter</strong>, or click it, to view captured stdout and stderr.
+Use <strong>↑/↓</strong>, <strong>Page Up/Down</strong>, or <strong>Home</strong> to scroll, <strong>End</strong> to follow new output, and <strong>Esc</strong> to return without stopping the command.
+The viewer shows recent output and stays open after exit; output redirected to a file is not included.</p>
+<h2 id="dialogs-and-autocomplete"><a class="anchor" href="#dialogs-and-autocomplete" aria-hidden="true">#</a>Dialogs and autocomplete</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dialog.select.prev</code></td>
+<td><code>up,ctrl+p</code></td>
+<td>Move to previous dialog item</td>
+</tr>
+<tr>
+<td><code>dialog.select.next</code></td>
+<td><code>down,ctrl+n</code></td>
+<td>Move to next dialog item</td>
+</tr>
+<tr>
+<td><code>dialog.select.page_up</code></td>
+<td><code>pageup</code></td>
+<td>Move up one page in dialog</td>
+</tr>
+<tr>
+<td><code>dialog.select.page_down</code></td>
+<td><code>pagedown</code></td>
+<td>Move down one page in dialog</td>
+</tr>
+<tr>
+<td><code>dialog.select.home</code></td>
+<td><code>home</code></td>
+<td>Move to first dialog item</td>
+</tr>
+<tr>
+<td><code>dialog.select.end</code></td>
+<td><code>end</code></td>
+<td>Move to last dialog item</td>
+</tr>
+<tr>
+<td><code>dialog.select.submit</code></td>
+<td><code>return</code></td>
+<td>Submit selected dialog item</td>
+</tr>
+<tr>
+<td><code>dialog.prompt.submit</code></td>
+<td><code>return</code></td>
+<td>Submit dialog prompt</td>
+</tr>
+<tr>
+<td><code>dialog.integration.rename</code></td>
+<td><code>ctrl+r</code></td>
+<td>Rename integration account</td>
+</tr>
+<tr>
+<td><code>dialog.integration.delete</code></td>
+<td><code>ctrl+d</code></td>
+<td>Delete integration account</td>
+</tr>
+<tr>
+<td><code>dialog.integration.copy</code></td>
+<td><code>tab</code></td>
+<td>Copy authorization link</td>
+</tr>
+<tr>
+<td><code>dialog.worktree.generate</code></td>
+<td><code>tab</code></td>
+<td>Generate worktree name</td>
+</tr>
+<tr>
+<td><code>dialog.move_session.new</code></td>
+<td><code>ctrl+a</code></td>
+<td>New worktree</td>
+</tr>
+<tr>
+<td><code>dialog.move_session.move</code></td>
+<td><code>ctrl+m</code></td>
+<td>Move session to worktree</td>
+</tr>
+<tr>
+<td><code>dialog.move_session.delete</code></td>
+<td><code>ctrl+d</code></td>
+<td>Delete worktree</td>
+</tr>
+<tr>
+<td><code>dialog.move_session.refresh</code></td>
+<td><code>ctrl+r</code></td>
+<td>Refresh worktrees</td>
+</tr>
+<tr>
+<td><code>prompt.autocomplete.prev</code></td>
+<td><code>up,ctrl+p</code></td>
+<td>Move to previous autocomplete item</td>
+</tr>
+<tr>
+<td><code>prompt.autocomplete.next</code></td>
+<td><code>down,ctrl+n</code></td>
+<td>Move to next autocomplete item</td>
+</tr>
+<tr>
+<td><code>prompt.autocomplete.hide</code></td>
+<td><code>escape</code></td>
+<td>Hide autocomplete</td>
+</tr>
+<tr>
+<td><code>prompt.autocomplete.select</code></td>
+<td><code>return</code></td>
+<td>Select autocomplete item</td>
+</tr>
+<tr>
+<td><code>prompt.autocomplete.complete</code></td>
+<td><code>tab</code></td>
+<td>Complete autocomplete item</td>
+</tr>
+<tr>
+<td><code>permission.prompt.fullscreen</code></td>
+<td><code>ctrl+f</code></td>
+<td>Toggle permission prompt fullscreen</td>
+</tr>
+<tr>
+<td><code>plugins.toggle</code></td>
+<td><code>return</code></td>
+<td>Toggle plugin</td>
+</tr>
+<tr>
+<td><code>dialog.mcp.toggle</code></td>
+<td><code>space</code></td>
+<td>Toggle MCP server</td>
+</tr>
+<tr>
+<td><code>dialog.plugins.error</code></td>
+<td><code>space</code></td>
+<td>View plugin error</td>
+</tr>
+<tr>
+<td><code>dialog.plugins.update</code></td>
+<td><code>ctrl+u</code></td>
+<td>Update plugin from plugin dialog</td>
+</tr>
+<tr>
+<td><code>dialog.plugins.check</code></td>
+<td><code>ctrl+r</code></td>
+<td>Check for plugin updates</td>
+</tr>
+</tbody></table>
+</div><h2 id="terminal-and-plugins"><a class="anchor" href="#terminal-and-plugins" aria-hidden="true">#</a>Terminal and plugins</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>terminal.suspend</code></td>
+<td><code>ctrl+z</code></td>
+<td>Suspend terminal</td>
+</tr>
+<tr>
+<td><code>terminal.title.toggle</code></td>
+<td><code>none</code></td>
+<td>Toggle terminal title</td>
+</tr>
+<tr>
+<td><code>plugins.list</code></td>
+<td><code>none</code></td>
+<td>Open plugin manager dialog</td>
+</tr>
+</tbody></table>
+</div><h2 id="which-key"><a class="anchor" href="#which-key" aria-hidden="true">#</a>Which-Key</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>which-key.toggle</code></td>
+<td><code>ctrl+alt+k</code></td>
+<td>Toggle which-key panel</td>
+</tr>
+<tr>
+<td><code>which-key.layout.toggle</code></td>
+<td><code>ctrl+alt+shift+k</code></td>
+<td>Switch which-key layout</td>
+</tr>
+<tr>
+<td><code>which-key.pending.toggle</code></td>
+<td><code>ctrl+alt+shift+p</code></td>
+<td>Toggle which-key pending preview</td>
+</tr>
+<tr>
+<td><code>which-key.group.previous</code></td>
+<td><code>ctrl+alt+left,ctrl+alt+[</code></td>
+<td>Previous which-key group</td>
+</tr>
+<tr>
+<td><code>which-key.group.next</code></td>
+<td><code>ctrl+alt+right,ctrl+alt+]</code></td>
+<td>Next which-key group</td>
+</tr>
+<tr>
+<td><code>which-key.scroll.up</code></td>
+<td><code>ctrl+alt+up,ctrl+alt+p</code></td>
+<td>Scroll which-key up</td>
+</tr>
+<tr>
+<td><code>which-key.scroll.down</code></td>
+<td><code>ctrl+alt+down,ctrl+alt+n</code></td>
+<td>Scroll which-key down</td>
+</tr>
+<tr>
+<td><code>which-key.page.up</code></td>
+<td><code>ctrl+alt+pageup</code></td>
+<td>Page which-key up</td>
+</tr>
+<tr>
+<td><code>which-key.page.down</code></td>
+<td><code>ctrl+alt+pagedown</code></td>
+<td>Page which-key down</td>
+</tr>
+<tr>
+<td><code>which-key.home</code></td>
+<td><code>ctrl+alt+home</code></td>
+<td>Jump to first which-key binding</td>
+</tr>
+<tr>
+<td><code>which-key.end</code></td>
+<td><code>ctrl+alt+end</code></td>
+<td>Jump to last which-key binding</td>
+</tr>
+</tbody></table>
+</div>
+        <footer class="docs-pager"><a class="prev" href="/docs/cli/plugins"><span>Previous</span>Plugins</a><a class="next" href="/docs/build"><span>Next</span>Intro</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

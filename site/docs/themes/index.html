@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Themes · Docs — Stackon</title>
+  <meta name="description" content="Create custom Stackon terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens." />
+  <link rel="canonical" href="https://stackon.ai/docs/themes" />
+  <meta property="og:title" content="Themes · Docs — Stackon" />
+  <meta property="og:description" content="Create custom Stackon terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens." />
+  <meta property="og:url" content="https://stackon.ai/docs/themes" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes" aria-current="page">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Themes</h1>
+        <p class="docs-lede">Create custom Stackon terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens.</p>
+<p>Choose a theme from the terminal UI by pressing <code>Ctrl+P</code>, selecting <strong>Open settings</strong>, and opening <strong>Theme</strong>. You can also
+set it directly in your global CLI config:</p>
+<pre><code class="language-json">{
+  &quot;theme&quot;: {
+    &quot;name&quot;: &quot;tokyonight&quot;,
+    &quot;mode&quot;: &quot;system&quot;
+  }
+}
+</code></pre>
+<p>Themes belong to the terminal client. Put theme selection in <code>cli.json</code>, not <code>opencode.json</code>. See
+<a href="/docs/cli/config">CLI settings</a> for the config location and other terminal settings.</p>
+<h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true">#</a>Modes</h2>
+<p>Use <code>system</code> to follow your terminal&#39;s appearance, or lock the theme to one mode:</p>
+<pre><code class="language-json">{
+  &quot;theme&quot;: {
+    &quot;name&quot;: &quot;opencode&quot;,
+    &quot;mode&quot;: &quot;dark&quot;
+  }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Value</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>system</code></td>
+<td>Follows the light or dark mode of the terminal.</td>
+</tr>
+<tr>
+<td><code>dark</code></td>
+<td>Always uses the dark theme.</td>
+</tr>
+<tr>
+<td><code>light</code></td>
+<td>Always uses the light theme.</td>
+</tr>
+</tbody></table>
+</div><p>If a custom theme provides only one mode, Stackon uses that mode when the other is requested.</p>
+<h2 id="built-ins"><a class="anchor" href="#built-ins" aria-hidden="true">#</a>Built-ins</h2>
+<p>Select a built-in theme by its name:</p>
+<pre><code class="language-json">{
+  &quot;theme&quot;: {
+    &quot;name&quot;: &quot;catppuccin&quot;
+  }
+}
+</code></pre>
+<p>Available themes include:</p>
+<ul>
+<li><code>aura</code>, <code>ayu</code>, <code>carbonfox</code>, <code>cobalt2</code>, <code>cursor</code>, <code>dracula</code>, <code>everforest</code>, <code>flexoki</code></li>
+<li><code>catppuccin</code>, <code>catppuccin-frappe</code>, <code>catppuccin-macchiato</code></li>
+<li><code>github</code>, <code>gruvbox</code>, <code>kanagawa</code>, <code>material</code>, <code>matrix</code>, <code>mercury</code>, <code>monokai</code>, <code>nightowl</code>, <code>nord</code></li>
+<li><code>one-dark</code>, <code>stackon</code>, <code>opencode-classic</code>, <code>orng</code>, <code>lucent-orng</code>, <code>osaka-jade</code>, <code>palenight</code>, <code>rosepine</code></li>
+<li><code>solarized</code>, <code>synthwave84</code>, <code>tokyonight</code>, <code>vercel</code>, <code>vesper</code>, <code>zenburn</code></li>
+</ul>
+<p>The <code>system</code> theme is available when Stackon can read your terminal palette.</p>
+<h2 id="files"><a class="anchor" href="#files" aria-hidden="true">#</a>Files</h2>
+<p>To create a global theme named <code>ocean</code>, use the theme tool to generate a complete file in the global theme directory.
+Its relevant structure looks like this:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;text&quot;: {
+      &quot;base&quot;: &quot;#d8f3ff&quot;
+    }
+  },
+  &quot;dark&quot;: {
+    &quot;hue&quot;: {
+      &quot;accent&quot;: &quot;$hue.cyan&quot;
+    }
+  }
+}
+</code></pre>
+<p>Then select <code>ocean</code> in settings or set <code>theme.name</code> to <code>ocean</code> in <code>cli.json</code>. The filename, without <code>.json</code>, is the
+theme name.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>Directory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Global</td>
+<td><code>~/.config/opencode/themes/</code></td>
+</tr>
+<tr>
+<td>Project</td>
+<td><code>.opencode/themes/</code> in the project tree</td>
+</tr>
+</tbody></table>
+</div><p>Stackon reads <code>.json</code> files only. A theme closer to the current directory replaces a global or parent theme with the
+same name.</p>
+<h2 id="format"><a class="anchor" href="#format" aria-hidden="true">#</a>Format</h2>
+<p>Every V2 theme declares one complete <code>base</code> token tree and at least one <code>light</code> or <code>dark</code> hue palette.
+Modes inherit only from that file&#39;s base; they do not inherit from the built-in Stackon theme or from each other. Use
+the theme tool to generate a complete base before customizing it.</p>
+<p>The examples below show only the sections relevant to each concept; they are not complete theme files.</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;text&quot;: {
+      &quot;base&quot;: &quot;#16324f&quot;
+    }
+  },
+  &quot;light&quot;: {
+    &quot;hue&quot;: {}
+  },
+  &quot;dark&quot;: {
+    &quot;hue&quot;: {},
+    &quot;text&quot;: { &quot;base&quot;: &quot;#d8f3ff&quot; }
+  }
+}
+</code></pre>
+<h2 id="colors"><a class="anchor" href="#colors" aria-hidden="true">#</a>Colors</h2>
+<p>Use a hex color, <code>transparent</code>, or a reference to another theme color:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;text&quot;: {
+      &quot;base&quot;: &quot;#d8f3ff&quot;,
+      &quot;muted&quot;: &quot;$hue.neutral.400&quot;
+    },
+    &quot;background&quot;: {
+      &quot;base&quot;: &quot;transparent&quot;
+    }
+  }
+}
+</code></pre>
+<p>Hex values may use 3, 4, 6, or 8 digits. References begin with <code>$</code>; hue references use the form
+<code>$hue.&lt;name&gt;.&lt;step&gt;</code>.</p>
+<h2 id="hues"><a class="anchor" href="#hues" aria-hidden="true">#</a>Hues</h2>
+<p>Override a hue alias to change a family of related colors at once:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;categorical&quot;: [&quot;accent&quot;, &quot;purple&quot;, &quot;green&quot;]
+  },
+  &quot;dark&quot;: {
+    &quot;hue&quot;: {
+      &quot;accent&quot;: &quot;$hue.cyan&quot;,
+      &quot;interactive&quot;: &quot;$hue.blue&quot;
+    }
+  }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Base</td>
+<td><code>gray</code>, <code>red</code>, <code>orange</code>, <code>yellow</code>, <code>green</code>, <code>cyan</code>, <code>blue</code>, <code>purple</code></td>
+</tr>
+<tr>
+<td>Alias</td>
+<td><code>accent</code>, <code>interactive</code>, <code>neutral</code></td>
+</tr>
+<tr>
+<td>Step</td>
+<td><code>100</code>, <code>200</code>, <code>300</code>, <code>400</code>, <code>500</code>, <code>600</code>, <code>700</code>, <code>800</code>, <code>900</code></td>
+</tr>
+</tbody></table>
+</div><p>Hue steps follow the mode&#39;s contrast direction: light themes run from dark at <code>100</code> to light at <code>900</code>, while dark
+themes run from light at <code>100</code> to dark at <code>900</code>.</p>
+<p><code>categorical</code> sets the ordered hues used to distinguish agents and other repeated items. It must contain at least one
+base hue or alias.</p>
+<h2 id="states"><a class="anchor" href="#states" aria-hidden="true">#</a>States</h2>
+<p>Use state keys to change interactive colors. Unspecified states use the nearest base value:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;text&quot;: {
+      &quot;action&quot;: {
+        &quot;primary&quot;: {
+          &quot;base&quot;: &quot;$hue.interactive.400&quot;,
+          &quot;$hovered&quot;: &quot;$hue.interactive.300&quot;,
+          &quot;$disabled&quot;: &quot;$hue.neutral.600&quot;
+        }
+      }
+    }
+  }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Actions</td>
+<td><code>primary</code>, <code>secondary</code>, <code>destructive</code></td>
+</tr>
+<tr>
+<td>States</td>
+<td><code>$hovered</code>, <code>$focused</code>, <code>$pressed</code>, <code>$selected</code>, <code>$disabled</code></td>
+</tr>
+</tbody></table>
+</div><p>Form fields use the same state keys directly under <code>text.formfield</code> or <code>background.formfield</code>.</p>
+<h2 id="tokens"><a class="anchor" href="#tokens" aria-hidden="true">#</a>Tokens</h2>
+<p>The complete <code>base</code> contains every token group. A mode may override any part of it after providing its complete hue
+palette:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;border&quot;: {
+      &quot;base&quot;: &quot;$hue.neutral.700&quot;
+    },
+    &quot;syntax&quot;: {
+      &quot;comment&quot;: &quot;$hue.neutral.500&quot;,
+      &quot;keyword&quot;: &quot;$hue.accent.400&quot;
+    },
+    &quot;diff&quot;: {
+      &quot;text&quot;: {
+        &quot;added&quot;: &quot;$hue.green.400&quot;,
+        &quot;removed&quot;: &quot;$hue.red.400&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>text</code></td>
+<td>Base, muted, faint, selection, action, form-field, and feedback text</td>
+</tr>
+<tr>
+<td><code>background</code></td>
+<td>Base, selection, surfaces, actions, form fields, and feedback fills</td>
+</tr>
+<tr>
+<td><code>border</code></td>
+<td>Borders</td>
+</tr>
+<tr>
+<td><code>scrollbar</code></td>
+<td>Scrollbars</td>
+</tr>
+<tr>
+<td><code>diff</code></td>
+<td>Added, removed, context, highlight, and line-number colors</td>
+</tr>
+<tr>
+<td><code>syntax</code></td>
+<td>Source-code highlighting</td>
+</tr>
+<tr>
+<td><code>markdown</code></td>
+<td>Markdown elements</td>
+</tr>
+</tbody></table>
+</div><p>Syntax keys are <code>comment</code>, <code>keyword</code>, <code>function</code>, <code>variable</code>, <code>string</code>, <code>number</code>, <code>type</code>, <code>operator</code>, and
+<code>punctuation</code>. Markdown keys are <code>text</code>, <code>heading</code>, <code>link</code>, <code>linkText</code>, <code>code</code>, <code>blockQuote</code>, <code>emphasis</code>, <code>strong</code>,
+<code>horizontalRule</code>, <code>listItem</code>, <code>listEnumeration</code>, <code>image</code>, <code>imageText</code>, and <code>codeBlock</code>.</p>
+<h2 id="raised-surfaces"><a class="anchor" href="#raised-surfaces" aria-hidden="true">#</a>Raised surfaces</h2>
+<p>Panels, dialogs, menus, and toasts select their depth from <code>background.raised</code>. Dialogs additionally support a
+contextual <code>@dialog</code> surface. The TUI re-resolves the palette after applying <code>@dialog</code>, so tokens that reference
+<code>$background.base</code> follow the dialog background:</p>
+<pre><code class="language-json">{
+  &quot;base&quot;: {
+    &quot;background&quot;: {
+      &quot;base&quot;: &quot;#071521&quot;,
+      &quot;raised&quot;: {
+        &quot;base&quot;: &quot;#0c1f2e&quot;,
+        &quot;high&quot;: &quot;#102a3c&quot;,
+        &quot;max&quot;: &quot;#16364b&quot;
+      }
+    },
+    &quot;@dialog&quot;: {
+      &quot;background&quot;: {
+        &quot;base&quot;: &quot;$background.raised.base&quot;
+      }
+    }
+  }
+}
+</code></pre>
+<p><code>@dialog</code> accepts the same token groups as the base mode. An action&#39;s contextual <code>base</code> also becomes the fallback
+for its unspecified states; an explicit state override still wins.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/skills"><span>Previous</span>Skills</a><a class="next" href="/docs/commands"><span>Next</span>Commands</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Troubleshooting · Docs — Stackon</title>
+  <meta name="description" content="Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles." />
+  <link rel="canonical" href="https://stackon.ai/docs/troubleshooting" />
+  <meta property="og:title" content="Troubleshooting · Docs — Stackon" />
+  <meta property="og:description" content="Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles." />
+  <meta property="og:url" content="https://stackon.ai/docs/troubleshooting" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting" aria-current="page">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Troubleshooting</h1>
+        <p class="docs-lede">Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles.</p>
+<div class="callout callout-tip"><p>You can ask Stackon to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
+the steps below, inspect its service and logs, and help identify the issue.</p>
+</div><p>Stackon uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
+state. Start by determining whether an issue is in a client, the shared server, or a specific project.</p>
+<h2 id="check-the-background-service"><a class="anchor" href="#check-the-background-service" aria-hidden="true">#</a>Check the background service</h2>
+<p>Show the current server information:</p>
+<pre><code class="language-bash">stackon service status
+</code></pre>
+<p>Verify that its API is healthy:</p>
+<pre><code class="language-bash">stackon api get /api/info
+</code></pre>
+<p>If the service is stuck or unhealthy, restart it:</p>
+<pre><code class="language-bash">stackon service restart
+</code></pre>
+<p>You can also stop and start it explicitly:</p>
+<pre><code class="language-bash">stackon service stop
+stackon service start
+</code></pre>
+<div class="callout callout-note"><p>Stackon normally discovers or starts the shared background service automatically. The service commands are only
+needed when diagnosing its lifecycle.</p>
+</div><h2 id="allow-a-browser-origin"><a class="anchor" href="#allow-a-browser-origin" aria-hidden="true">#</a>Allow a browser origin</h2>
+<p>If a browser client on another origin cannot connect because of CORS, add the client&#39;s origin to the service configuration:</p>
+<pre><code class="language-bash">stackon service set cors http://192.168.1.10:3001
+stackon service get cors
+</code></pre>
+<p>Use an exact HTTP or HTTPS origin, including the port when needed, without a path or trailing slash. To allow multiple
+origins, pass a comma-separated list as one argument; whitespace around each origin is trimmed:</p>
+<pre><code class="language-bash">stackon service set cors &quot;http://192.168.1.10:3001, https://app.example.com&quot;
+</code></pre>
+<p><code>service get cors</code> prints a JSON array. Remove the configured list with:</p>
+<pre><code class="language-bash">stackon service unset cors
+</code></pre>
+<p>Setting or unsetting service configuration stops the background service. Its next start picks up the new configuration;
+use <code>stackon service start</code> to start it explicitly.</p>
+<p>For a foreground server, repeat <code>--cors</code> for each additional allowed origin:</p>
+<pre><code class="language-bash">stackon serve --cors http://192.168.1.10:3001 --cors https://app.example.com
+</code></pre>
+<p>With <code>serve --service</code>, supplied <code>--cors</code> flags override the persisted list for that process. Without those flags, service
+mode uses the persisted list. CORS does not change the listening address or bypass server authentication.</p>
+<h2 id="inspect-the-api"><a class="anchor" href="#inspect-the-api" aria-hidden="true">#</a>Inspect the API</h2>
+<p>The <code>api</code> command uses the local service discovery and authentication flow. It accepts either an HTTP method and path or an
+OpenAPI operation ID.</p>
+<p>See the <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for all endpoints and operation IDs.</p>
+<p>Pass a JSON request body with <code>--data</code> or <code>-d</code>, and add headers with <code>--header</code> or <code>-H</code>.</p>
+<div class="callout callout-warning"><p>Running <code>stackon api</code> may start the background service when no compatible healthy service is available.</p>
+</div><h2 id="read-logs"><a class="anchor" href="#read-logs" aria-hidden="true">#</a>Read logs</h2>
+<p>Installed builds write logs to:</p>
+<pre><code class="language-text">~/.local/share/opencode/log/opencode.log
+</code></pre>
+<p>Follow the log while reproducing the problem:</p>
+<pre><code class="language-bash">tail -f ~/.local/share/opencode/log/opencode.log
+</code></pre>
+<p>Each line includes a process <code>run</code> ID and a <code>role</code> field. Use <code>role=server</code> for session, provider, plugin, permission, and
+tool activity.</p>
+<pre><code class="language-bash">grep &#39;role=server&#39; ~/.local/share/opencode/log/opencode.log
+grep &#39;run=8fc3b1d5&#39; ~/.local/share/opencode/log/opencode.log
+</code></pre>
+<h2 id="export-telemetry"><a class="anchor" href="#export-telemetry" aria-hidden="true">#</a>Export telemetry</h2>
+<p>Stackon can send its logs and traces to an OpenTelemetry collector or an APM backend that accepts OTLP over HTTP. Set
+the collector&#39;s base URL, without a path:</p>
+<pre><code class="language-bash">export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
+export OTEL_EXPORTER_OTLP_HEADERS=&quot;authorization=Bearer example-token&quot;
+export OTEL_RESOURCE_ATTRIBUTES=&quot;team=platform,host.name=dev-laptop&quot;
+stackon
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>OTEL_EXPORTER_OTLP_ENDPOINT</code></td>
+<td>Base URL. Logs go to <code>&lt;endpoint&gt;/v1/logs</code> and traces to <code>&lt;endpoint&gt;/v1/traces</code>. Unset turns export off.</td>
+</tr>
+<tr>
+<td><code>OTEL_EXPORTER_OTLP_HEADERS</code></td>
+<td>Comma-separated <code>key=value</code> headers sent with every export, such as an API key.</td>
+</tr>
+<tr>
+<td><code>OTEL_RESOURCE_ATTRIBUTES</code></td>
+<td>Comma-separated, URL-encoded <code>key=value</code> attributes added to every record. One malformed entry drops them all.</td>
+</tr>
+</tbody></table>
+</div><p>Every record also carries <code>service.name</code> (<code>stackon</code>), <code>service.version</code>, <code>deployment.environment.name</code> (the release
+channel), <code>opencode.client</code>, and <code>opencode.run</code>, the same run ID as in the log file.</p>
+<p>The background service is a separate process and doesn&#39;t inherit your shell. Set the variables on it too, so model
+calls and tool runs are traced:</p>
+<pre><code class="language-bash">stackon service set env OTEL_EXPORTER_OTLP_ENDPOINT http://localhost:4318
+stackon service set env OTEL_EXPORTER_OTLP_HEADERS &quot;authorization=Bearer example-token&quot;
+stackon service start
+</code></pre>
+<h2 id="capture-a-heap-snapshot"><a class="anchor" href="#capture-a-heap-snapshot" aria-hidden="true">#</a>Capture a heap snapshot</h2>
+<p>Write a memory (heap) snapshot of the running background server on any platform:</p>
+<pre><code class="language-bash">stackon debug heap-dump
+</code></pre>
+<p>The command waits until the snapshot is complete, then prints its path:</p>
+<pre><code class="language-text">/home/me/.local/share/opencode/log/heap-48213-2026-10-23T013012345Z.heapsnapshot
+</code></pre>
+<p>Write it somewhere else with <code>--directory</code>. The server creates the directory when it is missing:</p>
+<pre><code class="language-bash">stackon debug heap-dump --directory ./snapshots
+</code></pre>
+<ul>
+<li>It only uses a server that is already running. It never starts, replaces, or restarts one.</li>
+<li>Use <code>--server &lt;url&gt;</code> to capture a server you started with <code>stackon serve</code>. Set <code>OPENCODE_PASSWORD</code> if it has one.
+<code>--directory</code> is then a path on the server&#39;s machine.</li>
+<li>Open the file in the Memory panel of Chrome DevTools.</li>
+</ul>
+<div class="callout callout-warning"><p>The server pauses while it writes the snapshot, and its memory use can increase for a short time. The snapshot can
+contain prompts, file contents, and credentials. Do not share it publicly.</p>
+</div><h3 id="in-the-desktop-app"><a class="anchor" href="#in-the-desktop-app" aria-hidden="true">#</a>In the desktop app</h3>
+<p>Run <strong>Capture heap snapshots</strong> from the command palette. It writes one folder in your Downloads folder with a snapshot of
+each part of the app, plus a breakdown of the memory a snapshot cannot show:</p>
+<pre><code class="language-text">opencode-heap-2026-10-23T013012345Z/
+  memory.json                  where the memory is, per process, in MiB: start here
+  memory-infra.json            Chromium&#39;s memory dump trace; open it in https://ui.perfetto.dev
+  heap-48213-….heapsnapshot    the desktop&#39;s own server
+  window-1-48390.heapsnapshot  one per app window
+  main-48102.heapsnapshot      the desktop main process
+  gpu.json                     the GPU and driver
+  manifest.json                processes, PIDs, and memory before and after; written last
+</code></pre>
+<ul>
+<li>A heap snapshot holds only JavaScript objects and the page. Images, layout, compositor layers and GPU memory are in
+<code>memory.json</code> and <code>memory-infra.json</code> instead.</li>
+<li>Remote servers are not captured. Use <code>stackon debug heap-dump</code> on that machine instead.</li>
+<li>The server writes its snapshot straight into the folder, so nothing large is moved or copied.</li>
+<li>Browser tabs are not included, because their snapshots contain the content of the pages you visited.</li>
+</ul>
+<h2 id="capture-cpu-and-memory-profiles"><a class="anchor" href="#capture-cpu-and-memory-profiles" aria-hidden="true">#</a>Capture CPU and memory profiles</h2>
+<p>On macOS and Linux, you can signal a running Stackon process to capture diagnostic data. Get the background server PID
+from the health endpoint:</p>
+<pre><code class="language-bash">stackon api get /api/info
+</code></pre>
+<p>Use the <code>pid</code> from the response with one of these signals:</p>
+<ul>
+<li><p><code>SIGPROF</code> captures a ten-second CPU profile:</p>
+<pre><code class="language-bash">kill -SIGPROF &lt;pid&gt;
+</code></pre>
+<p>The result is written to the log directory as <code>cpu-&lt;pid&gt;-&lt;timestamp&gt;.cpuprofile</code>.</p>
+</li>
+<li><p><code>SIGUSR1</code> captures a memory (heap) snapshot:</p>
+<pre><code class="language-bash">kill -SIGUSR1 &lt;pid&gt;
+</code></pre>
+<p>The result is written to the log directory as <code>heap-&lt;pid&gt;-&lt;timestamp&gt;.heapsnapshot</code>.</p>
+</li>
+</ul>
+<p>Wait for <code>CPU profile written</code> or <code>heap snapshot written</code> in <code>opencode.log</code> before opening the file. The corresponding
+log entry includes its complete path. You can inspect both file types in Chrome DevTools.</p>
+<div class="callout callout-note"><p>Signal-triggered profiles are not available on Windows. Use <code>stackon debug heap-dump</code> for heap snapshots instead.
+Writing a heap snapshot can pause the process and temporarily increase its memory usage.</p>
+</div><h2 id="service-files"><a class="anchor" href="#service-files" aria-hidden="true">#</a>Service files</h2>
+<p>The shared server registers itself at:</p>
+<pre><code class="language-text">~/.local/state/opencode/service.json
+</code></pre>
+<p>Its private service configuration is stored separately at:</p>
+<pre><code class="language-text">~/.config/opencode/service.json
+</code></pre>
+<p>The database normally lives at:</p>
+<pre><code class="language-text">~/.local/share/opencode/opencode.db
+</code></pre>
+<p><code>OPENCODE_DB</code> can override the database location.</p>
+<div class="callout callout-warning"><p>Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
+daemon, and make a backup before inspecting persistent data with external tools.</p>
+</div><h2 id="report-an-issue"><a class="anchor" href="#report-an-issue" aria-hidden="true">#</a>Report an issue</h2>
+<p>Include the following when reporting a reproducible problem:</p>
+<ul>
+<li>Output from <code>stackon --version</code></li>
+<li>Output from <code>stackon service status</code></li>
+<li>The smallest sequence of steps that reproduces the issue</li>
+<li>Whether the issue affects the shared service, a specific client, or one project</li>
+<li>Relevant log lines, including their <code>run</code> and <code>role</code> fields</li>
+</ul>
+<p>Remove API keys, authorization headers, prompts, file contents, and other sensitive data before sharing logs.</p>
+<p>File reproducible problems in <a href="https://github.com/anomalyco/opencode/issues" rel="noopener">GitHub Issues</a>.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/config"><span>Previous</span>Config</a><a class="next" href="/docs/agents"><span>Next</span>Agents</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

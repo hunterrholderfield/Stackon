@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings · Docs — Stackon</title>
+  <meta name="description" content="Configure every Stackon CLI and TUI setting." />
+  <link rel="canonical" href="https://stackon.ai/docs/cli/config" />
+  <meta property="og:title" content="Settings · Docs — Stackon" />
+  <meta property="og:description" content="Configure every Stackon CLI and TUI setting." />
+  <meta property="og:url" content="https://stackon.ai/docs/cli/config" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config" aria-current="page">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Settings</h1>
+        <p class="docs-lede">Configure every Stackon CLI and TUI setting.</p>
+<p>CLI settings control the terminal clients only. They are separate from the server and project settings in
+<code>opencode.json(c)</code>.</p>
+<p>Press <code>Ctrl+P</code>, then select <strong>Open settings</strong> to change common settings from the TUI.</p>
+<p>&lt;img src={<code>${import.meta.env.BASE_URL}assets/cli/settings.png</code>} alt=&quot;OpenCode TUI settings dialog&quot; /&gt;</p>
+<h2 id="configuration-file"><a class="anchor" href="#configuration-file" aria-hidden="true">#</a>Configuration file</h2>
+<p>Stackon stores CLI settings in one global file:</p>
+<pre><code class="language-text">~/.config/opencode/cli.json
+</code></pre>
+<p>When <code>$XDG_CONFIG_HOME</code> is set, Stackon uses:</p>
+<pre><code class="language-text">$XDG_CONFIG_HOME/opencode/cli.json
+</code></pre>
+<p>There is no project-local CLI settings file. Add the published JSON Schema for validation and autocomplete:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/v2/cli.json&quot;
+}
+</code></pre>
+<p>Stackon adds <code>$schema</code> when it creates or migrates this file. Valid edits reload while the TUI is running.</p>
+<p>Unknown settings are ignored. Keep <code>$schema</code> so your editor flags invalid values.</p>
+<h3 id="legacy-tuijson"><a class="anchor" href="#legacy-tuijson" aria-hidden="true">#</a>Legacy <code>tui.json</code></h3>
+<p>V1 kept terminal client settings in <code>tui.json</code>. V2 reads it once, as a migration source, and never layers it under
+<code>cli.json</code>:</p>
+<ul>
+<li>When <code>cli.json</code> is missing, the CLI creates it from the supported settings in the global <code>tui.json</code> next to it and
+from the saved preferences in <code>kv.json</code> in the state directory.</li>
+<li>Once <code>cli.json</code> exists, <code>tui.json</code> is ignored. Later edits to it have no effect, and you can keep or delete it.</li>
+<li>Deleting <code>cli.json</code> runs the migration again on the next start.</li>
+<li>The legacy files are never changed or deleted.</li>
+<li>Only the global <code>tui.json</code> is read. Project-local <code>tui.json</code> files and <code>tui.jsonc</code> are not migrated.</li>
+</ul>
+<h2 id="inline-config"><a class="anchor" href="#inline-config" aria-hidden="true">#</a>Inline config</h2>
+<p>Set <code>OPENCODE_CLI_CONFIG_CONTENT</code> to apply CLI settings from inline JSON:</p>
+<pre><code class="language-sh">OPENCODE_CLI_CONFIG_CONTENT=&#39;{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}&#39; opencode
+</code></pre>
+<p>Stackon merges the inline settings over the global <code>cli.json</code>. Nested objects are merged, while arrays and scalar
+values from the environment replace global values. Inline settings remain authoritative while the variable is set.</p>
+<h2 id="appearance"><a class="anchor" href="#appearance" aria-hidden="true">#</a>Appearance</h2>
+<p>Choose a theme, control interface motion, and override the terminal cursor:</p>
+<pre><code class="language-json">{
+  &quot;theme&quot;: {
+    &quot;name&quot;: &quot;tokyonight&quot;,
+    &quot;mode&quot;: &quot;system&quot;
+  },
+  &quot;animations&quot;: true,
+  &quot;cursor&quot;: {
+    &quot;style&quot;: &quot;block&quot;,
+    &quot;blinking&quot;: true
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Appearance settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>theme.name</code></td>
+<td>string</td>
+<td>Selects a built-in, custom, or terminal-derived theme.</td>
+</tr>
+<tr>
+<td><code>theme.mode</code></td>
+<td><code>system</code>, <code>dark</code>, or <code>light</code></td>
+<td>Follows the terminal appearance or locks the theme to one color mode.</td>
+</tr>
+<tr>
+<td><code>animations</code></td>
+<td>boolean</td>
+<td>Enables interface animations.</td>
+</tr>
+<tr>
+<td><code>cursor.style</code></td>
+<td><code>block</code>, <code>underline</code>, <code>line</code>, <code>default</code></td>
+<td>Sets the cursor shape. <code>default</code> preserves the terminal&#39;s cursor shape.</td>
+</tr>
+<tr>
+<td><code>cursor.blinking</code></td>
+<td>boolean</td>
+<td>Controls cursor blinking. It has no effect when the style is <code>default</code>.</td>
+</tr>
+</tbody></table>
+</div></div><p>See <a href="/docs/cli/theme">Theme</a> for selecting and creating themes.</p>
+<h2 id="input"><a class="anchor" href="#input" aria-hidden="true">#</a>Input</h2>
+<p>Configure mouse capture, scrolling, editor context, pastes, and prompt image previews:</p>
+<pre><code class="language-json">{
+  &quot;mouse&quot;: true,
+  &quot;scroll&quot;: {
+    &quot;speed&quot;: 3,
+    &quot;acceleration&quot;: false
+  },
+  &quot;prompt&quot;: {
+    &quot;editor&quot;: true,
+    &quot;paste&quot;: &quot;compact&quot;,
+    &quot;image_preview&quot;: false,
+    &quot;hints&quot;: true
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Input settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mouse</code></td>
+<td>boolean</td>
+<td>Enables terminal mouse capture.</td>
+</tr>
+<tr>
+<td><code>scroll.speed</code></td>
+<td>number, at least <code>0.001</code></td>
+<td>Sets the fixed distance per scroll input tick.</td>
+</tr>
+<tr>
+<td><code>scroll.acceleration</code></td>
+<td>boolean</td>
+<td>Accelerates repeated scrolling. When enabled, it takes precedence over speed.</td>
+</tr>
+<tr>
+<td><code>prompt.editor</code></td>
+<td>boolean</td>
+<td>Includes the active editor file or selection as prompt context.</td>
+</tr>
+<tr>
+<td><code>prompt.paste</code></td>
+<td><code>compact</code> or <code>full</code></td>
+<td>Shows large pastes as compact placeholders or as full text.</td>
+</tr>
+<tr>
+<td><code>prompt.image_preview</code></td>
+<td>boolean</td>
+<td>Shows image attachment previews above the prompt input.</td>
+</tr>
+<tr>
+<td><code>prompt.hints</code></td>
+<td>boolean</td>
+<td>Shows the agent and command shortcut hints under the prompt input.</td>
+</tr>
+</tbody></table>
+</div></div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+<p>Configure how full-screen TUI sessions are presented and where new sessions start:</p>
+<pre><code class="language-json">{
+  &quot;session&quot;: {
+    &quot;sidebar&quot;: &quot;auto&quot;,
+    &quot;scrollbar&quot;: false,
+    &quot;submit_scroll&quot;: &quot;bottom&quot;,
+    &quot;thinking&quot;: &quot;hide&quot;,
+    &quot;grouping&quot;: &quot;auto&quot;,
+    &quot;image_preview&quot;: false,
+    &quot;tps&quot;: true,
+    &quot;markdown&quot;: &quot;rendered&quot;,
+    &quot;new_location&quot;: &quot;launch&quot;,
+    &quot;permissions&quot;: &quot;prompt&quot;
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Session settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>session.sidebar</code></td>
+<td><code>auto</code> or <code>hide</code></td>
+<td>Shows the sidebar when space permits or always hides it.</td>
+</tr>
+<tr>
+<td><code>session.scrollbar</code></td>
+<td>boolean</td>
+<td>Shows the transcript scrollbar.</td>
+</tr>
+<tr>
+<td><code>session.submit_scroll</code></td>
+<td><code>bottom</code> or <code>keep</code></td>
+<td>Jumps to the latest message when you send a prompt, or keeps your position.</td>
+</tr>
+<tr>
+<td><code>session.thinking</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides model reasoning by default.</td>
+</tr>
+<tr>
+<td><code>session.grouping</code></td>
+<td><code>auto</code> or <code>none</code></td>
+<td>Groups related transcript items or renders each item separately.</td>
+</tr>
+<tr>
+<td><code>session.image_preview</code></td>
+<td>boolean</td>
+<td>Shows user attachment and tool-result images in the transcript.</td>
+</tr>
+<tr>
+<td><code>session.tps</code></td>
+<td>boolean</td>
+<td>Shows output tokens per second in assistant footers.</td>
+</tr>
+<tr>
+<td><code>session.markdown</code></td>
+<td><code>source</code> or <code>rendered</code></td>
+<td>Shows Markdown syntax markers or conceals them in rendered content.</td>
+</tr>
+<tr>
+<td><code>session.new_location</code></td>
+<td><code>launch</code> or <code>inherit</code></td>
+<td>Starts in the TUI launch directory or inherits the active session location.</td>
+</tr>
+<tr>
+<td><code>session.permissions</code></td>
+<td><code>prompt</code> or <code>autoaccept</code></td>
+<td>Prompts for permission requests or accepts every request automatically.</td>
+</tr>
+</tbody></table>
+</div></div><h2 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true">#</a>Tabs</h2>
+<p>Configure the persistent session tab strip:</p>
+<pre><code class="language-json">{
+  &quot;tabs&quot;: {
+    &quot;mode&quot;: &quot;auto&quot;,
+    &quot;scope&quot;: &quot;cwd&quot;,
+    &quot;layout&quot;: &quot;horizontal&quot;,
+    &quot;indicators&quot;: &quot;status&quot;
+  }
+}
+</code></pre>
+<p>The legacy boolean <code>tabs.enabled</code> setting remains supported: <code>true</code> is <code>on</code> and <code>false</code> is <code>off</code>. Stackon reads it without rewriting the config file.</p>
+<div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tabs.mode</code></td>
+<td><code>auto</code>, <code>on</code>, or <code>off</code></td>
+<td>Uses tabs automatically, always, or never. Auto hides them inside Herdr.</td>
+</tr>
+<tr>
+<td><code>tabs.scope</code></td>
+<td><code>cwd</code> or <code>global</code></td>
+<td>Keeps separate tabs per working directory or shares them globally.</td>
+</tr>
+<tr>
+<td><code>tabs.layout</code></td>
+<td><code>horizontal</code> or <code>vertical</code></td>
+<td>Places tabs in a horizontal strip or a vertical sidebar.</td>
+</tr>
+<tr>
+<td><code>tabs.indicators</code></td>
+<td><code>status</code> or <code>numbers</code></td>
+<td>Shows status icons or always shows tab numbers.</td>
+</tr>
+</tbody></table>
+</div></div><p>Number indicators retain status colors and background animations. Ctrl+number shortcuts switch tabs in either indicator
+mode.</p>
+<h2 id="diffs"><a class="anchor" href="#diffs" aria-hidden="true">#</a>Diffs</h2>
+<p>Configure the initial diff scope and presentation:</p>
+<pre><code class="language-json">{
+  &quot;diffs&quot;: {
+    &quot;source&quot;: &quot;branch&quot;,
+    &quot;wrap&quot;: &quot;word&quot;,
+    &quot;tree&quot;: true,
+    &quot;single&quot;: false,
+    &quot;view&quot;: &quot;auto&quot;
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Diff settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>diffs.source</code></td>
+<td><code>branch</code>, <code>committed</code>, <code>working</code>, or <code>turn</code></td>
+<td>Sets the initial review scope.</td>
+</tr>
+<tr>
+<td><code>diffs.wrap</code></td>
+<td><code>word</code> or <code>none</code></td>
+<td>Wraps long lines at words or leaves them unwrapped.</td>
+</tr>
+<tr>
+<td><code>diffs.tree</code></td>
+<td>boolean</td>
+<td>Shows the diff file tree.</td>
+</tr>
+<tr>
+<td><code>diffs.single</code></td>
+<td>boolean</td>
+<td>Shows only the selected file patch.</td>
+</tr>
+<tr>
+<td><code>diffs.view</code></td>
+<td><code>auto</code>, <code>split</code>, or <code>unified</code></td>
+<td>Sets the layout. <code>auto</code> chooses from the available width.</td>
+</tr>
+</tbody></table>
+</div></div><p><code>branch</code> shows <strong>All</strong> branch and local changes, <code>committed</code> shows branch commits only, and <code>working</code> shows staged,
+unstaged, and untracked changes. <code>turn</code> shows <strong>Last turn</strong>, the files the session changed in its latest turn; it
+refreshes when the session finishes a turn and falls back to <code>branch</code> when <code>/diff</code> is not opened from a session.</p>
+<p>In <code>/diff</code>, press <code>d</code> to change the scope or choose a comparison branch from <strong>Base</strong>. These in-view choices last until
+the TUI exits and do not change <code>cli.json</code>.</p>
+<h2 id="alerts"><a class="anchor" href="#alerts" aria-hidden="true">#</a>Alerts</h2>
+<p>Enable system notifications and attention sounds independently:</p>
+<pre><code class="language-json">{
+  &quot;attention&quot;: {
+    &quot;notifications&quot;: true,
+    &quot;sound&quot;: true,
+    &quot;volume&quot;: 0.4,
+    &quot;sound_pack&quot;: &quot;opencode.default&quot;,
+    &quot;sounds&quot;: {
+      &quot;permission&quot;: &quot;/home/me/sounds/permission.wav&quot;
+    }
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Alert settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>attention.notifications</code></td>
+<td>boolean</td>
+<td>Shows system notifications, normally when the terminal is not focused.</td>
+</tr>
+<tr>
+<td><code>attention.sound</code></td>
+<td>boolean</td>
+<td>Plays attention sounds.</td>
+</tr>
+<tr>
+<td><code>attention.volume</code></td>
+<td>number from <code>0</code> to <code>1</code></td>
+<td>Sets sound volume.</td>
+</tr>
+<tr>
+<td><code>attention.sound_pack</code></td>
+<td>string</td>
+<td>Selects the active sound pack ID.</td>
+</tr>
+<tr>
+<td><code>attention.sounds</code></td>
+<td>object</td>
+<td>Overrides sound files for <code>default</code>, <code>question</code>, <code>permission</code>, <code>error</code>, <code>done</code>, or <code>subagent_done</code>.</td>
+</tr>
+</tbody></table>
+</div></div><p>An invalid or unreadable override falls back to the built-in sound for that event.</p>
+<p>After an update, the TUI shows the new release&#39;s highlights once on the home screen. Run <code>/highlights</code> to see them
+again, or turn the dialog off:</p>
+<pre><code class="language-json">{
+  &quot;highlights&quot;: false
+}
+</code></pre>
+<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true">#</a>Terminal</h2>
+<p>Configure terminal integration:</p>
+<pre><code class="language-json">{
+  &quot;terminal&quot;: {
+    &quot;title&quot;: true,
+    &quot;copy&quot;: &quot;select&quot;
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Terminal settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>terminal.title</code></td>
+<td>boolean</td>
+<td>Updates the terminal window title.</td>
+</tr>
+<tr>
+<td><code>terminal.copy</code></td>
+<td><code>manual</code> or <code>select</code></td>
+<td>Copies manually or immediately after selection. The platform default is <code>manual</code> on Windows and <code>select</code> elsewhere.</td>
+</tr>
+</tbody></table>
+</div></div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>Mini</h2>
+<p>The <code>mini</code> group controls <a href="/docs/cli#mini"><code>stackon mini</code></a>, the minimal interactive interface:</p>
+<pre><code class="language-json">{
+  &quot;mini&quot;: {
+    &quot;thinking&quot;: &quot;show&quot;,
+    &quot;tools&quot;: &quot;hide&quot;,
+    &quot;shell_output&quot;: &quot;hide&quot;,
+    &quot;turn_summary&quot;: &quot;show&quot;,
+    &quot;footer&quot;: &quot;show&quot;,
+    &quot;splash&quot;: &quot;show&quot;,
+    &quot;work_spinner&quot;: &quot;block-soft-slide&quot;,
+    &quot;mono&quot;: false,
+    &quot;replay&quot;: true,
+    &quot;replay_limit&quot;: 200
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Mini settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>mini.thinking</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides model reasoning.</td>
+</tr>
+<tr>
+<td><code>mini.tools</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides tool calls and the assistant text that precedes them.</td>
+</tr>
+<tr>
+<td><code>mini.shell_output</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides raw shell tool output.</td>
+</tr>
+<tr>
+<td><code>mini.turn_summary</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides the agent, model, and duration summary in scrollback.</td>
+</tr>
+<tr>
+<td><code>mini.footer</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides persistent activity, model, usage, and context details.</td>
+</tr>
+<tr>
+<td><code>mini.splash</code></td>
+<td><code>show</code> or <code>hide</code></td>
+<td>Shows or hides entry and exit splash banners.</td>
+</tr>
+<tr>
+<td><code>mini.work_spinner</code></td>
+<td>spinner ID</td>
+<td>Selects the work animation in the footer.</td>
+</tr>
+<tr>
+<td><code>mini.mono</code></td>
+<td>boolean</td>
+<td>Uses monochrome ASCII output.</td>
+</tr>
+<tr>
+<td><code>mini.replay</code></td>
+<td>boolean</td>
+<td>Restores session history on resume and terminal resize.</td>
+</tr>
+<tr>
+<td><code>mini.replay_limit</code></td>
+<td>positive integer</td>
+<td>Limits replay to the newest messages. The default limit is <code>200</code>.</td>
+</tr>
+</tbody></table>
+</div></div><p>Available spinner IDs are:</p>
+<pre><code class="language-text">block-soft-slide  block-soft-sweep  block-low-comet  block-low-duet
+block-shuttle     block-bridge      block-squeeze    small-toggle
+square-toggle     grow-shrink       quadrant-orbit   crosshatch
+density-wave      seed
+</code></pre>
+<p>Command-line <code>mini</code> replay flags override these settings for that invocation.</p>
+<h2 id="keybinds"><a class="anchor" href="#keybinds" aria-hidden="true">#</a>Keybinds</h2>
+<p>Override a command binding and the leader-key timeout:</p>
+<pre><code class="language-json">{
+  &quot;keybinds&quot;: {
+    &quot;leader&quot;: &quot;ctrl+x&quot;,
+    &quot;app.exit&quot;: [&quot;ctrl+c&quot;, &quot;ctrl+d&quot;, &quot;&lt;leader&gt;q&quot;],
+    &quot;prompt.paste&quot;: {
+      &quot;key&quot;: &quot;ctrl+v&quot;,
+      &quot;event&quot;: &quot;press&quot;,
+      &quot;preventDefault&quot;: false,
+      &quot;fallthrough&quot;: false
+    },
+    &quot;help.show&quot;: false
+  },
+  &quot;leader&quot;: {
+    &quot;timeout&quot;: 2000
+  }
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Keybind settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>keybinds.leader</code></td>
+<td>binding value</td>
+<td>Sets the key referenced by <code>&lt;leader&gt;</code> in other bindings.</td>
+</tr>
+<tr>
+<td><code>keybinds.&lt;command&gt;</code></td>
+<td>binding value</td>
+<td>Overrides the binding for one command ID.</td>
+</tr>
+<tr>
+<td><code>keybinds.*.key</code></td>
+<td>key string or descriptor</td>
+<td>Selects the key for an object binding.</td>
+</tr>
+<tr>
+<td><code>keybinds.*.event</code></td>
+<td><code>press</code> or <code>release</code></td>
+<td>Limits an object binding to one key event.</td>
+</tr>
+<tr>
+<td><code>keybinds.*.preventDefault</code></td>
+<td>boolean</td>
+<td>Controls whether the terminal&#39;s default key behavior is prevented.</td>
+</tr>
+<tr>
+<td><code>keybinds.*.fallthrough</code></td>
+<td>boolean</td>
+<td>Allows lower-priority handlers to receive the same event.</td>
+</tr>
+<tr>
+<td><code>leader.timeout</code></td>
+<td>positive integer</td>
+<td>Sets how many milliseconds to wait after the leader key.</td>
+</tr>
+</tbody></table>
+</div></div><p>A binding value can be a string, an array of alternatives, or an object. Use <code>&quot;none&quot;</code> or <code>false</code> to disable a binding.
+See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every command ID, and every default binding.</p>
+<h2 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true">#</a>Plugins</h2>
+<p>Load terminal-only plugins in order:</p>
+<pre><code class="language-json">{
+  &quot;plugins&quot;: [
+    &quot;-opencode.notifications&quot;,
+    {
+      &quot;package&quot;: &quot;./plugins/status&quot;,
+      &quot;options&quot;: {
+        &quot;compact&quot;: true
+      }
+    }
+  ]
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Plugin settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>plugins</code></td>
+<td>array</td>
+<td>Declares ordered enablement directives and external plugins.</td>
+</tr>
+<tr>
+<td><code>plugins[].package</code></td>
+<td>string</td>
+<td>Sets a package name, local path, or file URL.</td>
+</tr>
+<tr>
+<td><code>plugins[].options</code></td>
+<td>object</td>
+<td>Passes plugin-specific options to that plugin.</td>
+</tr>
+</tbody></table>
+</div></div><p>See <a href="/docs/cli/plugins">Plugins</a> for package forms, local discovery, wildcards, and disable directives.</p>
+<h2 id="debug-and-experimental"><a class="anchor" href="#debug-and-experimental" aria-hidden="true">#</a>Debug and experimental</h2>
+<p>Enable diagnostics or opt in to a currently available experiment:</p>
+<pre><code class="language-json">{
+  &quot;debug&quot;: {
+    &quot;devtools&quot;: false,
+    &quot;timing&quot;: false,
+    &quot;turn_tokens&quot;: &quot;verbose&quot;
+  },
+  &quot;experimental&quot;: {}
+}
+</code></pre>
+<div class="docs-table-scroll" role="region" aria-label="Debug and experimental settings" tabIndex={0}><div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>debug.devtools</code></td>
+<td>boolean</td>
+<td>Shows the DevTools debug bar.</td>
+</tr>
+<tr>
+<td><code>debug.timing</code></td>
+<td>boolean</td>
+<td>Shows time-to-first-draw diagnostics in the debug bar.</td>
+</tr>
+<tr>
+<td><code>debug.turn_tokens</code></td>
+<td>boolean or <code>verbose</code></td>
+<td>Shows per-turn token usage; <code>verbose</code> also includes tool call inputs.</td>
+</tr>
+<tr>
+<td><code>experimental</code></td>
+<td>object of feature IDs to booleans</td>
+<td>Enables or disables experiments that may change or be removed without notice.</td>
+</tr>
+</tbody></table>
+</div></div><p>Only use feature IDs currently listed by the TUI&#39;s <strong>Experiments</strong> dialog. Unknown IDs have no effect.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/cli/tui"><span>Previous</span>TUI</a><a class="next" href="/docs/cli/web"><span>Next</span>Web</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

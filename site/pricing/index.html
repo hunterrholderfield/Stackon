@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Pricing — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Stackon is free and open source. Bring your own model provider; you pay it directly." />
   <link rel="canonical" href="https://stackon.ai/pricing" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Pricing — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Stackon is free and open source. Bring your own model provider; you pay it directly." />
   <meta property="og:url" content="https://stackon.ai/pricing" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -42,22 +41,55 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
     <section class="hero">
       <h1 class="mono">Pricing<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon plans are coming soon. The agent itself is open source and free to use with your own providers.</p>
-      <div class="actions">
-        <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash">Copy install command</button>
-        <a class="btn btn-ghost" data-link="github" href="#">GitHub</a>
-      </div>
+      <p class="lede">Stackon is free and open source under the MIT license. There's no Stackon account, subscription or usage fee.</p>
+    </section>
+
+    <section class="block" aria-labelledby="plan-h">
+      <h2 id="plan-h" class="mono">One plan: free</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n mono">$0</span>
+          <h3 class="mono">Stackon</h3>
+          <p>The desktop app, terminal app, web UI and HTTP API. Every feature, for individuals and teams, commercial use included.</p>
+          <a class="btn" href="/download">Download</a>
+        </li>
+        <li>
+          <span class="step-n mono">BYO</span>
+          <h3 class="mono">Your models</h3>
+          <p>Connect Anthropic, OpenAI, Google, OpenRouter and many more with your own key or subscription. You pay the provider directly, at their prices.</p>
+          <a class="btn btn-ghost" href="/docs/providers">Providers</a>
+        </li>
+        <li>
+          <span class="step-n mono">$0</span>
+          <h3 class="mono">Local models</h3>
+          <p>Run models on your own hardware with Ollama, LM Studio or any OpenAI-compatible server. No per-token cost at all.</p>
+          <a class="btn btn-ghost" href="/docs/models">Models</a>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" aria-labelledby="faq-h">
+      <h2 id="faq-h" class="mono">Questions</h2>
+      <dl class="faq">
+        <dt>Does Stackon see my prompts or code?</dt>
+        <dd>No. Stackon runs on your machine and sends requests straight to the provider you choose. There's no Stackon server in between.</dd>
+        <dt>What are OpenCode Zen and OpenCode Go?</dt>
+        <dd>Stackon is a fork of OpenCode, and it can use OpenCode's hosted model services as providers, including Zen's free
+        models, which work without an account. Those services are run, priced and billed by the OpenCode team (Anomaly
+        Innovations), not by Stackon. Using them is optional.</dd>
+        <dt>Is there a paid tier coming?</dt>
+        <dd>Nothing is planned. If that changes, the open source app stays free.</dd>
+      </dl>
     </section>
   </main>
 
@@ -66,10 +98,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

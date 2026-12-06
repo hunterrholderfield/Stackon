@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Building TUI plugins · Docs — Stackon</title>
+  <meta name="description" content="Build the TUI part of a Stackon plugin for the terminal UI using @opencode/plugin/tui." />
+  <link rel="canonical" href="https://stackon.ai/docs/build/plugins/cli" />
+  <meta property="og:title" content="Building TUI plugins · Docs — Stackon" />
+  <meta property="og:description" content="Build the TUI part of a Stackon plugin for the terminal UI using @opencode/plugin/tui." />
+  <meta property="og:url" content="https://stackon.ai/docs/build/plugins/cli" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli" aria-current="page">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Building TUI plugins</h1>
+        <p class="docs-lede">Build the TUI part of a Stackon plugin for the terminal UI using @opencode/plugin/tui.</p>
+<p>TUI plugins extend the terminal UI with commands, routes, slots, Markdown renderers, notifications, and local state. A
+TUI plugin is the <code>./tui</code> part of a <a href="/docs/build/plugins">plugin package</a>, usually beside a <a href="/docs/build/plugins/server">server
+part</a>.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/tui&quot;
+
+export default Plugin.define({
+  id: &quot;acme.cli&quot;,
+  setup(context) {
+    context.ui.toast.show({ message: &quot;TUI plugin loaded&quot;, variant: &quot;success&quot; })
+  },
+})
+</code></pre>
+<p>Import <code>@opencode/plugin/tui</code> directly. Stackon resolves this import at runtime, so local TUI plugins do not need an
+absolute path to a Stackon checkout.</p>
+<h2 id="context"><a class="anchor" href="#context" aria-hidden="true">#</a>Context</h2>
+<p><code>setup</code> receives configuration, app metadata, the current location, the Stackon client, cached data, theme tokens, the
+OpenTUI renderer, and the UI APIs documented below.</p>
+<pre><code class="language-ts">setup(context) {
+  const compact = context.options.compact === true
+  const location = context.location ?? context.data.location.default()
+  const version = context.app.version
+  const channel = context.app.channel
+  const client = context.client
+  const renderer = context.renderer
+  const theme = context.theme
+}
+</code></pre>
+<p>Return a cleanup function for resources owned by the plugin.</p>
+<pre><code class="language-ts">setup(context) {
+  const stop = context.data.on(&quot;session.execution.succeeded&quot;, () =&gt; {})
+  return () =&gt; stop()
+}
+</code></pre>
+<h2 id="client"><a class="anchor" href="#client" aria-hidden="true">#</a>Client</h2>
+<p><code>context.client</code> is the generated Stackon client and can call the connected server, including a remote server.</p>
+<pre><code class="language-ts">const response = await context.client.plugin.list({
+  location: context.location ?? context.data.location.default(),
+})
+const plugins = response.data
+</code></pre>
+<h2 id="events"><a class="anchor" href="#events" aria-hidden="true">#</a>Events</h2>
+<p>Use <code>data.on</code> for one typed event or <code>data.listen</code> for every server event; both return an unsubscribe function.</p>
+<pre><code class="language-ts">const stopPermission = context.data.on(&quot;permission.asked&quot;, (event) =&gt; {
+  context.ui.toast.show({ message: `Permission ${event.data.id}` })
+})
+const stopAll = context.data.listen(({ details }) =&gt; console.log(details.type))
+
+return () =&gt; {
+  stopPermission()
+  stopAll()
+}
+</code></pre>
+<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+<p>Session data exposes list, lookup, hierarchy, cost, status, synchronization, and invalidation.</p>
+<pre><code class="language-ts">const sessions = context.data.session.list()
+const session = context.data.session.get(sessionID)
+const rootID = context.data.session.root(sessionID)
+const familyIDs = context.data.session.family(sessionID)
+const cost = context.data.session.cost(sessionID)
+const status = context.data.session.status(sessionID)
+await context.data.session.sync(sessionID)
+context.data.session.invalidate(sessionID)
+</code></pre>
+<p>Pending inbox items and messages have list, lookup, sync, and invalidate APIs.</p>
+<pre><code class="language-ts">await context.data.session.pending.sync(sessionID)
+const pending = context.data.session.pending.list(sessionID)
+context.data.session.pending.invalidate(sessionID)
+
+await context.data.session.message.sync(sessionID)
+const messages = context.data.session.message.list(sessionID)
+const message = context.data.session.message.get(sessionID, messageID)
+context.data.session.message.invalidate(sessionID)
+</code></pre>
+<p>Permission requests can be read and refreshed for a session.</p>
+<pre><code class="language-ts">await context.data.session.permission.sync(sessionID)
+const requests = context.data.session.permission.list(sessionID) ?? []
+context.data.session.permission.invalidate(sessionID)
+</code></pre>
+<p>Forms can be listed, refreshed, replied to, or cancelled at a location.</p>
+<pre><code class="language-ts">import type { SessionFormCancelInput, SessionFormReplyInput } from &quot;@opencode/client&quot;
+
+async function handleForm(reply: SessionFormReplyInput, cancel: SessionFormCancelInput) {
+  const location = context.location
+  await context.data.session.form.sync(sessionID, location)
+  const forms = context.data.session.form.list(sessionID, location) ?? []
+  await context.data.session.form.reply(reply, location)
+  await context.data.session.form.cancel(cancel, location)
+  context.data.session.form.invalidate(sessionID, location)
+}
+</code></pre>
+<h2 id="projects-and-shells"><a class="anchor" href="#projects-and-shells" aria-hidden="true">#</a>Projects and shells</h2>
+<p>Projects and saved permissions support list, lookup, sync, and invalidate operations.</p>
+<pre><code class="language-ts">await context.data.project.sync()
+const projects = context.data.project.list()
+const project = context.data.project.get(projectID)
+context.data.project.invalidate()
+
+await context.data.project.permission.sync(projectID)
+const saved = context.data.project.permission.list(projectID) ?? []
+context.data.project.permission.invalidate(projectID)
+</code></pre>
+<p>Shell data supports location-scoped list, lookup, sync, and invalidate operations.</p>
+<pre><code class="language-ts">await context.data.shell.sync(context.location)
+const shells = context.data.shell.list(context.location)
+const shell = context.data.shell.get(shellID)
+context.data.shell.invalidate(context.location)
+</code></pre>
+<h2 id="location-data"><a class="anchor" href="#location-data" aria-hidden="true">#</a>Location data</h2>
+<p>Location state exposes the default location and refresh controls.</p>
+<pre><code class="language-ts">const location = context.data.location.default()
+await context.data.location.sync(location)
+context.data.location.invalidate(location)
+</code></pre>
+<p>Version-control state exposes repository information at a location.</p>
+<pre><code class="language-ts">await context.data.location.vcs.sync(context.location)
+const vcs = context.data.location.vcs.info(context.location)
+const branch = vcs?.branch.current
+context.data.location.vcs.invalidate(context.location)
+</code></pre>
+<p>Agents, commands, integrations, models, providers, references, skills, and MCP data share <code>list</code>, <code>sync</code>, and
+<code>invalidate</code> methods.</p>
+<pre><code class="language-ts">const location = context.location
+await Promise.all([
+  context.data.location.agent.sync(location),
+  context.data.location.command.sync(location),
+  context.data.location.integration.sync(location),
+  context.data.location.model.sync(location),
+  context.data.location.provider.sync(location),
+  context.data.location.reference.sync(location),
+  context.data.location.skill.sync(location),
+  context.data.location.mcp.server.sync(location),
+  context.data.location.mcp.resource.sync(location),
+])
+
+const agents = context.data.location.agent.list(location) ?? []
+const commands = context.data.location.command.list(location) ?? []
+const integrations = context.data.location.integration.list(location) ?? []
+const models = context.data.location.model.list(location) ?? []
+const providers = context.data.location.provider.list(location) ?? []
+const references = context.data.location.reference.list(location) ?? []
+const skills = context.data.location.skill.list(location) ?? []
+const servers = context.data.location.mcp.server.list(location) ?? []
+const resources = context.data.location.mcp.resource.list(location) ?? []
+
+context.data.location.model.invalidate(location)
+</code></pre>
+<h2 id="attention"><a class="anchor" href="#attention" aria-hidden="true">#</a>Attention</h2>
+<p>Attention requests can show a system notification, play a configured sound, or do both based on terminal focus.</p>
+<pre><code class="language-ts">const result = await context.attention.notify({
+  title: &quot;OpenCode&quot;,
+  message: &quot;Session done&quot;,
+  notification: { when: &quot;blurred&quot; },
+  sound: { name: &quot;done&quot;, volume: 0.5, when: &quot;always&quot; },
+})
+console.log(result.ok, result.notification, result.sound, result.skipped)
+</code></pre>
+<h2 id="theme-and-renderer"><a class="anchor" href="#theme-and-renderer" aria-hidden="true">#</a>Theme and renderer</h2>
+<p>Use semantic theme tokens with OpenTUI elements and pass <code>context.renderer</code> to renderer-specific helpers.</p>
+<pre><code class="language-tsx">const Status = () =&gt; &lt;text fg={context.theme.text.base}&gt;Ready&lt;/text&gt;
+const renderer = context.renderer
+</code></pre>
+<p>An OpenTUI resource that the renderer draws needs <code>context.renderer.nativeScene</code> as its owner. For example, <code>&lt;markdown&gt;</code>
+and <code>&lt;code&gt;</code> need a <code>SyntaxStyle</code>. Destroy the resource when the renderer is idle, after the last frame that draws it.</p>
+<pre><code class="language-tsx">import { SyntaxStyle } from &quot;@opentui/core&quot;
+
+const style = SyntaxStyle.fromStyles({ default: { fg: context.theme.text.base } }, context.renderer.nativeScene)
+context.ui.slot({ append: &quot;home.footer&quot;, render: () =&gt; &lt;markdown content=&quot;Ready&quot; syntaxStyle={style} /&gt; })
+return () =&gt; context.renderer.idle().then(() =&gt; style.destroy())
+</code></pre>
+<p>To read the layout style of a renderable, call the method with the Yoga Node getter&#39;s name, such as
+<code>box.getPadding(Yoga.Edge.Bottom)</code> or <code>box.getMaxWidth()</code>. Host renderables are not part of the plugin API. Their
+structure and styles can change in any release.</p>
+<h3 id="plugins-built-for-opentui-05"><a class="anchor" href="#plugins-built-for-opentui-05" aria-hidden="true">#</a>Plugins built for OpenTUI 0.5</h3>
+<p>Stackon runs plugins with its own OpenTUI. Since OpenTUI 0.6:</p>
+<ul>
+<li><code>SyntaxStyle.create()</code>, <code>SyntaxStyle.fromStyles()</code>, <code>SyntaxStyle.fromTheme()</code>, <code>TextBuffer.create()</code>, and
+<code>EditBuffer.create()</code> take an owner as their last argument. <code>OptimizedBuffer.create()</code> takes it in the <code>owner</code> option.
+Pass <code>context.renderer.nativeScene</code>. OpenTUI 0.5 ignores the extra argument, so the plugin still runs on older
+Stackon releases.</li>
+<li><code>generateSyntax()</code> from <code>@opencode/theme/tui</code> takes the owner as its second argument:
+<code>generateSyntax(context.theme, context.renderer.nativeScene)</code>. Older <code>@opencode/theme</code> versions build the style
+without an owner, so update the package too.</li>
+<li><code>getLayoutNode()</code> is removed. Replace <code>getLayoutNode().getMaxWidth()</code> and the other style getters with the
+renderable method of the same name, on OpenTUI 0.6.5 or later. Replace <code>getComputedLayout()</code> and the other computed
+position and size getters with <code>getLayout()</code>, and <code>markDirty()</code> with <code>invalidateIntrinsicSize()</code>. Computed padding,
+margin, and border have no replacement, and <code>getPadding(edge)</code> reads only the padding set for that edge. To restore a
+style that a getter reports as unset (<code>Unit.Undefined</code>), assign <code>undefined</code> to the property, on OpenTUI 0.6.6 or
+later.</li>
+</ul>
+<p>The <a href="https://opentui.com/docs/releases/0.6.0" rel="noopener">OpenTUI 0.6.0 release notes</a> list every change.</p>
+<h2 id="solid-components"><a class="anchor" href="#solid-components" aria-hidden="true">#</a>Solid components</h2>
+<p>Use <code>usePlugin</code> to access the current context inside JSX rendered by a route, dialog, or slot.</p>
+<pre><code class="language-tsx">import { usePlugin } from &quot;@opencode/plugin/tui&quot;
+
+function Status() {
+  const context = usePlugin()
+  return &lt;text fg={context.theme.text.base}&gt;{context.app.version}&lt;/text&gt;
+}
+</code></pre>
+<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true">#</a>Markdown</h2>
+<p>Register a fenced-code renderer by language; the returned function unregisters it.</p>
+<pre><code class="language-ts">const unregister = context.markdown.registerCodeBlockRenderer(&quot;acme&quot;, (_token, render) =&gt; render.defaultRender())
+return unregister
+</code></pre>
+<p>Register an inline math renderer to draw <code>$…$</code> and <code>\(…\)</code> in rendered Markdown. It gets the TeX without its delimiters and returns one row of text, or <code>undefined</code> to show the TeX as typed. With one registered, <code>$$…$$</code> and <code>\[…\]</code> reach the <code>math</code> code-block renderer. The last plugin to register wins.</p>
+<pre><code class="language-ts">context.markdown.registerInlineMathRenderer((tex) =&gt; (tex === &quot;\\pi&quot; ? &quot;π&quot; : undefined))
+</code></pre>
+<h2 id="commands-and-keymaps"><a class="anchor" href="#commands-and-keymaps" aria-hidden="true">#</a>Commands and keymaps</h2>
+<p>Register palette, slash, and keyboard commands in a reactive keymap layer.</p>
+<pre><code class="language-ts">context.keymap.layer(() =&gt; ({
+  mode: &quot;global&quot;,
+  priority: 10,
+  commands: [
+    {
+      id: &quot;acme.status&quot;,
+      title: &quot;Show Acme status&quot;,
+      group: &quot;Acme&quot;,
+      bind: &quot;ctrl+g&quot;,
+      palette: true,
+      slash: { name: &quot;acme&quot;, aliases: [&quot;status&quot;], arguments: true },
+      enabled: () =&gt; true,
+      suggested: true,
+      run: async (input) =&gt; context.ui.toast.show({ message: input ?? &quot;Ready&quot; }),
+    },
+  ],
+  bindings: [&quot;acme.status&quot;],
+}))
+</code></pre>
+<p>Call <code>layer</code> from <code>setup</code>, including after an <code>await</code>, or from a component. Each layer is removed at the first of these:</p>
+<ul>
+<li>The plugin is disabled, reloaded, or fails setup.</li>
+<li>The component or reactive computation that created it, such as a slot, route, or dialog, is disposed.</li>
+</ul>
+<p>The layer factory must be pure. Stackon evaluates it once without dependency tracking to validate the initial command shape, then reactively. Initial command-shape errors, such as a palette command without an ID, throw from <code>layer()</code>. OpenTUI handles binding-parse errors. Errors from later reactive updates follow Solid&#39;s error handling.</p>
+<pre><code class="language-ts">async setup(context) {
+  const settings = await loadSettings()
+  context.keymap.layer(() =&gt; ({
+    mode: &quot;global&quot;,
+    commands: [{ id: &quot;acme.sync&quot;, title: &quot;Sync Acme&quot;, palette: true, run: () =&gt; sync(settings) }],
+  }))
+}
+</code></pre>
+<p>A layer may target one OpenTUI renderable and can return <code>false</code> from a command to continue keyboard dispatch.</p>
+<pre><code class="language-ts">context.keymap.layer(() =&gt; ({
+  target: () =&gt; panel,
+  commands: [{ bind: &quot;escape&quot;, run: (_input, event) =&gt; (event ? false : undefined) }],
+}))
+</code></pre>
+<p>Dispatch commands, inspect shortcuts and command state, or push a temporary input mode.</p>
+<pre><code class="language-ts">context.keymap.dispatch(&quot;acme.status&quot;, &quot;verbose&quot;)
+const shortcuts = context.keymap.shortcuts(&quot;acme.status&quot;)
+const commands = context.keymap.commands()
+const pending = context.keymap.pending()
+const active = context.keymap.active()
+const currentMode = context.keymap.mode.current()
+const popMode = context.keymap.mode.push(&quot;acme-search&quot;)
+popMode()
+</code></pre>
+<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true">#</a>Storage</h2>
+<p>Durable storage persists JSON across restarts and synchronizes across TUI instances.</p>
+<pre><code class="language-ts">const [settings, updateSettings] = context.storage.store(&quot;settings&quot;, {
+  initial: { compact: false },
+})
+await updateSettings((draft) =&gt; {
+  draft.compact = true
+})
+</code></pre>
+<p>Memory storage survives plugin reloads but is discarded when the TUI exits.</p>
+<pre><code class="language-ts">const [state, updateState] = context.storage.memory(&quot;state&quot;, {
+  initial: { count: 0 },
+})
+updateState((draft) =&gt; {
+  draft.count++
+})
+</code></pre>
+<h2 id="dialogs-and-toasts"><a class="anchor" href="#dialogs-and-toasts" aria-hidden="true">#</a>Dialogs and toasts</h2>
+<p>Use promise-based dialogs for alerts, confirmations, text input, and selection.</p>
+<pre><code class="language-ts">await context.ui.dialog.alert({ title: &quot;Acme&quot;, message: &quot;Ready&quot; })
+const confirmed = await context.ui.dialog.confirm({
+  title: &quot;Continue?&quot;,
+  message: &quot;Run the Acme action?&quot;,
+  label: { confirm: &quot;Run&quot;, cancel: &quot;Cancel&quot; },
+})
+const name = await context.ui.dialog.prompt({ title: &quot;Name&quot;, placeholder: &quot;release&quot; })
+const mode = await context.ui.dialog.select({
+  title: &quot;Mode&quot;,
+  current: &quot;safe&quot;,
+  options: [
+    { title: &quot;Safe&quot;, value: &quot;safe&quot;, description: &quot;Ask before changes&quot; },
+    { title: &quot;Fast&quot;, value: &quot;fast&quot;, disabled: false, category: &quot;Advanced&quot; },
+  ],
+})
+</code></pre>
+<h3 id="select-search"><a class="anchor" href="#select-search" aria-hidden="true">#</a>Select search</h3>
+<p>Pass <code>search</code> to own matching and result order. It runs for every query, including the empty one, and receives only enabled options. Results are listed in the returned order, with each category shown inline.</p>
+<pre><code class="language-ts">const project = await context.ui.dialog.select({
+  title: &quot;Projects&quot;,
+  options: [
+    { title: &quot;Alpha&quot;, value: &quot;alpha&quot;, category: &quot;Recent&quot; },
+    { title: &quot;Beta&quot;, value: &quot;beta&quot;, category: &quot;Pinned&quot; },
+  ],
+  search: (query, options) =&gt;
+    options
+      .filter((option) =&gt; option.title.toLowerCase().includes(query.toLowerCase()))
+      .toSorted((left, right) =&gt; right.title.localeCompare(left.title)),
+})
+</code></pre>
+<h3 id="select-actions"><a class="anchor" href="#select-actions" aria-hidden="true">#</a>Select actions</h3>
+<p>Actions appear in the footer and run from their keyboard binding, a click, or Tab focus followed by Enter. By default they receive the selected value and are unavailable without a selection. Use <code>selection: &quot;none&quot;</code> for actions that need no selection.</p>
+<pre><code class="language-ts">await context.ui.dialog.select({
+  title: &quot;Projects&quot;,
+  options: [{ title: &quot;Alpha&quot;, value: &quot;alpha&quot; }],
+  actions: [
+    { bind: &quot;ctrl+o&quot;, title: &quot;Inspect&quot;, onTrigger: (value) =&gt; context.ui.toast.show({ message: value }) },
+    { bind: &quot;ctrl+a&quot;, title: &quot;Close&quot;, side: &quot;right&quot;, selection: &quot;none&quot;, onTrigger: () =&gt; context.ui.dialog.clear() },
+  ],
+})
+</code></pre>
+<ul>
+<li>An action does not close the dialog or settle the promise.</li>
+<li>Enter or clicking an option resolves the selected value.</li>
+<li>Escape, <code>clear()</code>, or showing another dialog resolves <code>undefined</code>.</li>
+<li>Do not bind <code>ctrl+n</code> or <code>ctrl+p</code>. The dialog reserves them for navigation, and its own bindings take precedence.</li>
+</ul>
+<p>Custom JSX dialogs can set their size and close themselves. Call <code>set</code> after <code>show</code>: showing a dialog resets it
+to <code>medium</code> and not centered. <code>medium</code>, <code>large</code> and <code>xlarge</code> are 60, 88 and 116 columns wide.</p>
+<pre><code class="language-tsx">context.ui.dialog.show(
+  () =&gt; (
+    &lt;box&gt;
+      &lt;text&gt;Acme&lt;/text&gt;
+    &lt;/box&gt;
+  ),
+  () =&gt; console.log(&quot;closed&quot;),
+)
+context.ui.dialog.set({ size: &quot;large&quot;, centered: true })
+context.ui.dialog.clear()
+</code></pre>
+<p>Toasts support title, message, variant, and duration.</p>
+<pre><code class="language-ts">context.ui.toast.show({
+  title: &quot;Acme&quot;,
+  message: &quot;Saved&quot;,
+  variant: &quot;success&quot;,
+  duration: 3000,
+})
+</code></pre>
+<h2 id="routes-and-tabs"><a class="anchor" href="#routes-and-tabs" aria-hidden="true">#</a>Routes and tabs</h2>
+<p>Register a JSX route, inspect the current route, and navigate to home, a session, or the plugin page.</p>
+<pre><code class="language-tsx">const unregister = context.ui.router.register({
+  name: &quot;dashboard&quot;,
+  render: ({ data }) =&gt; &lt;text&gt;{String(data?.title ?? &quot;Acme&quot;)}&lt;/text&gt;,
+})
+const current = context.ui.router.current()
+context.ui.router.navigate({ type: &quot;plugin&quot;, name: &quot;dashboard&quot;, data: { title: &quot;Status&quot; } })
+context.ui.router.navigate({ type: &quot;session&quot;, sessionID })
+context.ui.router.navigate({ type: &quot;home&quot; })
+return unregister
+</code></pre>
+<p>Tabs can be listed, opened, focused, moved, and closed when session tabs are enabled. <code>open</code> leaves focus unchanged;
+<code>focus</code> opens the tab when needed.</p>
+<pre><code class="language-ts">if (context.ui.tabs.enabled()) {
+  context.ui.tabs.open(backgroundSessionID)
+  context.ui.tabs.focus(sessionID)
+  const tabs = context.ui.tabs.list()
+  context.ui.tabs.move(backgroundSessionID, tabs.length - 1)
+  context.ui.tabs.close(sessionID)
+  context.ui.tabs.close()
+}
+</code></pre>
+<h2 id="model"><a class="anchor" href="#model" aria-hidden="true">#</a>Model</h2>
+<p>Read the prompt&#39;s selected model and change its variant. <code>current()</code> and <code>variant.list()</code> are reactive when read in a
+Solid computation. A <code>variant</code> of <code>undefined</code> is the model default.</p>
+<pre><code class="language-ts">const selected = context.ui.model.current()
+const variants = context.ui.model.variant.list()
+context.ui.model.variant.set(&quot;high&quot;)
+context.ui.model.variant.set(undefined)
+</code></pre>
+<p><code>variant.set</code> returns <code>false</code> when no model is selected or the model has no such variant. Bind it to a command to
+replace the built-in variant cycle, for example to skip the model default:</p>
+<pre><code class="language-ts">context.keymap.layer(() =&gt; ({
+  commands: [
+    {
+      id: &quot;acme.variant.cycle&quot;,
+      title: &quot;Cycle variants&quot;,
+      bind: &quot;tab&quot;,
+      run() {
+        const variants = context.ui.model.variant.list()
+        if (variants.length === 0) return
+        const index = variants.indexOf(context.ui.model.current()?.variant ?? &quot;&quot;)
+        context.ui.model.variant.set(variants[(index + 1) % variants.length])
+      },
+    },
+  ],
+}))
+</code></pre>
+<h2 id="slots"><a class="anchor" href="#slots" aria-hidden="true">#</a>Slots</h2>
+<p>Slots insert or replace JSX at <code>app</code>, <code>home.footer</code>, <code>home.footer.status</code>, <code>prompt.footer</code>, <code>prompt.footer.status</code>,
+<code>prompt.footer.file</code>, <code>session.composer.top</code>, <code>sidebar.content</code>, or <code>sidebar.footer</code>.</p>
+<pre><code class="language-tsx">return context.ui.slot({
+  append: &quot;sidebar.content&quot;,
+  render: ({ sessionID }) =&gt; &lt;text&gt;{context.data.session.get(sessionID)?.title}&lt;/text&gt;,
+})
+</code></pre>
+<p>Use <code>prepend</code>, <code>append</code>, <code>before</code>, <code>after</code>, or <code>replace</code> for placement.</p>
+<pre><code class="language-tsx">context.ui.slot({ prepend: &quot;home.footer&quot;, render: () =&gt; &lt;text&gt;Before footer content&lt;/text&gt; })
+context.ui.slot({ append: &quot;home.footer&quot;, render: () =&gt; &lt;text&gt;After footer content&lt;/text&gt; })
+context.ui.slot({ before: &quot;home.footer&quot;, render: () =&gt; &lt;text&gt;Before footer slot&lt;/text&gt; })
+context.ui.slot({ after: &quot;home.footer&quot;, render: () =&gt; &lt;text&gt;After footer slot&lt;/text&gt; })
+context.ui.slot({ replace: &quot;home.footer&quot;, render: () =&gt; &lt;text&gt;New footer&lt;/text&gt; })
+</code></pre>
+<p>Use <code>home.footer.status</code> to add content to the built-in footer row without replacing it. Status contributions appear
+after Stackon&#39;s health indicators and before the version.</p>
+<pre><code class="language-tsx">context.ui.slot({ append: &quot;home.footer.status&quot;, render: () =&gt; &lt;text&gt;SYNCED&lt;/text&gt; })
+</code></pre>
+<h3 id="session-panels"><a class="anchor" href="#session-panels" aria-hidden="true">#</a>Session panels</h3>
+<p>Register a contribution to <code>session.panel</code>, then open the panel from a command. The host owns sizing, focus, and
+full-screen presentation; the plugin owns its contents. The selected name is passed to every contribution as
+<code>panel.name</code>, and each contribution decides whether to render.</p>
+<pre><code class="language-tsx">import { Show } from &quot;solid-js&quot;
+
+context.ui.slot({
+  append: &quot;session.panel&quot;,
+  render: (panel) =&gt; (
+    &lt;Show when={panel.name === &quot;acme.review&quot;}&gt;
+      &lt;ReviewPanel panel={panel} /&gt;
+    &lt;/Show&gt;
+  ),
+})
+
+context.ui.slot({
+  append: &quot;app&quot;,
+  render: () =&gt; {
+    context.keymap.layer(() =&gt; ({
+      mode: &quot;global&quot;,
+      commands: [
+        {
+          id: &quot;acme.review&quot;,
+          title: &quot;Open review&quot;,
+          slash: { name: &quot;review&quot; },
+          run: () =&gt; {
+            context.ui.panel.open(&quot;acme.review&quot;)
+          },
+        },
+      ],
+    }))
+    return null
+  },
+})
+</code></pre>
+<ul>
+<li>Opening outside a session returns <code>false</code>.</li>
+<li>This is an ordinary slot: all five placements and the existing replacement ordering rules apply.</li>
+<li>Use <code>append</code> for independently selectable contributions so they can coexist. <code>replace</code> still takes over the slot.</li>
+<li>Names are shared selection values, not registered claims. Use a plugin-prefixed name such as <code>acme.review</code> to avoid collisions. Opening a name with no matching renderer leaves the slot empty.</li>
+<li>Changing presentation preserves the mounted contributions. Closing the panel disposes them; disabling a plugin removes its contributions through normal slot cleanup.</li>
+<li>Its keyboard layers and input modes are active only while the panel owns input.</li>
+</ul>
+<p>The slot receives reactive <code>name</code>, <code>sessionID</code>, <code>width</code>, <code>presentation</code>, and <code>focused</code> properties, plus <code>focus</code>,
+<code>close</code>, and <code>toggleFullscreen</code> actions. The host keeps narrow terminals full-screen; <code>toggleFullscreen</code> has no effect
+until there is enough room for a side panel.</p>
+<pre><code class="language-tsx">import type { PanelInput } from &quot;@opencode/plugin/tui/context&quot;
+import { usePlugin } from &quot;@opencode/plugin/tui&quot;
+
+function ReviewPanel(props: { panel: PanelInput }) {
+  const context = usePlugin()
+  context.keymap.layer(() =&gt; ({
+    commands: [
+      {
+        id: &quot;acme.review.fullscreen&quot;,
+        bind: &quot;f&quot;,
+        run: props.panel.toggleFullscreen,
+      },
+    ],
+  }))
+  return &lt;text&gt;Reviewing {props.panel.sessionID}&lt;/text&gt;
+}
+</code></pre>
+<p>You can request full-screen presentation initially, inspect your active panel, or close it without affecting another
+plugin&#39;s panel.</p>
+<pre><code class="language-ts">context.ui.panel.open(&quot;acme.review&quot;, { presentation: &quot;fullscreen&quot; })
+const current = context.ui.panel.current()
+context.ui.panel.close()
+</code></pre>
+<h2 id="formatting"><a class="anchor" href="#formatting" aria-hidden="true">#</a>Formatting</h2>
+<p>Format filesystem paths for display, including home-directory abbreviation.</p>
+<pre><code class="language-ts">const displayPath = context.ui.format.path(context.location?.directory ?? &quot;/home/me/project&quot;)
+</code></pre>
+<h2 id="publish-and-load"><a class="anchor" href="#publish-and-load" aria-hidden="true">#</a>Publish and load</h2>
+<p>Expose the TUI plugin through <code>./tui</code>; add OpenTUI peers when the plugin renders JSX.</p>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;opencode-acme-plugin&quot;,
+  &quot;type&quot;: &quot;module&quot;,
+  &quot;exports&quot;: {
+    &quot;.&quot;: &quot;./src/index.ts&quot;,
+    &quot;./tui&quot;: &quot;./src/tui.tsx&quot;
+  },
+  &quot;dependencies&quot;: {
+    &quot;@opencode/plugin&quot;: &quot;latest&quot;
+  },
+  &quot;peerDependencies&quot;: {
+    &quot;@opentui/core&quot;: &quot;&gt;=0.8.0&quot;,
+    &quot;@opentui/solid&quot;: &quot;&gt;=0.8.0&quot;,
+    &quot;solid-js&quot;: &quot;&gt;=1.9.0&quot;
+  }
+}
+</code></pre>
+<p>Export <code>./tui</code> beside a <a href="/docs/build/plugins/server">server part</a> or <a href="/docs/build/plugins/gui">GUI part</a> for automatic loading.</p>
+<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin&quot;
+
+export default Plugin.define({
+  id: &quot;acme.server&quot;,
+  setup() {},
+})
+</code></pre>
+<p>Configure a TUI-only package in <a href="/docs/cli/plugins"><code>cli.json</code></a> so it remains active against remote servers.</p>
+<pre><code class="language-json">{
+  &quot;plugins&quot;: [&quot;opencode-acme-plugin&quot;]
+}
+</code></pre>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/server"><span>Previous</span>Server</a><a class="next" href="/docs/build/plugins/gui"><span>Next</span>GUI</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

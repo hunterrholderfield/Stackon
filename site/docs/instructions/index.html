@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Instructions · Docs — Stackon</title>
+  <meta name="description" content="Give Stackon persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works." />
+  <link rel="canonical" href="https://stackon.ai/docs/instructions" />
+  <meta property="og:title" content="Instructions · Docs — Stackon" />
+  <meta property="og:description" content="Give Stackon persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works." />
+  <meta property="og:url" content="https://stackon.ai/docs/instructions" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions" aria-current="page">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Instructions</h1>
+        <p class="docs-lede">Give Stackon persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works.</p>
+<p>Add an <code>AGENTS.md</code> file to give Stackon persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements.</p>
+<pre><code class="language-md"># Project instructions
+
+- Run `bun typecheck` after changing TypeScript.
+- Keep database queries in `src/database`.
+- Do not edit generated files directly.
+</code></pre>
+<p>Commit project instruction files so everyone working in the repository receives the same guidance.</p>
+<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true">#</a>Scope</h2>
+<p>Place <code>AGENTS.md</code> in the directory where its guidance should apply. Stackon loads the global file followed by every <code>AGENTS.md</code> from the current workspace directory toward the home directory. For workspaces outside the home directory, it stops at the project root.</p>
+<pre><code class="language-text">~/.config/opencode/AGENTS.md
+~/code/my-project/AGENTS.md
+~/code/my-project/packages/AGENTS.md
+~/code/my-project/packages/web/AGENTS.md  ← current workspace
+</code></pre>
+<p>In this example, all four files are loaded. They are combined in this order:</p>
+<pre><code class="language-text">~/.config/opencode/AGENTS.md
+packages/web/AGENTS.md
+packages/AGENTS.md
+AGENTS.md
+</code></pre>
+<p>Keep guidance that applies everywhere in the global file. Put repository-wide guidance at the project root and more specific guidance closer to the code it covers. Stackon combines the files and does not resolve conflicts between them.</p>
+<p>If the workspace is outside the project root, only the global file is loaded. Set <code>OPENCODE_DISABLE_PROJECT_CONFIG=1</code> to skip project <code>AGENTS.md</code> discovery without disabling the global file.</p>
+<h3 id="claudemd-fallback"><a class="anchor" href="#claudemd-fallback" aria-hidden="true">#</a>CLAUDE.md fallback</h3>
+<p>In any directory without an <code>AGENTS.md</code>, Stackon reads <code>CLAUDE.md</code> instead. Without a global
+<code>~/.config/opencode/AGENTS.md</code>, it reads <code>~/.claude/CLAUDE.md</code>. A directory&#39;s <code>AGENTS.md</code> always wins over its
+<code>CLAUDE.md</code>, so a symlink between the two loads once.</p>
+<p>Set <code>OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1</code> to skip every <code>CLAUDE.md</code>, or <code>OPENCODE_DISABLE_CLAUDE_CODE=1</code> to also skip
+<code>.claude</code> skills. The server reads both when it starts. For the background service, persist them with
+<code>stackon service set env</code> and run <code>stackon service restart</code>.</p>
+<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true">#</a>Discovery</h2>
+<p>Instruction files below the workspace are discovered as the agent explores the project. Reading a file or listing a directory loads any <code>AGENTS.md</code> files between that target and the workspace.</p>
+<pre><code class="language-text">my-project/                         ← current workspace
+├── AGENTS.md                       loaded initially
+└── packages/
+    └── web/
+        ├── AGENTS.md               loaded when this area is read
+        └── src/
+            └── app.ts              read target
+</code></pre>
+<p>Nested files are loaded nearest-first and deduplicated while their instruction entry remains in model-visible history. Reading the same area again does not normally inject them again. If compaction or a revert removes that entry, a later read can load the file again.</p>
+<p>Edits to a nested file are not detected automatically after it loads. Start a new session when updated text must apply immediately.</p>
+<h2 id="ordering"><a class="anchor" href="#ordering" aria-hidden="true">#</a>Ordering</h2>
+<p>The selected agent or provider system prompt is sent first. Stackon then assembles initial instructions in this order:</p>
+<pre><code class="language-text">1. Agent or provider system prompt
+2. Code Mode tool guidance, when enabled
+3. MCP server, reference, and skill guidance
+4. Global and project AGENTS.md files, then configured instructions
+5. Built-in date and environment context
+6. Session-specific instruction entries supplied through the API
+</code></pre>
+<p>These sources are combined rather than used as overrides. Nested <code>AGENTS.md</code> files discovered later are added to session history in discovery order.</p>
+<h2 id="updates"><a class="anchor" href="#updates" aria-hidden="true">#</a>Updates</h2>
+<p>Edit a global or upward-discovered <code>AGENTS.md</code> while a session is running to update its guidance.</p>
+<pre><code class="language-bash">$ printf &#39;\n- Run the integration suite before committing.\n&#39; &gt;&gt; AGENTS.md
+</code></pre>
+<p>Before the next model request, Stackon detects the change and adds an instruction update before delivering pending input:</p>
+<pre><code class="language-text">AGENTS.md changes
+→ instruction update
+→ next prompt
+</code></pre>
+<ul>
+<li>Removing every ambient <code>AGENTS.md</code> tells the session that the previous ambient instructions no longer apply.</li>
+<li>A temporary read failure preserves the last known instructions instead of treating them as deleted.</li>
+<li>Moving a session retains its instruction state, so guidance at the destination is introduced as an update.</li>
+<li>Committing a session revert clears its instruction state and reloads instructions before the next prompt.</li>
+</ul>
+<p>Instruction values remain privileged. Clients can see which sources changed, but not their contents.</p>
+<h2 id="configuration"><a class="anchor" href="#configuration" aria-hidden="true">#</a>Configuration</h2>
+<p>Use the <code>instructions</code> array to add files, glob patterns, or HTTP(S) URLs alongside discovered <code>AGENTS.md</code> files:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;instructions&quot;: [
+    &quot;CONTRIBUTING.md&quot;,
+    &quot;docs/guidelines/*.md&quot;,
+    &quot;~/rules/opencode.md&quot;,
+    &quot;https://example.com/instructions.md&quot;,
+  ],
+}
+</code></pre>
+<p>Configured instructions load after <code>AGENTS.md</code> files, in the order they are listed. Entries from every config document are combined.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relative path or glob</td>
+<td>Searched in each directory from the workspace up to the project root</td>
+</tr>
+<tr>
+<td><code>~/</code> path</td>
+<td>Resolved from your home directory</td>
+</tr>
+<tr>
+<td>Absolute path</td>
+<td>Used as written; the file name may be a glob</td>
+</tr>
+<tr>
+<td><code>http://</code> or <code>https://</code></td>
+<td>Fetched when config loads, with a five-second timeout</td>
+</tr>
+</tbody></table>
+</div><ul>
+<li>Local files update like <code>AGENTS.md</code> when they change. New files matching a glob load on the next config change.</li>
+<li>Missing files are skipped. A URL that cannot be fetched is skipped, or keeps its last fetched content.</li>
+<li>With <code>OPENCODE_DISABLE_PROJECT_CONFIG=1</code>, or when the workspace is outside the project, relative entries resolve against the global config directory.</li>
+</ul>
+<p>A connected <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace can also share instructions.</p>
+<p>See <a href="/docs/config">Config</a> for configuration locations and precedence.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/policies"><span>Previous</span>Policies</a><a class="next" href="/docs/warming"><span>Next</span>Warming</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Web search · Docs — Stackon</title>
+  <meta name="description" content="Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches." />
+  <link rel="canonical" href="https://stackon.ai/docs/websearch" />
+  <meta property="og:title" content="Web search · Docs — Stackon" />
+  <meta property="og:description" content="Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches." />
+  <meta property="og:url" content="https://stackon.ai/docs/websearch" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch" aria-current="page">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Web search</h1>
+        <p class="docs-lede">Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches.</p>
+<p>Ask Stackon for current information and it can search the web, read the results, and include source links in its response.</p>
+<pre><code class="language-text">Find the latest Bun release and summarize the changes.
+</code></pre>
+<p>The first search asks you to allow web search and select a provider. Stackon remembers your choice for later sessions.</p>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<p>Stackon includes five search providers:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>ID</th>
+<th>Environment variable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Exa</td>
+<td><code>exa</code></td>
+<td><code>EXA_API_KEY</code></td>
+</tr>
+<tr>
+<td>Firecrawl</td>
+<td><code>firecrawl</code></td>
+<td><code>FIRECRAWL_API_KEY</code></td>
+</tr>
+<tr>
+<td>Parallel</td>
+<td><code>parallel</code></td>
+<td><code>PARALLEL_API_KEY</code></td>
+</tr>
+<tr>
+<td>Tavily</td>
+<td><code>tavily</code></td>
+<td><code>TAVILY_API_KEY</code></td>
+</tr>
+<tr>
+<td>TinyFish</td>
+<td><code>tinyfish</code></td>
+<td><code>TINYFISH_API_KEY</code> (optional)</td>
+</tr>
+</tbody></table>
+</div><p>Connect an account from the TUI with <code>/connect</code>, or set the provider&#39;s environment variable before starting Stackon.</p>
+<pre><code class="language-bash">$ TAVILY_API_KEY=your-key opencode
+</code></pre>
+<h3 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true">#</a>Claude Agent</h3>
+<p>When <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> is connected, it also offers a search provider with the ID <code>claude-agent</code>. It runs Claude Code&#39;s WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.</p>
+<p>Claude Agent is never picked automatically. Select it in <code>opencode.jsonc</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;websearch&quot;: {
+    &quot;provider&quot;: &quot;claude-agent&quot;,
+  },
+}
+</code></pre>
+<p>WebSearch returns page contents encrypted, so a Claude model has to run each search. Haiku runs it, and its short summary of the results comes first, followed by the links. Searches use the Claude Agent provider&#39;s connection settings and the account your chats used last.</p>
+<h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true">#</a>Selection</h2>
+<p>Set a provider in <code>opencode.jsonc</code> to skip the selection prompt.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;websearch&quot;: {
+    &quot;provider&quot;: &quot;tavily&quot;,
+  },
+}
+</code></pre>
+<p>Use <code>&quot;random&quot;</code> to choose an available provider automatically. Each session keeps using its selected provider until that provider fails over.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;websearch&quot;: {
+    &quot;provider&quot;: &quot;random&quot;,
+  },
+}
+</code></pre>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<p>With random selection, a search that hits a rate limit, a used-up quota or plan limit, or an error reported by the provider&#39;s search service is retried with another available provider. A rate-limited provider waits for its <code>Retry-After</code> period, or 60 seconds when the response does not include one. A provider with a used-up quota or a reported error waits 15 minutes. The session keeps using the new provider. If every provider fails, the search reports the last provider&#39;s error. A provider you chose directly never fails over.</p>
+<pre><code class="language-text">A provider returns HTTP 429
+→ that provider enters cooldown
+→ OpenCode retries with another provider
+</code></pre>
+<p>If every provider is cooling down, the search fails immediately. Moving a session or restarting its server clears its remembered provider; cooldowns are shared by sessions in the same workspace.</p>
+<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h2>
+<p>Web searches use the <code>websearch</code> permission action and the search query as the resource. Ask before searches that are not explicitly allowed.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;permissions&quot;: [
+    {
+      &quot;action&quot;: &quot;websearch&quot;,
+      &quot;resource&quot;: &quot;*&quot;,
+      &quot;effect&quot;: &quot;ask&quot;,
+    },
+  ],
+}
+</code></pre>
+<p>See <a href="/docs/permissions">Permissions</a> for rule order and matching.</p>
+<h2 id="disable"><a class="anchor" href="#disable" aria-hidden="true">#</a>Disable</h2>
+<p>Set <code>websearch</code> to <code>false</code> to remove the web search tool from model requests.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;websearch&quot;: false,
+}
+</code></pre>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/providers"><span>Previous</span>Providers</a><a class="next" href="/docs/network"><span>Next</span>Network</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

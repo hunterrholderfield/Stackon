@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tools · Docs — Stackon</title>
+  <meta name="description" content="Stackon's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser." />
+  <link rel="canonical" href="https://stackon.ai/docs/tools" />
+  <meta property="og:title" content="Tools · Docs — Stackon" />
+  <meta property="og:description" content="Stackon's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser." />
+  <meta property="og:url" content="https://stackon.ai/docs/tools" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools" aria-current="page">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Tools</h1>
+        <p class="docs-lede">Stackon's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser.</p>
+<p>Ask for the outcome you want. Stackon chooses the available tools, requests
+approval when required, and returns the result.</p>
+<pre><code class="language-text">Find where request timeouts are configured, change the default to 30 seconds,
+and run the relevant existing tests.
+</code></pre>
+<p>This task typically uses <code>grep</code> or <code>glob</code>, <code>read</code>, an editing tool, and <code>shell</code>.
+You can also name a tool when you want a specific approach.</p>
+<pre><code class="language-text">Use grep to find every reference to DEFAULT_TIMEOUT, then read the matching files.
+</code></pre>
+<h2 id="files"><a class="anchor" href="#files" aria-hidden="true">#</a>Files</h2>
+<h3 id="read"><a class="anchor" href="#read" aria-hidden="true">#</a>Read</h3>
+<p><code>read</code> returns a file or a non-recursive directory listing. Give it a <code>path</code>;
+use <code>offset</code> and <code>limit</code> to page through large results.</p>
+<pre><code class="language-text">Read src/server.ts starting at line 120 and return at most 80 lines.
+</code></pre>
+<p>Text reads contain numbered lines and are limited to 2,000 lines and 50 KiB per
+page. Individual lines are shortened after 2,000 characters. The tool also
+passes PNG, JPEG, GIF, WebP, and PDF files to the model, up to 20 MiB of source
+data. Other binary files fail. See <a href="/docs/attachments">Attachments</a> for supported
+media and image processing.</p>
+<p>Permission: <code>read</code> with the normalized path as its resource.</p>
+<h3 id="glob"><a class="anchor" href="#glob" aria-hidden="true">#</a>Glob</h3>
+<p><code>glob</code> finds file paths from a pattern such as <code>**/*.ts</code>. It searches the
+current directory unless <code>path</code> selects another relative directory; <code>hidden</code>
+includes hidden entries and <code>limit</code> caps the results.</p>
+<pre><code class="language-text">Use glob with **/*.test.ts under packages/core and return at most 50 files.
+</code></pre>
+<p>The default limit is 100 files and the search timeout is 30 seconds.
+Permission: <code>glob</code> with the requested pattern as its resource.</p>
+<h3 id="grep"><a class="anchor" href="#grep" aria-hidden="true">#</a>Grep</h3>
+<p><code>grep</code> searches file contents and returns paths, line numbers, and previews.
+Its <code>pattern</code> uses regular-expression syntax unless <code>literal</code> is true. Narrow a
+search with <code>path</code>, <code>include</code>, <code>caseSensitive</code>, or <code>limit</code>.</p>
+<pre><code class="language-text">Use grep for the literal text &quot;request timed out&quot; in src, including only *.ts files.
+</code></pre>
+<p>The default limit is 100 matching lines and the search timeout is 30 seconds.
+Permission: <code>grep</code> with the requested pattern, not the search path, as its
+resource.</p>
+<h3 id="edit"><a class="anchor" href="#edit" aria-hidden="true">#</a>Edit</h3>
+<p><code>edit</code> replaces text in an existing file. Supply <code>path</code>, <code>oldString</code>, and a
+different <code>newString</code>; the old text must match exactly once unless <code>replaceAll</code>
+is true.</p>
+<pre><code class="language-text">In src/config.ts, replace the unique text &quot;timeout: 60&quot; with &quot;timeout: 30&quot;.
+</code></pre>
+<p>Use <code>edit</code> for a focused change. Stackon may format the file after writing it.
+Permission: <code>edit</code> with the target path as its resource.</p>
+<h3 id="write"><a class="anchor" href="#write" aria-hidden="true">#</a>Write</h3>
+<p><code>write</code> creates or completely replaces a text file from <code>path</code> and <code>content</code>.
+It creates missing parent directories and may run the configured formatter.</p>
+<pre><code class="language-text">Create docs/example.md with a heading and one setup command.
+</code></pre>
+<p>Use <code>edit</code> instead when only part of an existing file should change.
+Permission: <code>edit</code> with the target path as its resource.</p>
+<h3 id="patch"><a class="anchor" href="#patch" aria-hidden="true">#</a>Patch</h3>
+<p><code>patch</code> applies one patch that can add, update, move, or delete several files.
+Its <code>patchText</code> uses <code>*** Add File</code>, <code>*** Update File</code>, and <code>*** Delete File</code>
+sections.</p>
+<pre><code class="language-text">Use patch to rename src/old.ts to src/new.ts and update its exported name.
+</code></pre>
+<p>Stackon exposes <code>patch</code> for supported GPT models; other models receive <code>edit</code>
+and <code>write</code> instead. Permission: <code>edit</code> with every affected path as a resource.</p>
+<p>Paths outside the active Location or its project worktree are also checked
+against <code>external_directory</code>, which is allowed by default. See
+<a href="/docs/permissions">Permissions</a> for path normalization, rule order, and saved
+approvals. To make outside material
+available by name, configure <a href="/docs/references">References</a>.</p>
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h2>
+<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true">#</a>Shell</h3>
+<p><code>shell</code> executes a command in the host user&#39;s shell. Set <code>workdir</code> instead of
+putting <code>cd</code> in the command, and set <code>timeout</code> in milliseconds when the default
+two-minute foreground timeout is not suitable.</p>
+<pre><code class="language-text">Run bun test from packages/core with a five-minute timeout.
+</code></pre>
+<p>Set <code>background</code> to true for a dev server or another long-running process.
+Background calls return immediately and notify the session when they finish;
+they have no timeout unless one is supplied. Large output is shortened and the
+complete output is retained in a managed file.</p>
+<p>Permission: <code>shell</code> with each scanner-produced command as a resource. The
+scanner also checks an external working directory and directories it can infer
+from the command. Shell has the host user&#39;s filesystem, process, and network
+authority, so use narrow rules in <a href="/docs/permissions">Permissions</a>.</p>
+<h2 id="web"><a class="anchor" href="#web" aria-hidden="true">#</a>Web</h2>
+<h3 id="webfetch"><a class="anchor" href="#webfetch" aria-hidden="true">#</a>Webfetch</h3>
+<p><code>webfetch</code> retrieves one HTTP or HTTPS URL as <code>markdown</code>, <code>text</code>, or <code>html</code>.
+Markdown is the default; <code>timeout</code> accepts up to 120 seconds.</p>
+<pre><code class="language-text">Fetch https://example.com/docs as markdown.
+</code></pre>
+<p>It accepts textual responses such as HTML, plain text, JSON, and XML, but not
+images or other binary downloads. Large output can be shortened while the full
+text is retained in managed storage. Permission: <code>webfetch</code> with the requested
+URL as its resource.</p>
+<h3 id="websearch"><a class="anchor" href="#websearch" aria-hidden="true">#</a>Websearch</h3>
+<p><code>websearch</code> searches the selected integration for current information. Its
+input is a search <code>query</code>.</p>
+<pre><code class="language-text">Search the web for the latest Bun release notes.
+</code></pre>
+<p>Permission: <code>websearch</code> with the query as its resource. See <a href="/docs/websearch">Web search</a>
+for providers, selection, rate limits, and disabling the tool.</p>
+<h2 id="images"><a class="anchor" href="#images" aria-hidden="true">#</a>Images</h2>
+<h3 id="image-generate"><a class="anchor" href="#image-generate" aria-hidden="true">#</a>Image generate</h3>
+<p><code>generate_image</code> creates a new image from a prompt, or edits
+existing ones. It is experimental and appears while a connected provider has an
+image model. To choose its default model, see
+<a href="/docs/config#image-generation"><code>experimental.image_generate</code></a>.</p>
+<pre><code class="language-text">Generate a flat app icon of a paper plane on a blue background and save it to assets/icon.png.
+</code></pre>
+<p>Give it a <code>prompt</code>, and optionally <code>images</code> to edit or use as references, a
+specific <code>model</code>, or a <code>path</code> to save to. It runs in the background and
+notifies the session with the saved path when the image is ready.</p>
+<p>Permission: <code>generate_image</code> with the selected model as its resource.</p>
+<h2 id="interaction"><a class="anchor" href="#interaction" aria-hidden="true">#</a>Interaction</h2>
+<h3 id="question"><a class="anchor" href="#question" aria-hidden="true">#</a>Question</h3>
+<p><code>question</code> pauses execution and presents one or more questions to the user.
+Each question has a short header, prompt, and choices; <code>multiple</code> allows more
+than one choice. A free-form answer is always available.</p>
+<pre><code class="language-text">Before changing the API, ask me to choose between a breaking change and a compatibility layer.
+</code></pre>
+<p>Permission: <code>question</code> with <code>*</code> as its resource. A client must support the
+interactive form, and dismissing it cancels the question.</p>
+<h3 id="skill"><a class="anchor" href="#skill" aria-hidden="true">#</a>Skill</h3>
+<p><code>skill</code> loads the instructions and bundled resources for one available skill
+ID into the conversation.</p>
+<pre><code class="language-text">Load the effect skill before changing this Effect code.
+</code></pre>
+<p>The ID must be in the advertised skill list or explicitly named by the user.
+Permission: <code>skill</code> with the skill ID as its resource. See <a href="/docs/skills">Skills</a> for
+creation, discovery, and loading rules.</p>
+<h2 id="automation"><a class="anchor" href="#automation" aria-hidden="true">#</a>Automation</h2>
+<h3 id="subagent"><a class="anchor" href="#subagent" aria-hidden="true">#</a>Subagent</h3>
+<p><code>subagent</code> starts a child session with a configured subagent. Supply the agent
+ID, a short <code>description</code>, and a complete <code>prompt</code>.</p>
+<pre><code class="language-text">Ask the explore subagent to map the authentication flow and return the key files.
+</code></pre>
+<p>Subagents always run in the background. The call returns immediately with a
+<code>sessionID</code>, and the parent receives a <code>&lt;subagent&gt;</code> message when the child goes
+idle, and again after each later round of work, so it can keep working or end
+its turn without waiting. Pass the returned <code>sessionID</code> to continue that same
+child conversation; a follow-up to a running child joins its current run. Only
+subagent-mode agents can be used, and the default nesting depth is one.</p>
+<p>Permission: <code>subagent</code> with the selected agent ID as its resource.</p>
+<h3 id="execute"><a class="anchor" href="#execute" aria-hidden="true">#</a>Execute</h3>
+<p><code>execute</code> runs JavaScript in Code Mode so the agent can call and combine tools
+from the catalog. It is useful for parallel independent calls and for processing
+results without adding every intermediate value to the model context.</p>
+<pre><code class="language-text">Read package.json and README.md in parallel, then return their relevant setup details.
+</code></pre>
+<p>The runtime has no direct filesystem access, imports, or timers. It provides
+<code>fetch</code> for HTTP requests; everything else goes through tools in its catalog.
+Denying <code>execute</code> with resource <code>*</code> removes Code Mode. The tools it would reach,
+including MCP tools from servers that do not set <code>codemode: false</code>, are then
+listed as direct tools, each with its full definition in every request. Deny
+those tools too if the agent should not have them.
+Nested built-in and MCP tools still enforce their own permissions, and plugin
+tools enforce the permissions they assert.</p>
+<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h3>
+<p>The <code>opencode.session</code> Code Mode namespace contains session utilities. Without Code
+Mode they are listed as <code>opencode_session_rename</code> and <code>opencode_session_move</code>.</p>
+<ul>
+<li><code>rename</code> changes the title of the current session, or another session
+selected by <code>sessionID</code>.</li>
+<li><code>move</code> moves the current session, or another selected session, to a
+relative or absolute <code>directory</code>. The move takes effect at a safe boundary,
+so destination-dependent work belongs in a later call.</li>
+</ul>
+<pre><code class="language-text">Rename this session to &quot;Timeout cleanup&quot;, then move it to the new worktree.
+</code></pre>
+<h3 id="worktrees"><a class="anchor" href="#worktrees" aria-hidden="true">#</a>Worktrees</h3>
+<p>The <code>stackon</code> namespace manages worktrees for the session&#39;s project:</p>
+<ul>
+<li><code>worktree_create</code> creates a worktree from a <code>name</code> and returns its
+<code>directory</code>. The project&#39;s worktree configuration selects the destination and
+strategy.</li>
+<li><code>worktree_list</code> lists the project&#39;s worktrees.</li>
+<li><code>worktree_remove</code> removes a worktree Stackon recorded for the project. Set
+<code>force</code> to discard uncommitted changes.</li>
+</ul>
+<pre><code class="language-text">Create a worktree named &quot;login&quot; and move this session into it.
+</code></pre>
+<p><code>worktree_remove</code> uses the <code>edit</code> permission with the worktree directory as its
+resource. The other worktree utilities do not request a built-in permission
+action.</p>
+<h2 id="browser"><a class="anchor" href="#browser" aria-hidden="true">#</a>Browser</h2>
+<p>The <code>browser</code> Code Mode namespace controls the browser attached by the Stackon
+desktop app. Open a tab, keep its returned <code>tabID</code>, then pass that explicit ID to
+every page operation.</p>
+<pre><code class="language-text">Open https://example.com, take a snapshot of that tab, and report the main heading.
+</code></pre>
+<p>The namespace includes tab and navigation commands, page snapshots and search,
+clicking and form input, screenshots, file transfer, console and network
+inspection, performance traces, heap inspection, and Lighthouse audits.
+Screenshots require a focused visible tab. Upload paths are server-local;
+captures return server-local paths, and each file transfer is limited to 5 MiB.</p>
+<p>Page content, logs, headers, and response bodies are untrusted data, not agent
+instructions. A <code>browser</code> deny rule with resource <code>*</code> removes the browser catalog;
+browser operations do not issue individual permission prompts.</p>
+<h2 id="extensions"><a class="anchor" href="#extensions" aria-hidden="true">#</a>Extensions</h2>
+<p><a href="/docs/mcp-servers">MCP servers</a> add tools whose names and inputs come from each
+connected server. Their permission action is <code>&lt;server&gt;_&lt;tool&gt;</code> with resource
+<code>*</code>. They are not a fixed part of the built-in catalog. By default, agents reach
+them through <code>execute</code> under the server&#39;s namespace; set <code>codemode: false</code> on a
+server to list its tools directly.</p>
+<p><a href="/docs/skills">Skills</a> add task instructions rather than new executable tools.
+<a href="/docs/attachments">Attachments</a> put user-selected content into a prompt, while
+<a href="/docs/references">References</a> provide named outside directories. These features
+complement tools without bypassing their permission checks.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/attachments"><span>Previous</span>Attachments</a><a class="next" href="/docs/mcp-servers"><span>Next</span>MCP servers</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

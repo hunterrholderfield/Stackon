@@ -98,3 +98,33 @@ document.querySelector(".wordmark")?.addEventListener("click", (e) => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Changelog page: the latest GitHub releases. Text only (textContent), so release notes can't inject markup.
+const releaseList = document.querySelector("[data-releases]");
+if (releaseList) {
+  fetch("https://api.github.com/repos/hunterrholderfield/Stackon/releases?per_page=20")
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((releases) =>
+      releases
+        .filter((r) => !r.draft)
+        .forEach((r) => {
+          const li = document.createElement("li");
+          const head = document.createElement("a");
+          head.href = r.html_url;
+          head.className = "mono";
+          head.textContent = r.name || r.tag_name;
+          const date = document.createElement("time");
+          date.dateTime = r.published_at;
+          date.textContent = new Date(r.published_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+          const notes = document.createElement("pre");
+          notes.textContent = (r.body || "").trim();
+          li.append(head, date, notes);
+          releaseList.append(li);
+        })
+    )
+    .catch(() => {
+      const li = document.createElement("li");
+      li.textContent = "Couldn't load releases here. See them on GitHub.";
+      releaseList.append(li);
+    });
+}

@@ -4,11 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Plugins · Docs — Stackon</title>
-  <meta name="description" content="Stackon is an open coding agent. Bring any model, run it on your machine, and use it from your desktop, terminal, phone or your own code." />
+  <meta name="description" content="Add npm packages or local plugin directories to Stackon in opencode.json, and enable or disable plugins by ID or wildcard." />
   <link rel="canonical" href="https://stackon.ai/docs/plugins" />
-  <meta name="robots" content="noindex" />
   <meta property="og:title" content="Plugins · Docs — Stackon" />
-  <meta property="og:description" content="Bring any model. Run it anywhere. Extend it with MCP servers, plugins and skills." />
+  <meta property="og:description" content="Add npm packages or local plugin directories to Stackon in opencode.json, and enable or disable plugins by ID or wildcard." />
   <meta property="og:url" content="https://stackon.ai/docs/plugins" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#0A0A0A" />
@@ -25,7 +24,7 @@
     })();
   </script>
 </head>
-<body>
+<body class="docs">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -42,24 +41,208 @@
   <nav id="primary-nav" class="sidenav" aria-label="Primary">
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/product"><span>[2]</span> Product</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/console"><span>[4]</span> Console</a></li>
-      <li><a href="/pricing"><span>[5]</span> Pricing</a></li>
-      <li><a href="/enterprise"><span>[6]</span> Enterprise</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
     </ol>
   </nav>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Plugins<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">This part of the Stackon docs is being written. Until it's up, the README on GitHub is the best place to start.</p>
-      <div class="actions">
-        <a class="btn btn-ghost" data-link="readme" href="#">Read the README</a>
-        <a class="btn btn-ghost" data-link="community" href="#">Discussions</a>
-        <a class="btn btn-ghost" href="/">Back home</a>
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins" aria-current="page">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
       </div>
-    </section>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Plugins</h1>
+        <p class="docs-lede">Add npm packages or local plugin directories to Stackon in opencode.json, and enable or disable plugins by ID or wildcard.</p>
+<p>Add published packages, versioned packages, scoped packages, or local plugin directories to <code>opencode.json(c)</code>.</p>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;plugins&quot;: [
+    &quot;opencode-acme-plugin&quot;,
+    &quot;opencode-acme-plugin@1.2.0&quot;,
+    &quot;@acme/opencode-plugin&quot;,
+    &quot;./plugins/local&quot;,
+    &quot;../shared/plugin&quot;,
+    &quot;/absolute/path/plugin&quot;,
+    &quot;file:///home/me/plugins/local&quot;,
+    {
+      &quot;package&quot;: &quot;@acme/opencode-plugin&quot;,
+      &quot;options&quot;: {
+        &quot;agent&quot;: &quot;reviewer&quot;,
+        &quot;strict&quot;: true,
+      },
+    },
+  ],
+}
+</code></pre>
+<p>Relative paths resolve from the config file containing the entry.</p>
+<p>Configured local paths must be directories. A path to a single file is skipped. See <a href="/docs/build/plugins#load">Load</a> for
+how Stackon finds each part in a directory.</p>
+<p>Plugin arrays from applicable config files are applied from lowest to highest precedence instead of replacing one
+another.</p>
+<pre><code class="language-text">~/.config/opencode/opencode.jsonc
+./opencode.jsonc
+./.opencode/opencode.jsonc
+</code></pre>
+<h2 id="discover"><a class="anchor" href="#discover" aria-hidden="true">#</a>Discover</h2>
+<p>Stackon also loads direct <code>.ts</code> and <code>.js</code> files and immediate plugin package directories from every discovered
+<code>.opencode/plugins/</code> directory.</p>
+<pre><code class="language-text">.opencode/
+└── plugins/
+    ├── concise.ts
+    ├── reviewer.js
+    └── acme-package/
+</code></pre>
+<p>Global plugins use the same discovery layout under the Stackon config directory.</p>
+<pre><code class="language-text">~/.config/opencode/plugins/
+</code></pre>
+<p>A <code>plugins/</code> directory beside a project-root <code>opencode.json(c)</code> is not discovered automatically; configure its plugin
+directories explicitly or move it under <code>.opencode/</code>.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [&quot;./plugins/local&quot;]
+}
+</code></pre>
+<h2 id="control"><a class="anchor" href="#control" aria-hidden="true">#</a>Control</h2>
+<p>Plugin entries are processed in order. Prefix an ID or wildcard with <code>-</code> to disable it, use <code>*</code> for every plugin, and
+use <code>.*</code> to match an ID prefix. A later ID re-enables a plugin.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [&quot;*&quot;, &quot;-opencode.provider.*&quot;, &quot;opencode.provider.openai&quot;, &quot;-acme.reviewer&quot;]
+}
+</code></pre>
+<p>To disable the notice added to new forks, add <code>&quot;-opencode.fork-notice&quot;</code> to <code>plugins</code>.</p>
+<p>Two built-in plugins ignore removals so that a repository cannot switch off
+<a href="/docs/policies">policy</a> enforcement: <code>opencode.config.policy</code> and
+<code>opencode.provider.opencode</code>, the Console connection that delivers organization
+policy.</p>
+<h2 id="manage"><a class="anchor" href="#manage" aria-hidden="true">#</a>Manage</h2>
+<p>Install, list, check, update, or remove global package plugins with the CLI.</p>
+<pre><code class="language-sh">stackon plugin add opencode-acme-plugin@1.2.0
+stackon plugin list
+stackon plugin list --builtin
+stackon plugin check
+stackon plugin update
+stackon plugin update opencode-acme-plugin
+stackon plugin remove opencode-acme-plugin@1.2.0
+</code></pre>
+<p><code>plugin check</code> checks server, GUI-only, and TUI-only package plugins for updates. <code>plugin update</code> updates every outdated package;
+pass a configured package target to check or update only that package. Local plugins and exact package revisions are
+skipped.</p>
+<p>A package updates itself when it names what to follow: <code>name@latest</code>, a version range such as <code>name@^1.2.0</code>,
+<code>name@~1.2.0</code>, <code>name@1.x</code> or <code>name@&gt;=1.2.0 &lt;2</code>, a Git branch such as <code>github:acme/plugin#main</code>, or a Git <code>semver:</code> range.
+Stackon checks it on startup and every 24 hours, installs a newer version, and reloads it. A range only moves to versions
+inside it. If the new version fails to load, the previous one keeps running and stays installed.</p>
+<p>A bare name (<code>name</code>) or repository (<code>github:acme/plugin</code>) stays on the version it installed. So do other npm tags such as
+<code>name@next</code> and Git tags. <code>plugin check</code> still reports their updates and <code>plugin update</code> installs them. Exact versions and
+commit hashes are pinned.</p>
+<p>Package installation accepts npm names with versions, tags, or ranges, plus npm-compatible Git package specifications.
+Git repositories can use hosted shortcuts, HTTPS, or SSH, including private repositories available through your existing
+Git credentials.</p>
+<pre><code class="language-sh">stackon plugin add @acme/opencode-plugin@latest
+stackon plugin add github:acme/opencode-plugin
+stackon plugin add git+ssh://git@github.com/acme/opencode-plugin.git#main
+stackon plugin add &#39;github:acme/plugins#main::path:packages/opencode-plugin&#39;
+</code></pre>
+<p>Branches, tags, complete commit hashes, and npm&#39;s <code>::path:</code> repository-subdirectory selectors are supported. Configure
+local paths directly; tarball and npm alias targets are not accepted by <code>plugin add</code>.</p>
+<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true">#</a>Reload</h2>
+<p>Changes under watched config directories reload automatically. Server startup loads cached package plugins immediately,
+installs missing packages in the background, and checks unpinned npm and Git plugins for updates. Exact npm versions and
+full Git commit hashes stay pinned. Changes to unwatched local dependencies
+may still require restarting Stackon.</p>
+<pre><code class="language-sh">touch .opencode/plugins/concise/index.ts
+stackon service restart
+</code></pre>
+<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true">#</a>Desktop</h2>
+<p>A plugin that exports <code>./gui-experimental</code> also adds panels, commands, or settings to Stackon Desktop. The app loads
+plugins from the server it runs, so configure the plugin in your global <code>opencode.json(c)</code> to use it in every window.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [&quot;opencode-acme-plugin&quot;],
+}
+</code></pre>
+<p><strong>Settings &gt; Extensions &gt; Plugins</strong> lists them when the app&#39;s own server is selected. A plugin&#39;s switch turns off only
+its desktop UI, and <strong>Reload</strong> loads it again after a failure. To turn off the whole plugin, add <code>-</code> and its ID to
+<code>plugins</code>, for example <code>&quot;-acme&quot;</code>.</p>
+<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true">#</a>Terminal</h2>
+<p>TUI-only plugins are configured separately and remain active when connected to a remote server.</p>
+<pre><code class="language-json">{
+  &quot;plugins&quot;: [&quot;opencode-acme-cli&quot;]
+}
+</code></pre>
+<p><a class="doc-card" href="/docs/build/plugins"><strong>Build a plugin</strong><span>Create plugins that add tools, hooks, integrations, commands, agents, and other behavior.</span></a></p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/commands"><span>Previous</span>Commands</a><a class="next" href="/docs/providers"><span>Next</span>Providers</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
   </main>
 
   <footer class="footer">
@@ -67,10 +250,8 @@
       <ul>
         <li><a data-link="community" href="#">Community</a></li>
         <li><a href="/changelog">Changelog</a></li>
-        <li><a href="/press">Press</a></li>
         <li><a href="/brand">Brand</a></li>
         <li><a href="/legal">Legal</a></li>
-        <li><a href="/status">Status</a></li>
       </ul>
     </nav>
     <div class="foot-row">

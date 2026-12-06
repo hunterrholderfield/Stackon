@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Warming · Docs — Stackon</title>
+  <meta name="description" content="Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts." />
+  <link rel="canonical" href="https://stackon.ai/docs/warming" />
+  <meta property="og:title" content="Warming · Docs — Stackon" />
+  <meta property="og:description" content="Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts." />
+  <meta property="og:url" content="https://stackon.ai/docs/warming" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming" aria-current="page">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Warming</h1>
+        <p class="docs-lede">Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts.</p>
+<p>Session warming sends periodic model requests to preserve provider-side prompt
+caches or other short-lived state while you pause between prompts. It is
+disabled by default.</p>
+<p>Enable warming in any <a href="/docs/config">Stackon configuration file</a>:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;warming&quot;: true,
+}
+</code></pre>
+<p>With this configuration, Stackon warms a recently active session just before
+its prompt cache expires: at 90% of the model&#39;s
+<a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a>, or every four minutes when the model
+has none. It continues until 30 minutes have passed since the latest
+non-warming request.</p>
+<h2 id="options"><a class="anchor" href="#options" aria-hidden="true">#</a>Options</h2>
+<p>Use the object form to change the warming prompt, idle interval, or active
+window:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;warming&quot;: {
+    &quot;prompt&quot;: &quot;Do not perform any work. Reply with exactly: OK&quot;,
+    &quot;interval&quot;: &quot;5 minutes&quot;,
+    &quot;duration&quot;: &quot;1 hour&quot;,
+  },
+}
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>prompt</code></td>
+<td>Keep-alive instruction</td>
+<td>Appended as a transient user message for each warming request. The default asks the model to do no work, use no tools, and reply with <code>OK</code>.</td>
+</tr>
+<tr>
+<td><code>interval</code></td>
+<td><code>&quot;auto&quot;</code></td>
+<td>Idle time before the next warming request. <code>&quot;auto&quot;</code> uses 90% of the model&#39;s <code>cache.ttl</code>, or four minutes without one.</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><code>&quot;30 minutes&quot;</code></td>
+<td>Warming window measured from the latest non-warming model request.</td>
+</tr>
+</tbody></table>
+</div><p>Omitted object fields keep their defaults. For example, this changes only the
+interval:</p>
+<pre><code class="language-jsonc">{
+  &quot;warming&quot;: {
+    &quot;interval&quot;: &quot;2 minutes&quot;,
+  },
+}
+</code></pre>
+<h2 id="automatic-interval"><a class="anchor" href="#automatic-interval" aria-hidden="true">#</a>Automatic interval</h2>
+<p>By default, <code>interval</code> is <code>&quot;auto&quot;</code>, which warms just before each model&#39;s
+prompt cache expires. Stackon uses 90% of the model&#39;s
+<a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a> setting, so a <code>&quot;5m&quot;</code> cache is warmed
+every 4.5 minutes. Models without a <code>cache.ttl</code> are warmed every four minutes.</p>
+<pre><code class="language-jsonc">{
+  &quot;warming&quot;: { &quot;duration&quot;: &quot;2 hours&quot; },
+  &quot;providers&quot;: {
+    &quot;anthropic&quot;: { &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;1h&quot; } } },
+  },
+}
+</code></pre>
+<p>A cache that lasts longer than <code>duration</code>, such as <code>&quot;1h&quot;</code> with the 30-minute
+default, is not warmed, since it outlives the warming window anyway. Stackon
+logs this once per session. Raise <code>duration</code> to warm it.</p>
+<h2 id="per-provider-and-model"><a class="anchor" href="#per-provider-and-model" aria-hidden="true">#</a>Per provider and model</h2>
+<p>Set <code>settings.cache.warming</code> on a provider or model to warm only its sessions,
+or to give them their own timing. It takes the same values as the top-level
+<code>warming</code>, except <code>prompt</code>, and overrides it. A model setting overrides the
+provider setting.</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;anthropic&quot;: {
+      &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;5m&quot;, &quot;warming&quot;: true } },
+      &quot;models&quot;: {
+        &quot;claude-haiku-5-5&quot;: { &quot;settings&quot;: { &quot;cache&quot;: { &quot;warming&quot;: false } } },
+      },
+    },
+  },
+}
+</code></pre>
+<p>Here Anthropic sessions are warmed every 4.5 minutes, except on Claude Haiku
+5.5, and other providers aren&#39;t warmed. Fields left out of the object form come
+from the top-level <code>warming</code>, then the defaults. An invalid setting logs a
+warning and falls back to the top-level <code>warming</code>.</p>
+<h2 id="durations"><a class="anchor" href="#durations" aria-hidden="true">#</a>Durations</h2>
+<p><code>interval</code> and <code>duration</code> accept duration strings. Both must resolve to finite
+values greater than zero, and <code>interval</code> must be shorter than <code>duration</code>;
+otherwise Stackon skips warming and logs a warning.</p>
+<pre><code class="language-jsonc">{
+  &quot;warming&quot;: {
+    &quot;interval&quot;: &quot;30 seconds&quot;,
+    &quot;duration&quot;: &quot;1 hour&quot;,
+  },
+}
+</code></pre>
+<h2 id="timing"><a class="anchor" href="#timing" aria-hidden="true">#</a>Timing</h2>
+<p>Warming starts after a non-warming model request in a top-level session.
+Subagent sessions are not warmed. Each interval counts from when the latest
+request or warming request was sent, not from when its response finished,
+because a provider&#39;s cache lifetime starts when the request reaches it. A
+warming request does not extend the active window.</p>
+<pre><code class="language-text">00:00  normal model request sent
+00:01  response finishes
+00:04  warming request
+00:08  warming request
+00:30  warming stops
+</code></pre>
+<p>Any new non-warming model activity, including a compaction, resets both timers.
+An explicit interval as long as or longer than the duration is rejected with a
+warning, and an <code>&quot;auto&quot;</code> interval that long skips warming because the cache
+outlives the window.</p>
+<pre><code class="language-text">00:00  normal model request
+00:20  normal model request; window restarts
+00:24  warming request
+00:50  warming stops
+</code></pre>
+<p>Stackon never sends a warming request while a model request, including a
+compaction, is running. If one is still running when the interval comes due,
+warming waits for it to finish and then sends right away, as long as the cache
+from that request hasn&#39;t expired. If it has, warming stops until the next
+normal request.</p>
+<pre><code class="language-text">00:00  normal model request sent
+00:04  interval due; request still running
+00:04:30  response finishes; warming request
+00:08:30  warming request
+</code></pre>
+<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true">#</a>Requests</h2>
+<p>A warming request uses the session&#39;s current model, agent, instructions, and
+conversation context. Stackon appends the configured prompt transiently,
+makes one model call, and discards the response.</p>
+<pre><code class="language-text">[current session context]
+[transient user message: keep-alive prompt]
+→ one model response, discarded
+</code></pre>
+<p>The request does not admit input, add messages to history, or mutate durable
+session state. Stackon does not dispatch local tool calls or continue a tool
+loop; the default prompt also tells the model not to use tools.</p>
+<h2 id="failures"><a class="anchor" href="#failures" aria-hidden="true">#</a>Failures</h2>
+<p>Warming failures are logged without failing or changing the session. Stackon
+waits until the next interval before trying again, while the original active
+window continues to count down.</p>
+<pre><code class="language-text">00:04  warming request fails; session is unchanged
+00:08  next warming attempt
+</code></pre>
+<p>A warming request that misses the cache, reading less from it than it writes,
+stops warming for that session until its next non-warming request. Providers
+that don&#39;t report cache usage never count as a miss.</p>
+<pre><code class="language-text">00:04  warming request misses the cache; warming stops
+00:10  normal model request; warming resumes
+00:14  warming request
+</code></pre>
+<h2 id="costs"><a class="anchor" href="#costs" aria-hidden="true">#</a>Costs</h2>
+<p>Warming requests are real provider requests. They can consume tokens, incur
+costs, count against rate limits, and fail like other model requests.</p>
+<ul>
+<li>Shorter intervals increase request volume.</li>
+<li>Longer durations allow more warming requests.</li>
+<li>Enable warming only when its provider-side benefit is worth the added usage.</li>
+</ul>
+<p>For example, on a model without a <code>cache.ttl</code> the defaults allow up to seven
+warming attempts during one uninterrupted 30-minute window: at minutes 4, 8,
+12, 16, 20, 24, and 28.</p>
+<h2 id="disabling"><a class="anchor" href="#disabling" aria-hidden="true">#</a>Disabling</h2>
+<p>Set <code>warming</code> to <code>false</code> to disable it explicitly. Omitting the field also
+leaves warming disabled.</p>
+<pre><code class="language-jsonc">{
+  &quot;warming&quot;: false,
+}
+</code></pre>
+
+        <footer class="docs-pager"><a class="prev" href="/docs/instructions"><span>Previous</span>Instructions</a><a class="next" href="/docs/cli"><span>Next</span>Intro</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>

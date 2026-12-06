@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Config · Docs — Stackon</title>
+  <meta name="description" content="Configure Stackon in opencode.json or opencode.jsonc, and see where config files live, how they take precedence, and how to substitute variables." />
+  <link rel="canonical" href="https://stackon.ai/docs/config" />
+  <meta property="og:title" content="Config · Docs — Stackon" />
+  <meta property="og:description" content="Configure Stackon in opencode.json or opencode.jsonc, and see where config files live, how they take precedence, and how to substitute variables." />
+  <meta property="og:url" content="https://stackon.ai/docs/config" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="docs">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <div class="docs-layout">
+    <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+        <ul>
+          <li><a href="/docs">Intro</a></li>
+          <li><a href="/docs/config" aria-current="page">Config</a></li>
+          <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
+        </ul>
+        <h3>Configure</h3>
+        <ul>
+          <li><a href="/docs/agents">Agents</a></li>
+          <li><a href="/docs/models">Models</a></li>
+          <li><a href="/docs/skills">Skills</a></li>
+          <li><a href="/docs/themes">Themes</a></li>
+          <li><a href="/docs/commands">Commands</a></li>
+          <li><a href="/docs/plugins">Plugins</a></li>
+          <li><a href="/docs/providers">Providers</a></li>
+          <li><a href="/docs/websearch">Web search</a></li>
+          <li><a href="/docs/network">Network</a></li>
+          <li><a href="/docs/snapshots">Snapshots</a></li>
+          <li><a href="/docs/compaction">Compaction</a></li>
+          <li><a href="/docs/formatters">Formatters</a></li>
+          <li><a href="/docs/references">References</a></li>
+          <li><a href="/docs/attachments">Attachments</a></li>
+          <li><a href="/docs/tools">Tools</a></li>
+          <li><a href="/docs/mcp-servers">MCP servers</a></li>
+          <li><a href="/docs/permissions">Permissions</a></li>
+          <li><a href="/docs/policies">Policies</a></li>
+          <li><a href="/docs/instructions">Instructions</a></li>
+          <li><a href="/docs/warming">Warming</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+        <ul>
+          <li><a href="/docs/cli">Intro</a></li>
+          <li><a href="/docs/cli/tui">TUI</a></li>
+          <li><a href="/docs/cli/config">Settings</a></li>
+          <li><a href="/docs/cli/web">Web</a></li>
+          <li><a href="/docs/cli/providers">Providers</a></li>
+          <li><a href="/docs/cli/commands">Commands</a></li>
+          <li><a href="/docs/cli/acp">ACP</a></li>
+          <li><a href="/docs/cli/theme">Theme</a></li>
+          <li><a href="/docs/cli/plugins">Plugins</a></li>
+          <li><a href="/docs/cli/keybinds">Keybinds</a></li>
+        </ul>
+      </div>
+      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+        <ul>
+          <li><a href="/docs/build">Intro</a></li>
+        </ul>
+        <h3>Plugins</h3>
+        <ul>
+          <li><a href="/docs/build/plugins">Overview</a></li>
+          <li><a href="/docs/build/plugins/server">Server</a></li>
+          <li><a href="/docs/build/plugins/cli">TUI</a></li>
+          <li><a href="/docs/build/plugins/gui">GUI</a></li>
+          <li><a href="/docs/build/plugins/rpc">RPC</a></li>
+        </ul>
+        <h3>Client</h3>
+        <ul>
+          <li><a href="/docs/build/client">JavaScript</a></li>
+        </ul>
+        <h3>Effect</h3>
+        <ul>
+          <li><a href="/docs/build/plugins/effect">Plugins</a></li>
+          <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
+          <li><a href="/docs/build/client/effect">Client</a></li>
+        </ul>
+      </div>
+    </nav>
+      <article class="docs-body">
+        <h1>Config</h1>
+        <p class="docs-lede">Configure Stackon in opencode.json or opencode.jsonc, and see where config files live, how they take precedence, and how to substitute variables.</p>
+<p>Create <code>opencode.jsonc</code> in your project to configure Stackon. Add the schema for editor validation, then set only the options you need.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot;,
+}
+</code></pre>
+<p>You can also ask Stackon to update this file for you.</p>
+<h2 id="format"><a class="anchor" href="#format" aria-hidden="true">#</a>Format</h2>
+<p>Stackon supports JSON and JSONC. Use JSONC when you want comments or trailing commas.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  // Use this model by default.
+  &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot;,
+}
+</code></pre>
+<h2 id="locations"><a class="anchor" href="#locations" aria-hidden="true">#</a>Locations</h2>
+<p>Put managed, machine-wide settings in the system configuration directory:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Directory</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS</td>
+<td><code>/Library/Application Support/opencode</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>/etc/opencode</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%ProgramData%\opencode</code></td>
+</tr>
+</tbody></table>
+</div><p>The system directory works like the global directory. Besides
+<code>opencode.json(c)</code>, it loads <code>agents/</code>, <code>commands/</code>, <code>skills/</code>, and <code>plugins/</code>
+for every user on the machine:</p>
+<pre><code class="language-text">/etc/opencode/
+├── opencode.json
+├── agents/review.md
+├── commands/release.md
+└── skills/deploy/SKILL.md
+</code></pre>
+<p>On macOS, Stackon also reads managed preferences that MDM tools deploy for the
+<code>ai.opencode.managed</code> domain. A user-specific profile replaces the
+machine-wide one:</p>
+<pre><code class="language-text">/Library/Managed Preferences/&lt;user&gt;/ai.opencode.managed.plist
+/Library/Managed Preferences/ai.opencode.managed.plist
+</code></pre>
+<p>Managed settings have the highest precedence, so users and projects cannot
+override the values they set, and managed preferences override the system
+directory. Settings alone cannot stop users from adding providers, MCP servers,
+agents, or plugins; use <a href="/docs/policies#precedence">policies</a> in managed
+configuration to enforce restrictions.</p>
+<p>Put user settings for every project in the global configuration:</p>
+<pre><code class="language-text">~/.config/opencode/opencode.json(c)
+</code></pre>
+<p>Put project settings in either of these files:</p>
+<pre><code class="language-text">/home/user/projects/my-app/opencode.json(c)
+/home/user/projects/my-app/.opencode/opencode.json(c)
+</code></pre>
+<p>Stackon searches from the current directory to the filesystem root. It first
+merges direct <code>opencode.json(c)</code> files from the farthest directory to the
+closest, then merges files inside <code>.opencode</code> directories in the same order.
+This means every discovered <code>.opencode</code> config overrides every direct config.
+Use one form throughout a directory tree unless you need that behavior.</p>
+<p>For example, start Stackon from <code>/home/user/projects/acme/packages/web</code>:</p>
+<pre><code class="language-text">/etc/opencode/opencode.json
+~/.config/opencode/opencode.json
+
+/home/user/projects/acme/
+├── opencode.json
+└── packages/
+    └── web/
+        ├── opencode.json
+        └── src/
+</code></pre>
+<p>Stackon applies these files from lowest to highest precedence:</p>
+<ol>
+<li><code>~/.config/opencode/opencode.json</code></li>
+<li><code>/home/user/projects/acme/opencode.json</code></li>
+<li><code>/home/user/projects/acme/packages/web/opencode.json</code></li>
+<li><code>/etc/opencode/opencode.json</code></li>
+</ol>
+<p>The package config overrides matching settings from the repository config,
+which overrides the global config. The system config overrides all of them.
+Settings that do not conflict are preserved. <a href="/docs/policies#precedence">Policies</a>
+from global and project files evaluate in the reverse order, and system
+policies outrank all of them.</p>
+<h2 id="schema"><a class="anchor" href="#schema" aria-hidden="true">#</a>Schema</h2>
+<p>The complete Stackon configuration schema is available at
+<a href="https://opencode.ai/config.json" rel="noopener">opencode.ai/config.json</a>.</p>
+<p>Add the <code>$schema</code> field to your configuration file to enable validation and
+autocomplete in editors that support JSON Schema:</p>
+<pre><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;
+}
+</code></pre>
+<p>Use the schema as the source of truth for available fields, accepted values,
+and nested configuration shapes.</p>
+<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true">#</a>Shell</h3>
+<p>Set the shell used by the terminal and shell tools.</p>
+<pre><code class="language-jsonc">{
+  &quot;shell&quot;: &quot;/bin/zsh&quot;,
+}
+</code></pre>
+<h3 id="model"><a class="anchor" href="#model" aria-hidden="true">#</a>Model</h3>
+<p>Set the default model in <code>provider/model</code> format. The root default currently
+does not retain a <code>#variant</code>; agent and command model references can select one.</p>
+<pre><code class="language-jsonc">{
+  &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot;,
+}
+</code></pre>
+<p>See the <a href="/docs/models">models guide</a> for model selection and local models.</p>
+<h3 id="agent"><a class="anchor" href="#agent" aria-hidden="true">#</a>Agent</h3>
+<p>Choose the primary agent used when a session does not select one explicitly.</p>
+<pre><code class="language-jsonc">{
+  &quot;default_agent&quot;: &quot;build&quot;,
+}
+</code></pre>
+<p>See the <a href="/docs/agents">agents guide</a> for built-in and custom
+agents.</p>
+<h3 id="updates"><a class="anchor" href="#updates" aria-hidden="true">#</a>Updates</h3>
+<p>Control update checks from the global config. Set <code>update</code> to <code>&quot;disable&quot;</code> to
+skip them, <code>&quot;notify&quot;</code> to show available updates before installing them, or
+<code>&quot;auto&quot;</code> to install updates automatically. When omitted, <code>update</code> defaults to <code>&quot;notify&quot;</code>.</p>
+<p>Automatic installation does not restart a running server. Restart it manually to activate the installed update.
+Project-level values are ignored.</p>
+<pre><code class="language-jsonc">{
+  &quot;update&quot;: &quot;notify&quot;,
+}
+</code></pre>
+<h3 id="username"><a class="anchor" href="#username" aria-hidden="true">#</a>Username</h3>
+<p>Set a username. Stackon accepts this field but does not display it in
+conversations.</p>
+<pre><code class="language-jsonc">{
+  &quot;username&quot;: &quot;alice&quot;,
+}
+</code></pre>
+<h3 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h3>
+<p>Define ordered rules that allow, deny, or ask before an agent uses a tool on a
+matching resource.</p>
+<pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [
+    {
+      &quot;action&quot;: &quot;shell&quot;,
+      &quot;resource&quot;: &quot;git push *&quot;,
+      &quot;effect&quot;: &quot;ask&quot;,
+    },
+  ],
+}
+</code></pre>
+<p>See the <a href="/docs/permissions">permissions guide</a> for rule matching and available actions.</p>
+<h3 id="policies"><a class="anchor" href="#policies" aria-hidden="true">#</a>Policies</h3>
+<p>Allow or deny use of a provider, hard-deny a permission check, or block an MCP
+server, skill, or plugin, with ordered statements that broader configuration can
+override.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;anthropic&quot;, &quot;effect&quot;: &quot;allow&quot; },
+    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:git push *&quot;, &quot;effect&quot;: &quot;deny&quot; },
+  ],
+}
+</code></pre>
+<p>See the <a href="/docs/policies">policies guide</a> for matching, precedence across configuration
+files, and Console-managed policy.</p>
+<h3 id="agents"><a class="anchor" href="#agents" aria-hidden="true">#</a>Agents</h3>
+<p>Override built-in agents or define specialized agents with their own model,
+instructions, mode, and permissions.</p>
+<pre><code class="language-jsonc">{
+  &quot;agents&quot;: {
+    &quot;reviewer&quot;: {
+      &quot;description&quot;: &quot;Review changes without editing files&quot;,
+      &quot;mode&quot;: &quot;subagent&quot;,
+      &quot;system&quot;: &quot;Focus on correctness, security, and missing tests.&quot;,
+      &quot;permissions&quot;: [{ &quot;action&quot;: &quot;edit&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+    },
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/agents">agents guide</a> for all agent options and file-based agents.</p>
+<h3 id="snapshots"><a class="anchor" href="#snapshots" aria-hidden="true">#</a>Snapshots</h3>
+<p>Enable or disable filesystem snapshots used by undo and revert behavior.</p>
+<pre><code class="language-jsonc">{
+  &quot;snapshots&quot;: false,
+}
+</code></pre>
+<p>See the <a href="/docs/snapshots">snapshots guide</a> for undo and redo behavior.</p>
+<h3 id="watcher"><a class="anchor" href="#watcher" aria-hidden="true">#</a>Watcher</h3>
+<p>Ignore files and directories that should not trigger filesystem updates.</p>
+<pre><code class="language-jsonc">{
+  &quot;watcher&quot;: {
+    &quot;ignore&quot;: [&quot;dist/**&quot;, &quot;coverage/**&quot;],
+  },
+}
+</code></pre>
+<h3 id="formatter"><a class="anchor" href="#formatter" aria-hidden="true">#</a>Formatter</h3>
+<p>Format files after the <code>write</code>, <code>edit</code>, or <code>patch</code> tools change them. Set
+<code>formatter</code> to <code>true</code> to enable available built-in formatters.</p>
+<pre><code class="language-jsonc">{
+  &quot;formatter&quot;: true,
+}
+</code></pre>
+<p>See the <a href="/docs/formatters">formatters guide</a> for built-ins and custom formatters.</p>
+<h3 id="media"><a class="anchor" href="#media" aria-hidden="true">#</a>Media</h3>
+<p>Control how oversized images loaded by the <code>read</code> tool are resized or rejected
+before they are sent to a model.</p>
+<pre><code class="language-jsonc">{
+  &quot;media&quot;: {
+    &quot;image&quot;: {
+      &quot;auto_resize&quot;: true,
+      &quot;max_width&quot;: 2000,
+      &quot;max_height&quot;: 2000,
+      &quot;max_base64_bytes&quot;: 5242880,
+    },
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/attachments">attachments guide</a> for image processing and limits.</p>
+<h3 id="output"><a class="anchor" href="#output" aria-hidden="true">#</a>Output</h3>
+<p>Set the maximum number of lines and bytes retained from a tool result.</p>
+<pre><code class="language-jsonc">{
+  &quot;tool_output&quot;: {
+    &quot;max_lines&quot;: 2000,
+    &quot;max_bytes&quot;: 51200,
+  },
+}
+</code></pre>
+<h3 id="search"><a class="anchor" href="#search" aria-hidden="true">#</a>Search</h3>
+<p>Choose how Stackon searches the web. Use <code>&quot;random&quot;</code> to select an available
+provider automatically.</p>
+<pre><code class="language-jsonc">{
+  &quot;websearch&quot;: {
+    &quot;provider&quot;: &quot;random&quot;,
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/websearch">web search guide</a> for providers, credentials, selection,
+rate limits, and disabling search.</p>
+<h3 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true">#</a>MCP</h3>
+<p>Configure local and remote Model Context Protocol servers. Global
+<code>mcp.timeout</code> values apply to servers defined in configuration files; each
+server&#39;s <code>timeout</code> overrides them.</p>
+<pre><code class="language-jsonc">{
+  &quot;mcp&quot;: {
+    &quot;servers&quot;: {
+      &quot;playwright&quot;: {
+        &quot;type&quot;: &quot;local&quot;,
+        &quot;command&quot;: [&quot;bunx&quot;, &quot;@playwright/mcp&quot;],
+      },
+    },
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/mcp-servers">MCP guide</a> for remote servers, OAuth, environment variables, and timeouts.</p>
+<h3 id="compaction"><a class="anchor" href="#compaction" aria-hidden="true">#</a>Compaction</h3>
+<p>Control automatic context compaction and how much recent context it preserves.</p>
+<pre><code class="language-jsonc">{
+  &quot;compaction&quot;: {
+    &quot;auto&quot;: true,
+    &quot;keep&quot;: {
+      &quot;tokens&quot;: 15000,
+    },
+    &quot;buffer&quot;: &quot;15%&quot;,
+  },
+}
+</code></pre>
+<p><code>buffer</code> is the share of the model&#39;s context window kept free before automatic compaction starts.</p>
+<p>Local summaries remain the default. Opt into native provider compaction for both
+automatic and manual requests with a provider or model policy:</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;native&quot; } },
+      &quot;models&quot;: {
+        &quot;gpt-6.1-sol&quot;: { &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;summary&quot; } } },
+      },
+    },
+  },
+}
+</code></pre>
+<p>A model setting overrides the provider setting. Automatic compaction uses the
+selected model&#39;s usable input budget. Provider checkpoints keep recent user messages within the same
+<code>compaction.keep.tokens</code> budget that local summaries use for their retained tail.
+Top-level <code>compaction.auto: false</code> disables new automatic compaction without
+discarding installed checkpoints. See the <a href="/docs/compaction">compaction guide</a> for
+budgeting and overflow recovery.</p>
+<h3 id="warming"><a class="anchor" href="#warming" aria-hidden="true">#</a>Warming</h3>
+<p>Keep recently active model sessions warm with periodic transient requests.
+Warming is disabled by default; set it to <code>true</code> to warm just before each
+model&#39;s cache expires, for up to 30 minutes.</p>
+<pre><code class="language-jsonc">{
+  &quot;warming&quot;: {
+    &quot;prompt&quot;: &quot;Do not perform any work. Reply with exactly: OK&quot;,
+    &quot;interval&quot;: &quot;auto&quot;,
+    &quot;duration&quot;: &quot;30 minutes&quot;,
+  },
+}
+</code></pre>
+<p>A provider&#39;s or model&#39;s <code>settings.cache.warming</code> overrides it, and
+<code>settings.cache.ttl</code> sets how long the provider keeps the cache. See the
+<a href="/docs/warming">warming guide</a> for request behavior, customization, and cost
+considerations, and <a href="/docs/models#cache-lifetime">cache lifetime</a> for <code>cache.ttl</code>.</p>
+<h3 id="skills"><a class="anchor" href="#skills" aria-hidden="true">#</a>Skills</h3>
+<p>Add directories or URLs that Stackon should search for agent skills.</p>
+<pre><code class="language-jsonc">{
+  &quot;skills&quot;: [&quot;./team-skills&quot;, &quot;https://example.com/.well-known/skills/&quot;],
+}
+</code></pre>
+<p>See the <a href="/docs/skills">skills guide</a> for skill structure and automatic discovery under <code>.opencode/skills/</code>.</p>
+<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h3>
+<p>Define reusable slash commands as named prompt templates.</p>
+<pre><code class="language-jsonc">{
+  &quot;commands&quot;: {
+    &quot;review&quot;: {
+      &quot;description&quot;: &quot;Review the current changes&quot;,
+      &quot;template&quot;: &quot;Review the current diff for correctness and missing tests.&quot;,
+    },
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/commands">commands guide</a> for arguments, models, agents, and file-based commands.</p>
+<h3 id="instructions"><a class="anchor" href="#instructions" aria-hidden="true">#</a>Instructions</h3>
+<p>Declare additional instruction files, globs, or HTTP(S) URLs. Stackon loads
+them alongside discovered <code>AGENTS.md</code> files.</p>
+<pre><code class="language-jsonc">{
+  &quot;instructions&quot;: [&quot;CONTRIBUTING.md&quot;, &quot;docs/guidelines/*.md&quot;],
+}
+</code></pre>
+<p>See the <a href="/docs/instructions">instructions guide</a> for project instructions and <code>AGENTS.md</code>.</p>
+<h3 id="references"><a class="anchor" href="#references" aria-hidden="true">#</a>References</h3>
+<p>Make local directories or Git repositories available as named supporting
+context.</p>
+<pre><code class="language-jsonc">{
+  &quot;references&quot;: {
+    &quot;docs&quot;: {
+      &quot;path&quot;: &quot;../product-docs&quot;,
+      &quot;description&quot;: &quot;Product behavior and terminology&quot;,
+    },
+    &quot;effect&quot;: {
+      &quot;repository&quot;: &quot;Effect-TS/effect&quot;,
+      &quot;branch&quot;: &quot;main&quot;,
+    },
+  },
+}
+</code></pre>
+<p>See the <a href="/docs/references">references guide</a> for shorthand, visibility, and path resolution.</p>
+<h3 id="worktrees"><a class="anchor" href="#worktrees" aria-hidden="true">#</a>Worktrees</h3>
+<p>Set the parent directory for new local worktrees. Stackon appends the requested or generated worktree name.</p>
+<pre><code class="language-jsonc">{
+  &quot;worktree&quot;: {
+    &quot;directory&quot;: &quot;../worktrees&quot;,
+  },
+}
+</code></pre>
+<p>Relative paths resolve against the project&#39;s saved canonical checkout. This applies to global and project
+configuration alike; absolute paths are used as-is, and <code>~/</code> resolves
+against the user&#39;s home directory.</p>
+<p>For example, this global configuration places new worktrees under each project&#39;s own <code>.lane/trees/</code> directory:</p>
+<pre><code class="language-jsonc">{
+  &quot;worktree&quot;: {
+    &quot;directory&quot;: &quot;.lane/trees&quot;,
+  },
+}
+</code></pre>
+<p>Without this setting, creation uses the server&#39;s data directory under <code>worktree/&lt;first-six-project-ID-characters&gt;</code>.
+Worktree creation and refresh load configuration from the project&#39;s saved canonical checkout, including when other
+clones share its project ID. Changing it does not move existing worktrees.</p>
+<p>Git is the built-in default. A <a href="/docs/build/plugins/server#worktrees">plugin</a> that registers a strategy automatically becomes the
+default in that plugin runtime. Project operations use the canonical checkout&#39;s runtime. Strategy-specific options
+belong to that plugin, not the <code>worktree</code> config object.</p>
+<h3 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true">#</a>Plugins</h3>
+<p>Load plugins from packages or local plugin directories. Use the object form when a plugin
+accepts options.</p>
+<pre><code class="language-jsonc">{
+  &quot;plugins&quot;: [
+    &quot;opencode-example-plugin&quot;,
+    {
+      &quot;package&quot;: &quot;./plugins/local&quot;,
+      &quot;options&quot;: {
+        &quot;enabled&quot;: true,
+      },
+    },
+  ],
+}
+</code></pre>
+<p>See the <a href="/docs/plugins">plugins guide</a> for plugin loading and configuration.</p>
+<h3 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h3>
+<p>Configure providers and add or override their models, request settings,
+headers, and model variants.</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;models&quot;: {
+        &quot;gpt-6.1-sol-custom&quot;: {
+          &quot;modelID&quot;: &quot;gpt-6.1-sol&quot;,
+          &quot;name&quot;: &quot;GPT-6.1 Sol Custom&quot;,
+          &quot;limit&quot;: {
+            &quot;context&quot;: 200000,
+            &quot;output&quot;: 32000,
+          },
+        },
+      },
+    },
+  },
+}
+</code></pre>
+<p>Provider <code>settings.transport: &quot;websocket&quot;</code> selects its session WebSocket.</p>
+<p>See the <a href="/docs/providers">providers guide</a> for credentials, custom endpoints, provider packages, the WebSocket transport, and model configuration.</p>
+<h2 id="variables"><a class="anchor" href="#variables" aria-hidden="true">#</a>Variables</h2>
+<p>You can use variable substitution in your config files to reference environment variables and file contents. Place references inside JSON strings.</p>
+<h3 id="env-vars"><a class="anchor" href="#env-vars" aria-hidden="true">#</a>Env vars</h3>
+<p>Use <code>{env:VARIABLE_NAME}</code> to substitute environment variables:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;model&quot;: &quot;{env:OPENCODE_MODEL}&quot;,
+  &quot;providers&quot;: {
+    &quot;anthropic&quot;: {
+      &quot;settings&quot;: {
+        &quot;apiKey&quot;: &quot;{env:ANTHROPIC_API_KEY}&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>If the environment variable is not set, it will be replaced with an empty string.</p>
+<h3 id="files"><a class="anchor" href="#files" aria-hidden="true">#</a>Files</h3>
+<p>Use <code>{file:path/to/file}</code> to substitute the contents of a file:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;openai&quot;: {
+      &quot;settings&quot;: {
+        &quot;apiKey&quot;: &quot;{file:~/.secrets/openai-key}&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>File paths can be:</p>
+<ul>
+<li>Relative to the config file directory</li>
+<li>Absolute, or starting with <code>~/</code> for your home directory</li>
+</ul>
+<p>If the file does not exist, it will be replaced with an empty string.</p>
+<p>These are useful for:</p>
+<ul>
+<li>Keeping sensitive data like API keys in separate files.</li>
+<li>Sharing common configuration snippets across multiple config files.</li>
+</ul>
+<h2 id="experimental"><a class="anchor" href="#experimental" aria-hidden="true">#</a>Experimental</h2>
+<div class="callout callout-warning"><p>Experimental settings may change, break, or be removed in any release without notice. Don&#39;t rely on them for stable
+workflows.</p>
+</div><p>All experimental settings live under the <code>experimental</code> key:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;experimental&quot;: {
+    &quot;todo&quot;: true,
+    &quot;subagent_depth&quot;: 2,
+    &quot;image_generate&quot;: { &quot;model&quot;: &quot;openai/gpt-image-2&quot; },
+    &quot;location_idle_timeout&quot;: &quot;4 hours&quot;,
+  },
+}
+</code></pre>
+<h3 id="todos"><a class="anchor" href="#todos" aria-hidden="true">#</a>Todos</h3>
+<p>Set <code>todo</code> to <code>true</code> to give agents a <code>todowrite</code> tool for tracking multi-step work. Defaults to <code>false</code>.</p>
+<h3 id="subagent-depth"><a class="anchor" href="#subagent-depth" aria-hidden="true">#</a>Subagent depth</h3>
+<p><code>subagent_depth</code> sets how deeply subagents can start their own subagents. Defaults to <code>1</code>, so a subagent cannot
+start another subagent.</p>
+<h3 id="image-generation"><a class="anchor" href="#image-generation" aria-hidden="true">#</a>Image generation</h3>
+<p><code>image_generate</code> sets the default model for the <a href="/docs/tools#image-generate"><code>generate_image</code></a> tool, as
+<code>providerID/modelID</code>, optionally with <code>#variant</code>. When that model isn&#39;t available or can&#39;t handle a request, Stackon
+picks another image model automatically.</p>
+<pre><code class="language-jsonc">{
+  &quot;experimental&quot;: {
+    &quot;image_generate&quot;: {
+      &quot;model&quot;: &quot;openai/gpt-image-2&quot;,
+    },
+  },
+}
+</code></pre>
+<h3 id="location-idle-timeout"><a class="anchor" href="#location-idle-timeout" aria-hidden="true">#</a>Location idle timeout</h3>
+<p><code>location_idle_timeout</code> controls how long a project location can go without session activity before Stackon unloads
+its services. It takes a duration such as <code>&quot;2 hours&quot;</code> and defaults to <code>&quot;60 minutes&quot;</code>. Running sessions and background
+jobs keep a location loaded. Set it to <code>false</code> to never unload idle locations. Project config can override the global
+value.</p>
+<pre><code class="language-jsonc">{
+  &quot;experimental&quot;: {
+    &quot;location_idle_timeout&quot;: false,
+  },
+}
+</code></pre>
+<h3 id="deprecated-policies"><a class="anchor" href="#deprecated-policies" aria-hidden="true">#</a>Deprecated policies</h3>
+<p><code>experimental.policies</code> is deprecated. Use top-level <a href="/docs/policies"><code>policies</code></a> instead. The old key still works and
+merges into <code>policies</code>.</p>
+
+        <footer class="docs-pager"><a class="prev" href="/docs"><span>Previous</span>Intro</a><a class="next" href="/docs/troubleshooting"><span>Next</span>Troubleshooting</a></footer>
+        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>
