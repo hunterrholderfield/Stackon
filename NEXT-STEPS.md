@@ -51,8 +51,8 @@ Console and Mobile architecture (user, 2026-12-06):
 1. **Stackon Console:** the approved design is `docs/stackon-console-design.md`. The code is in the private repo
    `hunterrholderfield/stackon-console` (local: `C:\Users\hunte\Desktop\stackon-harness\stackon-console`). Sign-in,
    provider keys (KMS envelope encryption) and the schema are scaffolded, and lint and the build pass; its README
-   has the status table. Vercel project `stackon-console` serves it at https://stackon-console.vercel.app/console (Git-connected: pushes to `main` deploy; Supabase URL, publishable and secret keys, and CONSOLE_URL are set). Supabase project `Stackon` (`axndxezhjkvmzmwhplcc`, us-east-1) has the schema applied and the redirect URL set. Next: the owner sets up Google Cloud, the GitHub OAuth app and the Microsoft Entra
-   app (design doc's setup checklist), then build the `stackon login` device-code flow, devices and key sync. Before
+   has the status table. Vercel project `stackon-console` serves it at https://stackon-console.vercel.app/console (Git-connected: pushes to `main` deploy; Supabase URL, publishable and secret keys, and CONSOLE_URL are set). Supabase project `Stackon` (`axndxezhjkvmzmwhplcc`, us-east-1) has the schema applied and the redirect URL set. GitHub and Microsoft sign-in work (tested 2026-12-06). Google Cloud project `stackon-console` (520307372357) has the HSM key and Workload Identity Federation for Vercel; a KMS encrypt/decrypt round trip passed. Gotcha: the impersonation grant must be `principalSet://iam.googleapis.com/projects/520307372357/locations/global/workloadIdentityPools/vercel/*`, not a `principal://.../subject/...` filter. Next: an end-to-end provider-key save from the Console page, then build the `stackon login` device flow, devices and key sync. The owner-side setup is documented in the
+   Console repo's `docs/manual-setup.md`. Before
    launch, publish its terms and privacy policy on `/legal` (the page says this will happen), and update the Pricing
    FAQ.
 2. **Build Stackon Mobile** (Swift). It signs in to Console (see the design doc) and pairs with a user's own server
