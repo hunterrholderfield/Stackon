@@ -2,12 +2,17 @@ name: stackon-release
 run-name: "release v${{ inputs.version }}"
 
 # Stackon's release pipeline (upstream's release.yml targets anomalyco/opencode's AWS/R2/signing setup and never runs
-# here). Builds the CLI for every target and publishes a GitHub release with:
+# here). Builds the CLI for every target and the desktop app for four, then publishes one GitHub release with:
 #   stackon-<target>.tar.gz   the `stackon` binary (stackon.exe on Windows), what https://stackon.ai/install downloads
 #   latest.json               {"version": ..., "metadata": {"package": "stackon"}}, read by the installer and by
-#                             `stackon upgrade` (stackon.ai/update/api/* redirects to it, see site/_redirects)
+#                             `stackon upgrade` (stackon.ai/update/api/* redirects to it, see site/vercel.json)
+#   stackon-desktop-*         desktop installers: macOS dmg/zip (arm64, x64), Windows NSIS exe (x64),
+#                             Linux AppImage/deb/rpm (x64)
+#   latest.yml, latest-linux.yml   electron-updater feeds for Windows and Linux (stackon.ai/update/api/latest/desktop/*)
 #   SHA256SUMS
-# Binaries are not code-signed: macOS users may need `xattr -d com.apple.quarantine ~/.stackon/bin/stackon`.
+# Nothing is code-signed. macOS users right-click → Open the app the first time (the CLI may need
+# `xattr -d com.apple.quarantine ~/.stackon/bin/stackon`); Windows shows a SmartScreen prompt. Unsigned macOS apps cannot
+# auto-update, so no latest-mac.yml is published.
 
 on:
   workflow_dispatch:
@@ -34,12 +39,10 @@ defaults:
     shell: bash
 
 jobs:
-  release:
+  cli:
     if: github.repository == 'hunterrholderfield/Stackon'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
-    permissions:
-      contents: write
     env:
       VERSION: ${{ inputs.version }}
       OPENCODE_VERSION: ${{ inputs.version }}
@@ -102,9 +105,123 @@ jobs:
             rm -rf "$stage"
           done
           printf '{"version":"%s","metadata":{"package":"stackon"}}\n' "$VERSION" > "$out/latest.json"
-          (cd "$out" && sha256sum stackon-*.tar.gz > SHA256SUMS)
           ls -la "$out"
           test "$(ls "$out"/stackon-*.tar.gz | wc -l)" -ge 12
+
+      # The desktop jobs bundle these CLI builds (x64 uses the baseline builds; see packages/desktop/script/utils.ts).
+      # tar keeps the executable bits that upload-artifact would drop.
+      - name: Save CLI builds for desktop
+        run: tar -cf dist/cli-desktop.tar -C packages/cli/dist cli-darwin-arm64 cli-darwin-x64-baseline cli-windows-x64-baseline cli-linux-x64-baseline
+
+      - name: Upload CLI release files
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-cli
+          path: dist/release
+          if-no-files-found: error
+
+      - name: Upload CLI builds for desktop
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cli-desktop
+          path: dist/cli-desktop.tar
+          if-no-files-found: error
+
+  desktop:
+    needs: cli
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: darwin-arm64, host: macos-26, os: mac, arch: arm64 }
+          - { target: darwin-x64, host: macos-26-intel, os: mac, arch: x64 }
+          - { target: windows-x64, host: windows-2025, os: win, arch: x64 }
+          - { target: linux-x64, host: ubuntu-24.04, os: linux, arch: x64 }
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 60
+    env:
+      OPENCODE_VERSION: ${{ inputs.version }}
+      OPENCODE_CHANNEL: latest
+      OPENCODE_TARGET: ${{ matrix.target }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Bun
+        uses: ./.github/actions/setup-bun
+        with:
+          bun-version: 1.4.4
+
+      - name: Download CLI builds
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: cli-desktop
+          path: ${{ runner.temp }}/cli
+
+      - name: Unpack CLI build
+        run: mkdir -p packages/cli/dist && tar -xf "$RUNNER_TEMP/cli/cli-desktop.tar" -C packages/cli/dist
+
+      - name: Set up rpm
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rpm
+
+      - name: Build
+        working-directory: packages/desktop
+        run: bun run build
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+
+      # Full installers in one step; upstream instead packs, signs, then builds installers around the signed app.
+      - name: Package
+        working-directory: packages/desktop
+        timeout-minutes: 45
+        run: |
+          bunx electron-builder --${{ matrix.os }} --${{ matrix.arch }} --publish never \
+            --config electron-builder.config.ts \
+            -c.mac.identity=null \
+            '-c.artifactName=stackon-desktop-${os}-${arch}.${ext}'
+          mkdir -p "$GITHUB_WORKSPACE/dist/desktop"
+          cd dist
+          shopt -s nullglob
+          files=(stackon-desktop-*.dmg stackon-desktop-*.zip stackon-desktop-*.exe stackon-desktop-*.AppImage stackon-desktop-*.deb stackon-desktop-*.rpm stackon-desktop-*.blockmap latest.yml latest-linux.yml)
+          cp "${files[@]}" "$GITHUB_WORKSPACE/dist/desktop/"
+          ls -la "$GITHUB_WORKSPACE/dist/desktop"
+
+      - name: Upload
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release-desktop-${{ matrix.target }}
+          path: dist/desktop
+          if-no-files-found: error
+
+  publish:
+    needs: [cli, desktop]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Download release files
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: release-*
+          path: dist/in
+
+      - name: Collect
+        run: |
+          mkdir -p dist/release
+          find dist/in -type f -exec cp {} dist/release/ \;
+          cd dist/release
+          sha256sum stackon-* > SHA256SUMS
+          ls -la
+          test -f latest.json
+          test -f latest.yml
+          test -f latest-linux.yml
+          ls stackon-desktop-mac-arm64.dmg stackon-desktop-mac-x64.dmg stackon-desktop-win-x64.exe stackon-desktop-linux-*.AppImage
 
       - name: Publish GitHub release
         run: |
