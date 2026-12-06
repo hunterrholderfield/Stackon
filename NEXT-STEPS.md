@@ -2,6 +2,20 @@
 
 Last updated 2026-12-06. Start the next session here.
 
+## Start here
+
+Everything is shipped, verified and pushed. Nothing is half-done: both repos (`hunterrholderfield/Stackon`,
+`hunterrholderfield/stackon-console`) are clean and match GitHub.
+
+- **Live:** Stackon **v0.3.1** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
+  stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
+  Terms and Privacy). All verified end to end on 2026-12-06.
+- **Recommended next:** start **Stackon Mobile** (to-do item 2). First step: a short design doc in `docs/` covering
+  Console sign-in from iOS, pairing with a user's own server (`stackon pair`), and which screens v1 needs; then a new
+  Swift repo. Needs the Apple Developer membership.
+- **Owner-only:** lawyer review of `/terms` and `/privacy` (to-do item 1).
+- **After any release:** run the `stackon-smoke` workflow (see Routine: release).
+
 ## Where things stand
 
 - **Code:** `main` on `hunterrholderfield/Stackon` is OpenCode (`upstream` remote, anomalyco/opencode) merged up to
