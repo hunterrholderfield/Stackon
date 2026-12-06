@@ -185,7 +185,7 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/dist/desktop"
           cd dist
           shopt -s nullglob
-          files=(stackon-desktop-*.dmg stackon-desktop-*.zip stackon-desktop-*.exe stackon-desktop-*.AppImage stackon-desktop-*.deb stackon-desktop-*.rpm stackon-desktop-*.blockmap latest.yml latest-linux.yml)
+          files=(stackon-desktop-*.dmg stackon-desktop-*.zip stackon-desktop-*.exe stackon-desktop-*.AppImage stackon-desktop-*.deb stackon-desktop-*.rpm stackon-desktop-*.blockmap [l]atest.yml [l]atest-linux.yml)  # [l]: a glob, so nullglob drops whichever feed this OS lacks
           cp "${files[@]}" "$GITHUB_WORKSPACE/dist/desktop/"
           ls -la "$GITHUB_WORKSPACE/dist/desktop"
 
