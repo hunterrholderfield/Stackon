@@ -26,11 +26,29 @@ Decided (user, 2026-12-06):
 - **Code signing:** none. Installers stay unsigned, and the Download page's unsigned notes stay.
 - **Never delete the old Vercel project `stackon`** (the former Next.js site). It stays as the rollback.
 
-1. **Build Stackon Console** (hosted, free accounts, BYO keys). Open questions: where it's hosted, how accounts and
-   sign-in work, and how users' provider keys are stored. Before launch, publish its terms and privacy policy on
-   `/legal` (the page says this will happen), and update the Pricing FAQ.
-2. **Build Stackon Mobile** (native iOS). Open questions: which server it talks to (the user's own `stackon serve`
-   via `stackon pair`, Console, or both) and TestFlight/App Store distribution, which needs an Apple Developer account.
+Console and Mobile architecture (user, 2026-12-06):
+
+- **Console URL:** `stackon.ai/console`. `stackon.ai` is the static `stackon-site` project, so Console is expected to be
+  its own app (for example a separate Vercel project) that `site/vercel.json` rewrites `/console/*` to. Until it
+  launches, the static coming-soon page stays at `/console`.
+- **Database:** a **new** Supabase project, not the old app's `blqyzzeognwiegghguur`.
+- **Provider keys:** envelope encryption with a **cloud KMS** (AWS KMS or Google Cloud KMS; not chosen yet). Supabase
+  stores only ciphertext; keys are decrypted server-side only when a request needs them; KMS logs each decryption.
+  Never return keys to the browser. Use Supabase Vault only for Console's own server secrets, if at all, and do not use
+  pgsodium (Supabase lists it as pending deprecation).
+- **Mobile:** a new **native Swift (SwiftUI) iOS app**, not the old Expo app in `Desktop\StackOn\mobile`. It connects
+  either to the user's own Stackon server (`stackon serve`, paired as in `/docs/cli/web`) or to Console.
+- The old app in `C:\Users\hunte\Desktop\StackOn` (Next.js + Supabase + Expo) is reference material only. Its
+  `team_secrets` table, Supabase auth email templates and mobile pairing flow are worth reading before designing the
+  new versions.
+
+1. **Build Stackon Console.** Open questions: AWS KMS or Google Cloud KMS; Console's framework and where it runs
+   behind the `/console` rewrite; sign-in methods (email, GitHub, ...); how Console runs sessions (hosted Stackon
+   servers per user, or a proxy to users' providers). Before launch, publish its terms and privacy policy on `/legal`
+   (the page says this will happen), and update the Pricing FAQ.
+2. **Build Stackon Mobile** (Swift). Open questions: the pairing flow with a user's own server, and how it signs in
+   to Console. TestFlight and App Store distribution need an Apple Developer account ($99/year). That is separate
+   from desktop code signing, which stays off.
 3. When either ships, delete its "Soon" tag from the nav in `site/index.html` and replace its page in
    `site/tools/make-pages.mjs`.
 4. **Smoke-test the macOS and Linux installers.** Windows is confirmed working. On each, install, launch, connect a

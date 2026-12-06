@@ -55,7 +55,7 @@ const pages = {
       "Native app for iPhone",
       "Check on running sessions and read results",
       "Approve permissions and reply to the agent",
-      "Pair with Stackon on your computer",
+      "Connect to your own Stackon server, or sign in to Stackon Console",
     ]),
   },
 
