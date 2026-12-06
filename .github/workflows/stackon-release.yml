@@ -76,6 +76,8 @@ jobs:
         run: bun run build && rm -rf dist/.bun
         env:
           BUN_COMPILE_RELEASE: bun-v1.4.4
+          # Authenticates the Bun release lookup; anonymous GitHub API calls from shared runners get 403s.
+          GH_TOKEN: ${{ github.token }}
           OPENCODE_MODELS_SNAPSHOT: ${{ github.workspace }}/.cache/models-catalog/api.json
 
       - name: Smoke test
