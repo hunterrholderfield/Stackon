@@ -148,7 +148,7 @@ export const dict = {
   "dialog.model.empty": "Không có kết quả mô hình",
   "dialog.model.manage": "Quản lý mô hình",
   "dialog.model.manage.description": "Tùy chỉnh mô hình nào xuất hiện trong bộ chọn mô hình.",
-  "dialog.model.unpaid.freeModels.title": "Các mô hình miễn phí do Stackon cung cấp",
+  "dialog.model.unpaid.freeModels.title": "Các mô hình miễn phí do OpenCode cung cấp",
   "dialog.model.unpaid.addMore.title": "Thêm nhiều mô hình từ các nhà cung cấp phổ biến",
   "dialog.model.unpaid.viewMoreProviders": "Xem hơn 70 nhà cung cấp khác",
   "dialog.provider.viewAll": "Hiển thị thêm nhà cung cấp",
@@ -926,8 +926,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Kết nối",
   "provider.connect.breadcrumb.label": "Các bước kết nối",
   "provider.connect.methods.description": "Chọn cách kết nối {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Thử lại",
   "provider.connect.console.serviceKeyDescription": "Kết nối bằng khóa API của tài khoản dịch vụ từ OpenCode Console.",
   "provider.connect.console.instructions":
@@ -961,7 +961,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Đóng",
   "provider.connect.console.refreshFailed":
     "Tài khoản của bạn đã kết nối, nhưng không thể tải mô hình. Hãy thử lại để làm mới.",
-  "provider.connect.console.connected": "Đã kết nối Stackon",
+  "provider.connect.console.connected": "Đã kết nối OpenCode",
   "provider.connect.console.noModels":
     "Tài khoản của bạn đã kết nối, nhưng không gian làm việc Console này không có mô hình khả dụng. Kiểm tra thiết lập trong Console rồi làm mới.",
   "provider.connect.console.refresh": "Làm mới mô hình",

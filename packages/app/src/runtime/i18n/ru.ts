@@ -154,7 +154,7 @@ export const dict = {
   "dialog.model.manage": "Управление моделями",
   "dialog.model.manage.description": "Настройте, какие модели отображаются при выборе модели",
 
-  "dialog.model.unpaid.freeModels.title": "Бесплатные модели от Stackon",
+  "dialog.model.unpaid.freeModels.title": "Бесплатные модели от OpenCode",
   "dialog.model.unpaid.addMore.title": "Добавьте больше моделей от популярных провайдеров",
   "dialog.model.unpaid.viewMoreProviders": "Посмотреть ещё более 70 провайдеров",
 
@@ -1010,8 +1010,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Подключение",
   "provider.connect.breadcrumb.label": "Шаги подключения",
   "provider.connect.methods.description": "Выберите способ подключения {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Повторить",
   "provider.connect.console.serviceKeyDescription":
     "Подключиться с помощью ключа API сервисного аккаунта из OpenCode Console.",
@@ -1049,7 +1049,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Закрыть",
   "provider.connect.console.refreshFailed":
     "Аккаунт подключён, но не удалось загрузить модели. Повторите попытку, чтобы обновить их.",
-  "provider.connect.console.connected": "Stackon подключён",
+  "provider.connect.console.connected": "OpenCode подключён",
   "provider.connect.console.noModels":
     "Аккаунт подключён, но в этом рабочем пространстве Console нет доступных моделей. Проверьте его настройки в Console и обновите.",
   "provider.connect.console.refresh": "Обновить модели",

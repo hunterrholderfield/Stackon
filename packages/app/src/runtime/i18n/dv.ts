@@ -145,7 +145,7 @@ export const dict = {
   "dialog.model.empty": "މޮޑެލް ނަތީޖާއެއް ނެތެވެ",
   "dialog.model.manage": "މޮޑެލްތައް މެނޭޖްކުރުން",
   "dialog.model.manage.description": "މޮޑެލް ސެލެކްޓަރގައި ފެންނަނީ ކޮން މޮޑެލްތަކެއްކަން ކަސްޓަމައިޒް ކުރުން.",
-  "dialog.model.unpaid.freeModels.title": "ހިލޭ މޮޑެލްތައް ފޯރުކޮށްދެނީ Stackon އިންނެވެ",
+  "dialog.model.unpaid.freeModels.title": "ހިލޭ މޮޑެލްތައް ފޯރުކޮށްދެނީ OpenCode އިންނެވެ",
   "dialog.model.unpaid.addMore.title": "މަޝްހޫރު ޕްރޮވައިޑަރުންގެ އިތުރު މޮޑެލްތައް އިތުރުކުރުން",
   "dialog.model.unpaid.viewMoreProviders": "އިތުރު 70+ ޕްރޮވައިޑަރުން ބައްލަވާށެވެ",
   "dialog.provider.viewAll": "އިތުރު ޕްރޮވައިޑަރުން ދައްކާށެވެ",
@@ -947,8 +947,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ގުޅުވާ",
   "provider.connect.breadcrumb.label": "ގުޅުވާ ފިޔަވަޅުތައް",
   "provider.connect.methods.description": "⁨{{provider}}⁩ ގުޅުވާނެ ގޮތް ހޮވާށެވެ.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "އަލުން ޖައްސަވާ",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console ގެ ސާވިސް އެކައުންޓް API ކީއެއް ބޭނުންކޮށްގެން ގުޅުވާ.",
@@ -988,7 +988,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ބަންދުކުރާ",
   "provider.connect.console.refreshFailed":
     "ތިބާގެ އެކައުންޓް ގުޅިއްޖެ، ނަމަވެސް މޮޑެލްތައް ލޯޑް ނުކުރެވުނެވެ. ރިފްރެޝް ކުރުމަށް އަލުން ޖައްސަވާ.",
-  "provider.connect.console.connected": "Stackon ގުޅިއްޖެ",
+  "provider.connect.console.connected": "OpenCode ގުޅިއްޖެ",
   "provider.connect.console.noModels":
     "ތިބާގެ އެކައުންޓް ގުޅިއްޖެ، ނަމަވެސް މި Console ވޯކްސްޕޭސްގައި ލިބެންހުރި މޮޑެލެއް ނެތެވެ. Console ގައި އޭގެ ސެޓަޕް ޗެކްކޮށް، ދެން ރިފްރެޝް ކުރާށެވެ.",
   "provider.connect.console.refresh": "މޮޑެލްތައް ރިފްރެޝް ކުރާ",

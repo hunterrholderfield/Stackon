@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "រកមិនឃើញម៉ូដែល",
   "dialog.model.manage": "គ្រប់គ្រងម៉ូដែល",
   "dialog.model.manage.description": "ប្ដូរម៉ូដែលដែលបង្ហាញក្នុងឧបករណ៍ជ្រើសរើសម៉ូដែលតាមបំណង។",
-  "dialog.model.unpaid.freeModels.title": "ម៉ូដែលឥតគិតថ្លៃដែលផ្តល់ដោយ Stackon",
+  "dialog.model.unpaid.freeModels.title": "ម៉ូដែលឥតគិតថ្លៃដែលផ្តល់ដោយ OpenCode",
   "dialog.model.unpaid.addMore.title": "បន្ថែមម៉ូដែលជាច្រើនទៀតពីអ្នកផ្តល់សេវាពេញនិយម",
   "dialog.model.unpaid.viewMoreProviders": "មើលអ្នកផ្តល់សេវា 70+ ទៀត។",
   "dialog.provider.viewAll": "បង្ហាញអ្នកផ្តល់សេវាបន្ថែម",
@@ -910,8 +910,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ភ្ជាប់",
   "provider.connect.breadcrumb.label": "ជំហានភ្ជាប់",
   "provider.connect.methods.description": "ជ្រើសរបៀបភ្ជាប់ {{provider}}។",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ព្យាយាមម្តងទៀត",
   "provider.connect.console.serviceKeyDescription": "ភ្ជាប់ដោយប្រើសោ API គណនីសេវាកម្មពី OpenCode Console។",
   "provider.connect.console.instructions":
@@ -945,7 +945,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "បិទ",
   "provider.connect.console.refreshFailed":
     "គណនីរបស់អ្នកបានភ្ជាប់ ប៉ុន្តែយើងមិនអាចផ្ទុកម៉ូដែលរបស់អ្នកបានទេ។ ព្យាយាមម្តងទៀតដើម្បីផ្ទុកវាឡើងវិញ។",
-  "provider.connect.console.connected": "បានភ្ជាប់ Stackon",
+  "provider.connect.console.connected": "បានភ្ជាប់ OpenCode",
   "provider.connect.console.noModels":
     "គណនីរបស់អ្នកបានភ្ជាប់ ប៉ុន្តែកន្លែងធ្វើការ Console នេះមិនមានម៉ូដែលដែលអាចប្រើបានទេ។ ពិនិត្យការរៀបចំរបស់វានៅក្នុង Console រួចផ្ទុកឡើងវិញ។",
   "provider.connect.console.refresh": "ផ្ទុកម៉ូដែលឡើងវិញ",

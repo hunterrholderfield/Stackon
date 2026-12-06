@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Натоиҷи модел нест",
   "dialog.model.manage": "Моделҳоро идора кунед",
   "dialog.model.manage.description": "Муайян кунед, ки кадом моделҳо дар интихоби модел пайдо мешаванд.",
-  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби Stackon пешниҳодшуда",
+  "dialog.model.unpaid.freeModels.title": "Моделҳои ройгон аз ҷониби OpenCode пешниҳодшуда",
   "dialog.model.unpaid.addMore.title": "Моделҳои бештар аз провайдерҳои маъмул илова кунед",
   "dialog.model.unpaid.viewMoreProviders": "Ба 70+ провайдерҳои дигар нигаред",
   "dialog.provider.viewAll": "Провайдерҳои бештарро нишон диҳед",
@@ -927,8 +927,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Пайвастшавӣ",
   "provider.connect.breadcrumb.label": "Қадамҳои пайвастшавӣ",
   "provider.connect.methods.description": "Тарзи пайваст кардани {{provider}}-ро интихоб кунед.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Аз нав кӯшиш кунед",
   "provider.connect.console.serviceKeyDescription":
     "Бо калиди API-и ҳисоби хизматрасонӣ аз OpenCode Console пайваст шавед.",
@@ -967,7 +967,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Пӯшидан",
   "provider.connect.console.refreshFailed":
     "Ҳисоби шумо пайваст аст, аммо моделҳоятонро бор карда натавонистем. Барои навсозии онҳо аз нав кӯшиш кунед.",
-  "provider.connect.console.connected": "Stackon пайваст шуд",
+  "provider.connect.console.connected": "OpenCode пайваст шуд",
   "provider.connect.console.noModels":
     "Ҳисоби шумо пайваст аст, аммо ин фазои кории Console моделҳои дастрас надорад. Танзимоти онро дар Console санҷед ва баъд навсозӣ кунед.",
   "provider.connect.console.refresh": "Навсозии моделҳо",

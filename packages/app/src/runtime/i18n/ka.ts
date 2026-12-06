@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "მოდელის შედეგები არ არის",
   "dialog.model.manage": "მოდელების მართვა",
   "dialog.model.manage.description": "მოარგეთ რომელი მოდელები გამოჩნდება მოდელის ამომრჩეველში.",
-  "dialog.model.unpaid.freeModels.title": "უფასო მოდელები მოწოდებულია Stackon",
+  "dialog.model.unpaid.freeModels.title": "უფასო მოდელები მოწოდებულია OpenCode",
   "dialog.model.unpaid.addMore.title": "დაამატე მეტი მოდელები პოპულარული პროვაიდერებისგან",
   "dialog.model.unpaid.viewMoreProviders": "იხილეთ 70+ სხვა პროვაიდერი",
   "dialog.provider.viewAll": "აჩვენე მეტი პროვაიდერი",
@@ -918,8 +918,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "დაკავშირება",
   "provider.connect.breadcrumb.label": "დაკავშირების ნაბიჯები",
   "provider.connect.methods.description": "აირჩიეთ, როგორ დააკავშიროთ {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ხელახლა ცდა",
   "provider.connect.console.serviceKeyDescription":
     "დაკავშირება OpenCode Console-ის სერვისული ანგარიშის API გასაღებით.",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "დახურვა",
   "provider.connect.console.refreshFailed":
     "თქვენი ანგარიში დაკავშირებულია, მაგრამ მოდელების ჩატვირთვა ვერ მოხერხდა. განსაახლებლად სცადეთ ხელახლა.",
-  "provider.connect.console.connected": "Stackon დაკავშირებულია",
+  "provider.connect.console.connected": "OpenCode დაკავშირებულია",
   "provider.connect.console.noModels":
     "თქვენი ანგარიში დაკავშირებულია, მაგრამ Console-ის ამ სამუშაო სივრცეში ხელმისაწვდომი მოდელები არ არის. შეამოწმეთ მისი პარამეტრები Console-ში და განაახლეთ.",
   "provider.connect.console.refresh": "მოდელების განახლება",

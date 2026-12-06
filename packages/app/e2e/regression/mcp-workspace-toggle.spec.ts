@@ -4,9 +4,9 @@ import type { MockServerConfig } from "../utils/mock-server"
 import { mockWorkspace } from "../utils/workspace"
 import { expectSessionTitle } from "../utils/waits"
 
-const directory = "C:\\Stackon\\main"
+const directory = "C:\\OpenCode\\main"
 
-const workspace = "C:\\Stackon\\worktree"
+const workspace = "C:\\OpenCode\\worktree"
 
 const sessionID = "ses_mcp_workspace"
 

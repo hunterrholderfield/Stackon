@@ -98,7 +98,7 @@ test.each([
 
 test("legacy Linux launcher stays hidden", async () => {
   const desktop = await Bun.file(path.join(import.meta.dirname, "resources/linux/opencode-desktop.desktop")).text()
-  expect(desktop).toContain("Exec=/opt/OpenCode/ai.stackon %U")
+  expect(desktop).toContain("Exec=/opt/Stackon/ai.stackon %U")
   expect(desktop).toContain("Icon=ai.opencode")
   expect(desktop).toContain("StartupWMClass=ai.stackon.desktop")
   expect(desktop).toContain("NoDisplay=true")

@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "Model nəticəsi yoxdur",
   "dialog.model.manage": "Modelləri idarə et",
   "dialog.model.manage.description": "Model seçicisində hansı modellərin görünəcəyini fərdiləşdir.",
-  "dialog.model.unpaid.freeModels.title": "Stackon tərəfindən təqdim olunan pulsuz modellər",
+  "dialog.model.unpaid.freeModels.title": "OpenCode tərəfindən təqdim olunan pulsuz modellər",
   "dialog.model.unpaid.addMore.title": "Populyar provayderlərdən daha çox model əlavə edin",
   "dialog.model.unpaid.viewMoreProviders": "Daha 70+ provayderə baxın",
   "dialog.provider.viewAll": "Daha çox provayder göstər",
@@ -924,8 +924,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Qoş",
   "provider.connect.breadcrumb.label": "Qoşulma addımları",
   "provider.connect.methods.description": "{{provider}} provayderini necə qoşacağınızı seçin.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Yenidən cəhd et",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console-dan xidmət hesabı API açarı ilə qoşulun.",
   "provider.connect.console.instructions":
@@ -960,7 +960,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Bağla",
   "provider.connect.console.refreshFailed":
     "Hesabınız qoşuldu, lakin modellərinizi yükləyə bilmədik. Yeniləmək üçün yenidən cəhd edin.",
-  "provider.connect.console.connected": "Stackon qoşuldu",
+  "provider.connect.console.connected": "OpenCode qoşuldu",
   "provider.connect.console.noModels":
     "Hesabınız qoşuldu, lakin bu Console iş sahəsində mövcud model yoxdur. Onun quraşdırmasını Console-da yoxlayın, sonra yeniləyin.",
   "provider.connect.console.refresh": "Modelləri yenilə",

@@ -149,7 +149,7 @@ export const dict = {
   "dialog.model.empty": "کوئی ماڈل نہیں ملا",
   "dialog.model.manage": "ماڈلز کا نظم کریں۔",
   "dialog.model.manage.description": "اپنی مرضی کے مطابق بنائیں کہ کون سے ماڈل ماڈل سلیکٹر میں نظر آتے ہیں۔",
-  "dialog.model.unpaid.freeModels.title": "Stackon کے ذریعہ فراہم کردہ مفت ماڈلز",
+  "dialog.model.unpaid.freeModels.title": "OpenCode کے ذریعہ فراہم کردہ مفت ماڈلز",
   "dialog.model.unpaid.addMore.title": "مشہور فراہم کنندگان سے مزید ماڈلز شامل کریں۔",
   "dialog.model.unpaid.viewMoreProviders": "مزید 70 فراہم کنندگان دیکھیں",
   "dialog.provider.viewAll": "مزید فراہم کنندگان دکھائیں۔",
@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "منسلک کریں",
   "provider.connect.breadcrumb.label": "منسلک کرنے کے مراحل",
   "provider.connect.methods.description": "منتخب کریں کہ ⁨{{provider}}⁩ کو کیسے منسلک کرنا ہے۔",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "دوبارہ کوشش کریں",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console کی سروس اکاؤنٹ API کلید کے ذریعے منسلک کریں۔",
   "provider.connect.console.instructions":
@@ -970,7 +970,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "بند کریں",
   "provider.connect.console.refreshFailed":
     "آپ کا اکاؤنٹ منسلک ہے، لیکن ہم آپ کے ماڈلز لوڈ نہیں کر سکے۔ انہیں تازہ کرنے کے لیے دوبارہ کوشش کریں۔",
-  "provider.connect.console.connected": "Stackon منسلک ہو گیا",
+  "provider.connect.console.connected": "OpenCode منسلک ہو گیا",
   "provider.connect.console.noModels":
     "آپ کا اکاؤنٹ منسلک ہے، لیکن اس Console ورک اسپیس میں کوئی ماڈل دستیاب نہیں۔ Console میں اس کا سیٹ اپ چیک کریں، پھر تازہ کریں۔",
   "provider.connect.console.refresh": "ماڈلز تازہ کریں",

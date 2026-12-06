@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "Tiada hasil model",
   "dialog.model.manage": "Urus model",
   "dialog.model.manage.description": "Sesuaikan model yang dipaparkan dalam pemilih model.",
-  "dialog.model.unpaid.freeModels.title": "Model percuma yang disediakan oleh Stackon",
+  "dialog.model.unpaid.freeModels.title": "Model percuma yang disediakan oleh OpenCode",
   "dialog.model.unpaid.addMore.title": "Tambah lebih banyak model daripada penyedia popular",
   "dialog.model.unpaid.viewMoreProviders": "Lihat 70+ lagi penyedia",
   "dialog.provider.viewAll": "Tunjukkan lebih banyak penyedia",
@@ -916,8 +916,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Sambung",
   "provider.connect.breadcrumb.label": "Langkah sambungan",
   "provider.connect.methods.description": "Pilih cara untuk menyambungkan {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Cuba lagi",
   "provider.connect.console.serviceKeyDescription":
     "Sambung menggunakan kunci API akaun perkhidmatan daripada OpenCode Console.",
@@ -954,7 +954,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Tutup",
   "provider.connect.console.refreshFailed":
     "Akaun anda telah disambungkan, tetapi kami tidak dapat memuatkan model anda. Cuba lagi untuk memuat semula.",
-  "provider.connect.console.connected": "Stackon disambungkan",
+  "provider.connect.console.connected": "OpenCode disambungkan",
   "provider.connect.console.noModels":
     "Akaun anda telah disambungkan, tetapi ruang kerja Console ini tiada model yang tersedia. Semak persediaannya dalam Console, kemudian muat semula.",
   "provider.connect.console.refresh": "Muat semula model",

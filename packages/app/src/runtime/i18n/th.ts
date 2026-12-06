@@ -156,7 +156,7 @@ export const dict = {
   "dialog.model.manage": "จัดการโมเดล",
   "dialog.model.manage.description": "ปรับแต่งโมเดลที่จะปรากฏในตัวเลือกโมเดล",
 
-  "dialog.model.unpaid.freeModels.title": "โมเดลฟรีที่จัดหาให้โดย Stackon",
+  "dialog.model.unpaid.freeModels.title": "โมเดลฟรีที่จัดหาให้โดย OpenCode",
   "dialog.model.unpaid.addMore.title": "เพิ่มโมเดลเพิ่มเติมจากผู้ให้บริการยอดนิยม",
   "dialog.model.unpaid.viewMoreProviders": "ดูผู้ให้บริการเพิ่มเติมกว่า 70 ราย",
 
@@ -965,8 +965,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "เชื่อมต่อ",
   "provider.connect.breadcrumb.label": "ขั้นตอนการเชื่อมต่อ",
   "provider.connect.methods.description": "เลือกวิธีเชื่อมต่อ {{provider}}",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ลองอีกครั้ง",
   "provider.connect.console.serviceKeyDescription": "เชื่อมต่อด้วยคีย์ API ของบัญชีบริการจาก OpenCode Console",
   "provider.connect.console.instructions": "ดำเนินการต่อในเบราว์เซอร์ ยืนยันว่ารหัสที่แสดงที่นั่นตรงกับรหัสด้านล่าง",
@@ -996,7 +996,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.manage": "จัดการการใช้งาน",
   "provider.connect.chatgptUsageLimit.close": "ปิด",
   "provider.connect.console.refreshFailed": "เชื่อมต่อบัญชีของคุณแล้ว แต่โหลดโมเดลไม่ได้ ลองอีกครั้งเพื่อรีเฟรช",
-  "provider.connect.console.connected": "เชื่อมต่อ Stackon แล้ว",
+  "provider.connect.console.connected": "เชื่อมต่อ OpenCode แล้ว",
   "provider.connect.console.noModels":
     "เชื่อมต่อบัญชีของคุณแล้ว แต่พื้นที่ทำงาน Console นี้ไม่มีโมเดลที่พร้อมใช้งาน ตรวจสอบการตั้งค่าใน Console แล้วรีเฟรช",
   "provider.connect.console.refresh": "รีเฟรชโมเดล",

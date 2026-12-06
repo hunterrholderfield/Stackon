@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Asnjë rezultat modeli",
   "dialog.model.manage": "Menaxhoni modelet",
   "dialog.model.manage.description": "Personalizo cilat modele shfaqen në përzgjedhësin e modelit.",
-  "dialog.model.unpaid.freeModels.title": "Modele falas të ofruara nga Stackon",
+  "dialog.model.unpaid.freeModels.title": "Modele falas të ofruara nga OpenCode",
   "dialog.model.unpaid.addMore.title": "Shtoni më shumë modele nga ofruesit e njohur",
   "dialog.model.unpaid.viewMoreProviders": "Shiko mbi 70 ofrues të tjerë",
   "dialog.provider.viewAll": "Shfaq më shumë ofrues",
@@ -920,8 +920,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Lidhu",
   "provider.connect.breadcrumb.label": "Hapat e lidhjes",
   "provider.connect.methods.description": "Zgjidhni si të lidhni {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Provo sërish",
   "provider.connect.console.serviceKeyDescription":
     "Lidhuni me një çelës API të llogarisë së shërbimit nga OpenCode Console.",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Mbylle",
   "provider.connect.console.refreshFailed":
     "Llogaria juaj është e lidhur, por nuk mundëm të ngarkonim modelet. Provoni sërish për t'i rifreskuar.",
-  "provider.connect.console.connected": "Stackon u lidh",
+  "provider.connect.console.connected": "OpenCode u lidh",
   "provider.connect.console.noModels":
     "Llogaria juaj është e lidhur, por kjo hapësirë pune e Console nuk ka modele të disponueshme. Kontrolloni konfigurimin në Console, pastaj rifreskoni.",
   "provider.connect.console.refresh": "Rifresko modelet",

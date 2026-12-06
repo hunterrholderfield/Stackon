@@ -148,7 +148,7 @@ export const dict = {
   "dialog.model.empty": "モデルが見つかりません",
   "dialog.model.manage": "モデルを管理",
   "dialog.model.manage.description": "モデルセレクターに表示するモデルをカスタマイズします。",
-  "dialog.model.unpaid.freeModels.title": "Stackonが提供する無料モデル",
+  "dialog.model.unpaid.freeModels.title": "OpenCodeが提供する無料モデル",
   "dialog.model.unpaid.addMore.title": "人気のプロバイダーからモデルを追加",
   "dialog.model.unpaid.viewMoreProviders": "その他70以上のプロバイダーを見る",
   "dialog.provider.viewAll": "さらにプロバイダーを表示",
@@ -927,8 +927,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "接続",
   "provider.connect.breadcrumb.label": "接続手順",
   "provider.connect.methods.description": "{{provider}}の接続方法を選択してください。",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "再試行",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Consoleのサービスアカウント用APIキーを使用して接続します。",
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "閉じる",
   "provider.connect.console.refreshFailed":
     "アカウントは接続されましたが、モデルを読み込めませんでした。再試行してモデルを更新してください。",
-  "provider.connect.console.connected": "Stackonが接続されました",
+  "provider.connect.console.connected": "OpenCodeが接続されました",
   "provider.connect.console.noModels":
     "アカウントは接続されましたが、このConsoleワークスペースには利用可能なモデルがありません。Consoleで設定を確認してから更新してください。",
   "provider.connect.console.refresh": "モデルを更新",

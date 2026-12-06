@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Няма резултати за модели",
   "dialog.model.manage": "Управление на модели",
   "dialog.model.manage.description": "Персонализирайте кои модели да се показват в селектора на модели.",
-  "dialog.model.unpaid.freeModels.title": "Безплатни модели, предоставени от Stackon",
+  "dialog.model.unpaid.freeModels.title": "Безплатни модели, предоставени от OpenCode",
   "dialog.model.unpaid.addMore.title": "Добавете още модели от популярни доставчици",
   "dialog.model.unpaid.viewMoreProviders": "Вижте още 70+ доставчици",
   "dialog.provider.viewAll": "Показване на още доставчици",
@@ -924,8 +924,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Свързване",
   "provider.connect.breadcrumb.label": "Стъпки за свързване",
   "provider.connect.methods.description": "Изберете как да свържете {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Опитайте отново",
   "provider.connect.console.serviceKeyDescription": "Свързване с API ключ на служебен акаунт от OpenCode Console.",
   "provider.connect.console.instructions":
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Затваряне",
   "provider.connect.console.refreshFailed":
     "Акаунтът ви е свързан, но моделите не можаха да бъдат заредени. Опитайте отново, за да ги обновите.",
-  "provider.connect.console.connected": "Stackon е свързан",
+  "provider.connect.console.connected": "OpenCode е свързан",
   "provider.connect.console.noModels":
     "Акаунтът ви е свързан, но това работно пространство в Console няма налични модели. Проверете настройките му в Console и обновете.",
   "provider.connect.console.refresh": "Обновяване на моделите",

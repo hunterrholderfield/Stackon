@@ -154,7 +154,7 @@ export const dict = {
   "dialog.model.manage": "Upravljaj modelima",
   "dialog.model.manage.description": "Prilagodi koji se modeli prikazuju u izborniku modela.",
 
-  "dialog.model.unpaid.freeModels.title": "Besplatni modeli koje obezbjeđuje Stackon",
+  "dialog.model.unpaid.freeModels.title": "Besplatni modeli koje obezbjeđuje OpenCode",
   "dialog.model.unpaid.addMore.title": "Dodaj još modela od popularnih provajdera",
   "dialog.model.unpaid.viewMoreProviders": "Pogledaj još više od 70 provajdera",
 
@@ -991,8 +991,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Poveži",
   "provider.connect.breadcrumb.label": "Koraci povezivanja",
   "provider.connect.methods.description": "Odaberite kako povezati {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Pokušaj ponovo",
   "provider.connect.console.serviceKeyDescription":
     "Povežite se pomoću API ključa servisnog računa iz OpenCode Console.",
@@ -1030,7 +1030,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zatvori",
   "provider.connect.console.refreshFailed":
     "Vaš račun je povezan, ali nismo mogli učitati vaše modele. Pokušajte ponovo da ih osvježite.",
-  "provider.connect.console.connected": "Stackon povezan",
+  "provider.connect.console.connected": "OpenCode povezan",
   "provider.connect.console.noModels":
     "Vaš račun je povezan, ali ovaj Console radni prostor nema dostupnih modela. Provjerite njegovo podešavanje u Console, zatim osvježite.",
   "provider.connect.console.refresh": "Osvježi modele",

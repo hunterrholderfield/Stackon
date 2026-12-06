@@ -146,7 +146,7 @@ function stat(value: string, label: string) {
   )
 }
 
-// The Stackon mark and DATA, the Data site's header lockup, its mark as tall as the lab avatar.
+// The OpenCode mark and DATA, the Data site's header lockup, its mark as tall as the lab avatar.
 function brand() {
   const size = 40
   return el(

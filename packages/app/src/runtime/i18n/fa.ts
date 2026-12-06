@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "نتیجه مدلی وجود ندارد",
   "dialog.model.manage": "مدل ها را مدیریت کنید",
   "dialog.model.manage.description": "مدل‌هایی که در انتخابگر مدل ظاهر می‌شوند را سفارشی کنید.",
-  "dialog.model.unpaid.freeModels.title": "مدل های رایگان ارائه شده توسط Stackon",
+  "dialog.model.unpaid.freeModels.title": "مدل های رایگان ارائه شده توسط OpenCode",
   "dialog.model.unpaid.addMore.title": "مدل های بیشتری از ارائه دهندگان محبوب اضافه کنید",
   "dialog.model.unpaid.viewMoreProviders": "70+ ارائه‌دهنده دیگر را ببینید",
   "dialog.provider.viewAll": "نمایش ارائه دهندگان بیشتر",
@@ -917,8 +917,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "اتصال",
   "provider.connect.breadcrumb.label": "مراحل اتصال",
   "provider.connect.methods.description": "روش اتصال ⁨{{provider}}⁩ را انتخاب کنید.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "تلاش دوباره",
   "provider.connect.console.serviceKeyDescription": "با کلید API حساب سرویس از OpenCode Console متصل شوید.",
   "provider.connect.console.instructions":
@@ -951,7 +951,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "بستن",
   "provider.connect.console.refreshFailed":
     "حساب شما متصل است، اما بارگیری مدل‌ها ممکن نشد. برای تازه‌سازی دوباره تلاش کنید.",
-  "provider.connect.console.connected": "Stackon متصل شد",
+  "provider.connect.console.connected": "OpenCode متصل شد",
   "provider.connect.console.noModels":
     "حساب شما متصل است، اما این فضای کاری Console هیچ مدل در دسترسی ندارد. تنظیمات آن را در Console بررسی کنید و سپس تازه‌سازی کنید.",
   "provider.connect.console.refresh": "تازه‌سازی مدل‌ها",

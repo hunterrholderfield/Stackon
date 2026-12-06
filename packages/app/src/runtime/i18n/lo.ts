@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "ບໍ່ພົບຕົວແບບ",
   "dialog.model.manage": "ຈັດການຕົວແບບ",
   "dialog.model.manage.description": "ປັບແຕ່ງຕົວແບບທີ່ປາກົດຢູ່ໃນຕົວເລືອກຕົວແບບ.",
-  "dialog.model.unpaid.freeModels.title": "ແບບຟຣີສະໜອງໃຫ້ໂດຍ Stackon",
+  "dialog.model.unpaid.freeModels.title": "ແບບຟຣີສະໜອງໃຫ້ໂດຍ OpenCode",
   "dialog.model.unpaid.addMore.title": "ເພີ່ມຮູບແບບເພີ່ມເຕີມຈາກຜູ້ໃຫ້ບໍລິການທີ່ນິຍົມ",
   "dialog.model.unpaid.viewMoreProviders": "ເບິ່ງ 70+ ຜູ້ໃຫ້ບໍລິການເພີ່ມເຕີມ",
   "dialog.provider.viewAll": "ສະແດງຜູ້ໃຫ້ບໍລິການເພີ່ມເຕີມ",
@@ -906,8 +906,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ເຊື່ອມຕໍ່",
   "provider.connect.breadcrumb.label": "ຂັ້ນຕອນການເຊື່ອມຕໍ່",
   "provider.connect.methods.description": "ເລືອກວິທີເຊື່ອມຕໍ່ {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ລອງອີກຄັ້ງ",
   "provider.connect.console.serviceKeyDescription": "ເຊື່ອມຕໍ່ໂດຍໃຊ້ລະຫັດ API ຂອງບັນຊີບໍລິການຈາກ OpenCode Console.",
   "provider.connect.console.instructions":
@@ -941,7 +941,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ປິດ",
   "provider.connect.console.refreshFailed":
     "ບັນຊີຂອງທ່ານເຊື່ອມຕໍ່ແລ້ວ, ແຕ່ບໍ່ສາມາດໂຫຼດຕົວແບບຂອງທ່ານໄດ້. ລອງອີກຄັ້ງເພື່ອໂຫຼດໃໝ່.",
-  "provider.connect.console.connected": "ເຊື່ອມຕໍ່ Stackon ແລ້ວ",
+  "provider.connect.console.connected": "ເຊື່ອມຕໍ່ OpenCode ແລ້ວ",
   "provider.connect.console.noModels":
     "ບັນຊີຂອງທ່ານເຊື່ອມຕໍ່ແລ້ວ, ແຕ່ພື້ນທີ່ເຮັດວຽກ Console ນີ້ບໍ່ມີຕົວແບບທີ່ໃຊ້ໄດ້. ກວດສອບການຕັ້ງຄ່າໃນ Console ແລ້ວໂຫຼດໃໝ່.",
   "provider.connect.console.refresh": "ໂຫຼດຕົວແບບໃໝ່",

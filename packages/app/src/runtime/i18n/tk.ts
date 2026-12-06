@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Hiç hili model netijesi ýok",
   "dialog.model.manage": "Modelleri dolandyryň",
   "dialog.model.manage.description": "Model saýlaýjysynda haýsy modelleriň peýda bolýandygyny düzüň.",
-  "dialog.model.unpaid.freeModels.title": "Stackon tarapyndan mugt modeller",
+  "dialog.model.unpaid.freeModels.title": "OpenCode tarapyndan mugt modeller",
   "dialog.model.unpaid.addMore.title": "Meşhur üpjün edijilerden has köp model goşuň",
   "dialog.model.unpaid.viewMoreProviders": "Moreene-de 70+ üpjün edijä serediň",
   "dialog.provider.viewAll": "Has köp üpjün edijini görkeziň",
@@ -913,8 +913,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Birikdir",
   "provider.connect.breadcrumb.label": "Birikdirme ädimleri",
   "provider.connect.methods.description": "{{provider}} üpjün edijisini nähili birikdirmelidigini saýlaň.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Täzeden synanyşyň",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console-dan hyzmat hasabynyň API açary bilen birikdiriň.",
   "provider.connect.console.instructions":
@@ -948,7 +948,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Ýap",
   "provider.connect.console.refreshFailed":
     "Hasabyňyz birikdirildi, emma modelleriňizi ýükläp bolmady. Olary täzelemek üçin täzeden synanyşyň.",
-  "provider.connect.console.connected": "Stackon birikdirildi",
+  "provider.connect.console.connected": "OpenCode birikdirildi",
   "provider.connect.console.noModels":
     "Hasabyňyz birikdirildi, emma bu Console workspace-inde elýeterli model ýok. Onuň sazlamalaryny Console-da barlaň, soňra täzeläň.",
   "provider.connect.console.refresh": "Modelleri täzeläň",

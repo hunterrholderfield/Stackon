@@ -12,7 +12,7 @@ const listing = (overrides: Record<string, unknown> = {}) => ({
 })
 
 describe("free models", () => {
-  test("lists current $0 Stackon offerings and drops ended or paid ones", () => {
+  test("lists current $0 OpenCode offerings and drops ended or paid ones", () => {
     const catalog = buildModelCatalog([], {
       opencode: {
         models: {
@@ -29,7 +29,7 @@ describe("free models", () => {
 })
 
 describe("stealth model specs", () => {
-  test("reads public specs for stealth models from Stackon provider listings", () => {
+  test("reads public specs for stealth models from OpenCode provider listings", () => {
     const catalog = buildModelCatalog([], {
       opencode: {
         id: "opencode",

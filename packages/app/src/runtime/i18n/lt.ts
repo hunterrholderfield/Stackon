@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "Nėra modelio rezultatų",
   "dialog.model.manage": "Tvarkyti modelius",
   "dialog.model.manage.description": "Tinkinkite, kurie modeliai rodomi modelio parinkiklyje.",
-  "dialog.model.unpaid.freeModels.title": "Nemokami Stackon modeliai",
+  "dialog.model.unpaid.freeModels.title": "Nemokami OpenCode modeliai",
   "dialog.model.unpaid.addMore.title": "Pridėkite daugiau populiarių tiekėjų modelių",
   "dialog.model.unpaid.viewMoreProviders": "Žr. daugiau nei 70 tiekėjų",
   "dialog.provider.viewAll": "Rodyti daugiau teikėjų",
@@ -934,8 +934,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Prijungti",
   "provider.connect.breadcrumb.label": "Prijungimo žingsniai",
   "provider.connect.methods.description": "Pasirinkite, kaip prijungti {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Bandyti dar kartą",
   "provider.connect.console.serviceKeyDescription":
     "Prisijunkite naudodami paslaugos paskyros API raktą iš OpenCode Console.",
@@ -973,7 +973,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Uždaryti",
   "provider.connect.console.refreshFailed":
     "Paskyra prijungta, tačiau nepavyko įkelti modelių. Bandykite atnaujinti dar kartą.",
-  "provider.connect.console.connected": "Stackon prijungtas",
+  "provider.connect.console.connected": "OpenCode prijungtas",
   "provider.connect.console.noModels":
     "Paskyra prijungta, tačiau šioje Console darbo srityje nėra pasiekiamų modelių. Patikrinkite jos sąranką Console, tada atnaujinkite.",
   "provider.connect.console.refresh": "Atnaujinti modelius",

@@ -341,7 +341,7 @@ export const dict = {
   "dialog.model.empty": "Inga modellresultat",
   "dialog.model.manage": "Hantera modeller",
   "dialog.model.manage.description": "Anpassa vilka modeller som visas i modellväljaren.",
-  "dialog.model.unpaid.freeModels.title": "Gratis modeller tillhandahålls av Stackon",
+  "dialog.model.unpaid.freeModels.title": "Gratis modeller tillhandahålls av OpenCode",
   "dialog.model.unpaid.addMore.title": "Lägg till fler modeller från populära leverantörer",
   "dialog.model.unpaid.viewMoreProviders": "Se fler än 70 leverantörer",
   "dialog.provider.viewAll": "Visa fler leverantörer",
@@ -919,8 +919,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Anslut",
   "provider.connect.breadcrumb.label": "Anslutningssteg",
   "provider.connect.methods.description": "Välj hur {{provider}} ska anslutas.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Försök igen",
   "provider.connect.console.serviceKeyDescription":
     "Anslut med en API-nyckel för ett tjänstkonto från OpenCode Console.",
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Stäng",
   "provider.connect.console.refreshFailed":
     "Ditt konto är anslutet, men vi kunde inte läsa in dina modeller. Försök igen för att uppdatera dem.",
-  "provider.connect.console.connected": "Stackon anslutet",
+  "provider.connect.console.connected": "OpenCode anslutet",
   "provider.connect.console.noModels":
     "Ditt konto är anslutet, men den här Console-arbetsytan har inga tillgängliga modeller. Kontrollera konfigurationen i Console och uppdatera sedan.",
   "provider.connect.console.refresh": "Uppdatera modeller",

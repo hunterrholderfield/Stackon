@@ -146,7 +146,7 @@ export const dict = {
   "dialog.model.empty": "Nie znaleziono modeli",
   "dialog.model.manage": "Zarządzaj modelami",
   "dialog.model.manage.description": "Dostosuj, które modele pojawiają się w wyborze modelu.",
-  "dialog.model.unpaid.freeModels.title": "Darmowe modele dostarczane przez Stackon",
+  "dialog.model.unpaid.freeModels.title": "Darmowe modele dostarczane przez OpenCode",
   "dialog.model.unpaid.addMore.title": "Dodaj więcej modeli od popularnych dostawców",
   "dialog.model.unpaid.viewMoreProviders": "Zobacz ponad 70 innych dostawców",
   "dialog.provider.viewAll": "Zobacz więcej dostawców",
@@ -958,8 +958,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Połącz",
   "provider.connect.breadcrumb.label": "Kroki połączenia",
   "provider.connect.methods.description": "Wybierz sposób połączenia z {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Spróbuj ponownie",
   "provider.connect.console.serviceKeyDescription": "Połącz za pomocą klucza API konta usługi z OpenCode Console.",
   "provider.connect.console.instructions":
@@ -997,7 +997,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zamknij",
   "provider.connect.console.refreshFailed":
     "Konto jest połączone, ale nie udało się wczytać modeli. Spróbuj ponownie, aby je odświeżyć.",
-  "provider.connect.console.connected": "Połączono Stackon",
+  "provider.connect.console.connected": "Połączono OpenCode",
   "provider.connect.console.noModels":
     "Konto jest połączone, ale ten obszar roboczy Console nie ma dostępnych modeli. Sprawdź jego konfigurację w Console, a następnie odśwież.",
   "provider.connect.console.refresh": "Odśwież modele",

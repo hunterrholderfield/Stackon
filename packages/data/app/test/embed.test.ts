@@ -8,7 +8,7 @@ const card: ShareCard & { view: { period: "daily"; leaderboard: "weekly" } } = {
   title: "Top Models",
   range: "Past 55 days",
   highlight: "DeepSeek V4.1 Flash",
-  headline: "DeepSeek V4.1 Flash led Stackon usage in the past 7 days, with 29T tokens",
+  headline: "DeepSeek V4.1 Flash led OpenCode usage in the past 7 days, with 29T tokens",
   stat: { value: "29T", label: "tokens for DeepSeek V4.1 Flash, in the past 7 days" },
   updatedAt: "2026-11-24T00:10:00.000Z",
   url: "opencode.ai/data",

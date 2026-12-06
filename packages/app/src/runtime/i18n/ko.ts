@@ -81,7 +81,7 @@ export const dict = {
   "dialog.model.empty": "모델 결과 없음",
   "dialog.model.manage": "모델 관리",
   "dialog.model.manage.description": "모델 선택기에 표시할 모델 커스터마이징",
-  "dialog.model.unpaid.freeModels.title": "Stackon에서 제공하는 무료 모델",
+  "dialog.model.unpaid.freeModels.title": "OpenCode에서 제공하는 무료 모델",
   "dialog.model.unpaid.addMore.title": "인기 프로바이더의 모델 추가",
   "dialog.model.unpaid.viewMoreProviders": "70개 이상의 프로바이더 더 보기",
   "dialog.provider.viewAll": "더 많은 프로바이더 보기",
@@ -866,7 +866,7 @@ export const dict = {
   "session.location.moving": "세션 이동 중…",
   "session.location.moveFailed": "세션을 이동하지 못했습니다",
   "server.thisComputer": "이 컴퓨터",
-  "command.provider.connect.description": "Stackon에 로그인하거나 다른 모델 프로바이더 연결",
+  "command.provider.connect.description": "OpenCode에 로그인하거나 다른 모델 프로바이더 연결",
   "command.config.reload": "설정 다시 불러오기",
   "command.config.reload.description": "설정에서 에이전트, 명령어, 스킬, MCP 서버 및 플러그인을 다시 불러오기",
   "command.config.reload.pending": "설정 다시 불러오는 중…",
@@ -921,8 +921,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "연결",
   "provider.connect.breadcrumb.label": "연결 단계",
   "provider.connect.methods.description": "{{provider}} 연결 방법을 선택하세요.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "다시 시도",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console의 서비스 계정 API 키로 연결합니다.",
   "provider.connect.console.instructions":
@@ -954,7 +954,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "닫기",
   "provider.connect.console.refreshFailed":
     "계정은 연결되었지만 모델을 불러올 수 없습니다. 다시 시도하여 새로 고치세요.",
-  "provider.connect.console.connected": "Stackon 연결됨",
+  "provider.connect.console.connected": "OpenCode 연결됨",
   "provider.connect.console.noModels":
     "계정은 연결되었지만 이 Console 워크스페이스에 사용 가능한 모델이 없습니다. Console에서 설정을 확인한 후 새로 고치세요.",
   "provider.connect.console.refresh": "모델 새로고침",

@@ -143,7 +143,7 @@ export const dict = {
   "dialog.model.empty": "Engar niðurstöður líkana",
   "dialog.model.manage": "Stjórna módelum",
   "dialog.model.manage.description": "Sérsníddu hvaða gerðir birtast í gerðavalinu.",
-  "dialog.model.unpaid.freeModels.title": "Ókeypis gerðir frá Stackon",
+  "dialog.model.unpaid.freeModels.title": "Ókeypis gerðir frá OpenCode",
   "dialog.model.unpaid.addMore.title": "Bættu við fleiri gerðum frá vinsælum veitendum",
   "dialog.model.unpaid.viewMoreProviders": "Sjáðu 70+ þjónustuveitendur í viðbót",
   "dialog.provider.viewAll": "Sýna fleiri veitendur",
@@ -902,8 +902,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Tengja",
   "provider.connect.breadcrumb.label": "Tengingarskref",
   "provider.connect.methods.description": "Veldu hvernig á að tengja {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Reyna aftur",
   "provider.connect.console.serviceKeyDescription": "Tengjast með API-lykli þjónustureiknings frá OpenCode Console.",
   "provider.connect.console.instructions":
@@ -938,7 +938,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Loka",
   "provider.connect.console.refreshFailed":
     "Reikningurinn þinn er tengdur en ekki tókst að hlaða líkönunum. Reyndu aftur til að endurnýja þau.",
-  "provider.connect.console.connected": "Stackon tengt",
+  "provider.connect.console.connected": "OpenCode tengt",
   "provider.connect.console.noModels":
     "Reikningurinn þinn er tengdur en þetta Console-vinnusvæði hefur engin tiltæk líkön. Athugaðu uppsetninguna í Console og endurnýjaðu svo.",
   "provider.connect.console.refresh": "Endurnýja líkön",

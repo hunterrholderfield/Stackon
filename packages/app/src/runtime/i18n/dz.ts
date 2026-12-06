@@ -153,7 +153,7 @@ export const dict = {
   "dialog.model.empty": "དཔེ་ཚད་གྲུབ་འབྲས་མེད།",
   "dialog.model.manage": "དཔེ་ཚད་ཚུ་འཛིན་སྐྱོང་འཐབ།",
   "dialog.model.manage.description": "དཔེ་ཚད་སེལ་འཐུ་འབད་མི་ནང་ དཔེ་ཚད་ག་འདི་འབྱུངམ་ཨིན་ན་ སྲོལ་སྒྲིག་འབད།",
-  "dialog.model.unpaid.freeModels.title": "Stackonགིས་བྱིན་མི་རིན་མེད་དཔེ་ཚད་ཚུ།",
+  "dialog.model.unpaid.freeModels.title": "OpenCodeགིས་བྱིན་མི་རིན་མེད་དཔེ་ཚད་ཚུ།",
   "dialog.model.unpaid.addMore.title": "ཡོངས་གྲགས་ཅན་གྱི་བྱིན་མི་ཚུ་ལས་ དཔེ་ཚད་མངམ་ཁ་སྐོང་བརྐྱབ།",
   "dialog.model.unpaid.viewMoreProviders": "70+ མཁོ་སྤྲོད་འབད་མི་ཚུ་བལྟ།",
   "dialog.provider.viewAll": "བྱིན་མི་མངམ་སྟོན།",
@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "མཐུད།",
   "provider.connect.breadcrumb.label": "མཐུད་ནིའི་རིམ་པ་ཚུ།",
   "provider.connect.methods.description": "{{provider}} ག་དེ་སྦེ་མཐུད་ནི་ཨིན་ན་ གདམ་ཁ་རྐྱབས།",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ལོག་འབད་རྩོལ་བསྐྱེད།",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console ནང་ལས་ ཞབས་ཏོག་རྩིས་ཐོའི་ API ལྡེ་མིག་ལག་ལེན་འཐབ་སྟེ་མཐུད།",
@@ -975,7 +975,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ཁ་བསྡམས།",
   "provider.connect.console.refreshFailed":
     "ཁྱོད་ཀྱི་རྩིས་ཐོ་མཐུད་ཡོདཔ་ཨིན་རུང་ ཁྱོད་ཀྱི་དཔེ་ཚད་ཚུ་མངོན་གསལ་འབད་མ་ཚུགས། ཡང་སེལ་འབད་ནིའི་དོན་ལུ་ ལོག་འབད་རྩོལ་བསྐྱེད།",
-  "provider.connect.console.connected": "Stackon མཐུད་ཡོདཔ།",
+  "provider.connect.console.connected": "OpenCode མཐུད་ཡོདཔ།",
   "provider.connect.console.noModels":
     "ཁྱོད་ཀྱི་རྩིས་ཐོ་མཐུད་ཡོདཔ་ཨིན་རུང་ Console ལཱ་གི་ས་སྒོ་འདི་ནང་ འཐོབ་ཚུགས་པའི་དཔེ་ཚད་མེད། Console ནང་ དེ་གི་སྒྲིག་བཀོད་ཞིབ་དཔྱད་འབད་ཞིནམ་ལས་ ཡང་སེལ་འབད།",
   "provider.connect.console.refresh": "དཔེ་ཚད་ཚུ་ཡང་སེལ།",

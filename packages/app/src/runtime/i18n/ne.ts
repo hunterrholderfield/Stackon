@@ -146,7 +146,7 @@ export const dict = {
   "dialog.model.empty": "कुनै मोडेल परिणामहरू छैनन्",
   "dialog.model.manage": "मोडेलहरू प्रबन्ध गर्नुहोस्",
   "dialog.model.manage.description": "मोडेल चयनकर्तामा कुन मोडेलहरू देखा पर्दछ अनुकूलित गर्नुहोस्।",
-  "dialog.model.unpaid.freeModels.title": "Stackon द्वारा प्रदान गरिएको नि:शुल्क मोडेलहरू",
+  "dialog.model.unpaid.freeModels.title": "OpenCode द्वारा प्रदान गरिएको नि:शुल्क मोडेलहरू",
   "dialog.model.unpaid.addMore.title": "लोकप्रिय प्रदायकहरूबाट थप मोडेलहरू थप्नुहोस्",
   "dialog.model.unpaid.viewMoreProviders": "70+ थप प्रदायकहरू हेर्नुहोस्",
   "dialog.provider.viewAll": "थप प्रदायकहरू देखाउनुहोस्",
@@ -922,8 +922,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "जडान गर्नुहोस्",
   "provider.connect.breadcrumb.label": "जडानका चरणहरू",
   "provider.connect.methods.description": "{{provider}} कसरी जडान गर्ने छान्नुहोस्।",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "फेरि प्रयास गर्नुहोस्",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console को सेवा-खाता API कुञ्जी प्रयोग गरेर जडान गर्नुहोस्।",
@@ -958,7 +958,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "बन्द गर्नुहोस्",
   "provider.connect.console.refreshFailed":
     "तपाईंको खाता जडान भयो, तर मोडेलहरू लोड गर्न सकिएन। रिफ्रेस गर्न फेरि प्रयास गर्नुहोस्।",
-  "provider.connect.console.connected": "Stackon जडान भयो",
+  "provider.connect.console.connected": "OpenCode जडान भयो",
   "provider.connect.console.noModels":
     "तपाईंको खाता जडान भयो, तर यो Console कार्यस्थानमा कुनै मोडेल उपलब्ध छैन। Console मा यसको सेटअप जाँच गरी रिफ्रेस गर्नुहोस्।",
   "provider.connect.console.refresh": "मोडेलहरू रिफ्रेस गर्नुहोस्",

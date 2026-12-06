@@ -148,7 +148,7 @@ export const dict = {
   "dialog.model.empty": "کوئی ماڈل نئیں لبھیا",
   "dialog.model.manage": "ماڈل دا انتظام کرو",
   "dialog.model.manage.description": "ماڈل سلیکٹر وچ کیہڑے ماڈل دکھائی دیندے نیں، اپنی مرضی دے مطابق بناؤ۔",
-  "dialog.model.unpaid.freeModels.title": "Stackon دے ذریعہ فراہم کردہ مفت ماڈل",
+  "dialog.model.unpaid.freeModels.title": "OpenCode دے ذریعہ فراہم کردہ مفت ماڈل",
   "dialog.model.unpaid.addMore.title": "مقبول پرووائیڈراں توں ہور ماڈل شامل کرو",
   "dialog.model.unpaid.viewMoreProviders": "70+ ہور پرووائیڈر ویکھو",
   "dialog.provider.viewAll": "ہور پرووائیڈر وکھاؤ",
@@ -932,8 +932,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "جوڑو",
   "provider.connect.breadcrumb.label": "جوڑن دے قدم",
   "provider.connect.methods.description": "چنو کہ ⁨{{provider}}⁩ کیویں جوڑنا اے۔",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "فیر کوشش کرو",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console دی سروس اکاؤنٹ API کلید نال جوڑو۔",
   "provider.connect.console.instructions":
@@ -965,7 +965,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "بند کرو",
   "provider.connect.console.refreshFailed":
     "تہاڈا اکاؤنٹ جڑ گیا اے، پر اسیں تہاڈے ماڈل لوڈ نئیں کر سکے۔ ریفریش کرن لئی فیر کوشش کرو۔",
-  "provider.connect.console.connected": "Stackon جڑ گیا",
+  "provider.connect.console.connected": "OpenCode جڑ گیا",
   "provider.connect.console.noModels":
     "تہاڈا اکاؤنٹ جڑ گیا اے، پر ایس Console ورک سپیس وچ کوئی ماڈل دستیاب نئیں۔ Console وچ ایہدا سیٹ اپ چیک کرو، فیر ریفریش کرو۔",
   "provider.connect.console.refresh": "ماڈل ریفریش کرو",

@@ -351,7 +351,7 @@ export const dict = {
   "dialog.model.manage": "Administrer modeller",
   "dialog.model.manage.description": "Tilpass hvilke modeller som vises i modellvelgeren.",
 
-  "dialog.model.unpaid.freeModels.title": "Gratis modeller levert av Stackon",
+  "dialog.model.unpaid.freeModels.title": "Gratis modeller levert av OpenCode",
   "dialog.model.unpaid.addMore.title": "Legg til flere modeller fra populære leverandører",
   "dialog.model.unpaid.viewMoreProviders": "Se over 70 flere leverandører",
 
@@ -984,8 +984,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Koble til",
   "provider.connect.breadcrumb.label": "Tilkoblingstrinn",
   "provider.connect.methods.description": "Velg hvordan du vil koble til {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Prøv igjen",
   "provider.connect.console.serviceKeyDescription":
     "Koble til med en API-nøkkel for en tjenestekonto fra OpenCode Console.",
@@ -1020,7 +1020,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Lukk",
   "provider.connect.console.refreshFailed":
     "Kontoen din er tilkoblet, men vi kunne ikke laste inn modellene dine. Prøv igjen for å oppdatere dem.",
-  "provider.connect.console.connected": "Stackon er tilkoblet",
+  "provider.connect.console.connected": "OpenCode er tilkoblet",
   "provider.connect.console.noModels":
     "Kontoen din er tilkoblet, men dette Console-arbeidsområdet har ingen tilgjengelige modeller. Sjekk oppsettet i Console og oppdater deretter.",
   "provider.connect.console.refresh": "Oppdater modeller",

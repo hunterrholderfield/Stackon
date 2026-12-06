@@ -167,7 +167,7 @@ export const dict = {
   "dialog.model.empty": "Nenašli sa žiadne modely",
   "dialog.model.manage": "Spravovať modely",
   "dialog.model.manage.description": "Prispôsobte si, ktoré modely sa zobrazia vo výbere modelov.",
-  "dialog.model.unpaid.freeModels.title": "Bezplatné modely poskytované Stackon",
+  "dialog.model.unpaid.freeModels.title": "Bezplatné modely poskytované OpenCode",
   "dialog.model.unpaid.addMore.title": "Pridať ďalšie modely od populárnych poskytovateľov",
   "dialog.model.unpaid.viewMoreProviders": "Zobraziť viac ako 70 ďalších poskytovateľov",
   "dialog.provider.viewAll": "Zobraziť viac poskytovateľov",
@@ -945,8 +945,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Pripojiť",
   "provider.connect.breadcrumb.label": "Kroky pripojenia",
   "provider.connect.methods.description": "Vyberte, ako pripojiť {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Skúsiť znova",
   "provider.connect.console.serviceKeyDescription": "Pripojte sa pomocou API kľúča servisného účtu z OpenCode Console.",
   "provider.connect.console.instructions":
@@ -983,7 +983,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Zavrieť",
   "provider.connect.console.refreshFailed":
     "Váš účet je pripojený, ale modely sa nepodarilo načítať. Skúste ich obnoviť znova.",
-  "provider.connect.console.connected": "Stackon pripojený",
+  "provider.connect.console.connected": "OpenCode pripojený",
   "provider.connect.console.noModels":
     "Váš účet je pripojený, ale tento pracovný priestor Console nemá žiadne dostupné modely. Skontrolujte jeho nastavenie v Console a potom obnovte.",
   "provider.connect.console.refresh": "Obnoviť modely",

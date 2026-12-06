@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Δεν υπάρχουν αποτελέσματα μοντέλου",
   "dialog.model.manage": "Διαχείριση μοντέλων",
   "dialog.model.manage.description": "Προσαρμογή των μοντέλων που εμφανίζονται στον επιλογέα μοντέλων.",
-  "dialog.model.unpaid.freeModels.title": "Δωρεάν μοντέλα παρέχονται από Stackon",
+  "dialog.model.unpaid.freeModels.title": "Δωρεάν μοντέλα παρέχονται από OpenCode",
   "dialog.model.unpaid.addMore.title": "Προσθήκη περισσότερων μοντέλων από δημοφιλείς παρόχους",
   "dialog.model.unpaid.viewMoreProviders": "Δείτε 70+ ακόμη παρόχους",
   "dialog.provider.viewAll": "Εμφάνιση περισσότερων παρόχων",
@@ -938,8 +938,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Σύνδεση",
   "provider.connect.breadcrumb.label": "Βήματα σύνδεσης",
   "provider.connect.methods.description": "Επιλέξτε πώς θα συνδέσετε το {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Δοκιμάστε ξανά",
   "provider.connect.console.serviceKeyDescription":
     "Σύνδεση με κλειδί API λογαριασμού υπηρεσίας από το OpenCode Console.",
@@ -979,7 +979,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Κλείσιμο",
   "provider.connect.console.refreshFailed":
     "Ο λογαριασμός σας συνδέθηκε, αλλά δεν ήταν δυνατή η φόρτωση των μοντέλων σας. Δοκιμάστε ξανά για ανανέωση.",
-  "provider.connect.console.connected": "Το Stackon συνδέθηκε",
+  "provider.connect.console.connected": "Το OpenCode συνδέθηκε",
   "provider.connect.console.noModels":
     "Ο λογαριασμός σας συνδέθηκε, αλλά αυτός ο χώρος εργασίας του Console δεν έχει διαθέσιμα μοντέλα. Ελέγξτε τη ρύθμισή του στο Console και ανανεώστε.",
   "provider.connect.console.refresh": "Ανανέωση μοντέλων",

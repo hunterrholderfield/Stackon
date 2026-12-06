@@ -160,7 +160,7 @@ export const dict = {
   "dialog.model.manage": "管理模型",
   "dialog.model.manage.description": "自訂模型選擇器中顯示的模型。",
 
-  "dialog.model.unpaid.freeModels.title": "Stackon 提供的免費模型",
+  "dialog.model.unpaid.freeModels.title": "OpenCode 提供的免費模型",
   "dialog.model.unpaid.addMore.title": "從熱門提供者新增更多模型",
   "dialog.model.unpaid.viewMoreProviders": "查看另外 70 多個提供者",
 
@@ -950,8 +950,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "連線",
   "provider.connect.breadcrumb.label": "連線步驟",
   "provider.connect.methods.description": "選擇連線 {{provider}} 的方式。",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "再試一次",
   "provider.connect.console.serviceKeyDescription": "使用 OpenCode Console 的服務帳戶 API 金鑰連線。",
   "provider.connect.console.instructions": "請在瀏覽器中繼續。確認瀏覽器顯示的代碼與下方相符。",
@@ -980,7 +980,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.manage": "管理使用量",
   "provider.connect.chatgptUsageLimit.close": "關閉",
   "provider.connect.console.refreshFailed": "你的帳戶已連線，但無法載入模型。請再試一次以重新整理。",
-  "provider.connect.console.connected": "Stackon 已連線",
+  "provider.connect.console.connected": "OpenCode 已連線",
   "provider.connect.console.noModels":
     "你的帳戶已連線，但此 Console 工作區沒有可用的模型。請在 Console 中檢查其設定，然後重新整理。",
   "provider.connect.console.refresh": "重新整理模型",

@@ -945,7 +945,7 @@ html:has([data-page="stats"] dialog[data-component="share-editor"][open]) {
     }
   }
 
-  /* The choices, as the Stackon docs' menus set them: every name in the text colour; hover or keyboard focus gives a
+  /* The choices, as the OpenCode docs' menus set them: every name in the text colour; hover or keyboard focus gives a
      grey row and a faint bar down its leading edge; the chosen one keeps a darker bar. No checkmarks. */
   [data-slot="dropdown-item"] {
     position: relative;

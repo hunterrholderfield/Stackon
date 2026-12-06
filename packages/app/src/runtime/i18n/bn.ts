@@ -146,7 +146,7 @@ export const dict = {
   "dialog.model.empty": "কোন মডেল ফলাফল নেই",
   "dialog.model.manage": "মডেল পরিচালনা করুন",
   "dialog.model.manage.description": "মডেল নির্বাচকের মধ্যে কোন মডেলগুলি উপস্থিত হবে তা কাস্টমাইজ করুন৷",
-  "dialog.model.unpaid.freeModels.title": "বিনামূল্যের মডেলগুলি Stackon দ্বারা প্রদত্ত",
+  "dialog.model.unpaid.freeModels.title": "বিনামূল্যের মডেলগুলি OpenCode দ্বারা প্রদত্ত",
   "dialog.model.unpaid.addMore.title": "জনপ্রিয় প্রদানকারীদের থেকে আরো মডেল যোগ করুন",
   "dialog.model.unpaid.viewMoreProviders": "আরও 70+ প্রদানকারী দেখুন",
   "dialog.provider.viewAll": "আরো প্রদানকারী দেখান",
@@ -922,8 +922,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "সংযোগ",
   "provider.connect.breadcrumb.label": "সংযোগের ধাপ",
   "provider.connect.methods.description": "{{provider}} কীভাবে সংযুক্ত করবেন তা বেছে নিন।",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "আবার চেষ্টা করুন",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console-এর একটি সার্ভিস-অ্যাকাউন্ট API কী ব্যবহার করে সংযোগ করুন।",
@@ -959,7 +959,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "বন্ধ",
   "provider.connect.console.refreshFailed":
     "আপনার অ্যাকাউন্ট সংযুক্ত হয়েছে, কিন্তু আপনার মডেল লোড করা যায়নি। রিফ্রেশ করতে আবার চেষ্টা করুন।",
-  "provider.connect.console.connected": "Stackon সংযুক্ত",
+  "provider.connect.console.connected": "OpenCode সংযুক্ত",
   "provider.connect.console.noModels":
     "আপনার অ্যাকাউন্ট সংযুক্ত হয়েছে, কিন্তু এই Console ওয়ার্কস্পেসে কোনো মডেল উপলব্ধ নেই। Console-এ এর সেটআপ পরীক্ষা করুন, তারপর রিফ্রেশ করুন।",
   "provider.connect.console.refresh": "মডেল রিফ্রেশ করুন",

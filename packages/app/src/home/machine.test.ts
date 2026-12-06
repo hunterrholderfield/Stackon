@@ -116,7 +116,7 @@ describe("home selection machine", () => {
     const result = sync(
       INITIAL_HOME_SELECTION_STATE,
       env({
-        stored: { server: SIDECAR, directory: "C:\\Stackon\\app\\" },
+        stored: { server: SIDECAR, directory: "C:\\OpenCode\\app\\" },
         servers: [server(SIDECAR, { usedProjects: [APP] })],
       }),
     )
@@ -219,7 +219,7 @@ describe("home selection machine", () => {
 
     const on = toggle(ready, SIDECAR, API.worktree)
     expect(on.effects).toEqual([{ type: "selection.persist", selection: { server: SIDECAR, directory: API.worktree } }])
-    const off = toggle(on.state, SIDECAR, "C:\\Stackon\\api\\")
+    const off = toggle(on.state, SIDECAR, "C:\\OpenCode\\api\\")
     expect(off.effects).toEqual([{ type: "selection.persist", selection: { server: SIDECAR } }])
   })
 

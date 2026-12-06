@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Modeļi nav atrasti",
   "dialog.model.manage": "Pārvaldīt modeļus",
   "dialog.model.manage.description": "Pielāgojiet, kuri modeļi tiek rādīti modeļu atlasītājā.",
-  "dialog.model.unpaid.freeModels.title": "Bezmaksas modeļi no Stackon",
+  "dialog.model.unpaid.freeModels.title": "Bezmaksas modeļi no OpenCode",
   "dialog.model.unpaid.addMore.title": "Pievienot vairāk modeļu no populāriem nodrošinātājiem",
   "dialog.model.unpaid.viewMoreProviders": "Skatīt vēl 70+ nodrošinātājus",
   "dialog.provider.viewAll": "Rādīt vairāk nodrošinātāju",
@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Savienot",
   "provider.connect.breadcrumb.label": "Savienošanas soļi",
   "provider.connect.methods.description": "Izvēlieties, kā savienot {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Mēģināt vēlreiz",
   "provider.connect.console.serviceKeyDescription":
     "Savienot, izmantojot pakalpojuma konta API atslēgu no OpenCode Console.",
@@ -974,7 +974,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Aizvērt",
   "provider.connect.console.refreshFailed":
     "Jūsu konts ir savienots, bet neizdevās ielādēt modeļus. Mēģiniet vēlreiz, lai tos atsvaidzinātu.",
-  "provider.connect.console.connected": "Stackon savienots",
+  "provider.connect.console.connected": "OpenCode savienots",
   "provider.connect.console.noModels":
     "Jūsu konts ir savienots, bet šajā Console darbvietā nav pieejamu modeļu. Pārbaudiet tās iestatījumus pakalpojumā Console un pēc tam atsvaidziniet.",
   "provider.connect.console.refresh": "Atsvaidzināt modeļus",

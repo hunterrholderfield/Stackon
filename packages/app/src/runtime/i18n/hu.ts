@@ -144,7 +144,7 @@ export const dict = {
   "dialog.model.empty": "Nincsenek modelleredmények",
   "dialog.model.manage": "Modellek kezelése",
   "dialog.model.manage.description": "Testreszabhatja, hogy mely modellek jelenjenek meg a modellválasztóban.",
-  "dialog.model.unpaid.freeModels.title": "A Stackon ingyenes modelljei",
+  "dialog.model.unpaid.freeModels.title": "A OpenCode ingyenes modelljei",
   "dialog.model.unpaid.addMore.title": "Adjon hozzá további modelleket a népszerű szolgáltatóktól",
   "dialog.model.unpaid.viewMoreProviders": "További 70+ szolgáltató megtekintése",
   "dialog.provider.viewAll": "További szolgáltatók megjelenítése",
@@ -915,8 +915,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Csatlakozás",
   "provider.connect.breadcrumb.label": "Csatlakozás lépései",
   "provider.connect.methods.description": "Válassza ki a(z) {{provider}} csatlakoztatásának módját.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Próbálja újra",
   "provider.connect.console.serviceKeyDescription":
     "Csatlakozás az OpenCode Console-ból származó szolgáltatásfiók API-kulccsal.",
@@ -955,7 +955,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Bezárás",
   "provider.connect.console.refreshFailed":
     "A fiókja csatlakoztatva van, de nem sikerült betölteni a modelleket. Próbálja újra a frissítéshez.",
-  "provider.connect.console.connected": "Stackon csatlakoztatva",
+  "provider.connect.console.connected": "OpenCode csatlakoztatva",
   "provider.connect.console.noModels":
     "A fiókja csatlakoztatva van, de ebben a Console-munkaterületben nincs elérhető modell. Ellenőrizze a beállítását a Console-ban, majd frissítsen.",
   "provider.connect.console.refresh": "Modellek frissítése",

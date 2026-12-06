@@ -864,7 +864,7 @@ export const dict = {
   "session.location.moveFailed": "Istunnon siirtäminen epäonnistui",
   "server.thisComputer": "Tämä tietokone",
   "command.provider.connect.description":
-    "Kirjaudu Stackon Gohon, Stackon Consoleen tai muuhun mallipalveluntarjoajaan",
+    "Kirjaudu OpenCode Gohon, OpenCode Consoleen tai muuhun mallipalveluntarjoajaan",
   "command.config.reload": "Lataa määritykset uudelleen",
   "command.config.reload.description":
     "Lataa agentit, komennot, taidot, MCP-palvelimet ja laajennukset uudelleen määrityksistäsi",
@@ -920,10 +920,10 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Yhdistä",
   "provider.connect.breadcrumb.label": "Yhdistämisen vaiheet",
   "provider.connect.methods.description": "Valitse, miten {{provider}} yhdistetään.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Yritä uudelleen",
-  "provider.connect.console.serviceKeyDescription": "Yhdistä Stackon Consolen palvelutilin API-avaimella.",
+  "provider.connect.console.serviceKeyDescription": "Yhdistä OpenCode Consolen palvelutilin API-avaimella.",
   "provider.connect.console.instructions": "Jatka selaimessa. Varmista, että siellä näkyvä koodi vastaa alla olevaa.",
   "provider.connect.console.deviceCode": "Laitekoodi",
   "provider.connect.console.deviceCode.label": "Laitekoodi: {{code}}",
@@ -955,7 +955,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Sulje",
   "provider.connect.console.refreshFailed":
     "Tilisi on yhdistetty, mutta malleja ei voitu ladata. Päivitä ne yrittämällä uudelleen.",
-  "provider.connect.console.connected": "Stackon yhdistetty",
+  "provider.connect.console.connected": "OpenCode yhdistetty",
   "provider.connect.console.noModels":
     "Tilisi on yhdistetty, mutta tässä Console-työtilassa ei ole saatavilla malleja. Tarkista sen asetukset Consolessa ja päivitä sitten.",
   "provider.connect.console.refresh": "Päivitä mallit",

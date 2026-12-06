@@ -26,6 +26,8 @@ const SKIP_PATHS = [
   "services/", // OpenCode's own hosted infra + website; stackon.ai replaces the site
   "site/", // Stackon's own site, written as Stackon; its OpenCode mentions are attribution
   "packages/ai/", // LLM library; its "OpenCode" is the OpenCode Zen provider, a third-party service
+  "packages/core/src/plugin/provider/opencode.ts", // connector for OpenCode's hosted Zen/Go/Console/web search
+  "packages/data/", // OpenCode's hosted model-rankings site (OpenCode Data), not part of Stackon
   "CHANGELOG.md",
   "LICENSE",
   "packages/app/src/voice/search.ts", // credits code ported from OpenCode's iOS app; history, not branding
@@ -34,6 +36,7 @@ const SKIP_PATHS = [
   "packages/app/e2e/utils/", // e2e fixture data; editing it trips upstream's lint:changed on pre-existing warnings
   "packages/merman/", // diagram renderer; "OpenCode" there is fixed-width layout fixture text
   "packages/sdk/test/contract-identity.test.ts", // lists the SDK's export keys, which keep the OpenCode identifier
+  "packages/app/src/settings/search-results.test.ts", // fixture project named OpenCode, searched as "opencode"
   "packages/core/test/session-store.test.ts", // fixture title must match its "opencode" search
 ]
 // "OpenCode" as a standalone word, not: an identifier part (OpenCodeClient), namespace access (OpenCode.opencode),
@@ -41,12 +44,16 @@ const SKIP_PATHS = [
 // Also matched: text before a closing tag (\`OpenCode</title>\`; \`OpenCode<T>\` generics are not), Hebrew prefixes
 // joined by a hyphen (\`ל-OpenCode\`), and names wrapped in escaped bidi isolates (\`\u2068OpenCode\u2069\`).
 const DISPLAY =
-  /(?:(?<![\w$@/.-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise)\b)(?!'s\s+(?:Zen|Go)\b)/g
+  /(?:(?<![\w$@/.\\-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise)\b)(?!'s\s+(?:Zen|Go)\b)/g
 // Lines left untouched entirely:
 //   - import/export bindings, destructuring (`const { OpenCode } = ...`), bare export-list entries (`  OpenCode,`)
 //   - trademark / attribution notices, which must keep naming OpenCode and Anomaly accurately
 const IDENTIFIER_LINE =
-  /\b(?:import|export)\b[^\n]*\bOpenCode\b|\bas OpenCode\b|\{[^}]*\bOpenCode\b[^}]*\}\s*=|^\s*OpenCode,?\s*$|trademark|Anomaly/i
+  /\b(?:import|export)\b[^\n]*\bOpenCode\b|\bas OpenCode\b|\{[^}]*\bOpenCode\b[^}]*\}\s*=|^\s*OpenCode,?\s*$|trademark|Anomaly|X-BILLING-INVOKE-ORIGIN/i
+// i18n keys whose copy names OpenCode's hosted service (sign-in, Console keys, its free models), which stays
+// "OpenCode". A key with its value on the next line also protects that line.
+const SERVICE_KEY =
+  /"(?:provider\.connect\.(?:opencode|console)\.[\w.]+|dialog\.model\.unpaid\.[\w.]+|command\.provider\.connect\.description)"\s*:/
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -66,8 +73,9 @@ for (const file of walk(root)) {
   let count = 0
   const next = src
     .split("\n")
-    .map((line) => {
-      if (IDENTIFIER_LINE.test(line)) return line
+    .map((line, i, lines) => {
+      if (IDENTIFIER_LINE.test(line) || SERVICE_KEY.test(line)) return line
+      if (i > 0 && SERVICE_KEY.test(lines[i - 1]) && /:\s*\r?$/.test(lines[i - 1])) return line
       return line.replace(DISPLAY, () => (count++, "Stackon")).replace(/\b([Aa])n Stackon\b/g, "$1 Stackon")
     })
     .join("\n")
@@ -312,6 +320,7 @@ edit("packages/tui/test/context/theme.test.tsx", [
 
 // Linux: the hidden legacy desktop entry must point at the installed binary (/opt/<productName>/<executable>).
 edit("packages/desktop/resources/linux/opencode-desktop.desktop", [["Exec=/opt/OpenCode/", "Exec=/opt/Stackon/"]])
+edit("packages/desktop/electron-builder.config.test.ts", [["Exec=/opt/OpenCode/ai.stackon", "Exec=/opt/Stackon/ai.stackon"]])
 // Skipped by the display pass because the line also holds `export const`.
 edit("packages/cli/script/build.ts", [["are not bundled in OpenCode", "are not bundled in Stackon"]])
 

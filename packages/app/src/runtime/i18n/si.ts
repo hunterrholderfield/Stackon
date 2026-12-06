@@ -145,7 +145,7 @@ export const dict = {
   "dialog.model.empty": "ආදර්ශ ප්‍රතිඵල නැත",
   "dialog.model.manage": "ආකෘති කළමනාකරණය කරන්න",
   "dialog.model.manage.description": "ආකෘති තේරීම්කාරකයේ දිස්වන මාදිලි අභිරුචිකරණය කරන්න.",
-  "dialog.model.unpaid.freeModels.title": "Stackon මඟින් සපයනු ලබන නිදහස් මාදිලි",
+  "dialog.model.unpaid.freeModels.title": "OpenCode මඟින් සපයනු ලබන නිදහස් මාදිලි",
   "dialog.model.unpaid.addMore.title": "ජනප්‍රිය සැපයුම්කරුවන්ගෙන් තවත් ආකෘති එක් කරන්න",
   "dialog.model.unpaid.viewMoreProviders": "තවත් සපයන්නන් 70+ බලන්න",
   "dialog.provider.viewAll": "තවත් සපයන්නන් පෙන්වන්න",
@@ -918,8 +918,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "සම්බන්ධ කරන්න",
   "provider.connect.breadcrumb.label": "සම්බන්ධ කිරීමේ පියවර",
   "provider.connect.methods.description": "{{provider}} සම්බන්ධ කරන ආකාරය තෝරන්න.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "නැවත උත්සාහ කරන්න",
   "provider.connect.console.serviceKeyDescription":
     "OpenCode Console වෙතින් සේවා-ගිණුම් API යතුරක් භාවිතයෙන් සම්බන්ධ වන්න.",
@@ -957,7 +957,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "වසන්න",
   "provider.connect.console.refreshFailed":
     "ඔබගේ ගිණුම සම්බන්ධයි, නමුත් ඔබගේ ආකෘති පූරණය කළ නොහැකි විය. ඒවා නැවුම් කිරීමට නැවත උත්සාහ කරන්න.",
-  "provider.connect.console.connected": "Stackon සම්බන්ධයි",
+  "provider.connect.console.connected": "OpenCode සම්බන්ධයි",
   "provider.connect.console.noModels":
     "ඔබගේ ගිණුම සම්බන්ධයි, නමුත් මෙම Console වැඩබිමේ ලබා ගත හැකි ආකෘති නොමැත. Console හි එහි සැකසුම පරීක්ෂා කර, පසුව නැවුම් කරන්න.",
   "provider.connect.console.refresh": "ආකෘති නැවුම් කරන්න",

@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Eingi modellúrslit",
   "dialog.model.manage": "Umsita modellir",
   "dialog.model.manage.description": "Tillaga hvørji modell síggjast í modellveljaranum.",
-  "dialog.model.unpaid.freeModels.title": "Ókeypis modellir veitt av Stackon",
+  "dialog.model.unpaid.freeModels.title": "Ókeypis modellir veitt av OpenCode",
   "dialog.model.unpaid.addMore.title": "Legg fleiri modellir til frá vælumtóktum veitarum",
   "dialog.model.unpaid.viewMoreProviders": "Sí 70+ fleiri veitarar",
   "dialog.provider.viewAll": "Vís fleiri veitarar",
@@ -914,8 +914,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Samband",
   "provider.connect.breadcrumb.label": "Sambandsstig",
   "provider.connect.methods.description": "Vel hvussu {{provider}} skal knýtast saman.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Royn aftur",
   "provider.connect.console.serviceKeyDescription":
     "Set samband við einum API-lykli til tænastukontu úr OpenCode Console.",
@@ -951,7 +951,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Lat aftur",
   "provider.connect.console.refreshFailed":
     "Kontan er tengd, men vit kundu ikki heinta modellini. Royn aftur fyri at dagføra tey.",
-  "provider.connect.console.connected": "Stackon tengt",
+  "provider.connect.console.connected": "OpenCode tengt",
   "provider.connect.console.noModels":
     "Kontan er tengd, men hetta Console workspace hevur eingi tøk modell. Kanna uppsetingina í Console og dagfør síðani.",
   "provider.connect.console.refresh": "Dagfør modell",

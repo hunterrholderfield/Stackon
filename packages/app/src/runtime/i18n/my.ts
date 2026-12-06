@@ -144,7 +144,7 @@ export const dict = {
   "dialog.model.empty": "မော်ဒယ်ရလဒ်များ မရှိပါ။",
   "dialog.model.manage": "မော်ဒယ်များကို စီမံပါ။",
   "dialog.model.manage.description": "မော်ဒယ်ရွေးချယ်မှုတွင် မည်သည့်မော်ဒယ်များကို စိတ်ကြိုက်ပြင်ဆင်ပါ။",
-  "dialog.model.unpaid.freeModels.title": "Stackon မှ ပံ့ပိုးပေးသော အခမဲ့မော်ဒယ်များ",
+  "dialog.model.unpaid.freeModels.title": "OpenCode မှ ပံ့ပိုးပေးသော အခမဲ့မော်ဒယ်များ",
   "dialog.model.unpaid.addMore.title": "လူကြိုက်များသော ဝန်ဆောင်မှုပေးသူများထံမှ နောက်ထပ်မော်ဒယ်များကို ထည့်ပါ။",
   "dialog.model.unpaid.viewMoreProviders": "နောက်ထပ်ပံ့ပိုးပေးသူ 70+ ကိုကြည့်ပါ။",
   "dialog.provider.viewAll": "နောက်ထပ်ဝန်ဆောင်မှုပေးသူများကို ပြပါ။",
@@ -928,8 +928,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "ချိတ်ဆက်ရန်",
   "provider.connect.breadcrumb.label": "ချိတ်ဆက်မှု အဆင့်များ",
   "provider.connect.methods.description": "{{provider}} ကို ချိတ်ဆက်မည့်နည်းလမ်းကို ရွေးပါ။",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "ထပ်ကြိုးစားပါ",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console မှ ဝန်ဆောင်မှုအကောင့် API သော့ဖြင့် ချိတ်ဆက်ပါ။",
   "provider.connect.console.instructions":
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "ပိတ်ရန်",
   "provider.connect.console.refreshFailed":
     "သင့်အကောင့် ချိတ်ဆက်ပြီးပါပြီ၊ သို့သော် မော်ဒယ်များကို ဖွင့်၍ မရပါ။ ပြန်လည်ရယူရန် ထပ်ကြိုးစားပါ။",
-  "provider.connect.console.connected": "Stackon ချိတ်ဆက်ပြီးပါပြီ",
+  "provider.connect.console.connected": "OpenCode ချိတ်ဆက်ပြီးပါပြီ",
   "provider.connect.console.noModels":
     "သင့်အကောင့် ချိတ်ဆက်ပြီးပါပြီ၊ သို့သော် ဤ Console အလုပ်နေရာတွင် ရရှိနိုင်သော မော်ဒယ်မရှိပါ။ Console တွင် ၎င်း၏ သတ်မှတ်ချက်များကို စစ်ဆေးပြီးနောက် ပြန်လည်ရယူပါ။",
   "provider.connect.console.refresh": "မော်ဒယ်များကို ပြန်လည်ရယူရန်",

@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Model natijalari yo'q",
   "dialog.model.manage": "Modellarni boshqarish",
   "dialog.model.manage.description": "Model selektorida qaysi modellar ko'rinishini sozlang.",
-  "dialog.model.unpaid.freeModels.title": "Stackon tomonidan taqdim etilgan bepul modellar",
+  "dialog.model.unpaid.freeModels.title": "OpenCode tomonidan taqdim etilgan bepul modellar",
   "dialog.model.unpaid.addMore.title": "Mashhur provayderlarning ko'proq modellarini qo'shing",
   "dialog.model.unpaid.viewMoreProviders": "Yana 70 dan ortiq provayderlarni koʻring",
   "dialog.provider.viewAll": "Ko'proq provayderlarni ko'rsatish",
@@ -924,8 +924,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Ulanish",
   "provider.connect.breadcrumb.label": "Ulanish bosqichlari",
   "provider.connect.methods.description": "{{provider}} qanday ulanishini tanlang.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Qayta urinish",
   "provider.connect.console.serviceKeyDescription": "OpenCode Console’dagi xizmat hisobi API kaliti orqali ulaning.",
   "provider.connect.console.instructions":
@@ -964,7 +964,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Yopish",
   "provider.connect.console.refreshFailed":
     "Hisobingiz ulandi, lekin modellaringizni yuklab bo‘lmadi. Ularni yangilash uchun qayta urinib ko‘ring.",
-  "provider.connect.console.connected": "Stackon ulandi",
+  "provider.connect.console.connected": "OpenCode ulandi",
   "provider.connect.console.noModels":
     "Hisobingiz ulandi, lekin bu Console ish maydonida mavjud modellar yo‘q. Uning sozlamalarini Console’da tekshiring, so‘ng yangilang.",
   "provider.connect.console.refresh": "Modellarni yangilash",

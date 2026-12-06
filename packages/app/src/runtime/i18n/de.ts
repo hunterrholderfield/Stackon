@@ -292,7 +292,7 @@ export const dict = {
   "dialog.model.empty": "Keine Modellergebnisse",
   "dialog.model.manage": "Modelle verwalten",
   "dialog.model.manage.description": "Anpassen, welche Modelle in der Modellauswahl erscheinen.",
-  "dialog.model.unpaid.freeModels.title": "Kostenlose Modelle von Stackon",
+  "dialog.model.unpaid.freeModels.title": "Kostenlose Modelle von OpenCode",
   "dialog.model.unpaid.addMore.title": "Weitere Modelle von beliebten Anbietern hinzufügen",
   "dialog.model.unpaid.viewMoreProviders": "Über 70 weitere Anbieter anzeigen",
   "dialog.provider.viewAll": "Mehr Anbieter anzeigen",
@@ -945,8 +945,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Verbinden",
   "provider.connect.breadcrumb.label": "Verbindungsschritte",
   "provider.connect.methods.description": "Wählen Sie, wie {{provider}} verbunden werden soll.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Erneut versuchen",
   "provider.connect.console.serviceKeyDescription":
     "Mit einem API-Schlüssel eines Dienstkontos aus OpenCode Console verbinden.",
@@ -984,7 +984,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Schließen",
   "provider.connect.console.refreshFailed":
     "Ihr Konto ist verbunden, aber Ihre Modelle konnten nicht geladen werden. Versuchen Sie es erneut.",
-  "provider.connect.console.connected": "Stackon verbunden",
+  "provider.connect.console.connected": "OpenCode verbunden",
   "provider.connect.console.noModels":
     "Ihr Konto ist verbunden, aber dieser Console-Arbeitsbereich hat keine verfügbaren Modelle. Prüfen Sie die Einrichtung in Console und aktualisieren Sie dann.",
   "provider.connect.console.refresh": "Modelle aktualisieren",

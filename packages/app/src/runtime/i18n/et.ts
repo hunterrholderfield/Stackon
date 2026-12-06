@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Mudelitulemusi pole",
   "dialog.model.manage": "Hallake mudeleid",
   "dialog.model.manage.description": "Kohandage, millised mudelid mudelivalijas kuvatakse.",
-  "dialog.model.unpaid.freeModels.title": "Tasuta mudeleid pakub Stackon",
+  "dialog.model.unpaid.freeModels.title": "Tasuta mudeleid pakub OpenCode",
   "dialog.model.unpaid.addMore.title": "Lisage populaarsete pakkujate mudeleid",
   "dialog.model.unpaid.viewMoreProviders": "Vaadake veel 70+ pakkujat",
   "dialog.provider.viewAll": "Kuva rohkem teenusepakkujaid",
@@ -911,8 +911,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Ühenda",
   "provider.connect.breadcrumb.label": "Ühendamise sammud",
   "provider.connect.methods.description": "Vali, kuidas pakkuja {{provider}} ühendada.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Proovi uuesti",
   "provider.connect.console.serviceKeyDescription": "Ühenda OpenCode Console'i teenusekonto API-võtmega.",
   "provider.connect.console.instructions": "Jätka brauseris. Veendu, et seal näidatud kood ühtib allolevaga.",
@@ -945,7 +945,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Sule",
   "provider.connect.console.refreshFailed":
     "Sinu konto on ühendatud, kuid mudeleid ei õnnestunud laadida. Värskendamiseks proovi uuesti.",
-  "provider.connect.console.connected": "Stackon ühendatud",
+  "provider.connect.console.connected": "OpenCode ühendatud",
   "provider.connect.console.noModels":
     "Sinu konto on ühendatud, kuid selles Console'i tööruumis pole saadaolevaid mudeleid. Kontrolli selle seadistust Console'is ja seejärel värskenda.",
   "provider.connect.console.refresh": "Värskenda mudeleid",

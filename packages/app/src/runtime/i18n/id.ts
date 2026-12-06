@@ -156,7 +156,7 @@ export const dict = {
   "dialog.model.manage": "Kelola model",
   "dialog.model.manage.description": "Sesuaikan model mana yang muncul di pemilih model.",
 
-  "dialog.model.unpaid.freeModels.title": "Model gratis disediakan oleh Stackon",
+  "dialog.model.unpaid.freeModels.title": "Model gratis disediakan oleh OpenCode",
   "dialog.model.unpaid.addMore.title": "Tambahkan lebih banyak model dari penyedia populer",
   "dialog.model.unpaid.viewMoreProviders": "Lihat 70+ penyedia lainnya",
 
@@ -981,8 +981,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Hubungkan",
   "provider.connect.breadcrumb.label": "Langkah koneksi",
   "provider.connect.methods.description": "Pilih cara menghubungkan {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Coba lagi",
   "provider.connect.console.serviceKeyDescription":
     "Hubungkan menggunakan kunci API akun layanan dari OpenCode Console.",
@@ -1019,7 +1019,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Tutup",
   "provider.connect.console.refreshFailed":
     "Akun Anda terhubung, tetapi kami tidak dapat memuat model Anda. Coba lagi untuk menyegarkannya.",
-  "provider.connect.console.connected": "Stackon terhubung",
+  "provider.connect.console.connected": "OpenCode terhubung",
   "provider.connect.console.noModels":
     "Akun Anda terhubung, tetapi ruang kerja Console ini tidak memiliki model yang tersedia. Periksa pengaturannya di Console, lalu segarkan.",
   "provider.connect.console.refresh": "Segarkan model",

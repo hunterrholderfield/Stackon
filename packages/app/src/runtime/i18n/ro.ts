@@ -141,7 +141,7 @@ export const dict = {
   "dialog.model.empty": "Niciun model găsit",
   "dialog.model.manage": "Gestionează modelele",
   "dialog.model.manage.description": "Personalizează ce modele apar în selectorul de modele.",
-  "dialog.model.unpaid.freeModels.title": "Modele gratuite oferite de Stackon",
+  "dialog.model.unpaid.freeModels.title": "Modele gratuite oferite de OpenCode",
   "dialog.model.unpaid.addMore.title": "Adaugă mai multe modele de la furnizori populari",
   "dialog.model.unpaid.viewMoreProviders": "Vezi peste 70 de furnizori",
   "dialog.provider.viewAll": "Afișează mai mulți furnizori",
@@ -935,8 +935,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Conectare",
   "provider.connect.breadcrumb.label": "Pașii conectării",
   "provider.connect.methods.description": "Alege cum să conectezi {{provider}}.",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Încearcă din nou",
   "provider.connect.console.serviceKeyDescription":
     "Conectează-te folosind o cheie API de cont de serviciu din OpenCode Console.",
@@ -974,7 +974,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Închide",
   "provider.connect.console.refreshFailed":
     "Contul tău este conectat, dar nu am putut încărca modelele. Încearcă din nou pentru a le reîmprospăta.",
-  "provider.connect.console.connected": "Stackon conectat",
+  "provider.connect.console.connected": "OpenCode conectat",
   "provider.connect.console.noModels":
     "Contul tău este conectat, dar acest spațiu de lucru Console nu are modele disponibile. Verifică configurarea în Console, apoi reîmprospătează.",
   "provider.connect.console.refresh": "Reîmprospătează modelele",

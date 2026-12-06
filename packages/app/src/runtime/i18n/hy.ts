@@ -142,7 +142,7 @@ export const dict = {
   "dialog.model.empty": "Մոդելի արդյունքներ չկա",
   "dialog.model.manage": "Կառավարել մոդելները",
   "dialog.model.manage.description": "Անհատականացրեք, թե որ մոդելները կհայտնվեն մոդելի ընտրիչում:",
-  "dialog.model.unpaid.freeModels.title": "Անվճար մոդելները տրամադրվում են Stackon",
+  "dialog.model.unpaid.freeModels.title": "Անվճար մոդելները տրամադրվում են OpenCode",
   "dialog.model.unpaid.addMore.title": "Ավելացնել ավելի շատ մոդելներ հանրաճանաչ մատակարարներից",
   "dialog.model.unpaid.viewMoreProviders": "Տես 70+ այլ մատակարարներ",
   "dialog.provider.viewAll": "Ցույց տալ ավելի շատ մատակարարներ",
@@ -917,8 +917,8 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Միացում",
   "provider.connect.breadcrumb.label": "Միացման քայլեր",
   "provider.connect.methods.description": "Ընտրեք, թե ինչպես միացնել {{provider}}-ը։",
-  "provider.connect.opencode.name": "Stackon",
-  "provider.connect.opencode.freeName": "Stackon Free",
+  "provider.connect.opencode.name": "OpenCode",
+  "provider.connect.opencode.freeName": "OpenCode Free",
   "provider.connect.console.retry": "Կրկին փորձել",
   "provider.connect.console.serviceKeyDescription": "Միացեք OpenCode Console-ի ծառայողական հաշվի API բանալիով։",
   "provider.connect.console.instructions":
@@ -953,7 +953,7 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.close": "Փակել",
   "provider.connect.console.refreshFailed":
     "Ձեր հաշիվը միացված է, բայց չհաջողվեց բեռնել ձեր մոդելները։ Կրկին փորձեք՝ դրանք թարմացնելու համար։",
-  "provider.connect.console.connected": "Stackon-ը միացված է",
+  "provider.connect.console.connected": "OpenCode-ը միացված է",
   "provider.connect.console.noModels":
     "Ձեր հաշիվը միացված է, բայց Console-ի այս աշխատանքային տարածքում հասանելի մոդելներ չկան։ Ստուգեք դրա կարգավորումը Console-ում, ապա թարմացրեք։",
   "provider.connect.console.refresh": "Թարմացնել մոդելները",
