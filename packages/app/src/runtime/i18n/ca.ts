@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Actualitza a {{version}}",
   "error.page.circular": "[Circular]",
   "error.page.report.prefix": "Informeu aquest error a l'equip Stackon.",
-  "error.page.report.discord": "a Discord",
   "error.page.version": "Versió: {{version}}",
   "error.dev.rootNotFound":
     "No s'ha trobat l'element arrel. T'has oblidat d'afegir-lo al teu index.html? O potser l'atribut id s'ha escrit malament?",
@@ -680,7 +679,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} altres",
   "settings.about.firstPublished": "Publicat per primera vegada a Missouri, EUA",
   "settings.about.firstIllustrated": "Il·lustrat per primera vegada a Londres, Anglaterra",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, l'agent de codificació de codi obert",
   "settings.about.trademark": "OpenCode és una marca registrada de Anomaly Innovations, Inc.",
   "settings.about.typeset": "Tipografia en Inter i OpenMono",

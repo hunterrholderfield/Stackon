@@ -276,7 +276,6 @@ export const dict = {
   "error.page.action.updateTo": "עדכון ל-{{version}}",
   "error.page.circular": "[מעגלי]",
   "error.page.report.prefix": "אנא דווח על שגיאה זו לצוות Stackon",
-  "error.page.report.discord": "ב-Discord",
   "error.page.version": "גרסה: {{version}}",
   "error.dev.rootNotFound":
     "רכיב השורש לא נמצא. שכחת להוסיף אותו ל-index.html שלך? או שאולי התכונה id נכתבה בצורה שגויה?",
@@ -685,7 +684,6 @@ export const dict = {
   "settings.about.otherContributor.other": "עוד {{count}}",
   "settings.about.firstPublished": "פורסם לראשונה ב-\u2068Missouri, USA\u2069",
   "settings.about.firstIllustrated": "אויר לראשונה ב-\u2068London, England\u2069",
-  "settings.about.website": "\u2068www.opencode.ai\u2069",
   "settings.about.description": "\u2068Stackon\u2069, סוכן הקוד בקוד פתוח",
   "settings.about.trademark": "\u2068OpenCode\u2069 הוא סימן מסחרי רשום של \u2068Anomaly Innovations, Inc.\u2069",
   "settings.about.typeset": "סודר בגופנים \u2068Inter\u2069 ו-\u2068OpenMono\u2069",

@@ -267,7 +267,6 @@ export const dict = {
   "error.page.action.updateTo": "Навсозӣ ба {{version}}",
   "error.page.circular": "[Даврача]",
   "error.page.report.prefix": "Лутфан дар бораи ин хато ба дастаи Stackon хабар диҳед",
-  "error.page.report.discord": "дар Discord",
   "error.page.version": "Версия: {{version}}",
   "error.dev.rootNotFound":
     "Элементи решавӣ ёфт нашуд. Оё шумо онро ба index.html илова карданро фаромӯш кардаед? Ё шояд атрибути id хато навишта шудааст?",
@@ -675,7 +674,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} нафари дигар",
   "settings.about.firstPublished": "Бори аввал дар Миссури, ИМА нашр шудааст",
   "settings.about.firstIllustrated": "Бори аввал дар Лондон, Англия мусаввар шудааст",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, агенти рамзнависии манбаи кушода",
   "settings.about.trademark": "OpenCode тамғаи тиҷории бақайдгирифтаи Anomaly Innovations, Inc. мебошад.",
   "settings.about.typeset": "Бо Inter ва OpenMono ҳуруфчинӣ шудааст",

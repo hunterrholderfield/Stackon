@@ -154,7 +154,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} altri",
   "settings.about.firstPublished": "Pubblicato per la prima volta nel Missouri, USA",
   "settings.about.firstIllustrated": "Illustrato per la prima volta a Londra, Inghilterra",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, l’agente di programmazione open source",
   "settings.about.trademark": "OpenCode è un marchio registrato di Anomaly Innovations, Inc.",
   "settings.about.typeset": "Composto in Inter e OpenMono",
@@ -424,7 +423,6 @@ export const dict = {
   "error.page.action.updateTo": "Aggiorna a {{version}}",
   "error.page.circular": "[Circular]",
   "error.page.report.prefix": "Segnala questo errore al team Stackon",
-  "error.page.report.discord": "su Discord",
   "error.page.version": "Versione: {{version}}",
   "error.dev.rootNotFound":
     "Elemento radice non trovato. Hai dimenticato di aggiungerlo al tuo index.html? O forse l'attributo id è stato scritto in modo errato?",

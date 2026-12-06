@@ -274,7 +274,6 @@ export const dict = {
   "error.page.action.updateTo": "ធ្វើបច្ចុប្បន្នភាពទៅ {{version}}",
   "error.page.circular": "[សារាចរ]",
   "error.page.report.prefix": "សូមរាយការណ៍ពីកំហុសនេះទៅកាន់ក្រុម Stackon",
-  "error.page.report.discord": "នៅលើ Discord",
   "error.page.version": "កំណែ៖ {{version}}",
   "error.dev.rootNotFound":
     "រកមិនឃើញធាតុឫសទេ។ តើអ្នកភ្លេចបន្ថែមវាទៅ index.html របស់អ្នកទេ? ឬប្រហែលជាគុណលក្ខណៈលេខសម្គាល់ត្រូវបានសរសេរខុស?",
@@ -671,7 +670,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} ផ្សេងទៀត។",
   "settings.about.firstPublished": "បោះពុម្ព​លើក​ដំបូង​នៅ​រដ្ឋ Missouri សហរដ្ឋ​អាមេរិក",
   "settings.about.firstIllustrated": "គូរដំបូងនៅទីក្រុងឡុង ប្រទេសអង់គ្លេស",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon ដែលជាភ្នាក់ងារសរសេរកូដប្រភពបើកចំហ",
   "settings.about.trademark": "OpenCode គឺជាពាណិជ្ជសញ្ញាដែលបានចុះបញ្ជីរបស់ Anomaly Innovations, Inc.",
   "settings.about.typeset": "Typeset នៅក្នុង Inter និង OpenMono",

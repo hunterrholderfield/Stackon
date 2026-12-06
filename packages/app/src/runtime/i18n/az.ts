@@ -271,7 +271,6 @@ export const dict = {
   "error.page.action.updateTo": "{{version}} versiyasına yenilə",
   "error.page.circular": "[Dairəvi]",
   "error.page.report.prefix": "Bu xətanı Stackon komandasına",
-  "error.page.report.discord": "Discord-da bildirin",
   "error.page.version": "Versiya: {{version}}",
   "error.dev.rootNotFound":
     "Kök element tapılmadı. index.html-ə əlavə etməyi unutmusunuz? Yoxsa id atributu səhv yazılıb?",
@@ -678,7 +677,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} digər",
   "settings.about.firstPublished": "İlk dəfə Missuri, ABŞ-da nəşr olunub",
   "settings.about.firstIllustrated": "İlk dəfə London, İngiltərədə illüstrasiya olunub",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, açıq mənbəli kodlaşdırma agenti",
   "settings.about.trademark": "OpenCode, Anomaly Innovations, Inc. şirkətinin qeydiyyatdan keçmiş ticarət nişanıdır.",
   "settings.about.typeset": "Inter və OpenMono şriftləri ilə tərtib olunub",

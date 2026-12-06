@@ -140,7 +140,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} muuta",
   "settings.about.firstPublished": "Julkaistu ensimmäisen kerran Missourissa, Yhdysvalloissa",
   "settings.about.firstIllustrated": "Kuvitettu ensimmäisen kerran Lontoossa, Englannissa",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, avoimen lähdekoodin koodausagentti",
   "settings.about.trademark": "OpenCode on Anomaly Innovations, Inc:n rekisteröity tavaramerkki.",
   "settings.about.typeset": "Kirjasinlajit Inter ja OpenMono",
@@ -403,7 +402,6 @@ export const dict = {
   "error.page.action.updateTo": "Päivitä versioon {{version}}",
   "error.page.circular": "[Kehäviittaus]",
   "error.page.report.prefix": "Ilmoita tästä virheestä Stackon-tiimille",
-  "error.page.report.discord": "Discordissa",
   "error.page.version": "Versio: {{version}}",
   "error.dev.rootNotFound":
     "Juurielementtiä ei löydy. Unohditko lisätä sen index.html-tiedostoosi? Tai ehkä id-attribuutti on kirjoitettu väärin?",

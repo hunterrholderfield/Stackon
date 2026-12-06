@@ -267,7 +267,6 @@ export const dict = {
   "error.page.action.updateTo": "{{version}} руу шинэчлэх",
   "error.page.circular": "[Тойрог]",
   "error.page.report.prefix": "Энэ алдааг Stackon багт мэдэгдэнэ үү",
-  "error.page.report.discord": "Discord дээр",
   "error.page.version": "Хувилбар: {{version}}",
   "error.dev.rootNotFound":
     "Үндэс элемент олдсонгүй. Та үүнийг index.html дээрээ нэмэхээ мартсан уу? Эсвэл id атрибутыг буруу бичсэн байж магадгүй юм уу?",
@@ -676,7 +675,6 @@ export const dict = {
   "settings.about.otherContributor.other": "өөр {{count}}",
   "settings.about.firstPublished": "Анх АНУ-ын Миссури мужид хэвлэгдсэн",
   "settings.about.firstIllustrated": "Анх Английн Лондон хотод зурагласан",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, нээлттэй эхийн кодчиллын агент",
   "settings.about.trademark": "OpenCode нь Anomaly Innovations, Inc.-ийн бүртгэлтэй барааны тэмдэг юм.",
   "settings.about.typeset": "Inter болон OpenMono үсгийн хэвээр өрсөн",

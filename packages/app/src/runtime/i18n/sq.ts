@@ -267,7 +267,6 @@ export const dict = {
   "error.page.action.updateTo": "Përditëso në {{version}}",
   "error.page.circular": "[Rrethore]",
   "error.page.report.prefix": "Ju lutemi raportoni këtë gabim te ekipi i Stackon",
-  "error.page.report.discord": "mbi Mosmarrëveshjen",
   "error.page.version": "Versioni: {{version}}",
   "error.dev.rootNotFound":
     "Elementi rrënjë nuk u gjet. A keni harruar ta shtoni atë në index.html tuaj? Apo ndoshta atributi id është shkruar gabim?",
@@ -672,7 +671,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} të tjerët",
   "settings.about.firstPublished": "Botuar për herë të parë në Misuri, SHBA",
   "settings.about.firstIllustrated": "Ilustruar për herë të parë në Londër, Angli",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, agjenti kodues me burim të hapur",
   "settings.about.trademark": "OpenCode është një markë e regjistruar e Anomaly Innovations, Inc.",
   "settings.about.typeset": "Llojet në Inter dhe OpenMono",

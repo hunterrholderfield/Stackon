@@ -271,7 +271,6 @@ export const dict = {
   "error.page.action.updateTo": "{{version}} मा अद्यावधिक गर्नुहोस्",
   "error.page.circular": "[परिपत्र]",
   "error.page.report.prefix": "कृपया यो त्रुटि Stackon टोलीलाई रिपोर्ट गर्नुहोस्",
-  "error.page.report.discord": "Discord मा",
   "error.page.version": "संस्करण: {{version}}",
   "error.dev.rootNotFound":
     "मूल तत्व फेला परेन। के तपाईंले यसलाई आफ्नो index.html मा थप्न बिर्सनुभयो? वा हुनसक्छ आईडी विशेषता गलत हिज्जे भयो?",
@@ -675,7 +674,6 @@ export const dict = {
   "settings.about.otherContributor.other": "अन्य {{count}}",
   "settings.about.firstPublished": "पहिलो पटक मिसौरी, संयुक्त राज्य अमेरिकामा प्रकाशित",
   "settings.about.firstIllustrated": "पहिलो पटक लन्डन, इङ्ग्ल्यान्डमा चित्रित",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, खुला स्रोत कोडिङ एजेन्ट",
   "settings.about.trademark": "OpenCode, Anomaly Innovations, Inc. को दर्ता गरिएको ट्रेडमार्क हो।",
   "settings.about.typeset": "Inter र OpenMono मा अक्षर संयोजन",

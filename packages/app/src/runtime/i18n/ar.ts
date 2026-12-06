@@ -279,7 +279,6 @@ export const dict = {
   "error.page.action.checkUpdates": "التحقق من وجود تحديثات",
   "error.page.action.updateTo": "تحديث إلى {{version}}",
   "error.page.report.prefix": "يرجى الإبلاغ عن هذا الخطأ لفريق Stackon",
-  "error.page.report.discord": "على Discord",
   "error.page.version": "الإصدار: {{version}}",
   "error.dev.rootNotFound":
     "لم يتم العثور على العنصر الجذري. هل نسيت إضافته إلى index.html؟ أو ربما تمت كتابة سمة id بشكل خاطئ؟",
@@ -723,7 +722,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} مساهم آخر",
   "settings.about.firstPublished": "نُشر أول مرة في \u2068Missouri, USA\u2069",
   "settings.about.firstIllustrated": "رُسم أول مرة في \u2068London, England\u2069",
-  "settings.about.website": "\u2068www.opencode.ai\u2069",
   "settings.about.description": "\u2068Stackon\u2069، وكيل البرمجة مفتوح المصدر",
   "settings.about.trademark": "\u2068OpenCode\u2069 علامة تجارية مسجلة لشركة \u2068Anomaly Innovations, Inc.\u2069",
   "settings.about.typeset": "منضّد بخطي \u2068Inter\u2069 و\u2068OpenMono\u2069",

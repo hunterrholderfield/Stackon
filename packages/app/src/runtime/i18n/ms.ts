@@ -275,7 +275,6 @@ export const dict = {
   "error.page.action.updateTo": "Kemas kini ke {{version}}",
   "error.page.circular": "[Bersepusing]",
   "error.page.report.prefix": "Sila laporkan ralat ini kepada pasukan Stackon",
-  "error.page.report.discord": "di Discord",
   "error.page.version": "Versi: {{version}}",
   "error.dev.rootNotFound":
     "Elemen root tidak ditemui. Adakah anda terlupa menambahnya ke index.html anda? Atau mungkin atribut id telah tersalah eja?",
@@ -675,7 +674,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} yang lain",
   "settings.about.firstPublished": "Pertama kali diterbitkan di Missouri, Amerika Syarikat",
   "settings.about.firstIllustrated": "Pertama digambarkan di London, England",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, ejen pengekodan sumber terbuka",
   "settings.about.trademark": "OpenCode ialah tanda dagangan berdaftar Anomaly Innovations, Inc.",
   "settings.about.typeset": "Set taip dalam Inter dan OpenMono",

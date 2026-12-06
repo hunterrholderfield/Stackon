@@ -144,7 +144,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} andra",
   "settings.about.firstPublished": "Först publicerad i Missouri, USA",
   "settings.about.firstIllustrated": "Först illustrerad i London, England",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, kodningsagenten med öppen källkod",
   "settings.about.trademark": "OpenCode är ett registrerat varumärke som tillhör Anomaly Innovations, Inc.",
   "settings.about.typeset": "Satt med Inter och OpenMono",
@@ -469,7 +468,6 @@ export const dict = {
   "error.page.action.updateTo": "Uppdatera till {{version}}",
   "error.page.circular": "[Circular]",
   "error.page.report.prefix": "Rapportera det här felet till Stackon-teamet",
-  "error.page.report.discord": "på Discord",
   "error.page.version": "Version: {{version}}",
   "error.dev.rootNotFound":
     "Rotelementet hittades inte. Har du glömt att lägga till det i din index.html? Eller kanske id-attributet är felstavat?",

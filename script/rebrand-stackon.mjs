@@ -167,6 +167,81 @@ edit("packages/core/test/plugin/provider-opencode.test.ts", [
     "expect(agents).toEqual(requests.map(() => `opencode/beta/${upstreamVersion}/test stackon/1.2.3`))",
   ],
 ])
+// Links that took users to OpenCode instead of Stackon: the Help menu, Send feedback, Settings > About, docs pages,
+// the error page, notification icons and What's new. OpenCode's hosted services (its Console, Go and Zen links) and
+// protocol identifiers (schema $id URLs, the MCP OAuth client document, models.dev, provider attribution headers)
+// keep their opencode.ai URLs on purpose.
+{
+  const repo = "https://github.com/hunterrholderfield/Stackon"
+  const feedback = `${repo}/discussions`
+  const bugReport = `${repo}/issues/new?template=bug-report.yml`
+  edit("packages/app/src/shell/commands/desktop-menu.ts", [
+    ['href: "https://opencode.ai/docs"', 'href: "https://stackon.ai/docs"'],
+    ['href: "https://discord.com/invite/opencode"', `href: "${feedback}"`],
+    [
+      'href: "https://github.com/anomalyco/opencode/issues/new?template=feature_request.yml"',
+      `href: "${repo}/issues/new?template=feature-request.yml"`,
+    ],
+    ['href: "https://github.com/anomalyco/opencode/issues/new?template=bug_report.yml"', `href: "${bugReport}"`],
+  ])
+  edit("packages/tui/src/app.tsx", [['openUrl("https://opencode.ai/docs")', 'openUrl("https://stackon.ai/docs")']])
+  edit("packages/tui/src/component/error-component.tsx", [
+    ['"https://github.com/anomalyco/opencode/issues/new?template=bug-report.yml"', `"${bugReport}"`],
+  ])
+  edit("packages/app/src/settings/about/about.tsx", [
+    ['href="https://github.com/anomalyco/opencode/graphs/contributors"', `href="${repo}/graphs/contributors"`],
+    ['<ExternalLink href="https://opencode.ai">', '<ExternalLink href="https://stackon.ai">'],
+  ])
+  edit("packages/app/src/settings/about/contributors.ts", [
+    ['"https://api.github.com/repos/anomalyco/opencode/contributors', '"https://api.github.com/repos/hunterrholderfield/Stackon/contributors'],
+  ])
+  for (const rel of [
+    "packages/app/src/home/projects/controller.tsx",
+    "packages/app/src/settings/general/general.tsx",
+    "packages/app/src/shell/titlebar/titlebar.tsx",
+  ])
+    edit(rel, [['"https://opencode.ai/desktop-feedback"', `"${feedback}"`]])
+  // The crash page asks for a report: send it to Stackon's issues, with GitHub's icon instead of Discord's.
+  edit("packages/app/src/shell/errors/error.tsx", [
+    ['platform.openExternal("https://opencode.ai/desktop-feedback")', `platform.openExternal("${bugReport}")`],
+    ['<Icon name="discord" class="text-text-interactive-base" />', '<Icon name="github" class="text-text-interactive-base" />'],
+  ])
+  for (const rel of [
+    "packages/app/src/settings/providers/extensions.tsx",
+    "packages/app/src/settings/workspaces/project-extensions.tsx",
+  ])
+    edit(rel, [['href="https://opencode.ai/docs/skills"', 'href="https://stackon.ai/docs/skills"']])
+  edit("packages/app/src/settings/appearance/appearance.tsx", [
+    ['href="https://opencode.ai/docs/themes"', 'href="https://stackon.ai/docs/themes"'],
+  ])
+  for (const rel of ["packages/desktop/src/renderer/platform/notifications.ts", "packages/app/src/runtime/platform/web.ts"])
+    edit(rel, [['icon: "https://opencode.ai/favicon-96x96-v3.png"', 'icon: "https://stackon.ai/favicon-96x96.png"']])
+  // The web-fetch tool's User-Agent tells site owners who is fetching; its contact URL must be Stackon's.
+  for (const rel of ["packages/core/src/tool/plugin/webfetch.ts", "packages/core/test/tool-webfetch.test.ts"])
+    edit(rel, [["Stackon-User/1.0; +https://opencode.ai", "Stackon-User/1.0; +https://stackon.ai"]])
+  // What's new after an update reads release highlights; OpenCode's would describe another product.
+  edit("packages/gui-plugins/src/updater/whats-new.tsx", [
+    ['const CHANGELOG_URL = "https://opencode.ai/changelog.json"', 'const CHANGELOG_URL = "https://stackon.ai/changelog.json"'],
+  ])
+  edit(".github/ISSUE_TEMPLATE/config.yml", [
+    ["url: https://discord.gg/opencode", `url: ${feedback}`],
+    ["Discord Community", "GitHub Discussions"],
+  ])
+  // Copy: English names stackon.ai and GitHub; translations that said opencode.ai or Discord are dropped so every
+  // locale falls back to the English text (locales are Partial, and the app falls back to English per key).
+  const i18n = path.join(root, "packages/app/src/runtime/i18n")
+  for (const name of fs.readdirSync(i18n).filter((name) => name.endsWith(".ts"))) {
+    const file = path.join(i18n, name)
+    const src = fs.readFileSync(file, "utf8")
+    const next =
+      name === "en.ts"
+        ? src
+            .replace(/("settings\.about\.website":\s*)"www\.opencode\.ai"/, '$1"stackon.ai"')
+            .replace(/("error\.page\.report\.discord":\s*)"on Discord"/, '$1"on GitHub"')
+        : src.replace(/^[ \t]*"(?:settings\.about\.website|error\.page\.report\.discord)":[^\n]*\n/gm, "")
+    if (next !== src) fs.writeFileSync(file, next)
+  }
+}
 // Self-update must never pull OpenCode releases over a Stackon install. Until stackon.ai serves this feed,
 // `stackon upgrade` fails with "Could not check for Stackon updates" instead of installing something else.
 edit("packages/cli/src/services/updater.ts", [["https://opencode.ai/update/api/", "https://stackon.ai/update/api/"]])

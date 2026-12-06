@@ -280,7 +280,6 @@ export const dict = {
   "error.page.action.updateTo": "ажурирање на {{version}}",
   "error.page.circular": "[Цирцулар]",
   "error.page.report.prefix": "пријавите ову грешку Stackon тиму",
-  "error.page.report.discord": "дана Discord",
   "error.page.version": "Верзија: {{version}}",
   "error.dev.rootNotFound":
     "Основни елемент није пронађен. Да ли сте заборавили да га додате у свој index.html? Или је можда атрибут ид погрешно написан?",
@@ -685,7 +684,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} других",
   "settings.about.firstPublished": "Први пут објављено у Мисурију, САД",
   "settings.about.firstIllustrated": "Први пут илустрован у Лондону, Енглеска",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, агент за кодирање отвореног кода",
   "settings.about.trademark": "OpenCode је регистровани заштитни знак Anomaly Innovations, Inc.",
   "settings.about.typeset": "Откуцано у Inter и OpenMono",

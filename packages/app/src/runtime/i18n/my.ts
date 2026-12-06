@@ -275,7 +275,6 @@ export const dict = {
   "error.page.action.updateTo": "{{version}} သို့ အပ်ဒိတ်လုပ်ပါ။",
   "error.page.circular": "[မြို့ပတ်]",
   "error.page.report.prefix": "ဤအမှားကို Stackon အဖွဲ့ထံ တိုင်ကြားပါ",
-  "error.page.report.discord": "Discord တွင်",
   "error.page.version": "ဗားရှင်း- {{version}}",
   "error.dev.rootNotFound":
     "အမြစ်ဒြပ်စင်ကို ရှာမတွေ့ပါ။ ၎င်းကို သင်၏ index.html တွင် ထည့်ရန် မေ့သွားပါသလား။ ဒါမှမဟုတ် id attribute က စာလုံးပေါင်းမှားနေသလား။",
@@ -682,7 +681,6 @@ export const dict = {
   "settings.about.otherContributor.other": "အခြား {{count}} ခု",
   "settings.about.firstPublished": "အမေရိကန်နိုင်ငံ၊ Missouri တွင် ပထမဆုံးထုတ်ဝေသည်။",
   "settings.about.firstIllustrated": "အင်္ဂလန်နိုင်ငံ လန်ဒန်မြို့မှာ ပထမဆုံး သရုပ်ဖော်ခဲ့ပါတယ်။",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon၊ ပွင့်လင်းရင်းမြစ် ကုဒ်နံပါတ် အေးဂျင့်",
   "settings.about.trademark": "OpenCode သည် Anomaly Innovations, Inc ၏ မှတ်ပုံတင်ထားသော ကုန်အမှတ်တံဆိပ်တစ်ခုဖြစ်သည်။",
   "settings.about.typeset": "Inter နှင့် OpenMono တွင် အမျိုးအစားအစုံ",

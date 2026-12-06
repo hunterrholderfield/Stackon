@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Atjaunināt uz {{version}}",
   "error.page.circular": "[Ciklisks]",
   "error.page.report.prefix": "Lūdzu, ziņojiet par šo kļūdu Stackon komandai",
-  "error.page.report.discord": "Discord",
   "error.page.version": "Versija: {{version}}",
   "error.dev.rootNotFound":
     "Saknes elements nav atrasts. Vai aizmirsāt to pievienot index.html? Vai arī id atribūts ir kļūdaini uzrakstīts?",
@@ -678,7 +677,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} citi",
   "settings.about.firstPublished": "Pirmo reizi publicēts Misūri štatā, ASV",
   "settings.about.firstIllustrated": "Pirmo reizi ilustrēts Londonā, Anglijā",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, atvērtā koda kodēšanas aģents",
   "settings.about.trademark": "OpenCode ir Anomaly Innovations, Inc. reģistrēta preču zīme.",
   "settings.about.typeset": "Salikums Inter un OpenMono",

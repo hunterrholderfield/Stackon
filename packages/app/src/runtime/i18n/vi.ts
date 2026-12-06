@@ -283,7 +283,6 @@ export const dict = {
   "error.page.action.updateTo": "Cập nhật lên {{version}}",
   "error.page.circular": "[Vòng lặp]",
   "error.page.report.prefix": "Vui lòng báo cáo lỗi này cho nhóm Stackon",
-  "error.page.report.discord": "trên Discord",
   "error.page.version": "Phiên bản: {{version}}",
   "error.dev.rootNotFound":
     "Không tìm thấy phần tử gốc. Bạn đã quên thêm nó vào index.html của mình? Hoặc có thể thuộc tính id bị sai chính tả?",
@@ -681,7 +680,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} người khác",
   "settings.about.firstPublished": "Xuất bản lần đầu ở Missouri, Mỹ",
   "settings.about.firstIllustrated": "Minh họa đầu tiên ở London, Anh",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, tác nhân mã hóa nguồn mở",
   "settings.about.trademark": "OpenCode là nhãn hiệu đã đăng ký của Anomaly Innovations, Inc.",
   "settings.about.typeset": "Bộ sắp chữ trong Inter và OpenMono",

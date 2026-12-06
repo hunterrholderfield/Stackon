@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "განახლება {{version}}",
   "error.page.circular": "[Circular]",
   "error.page.report.prefix": "გთხოვთ, შეატყობინოთ ეს შეცდომა Stackon გუნდს",
-  "error.page.report.discord": "Discord",
   "error.page.version": "ვერსია: {{version}}",
   "error.dev.rootNotFound":
     "ძირის ელემენტი ვერ მოიძებნა. დაგავიწყდათ მისი დამატება თქვენს index.html-ში? ან იქნებ id ატრიბუტი არასწორად არის დაწერილი?",
@@ -671,7 +670,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} სხვა",
   "settings.about.firstPublished": "პირველად გამოქვეყნდა მისურიში, აშშ",
   "settings.about.firstIllustrated": "პირველად ილუსტრირდა ლონდონში, ინგლისი",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, ღია კოდის მქონე კოდირების აგენტი",
   "settings.about.trademark": "OpenCode არის Anomaly Innovations, Inc.-ის რეგისტრირებული სავაჭრო ნიშანი.",
   "settings.about.typeset": "აწყობილია Inter და OpenMono შრიფტებით",

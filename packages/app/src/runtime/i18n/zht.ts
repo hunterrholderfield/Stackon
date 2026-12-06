@@ -305,7 +305,6 @@ export const dict = {
   "error.page.action.checkUpdates": "檢查更新",
   "error.page.action.updateTo": "更新到 {{version}}",
   "error.page.report.prefix": "請將此錯誤回報給 Stackon 團隊",
-  "error.page.report.discord": "在 Discord 上",
   "error.page.version": "版本: {{version}}",
 
   "error.dev.rootNotFound": "找不到根元素。你是不是忘了把它新增到 index.html？或者 id 屬性拼錯了？",
@@ -722,7 +721,6 @@ export const dict = {
   "settings.about.otherContributor.other": "其他{{count}}人",
   "settings.about.firstPublished": "首次在美國密蘇裏州發佈",
   "settings.about.firstIllustrated": "首次在英國倫敦展出",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon ，開源編碼代理",
   "settings.about.trademark": "OpenCode是Anomaly Innovations, Inc.的註冊商標。",
   "settings.about.typeset": "Inter和OpenMono中的排版",

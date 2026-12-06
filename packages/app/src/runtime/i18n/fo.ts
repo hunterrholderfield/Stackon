@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Dagfør til {{version}}",
   "error.page.circular": "[Rundskriv]",
   "error.page.report.prefix": "Vinarliga melda hendan feilin til Stackon toymið",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáva: {{version}}",
   "error.dev.rootNotFound":
     "Rótarevni ikki funnið. Gloymdi tú at leggja tað til títt index.html? Ella kanska fekk id eginleikin skeivt stavað?",
@@ -671,7 +670,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} onnur",
   "settings.about.firstPublished": "Fyrst útgivið í Missouri í USA",
   "settings.about.firstIllustrated": "Fyrst myndprýdd í London í Onglandi",
-  "settings.about.website": "www.opna koda.ai",
   "settings.about.description": "Stackon, opna keldukoduumboðnum",
   "settings.about.trademark": "OpenCode er eitt skrásett vørumerki hjá Anomaly Innovations, Inc.",
   "settings.about.typeset": "Skriftsett í Inter og OpenMono",

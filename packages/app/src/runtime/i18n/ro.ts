@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Actualizează la {{version}}",
   "error.page.circular": "[Ciclic]",
   "error.page.report.prefix": "Te rugăm să raportezi această eroare echipei Stackon",
-  "error.page.report.discord": "pe Discord",
   "error.page.version": "Versiune: {{version}}",
   "error.dev.rootNotFound":
     "Elementul root nu a fost găsit. L-ai adăugat în index.html? Sau poate atributul id este scris greșit?",
@@ -678,7 +677,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} de alți colaboratori",
   "settings.about.firstPublished": "Prima dată publicată în Missouri, SUA",
   "settings.about.firstIllustrated": "Ilustrat pentru prima dată la Londra, Anglia",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, agentul de codare open source",
   "settings.about.trademark": "OpenCode este o marcă înregistrată a Anomaly Innovations, Inc.",
   "settings.about.typeset": "Compoziție în Inter și OpenMono",

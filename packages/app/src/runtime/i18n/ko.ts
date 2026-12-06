@@ -199,7 +199,6 @@ export const dict = {
   "error.page.action.checkUpdates": "업데이트 확인",
   "error.page.action.updateTo": "{{version}} 버전으로 업데이트",
   "error.page.report.prefix": "이 오류를 Stackon 팀에 제보해 주세요: ",
-  "error.page.report.discord": "Discord",
   "error.page.version": "버전: {{version}}",
   "error.dev.rootNotFound":
     "루트 요소를 찾을 수 없습니다. index.html에 추가하는 것을 잊으셨나요? 또는 id 속성의 철자가 틀렸을 수 있습니다.",
@@ -683,7 +682,6 @@ export const dict = {
   "settings.about.otherContributor.other": "외 {{count}}명",
   "settings.about.firstPublished": "미국 미주리주에서 처음 출간",
   "settings.about.firstIllustrated": "영국 런던에서 처음 그려짐",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "오픈소스 코딩 에이전트 Stackon",
   "settings.about.trademark": "OpenCode는 Anomaly Innovations, Inc.의 등록 상표입니다.",
   "settings.about.typeset": "Inter와 OpenMono로 조판",

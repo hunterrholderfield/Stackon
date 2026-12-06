@@ -149,7 +149,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} andere",
   "settings.about.firstPublished": "Voor het eerst gepubliceerd in Missouri, VS",
   "settings.about.firstIllustrated": "Voor het eerst geïllustreerd in Londen, Engeland",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, de open-source programmeeragent",
   "settings.about.trademark": "OpenCode is een geregistreerd handelsmerk van Anomaly Innovations, Inc.",
   "settings.about.typeset": "Opgemaakt in Inter en OpenMono",
@@ -475,7 +474,6 @@ export const dict = {
   "error.page.action.updateTo": "Update naar {{version}}",
   "error.page.circular": "[Circulair]",
   "error.page.report.prefix": "Rapporteer deze fout aan het Stackon-team",
-  "error.page.report.discord": "op Discord",
   "error.page.version": "Versie: {{version}}",
   "error.dev.rootNotFound":
     "Root-element niet gevonden. Ben je vergeten het toe te voegen aan je index.html? Of is het id-attribuut misschien verkeerd gespeld?",

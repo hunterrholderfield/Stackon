@@ -268,7 +268,6 @@ export const dict = {
   "error.page.action.updateTo": "Uppfærsla í {{version}}",
   "error.page.circular": "[Hringbréf]",
   "error.page.report.prefix": "Vinsamlegast tilkynnið þessa villu til Stackon teymisins",
-  "error.page.report.discord": "á Discord",
   "error.page.version": "Útgáfa: {{version}}",
   "error.dev.rootNotFound":
     "Rótarþáttur fannst ekki. Gleymdirðu að bæta því við index.html þinn? Eða er id eigindin kannski rangt stafsett?",
@@ -663,7 +662,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} aðrir",
   "settings.about.firstPublished": "Fyrst gefin út í Missouri í Bandaríkjunum",
   "settings.about.firstIllustrated": "Fyrst myndskreytt í London á Englandi",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, opinn kóðunaraðili",
   "settings.about.trademark": "OpenCode er skráð vörumerki Anomaly Innovations, Inc.",
   "settings.about.typeset": "Tegund í Inter og OpenMono",

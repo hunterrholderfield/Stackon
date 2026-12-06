@@ -270,7 +270,6 @@ export const dict = {
   "error.page.action.updateTo": "{{version}} වෙත යාවත්කාලීන කරන්න",
   "error.page.circular": "[චක්‍රලේඛය]",
   "error.page.report.prefix": "කරුණාකර මෙම දෝෂය Stackon කණ්ඩායමට වාර්තා කරන්න",
-  "error.page.report.discord": "Discord මත",
   "error.page.version": "අනුවාදය: {{version}}",
   "error.dev.rootNotFound":
     "මූල මූලද්රව්යය හමු නොවීය. ඔබට එය ඔබගේ index.html වෙත එක් කිරීමට අමතකද? එසේත් නැතිනම් හැඳුනුම්පත වැරදි ලෙස සටහන් වී තිබේද?",
@@ -671,7 +670,6 @@ export const dict = {
   "settings.about.otherContributor.other": "තවත් {{count}}",
   "settings.about.firstPublished": "මුලින්ම ඇමරිකා එක්සත් ජනපදයේ මිසූරිහි ප්‍රකාශයට පත් කරන ලදී",
   "settings.about.firstIllustrated": "මුලින්ම එංගලන්තයේ ලන්ඩන්හි රූප සටහන් කරන ලදී",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, විවෘත මූලාශ්‍ර කේතකරණ නියෝජිතයා",
   "settings.about.trademark": "OpenCode යනු Anomaly Innovations, Inc. හි ලියාපදිංචි වෙළඳ ලකුණකි.",
   "settings.about.typeset": "Inter සහ OpenMono අකුරුවලින් සකසා ඇත",

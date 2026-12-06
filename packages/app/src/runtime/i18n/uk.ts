@@ -320,7 +320,6 @@ export const dict = {
   "error.page.action.updateTo": "Оновити до {{version}}",
   "error.page.circular": "[Циклічне]",
   "error.page.report.prefix": "Будь ласка, повідомте про цю помилку команді Stackon",
-  "error.page.report.discord": "у Discord",
   "error.page.version": "Версія: {{version}}",
 
   "error.dev.rootNotFound":
@@ -753,7 +752,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} іншого",
   "settings.about.firstPublished": "Уперше видано в Міссурі, США",
   "settings.about.firstIllustrated": "Уперше проілюстровано в Лондоні, Англія",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, агент кодування з відкритим кодом",
   "settings.about.trademark": "OpenCode є зареєстрованою торговою маркою Anomaly Innovations, Inc.",
   "settings.about.typeset": "Набрано шрифтами Inter та OpenMono",

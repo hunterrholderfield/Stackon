@@ -276,7 +276,6 @@ export const dict = {
   "error.page.action.updateTo": "به روز رسانی به {{version}}",
   "error.page.circular": "[دایره]",
   "error.page.report.prefix": "لطفاً این خطا را به تیم Stackon گزارش دهید",
-  "error.page.report.discord": "در Discord",
   "error.page.version": "نسخه: {{version}}",
   "error.dev.rootNotFound":
     "عنصر ریشه یافت نشد. آیا فراموش کرده اید که آن را به index.html خود اضافه کنید؟ یا شاید ویژگی id اشتباه املایی داشته باشد؟",
@@ -685,7 +684,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} نفر دیگر",
   "settings.about.firstPublished": "نخستین انتشار در \u2068Missouri, USA\u2069",
   "settings.about.firstIllustrated": "نخستین تصویرسازی در \u2068London, England\u2069",
-  "settings.about.website": "\u2068www.opencode.ai\u2069",
   "settings.about.description": "\u2068Stackon\u2069، عامل کدنویسی متن‌باز",
   "settings.about.trademark": "\u2068OpenCode\u2069 علامت تجاری ثبت‌شدهٔ \u2068Anomaly Innovations, Inc.\u2069 است",
   "settings.about.typeset": "حروف‌چینی با \u2068Inter\u2069 و \u2068OpenMono\u2069",

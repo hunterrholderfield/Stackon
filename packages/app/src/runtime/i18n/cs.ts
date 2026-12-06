@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Aktualizovat na {{version}}",
   "error.page.circular": "[Kruhový]",
   "error.page.report.prefix": "Nahlaste tuto chybu týmu Stackon",
-  "error.page.report.discord": "dne Discord",
   "error.page.version": "Verze: {{version}}",
   "error.dev.rootNotFound":
     "Kořenový prvek nenalezen. Zapomněli jste to přidat do index.html? Nebo je možná chyba v atributu id?",
@@ -682,7 +681,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} dalších",
   "settings.about.firstPublished": "Poprvé publikováno v Missouri, USA",
   "settings.about.firstIllustrated": "Poprvé ilustrováno v Londýně, Anglie",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, open source kódovací agent",
   "settings.about.trademark": "OpenCode je registrovaná ochranná známka společnosti Anomaly Innovations, Inc.",
   "settings.about.typeset": "Typová sada v Inter a OpenMono",

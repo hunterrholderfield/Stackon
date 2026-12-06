@@ -266,7 +266,6 @@ export const dict = {
   "error.page.action.updateTo": "Värskenda väärtusele {{version}}",
   "error.page.circular": "[Ringkiri]",
   "error.page.report.prefix": "Teatage sellest veast Stackon meeskonnale",
-  "error.page.report.discord": "kuupäeval Discord",
   "error.page.version": "Versioon: {{version}}",
   "error.dev.rootNotFound":
     "Juurelementi ei leitud. Kas unustasite selle lisada oma loendisse index.html? Või äkki on id-atribuut valesti kirjutatud?",
@@ -667,7 +666,6 @@ export const dict = {
   "settings.about.otherContributor.other": "{{count}} teised",
   "settings.about.firstPublished": "Esmakordselt avaldati USA-s Missouris",
   "settings.about.firstIllustrated": "Esmakordselt illustreeritud Londonis, Inglismaal",
-  "settings.about.website": "www.opencode.ai",
   "settings.about.description": "Stackon, avatud lähtekoodiga kodeerimisagent",
   "settings.about.trademark": "OpenCode on ettevõtte Anomaly Innovations, Inc. registreeritud kaubamärk.",
   "settings.about.typeset": "Sisestatud Inter ja OpenMono",
