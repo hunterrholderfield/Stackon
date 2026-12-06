@@ -1,7 +1,6 @@
 # Stackon Console: design (draft)
 
-Status: draft, 2026-12-06. Decisions marked **Decided** come from the owner; **Proposed** items need sign-off before
-building.
+Status: approved for building, 2026-12-06. Everything under [Decided](#decided) was confirmed by the owner.
 
 ## Goal
 
@@ -18,8 +17,28 @@ A hosted Stackon account at `stackon.ai/console`. People sign in for free, store
 | Database | A new Supabase project (not the old app's `blqyzzeognwiegghguur`) |
 | Provider keys | Envelope encryption with a cloud KMS; Supabase stores only ciphertext |
 | Mobile | Native Swift iOS app that connects to the user's own Stackon server or to Console |
+| v1 scope | Control plane only; sessions run on the user's own Stackon (approved 2026-12-06) |
+| Microsoft accounts | Work, school and personal accounts (Entra "any organizational directory and personal Microsoft accounts"; Supabase tenant `common`) |
+| KMS | Google Cloud KMS, one symmetric key at **HSM** protection level |
+| Stack | Next.js (App Router) on Vercel, in its own repo, separate from the Stackon monorepo (see [Stack](#stack)) |
 
-## Proposed v1 scope
+## Stack
+
+Next.js (App Router, TypeScript) on Vercel, with `@supabase/ssr` for auth and `google-auth-library` + `@vercel/oidc`
+for KMS. It lives in its own repo so the Stackon monorepo's upstream merges never touch it.
+
+- Vercel already serves stackon.ai, and Next.js is its first-class framework (`basePath: "/console"`).
+- Supabase's server-side auth guides target Next.js.
+- Vercel documents Workload Identity Federation with Google Cloud, so no service-account key is stored.
+- The old app (`C:\Users\hunte\Desktop\StackOn`) is Next.js + Supabase, so its auth callback and key-storage code are
+  direct references.
+- Rejected: SolidStart inside the monorepo (it would share Stackon's UI, but merges about 40 upstream commits at a
+  time and follows upstream's tooling), and a separate API plus SPA (more wiring, no gain).
+- Look: Stackon's brand colors and fonts from `site/styles.css`, not Stackon's Solid components.
+- Plan: Vercel Hobby is fine while building; Console needs Pro before launch (Hobby doesn't allow commercial use).
+- Region: keep everything in or near N. Virginia: Vercel functions `iad1`, Supabase `us-east-1`, KMS `us-east4`.
+
+## v1 scope
 
 Console v1 is a **control plane**, not a place where agent sessions run. Sessions keep running in the user's own
 Stackon (desktop, CLI or `stackon serve`), and nothing runs on Stackon-paid compute.
@@ -57,8 +76,7 @@ stackon.ai (Vercel project stackon-site, static)
 
 - **Routing.** `site/vercel.json` gets a rewrite of `/console/:path*` to the Console project, replacing the static
   coming-soon page at launch. Same origin, so cookies stay first-party on `stackon.ai`.
-- **App.** Next.js on Vercel (proposed; it's the stack the old app used, and Supabase's SSR helpers support it).
-  All key handling is in server routes. The browser never receives plaintext keys or ciphertext.
+- **App.** Next.js on Vercel (see [Stack](#stack)). All key handling is in server routes. The browser never receives plaintext keys or ciphertext.
 - **Stackon changes.** `stackon login`, device registration and key sync go in a Stackon plugin or a new package,
   not in upstream OpenCode files, so `script/rebrand-stackon.mjs` and upstream merges stay conflict-free.
   Upstream's own "OpenCode Console" login stays untouched.
@@ -72,9 +90,9 @@ Supabase Auth with two providers:
 | GitHub | `github` | GitHub OAuth app; callback `https://<project-ref>.supabase.co/auth/v1/callback` |
 | Microsoft / Office 365 | `azure` | Microsoft Entra app registration; same callback |
 
-- **Which Microsoft accounts.** The Entra app's tenant setting decides this. "Accounts in any organizational
-  directory" allows work and school (Office 365) accounts only; adding "and personal Microsoft accounts" also allows
-  Outlook.com accounts. Proposed: work, school and personal accounts (Supabase tenant URL `.../common`).
+- **Which Microsoft accounts.** Work, school and personal. The Entra app uses "Accounts in any organizational
+  directory and personal Microsoft accounts", and Supabase's Azure tenant URL is
+  `https://login.microsoftonline.com/common`.
 - **Email trust.** Microsoft can return email addresses the user doesn't control. Follow Supabase's Azure guide and
   enable the `xms_edov` optional claim so only verified emails are trusted, before allowing automatic linking of
   GitHub and Microsoft identities that share an email.
@@ -84,7 +102,7 @@ Supabase Auth with two providers:
 
 ## Provider key storage
 
-**KMS:** Google Cloud KMS, one symmetric key at HSM protection level (proposed; see cost below).
+**KMS:** Google Cloud KMS, one symmetric key at HSM protection level.
 
 Saving a key (server route only):
 
@@ -142,8 +160,21 @@ Prices change; check them when signing up.
 - **Teams:** shared keys and settings.
 - **Own relay:** replace OpenTunnel for remote access with a Stackon relay, if needed.
 
-## Open questions
+## Setup checklist
 
-1. Approve v1 as a control plane, without hosted sessions?
-2. Allow personal Microsoft accounts, or only work and school (Office 365)?
-3. Next.js on Vercel for the Console app, or another stack?
+Steps marked **you** need the owner's accounts; the rest can be scripted once access exists.
+
+1. **You:** Google Cloud. Create a project, attach billing, enable the Cloud KMS API, and install `gcloud` (then
+   `gcloud auth login`). Then: key ring `stackon-console` in `us-east4`, key `provider-keys` (symmetric,
+   HSM, yearly rotation), a Workload Identity pool + OIDC provider for Vercel (issuer `https://oidc.vercel.com/<team>`),
+   and a service account with `roles/cloudkms.cryptoKeyEncrypterDecrypter` on that key only.
+2. **You:** Supabase. Create a new project in `us-east-1`, then give the repo the project URL, publishable key and
+   secret key (as Vercel environment variables, never committed).
+3. **You:** GitHub OAuth app (Settings → Developer settings), callback
+   `https://<project-ref>.supabase.co/auth/v1/callback`. Put its client ID and secret in Supabase → Auth → GitHub.
+4. **You:** Microsoft Entra app registration (portal.azure.com, free), supported account types "any organizational
+   directory and personal Microsoft accounts", same callback, a client secret, and the `xms_edov` optional claim. Put
+   them in Supabase → Auth → Azure with tenant URL `.../common`.
+5. Vercel: create the `stackon-console` project, enable OIDC federation, and set the environment variables.
+6. Build v1 (sign-in, keys, device-code login, devices), then the `stackon login` plugin in the Stackon repo.
+7. Before launch: [Before launch](#before-launch) items, Vercel Pro, and the `/console` rewrite in `site/vercel.json`.

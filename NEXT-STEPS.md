@@ -43,11 +43,13 @@ Console and Mobile architecture (user, 2026-12-06):
   new versions.
 
 - **Sign-in:** GitHub OAuth and Microsoft (Office 365) OAuth.
-- **KMS:** Google Cloud KMS recommended for cost (see the design doc's cost table).
+- **KMS:** Google Cloud KMS with an HSM-protected key (confirmed).
+- **Console v1** is a control plane (sessions run on users' own Stackon); Microsoft sign-in accepts work, school and
+  personal accounts; the app is Next.js on Vercel in its own repo (all confirmed).
 - **Apple Developer Program:** the user is buying a membership for Mobile.
 
-1. **Stackon Console:** the design draft is `docs/stackon-console-design.md`. Answer its open questions (v1 as a
-   control plane without hosted sessions; personal Microsoft accounts; Next.js on Vercel), then build. Before
+1. **Stackon Console:** the approved design is `docs/stackon-console-design.md`. Work through its setup checklist
+   (Google Cloud, Supabase, GitHub OAuth app and Microsoft Entra app need the owner), then build. Before
    launch, publish its terms and privacy policy on `/legal` (the page says this will happen), and update the Pricing
    FAQ.
 2. **Build Stackon Mobile** (Swift). It signs in to Console (see the design doc) and pairs with a user's own server
