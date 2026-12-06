@@ -44,12 +44,13 @@ const SKIP_PATHS = [
 // Also matched: text before a closing tag (\`OpenCode</title>\`; \`OpenCode<T>\` generics are not), Hebrew prefixes
 // joined by a hyphen (\`ל-OpenCode\`), and names wrapped in escaped bidi isolates (\`\u2068OpenCode\u2069\`).
 const DISPLAY =
-  /(?:(?<![\w$@/.\\-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise)\b)(?!'s\s+(?:Zen|Go)\b)/g
+  /(?:(?<![\w$@/.\\-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise)\b)(?!'s\s+(?:Zen|Go|workspace)\b)/g
 // Lines left untouched entirely:
 //   - import/export bindings, destructuring (`const { OpenCode } = ...`), bare export-list entries (`  OpenCode,`)
 //   - trademark / attribution notices, which must keep naming OpenCode and Anomaly accurately
 const IDENTIFIER_LINE =
-  /\b(?:import|export)\b[^\n]*\bOpenCode\b|\bas OpenCode\b|\{[^}]*\bOpenCode\b[^}]*\}\s*=|^\s*OpenCode,?\s*$|trademark|Anomaly|X-BILLING-INVOKE-ORIGIN/i
+  /\b(?:import|export)\b[^\n]*\bOpenCode\b|(?<!such )\bas OpenCode\b|\{[^}]*\bOpenCode\b[^}]*\}\s*=|^\s*OpenCode,?\s*$|X-BILLING-INVOKE-ORIGIN/
+const NOTICE_LINE = /trademark|Anomaly/i
 // i18n keys whose copy names OpenCode's hosted service (sign-in, Console keys, its free models), which stays
 // "OpenCode". A key with its value on the next line also protects that line.
 const SERVICE_KEY =
@@ -74,7 +75,7 @@ for (const file of walk(root)) {
   const next = src
     .split("\n")
     .map((line, i, lines) => {
-      if (IDENTIFIER_LINE.test(line) || SERVICE_KEY.test(line)) return line
+      if (IDENTIFIER_LINE.test(line) || NOTICE_LINE.test(line) || SERVICE_KEY.test(line)) return line
       if (i > 0 && SERVICE_KEY.test(lines[i - 1]) && /:\s*\r?$/.test(lines[i - 1])) return line
       return line.replace(DISPLAY, () => (count++, "Stackon")).replace(/\b([Aa])n Stackon\b/g, "$1 Stackon")
     })
