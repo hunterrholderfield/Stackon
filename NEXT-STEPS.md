@@ -18,27 +18,28 @@ Last updated 2026-12-06. Start the next session here.
 
 ## To do next
 
-1. **Smoke-test the v0.2.0 installers.** No installer has been installed or opened yet. The Windows one was only
-   test-built locally. On each OS, install it, launch it, connect a provider, run a session, and check the app says
-   "Stackon" everywhere. On Windows and Linux, also check that the updater reads
-   `stackon.ai/update/api/latest/desktop/stackon/latest.yml`.
-2. **Define Stackon Console and Stackon Mobile.** The coming-soon pages' "Planned" bullets are placeholders that need
-   your approval or rewrite: edit `site/tools/make-pages.mjs` (`console` and `mobile` entries), then regenerate.
-   Before building either product:
-   - Decide whether **Console** is a hosted Stackon service (accounts, billing, team config). That would change the
-     Pricing page and the Legal page's privacy section, which currently say Stackon needs no account and runs no
-     service.
-   - Decide whether **Mobile** builds on the web UI and `stackon pair` (`/docs/cli/web`) or is a native app.
-   - When either ships, delete its "Soon" tag from the nav in `site/index.html` and replace its page.
-3. **Code signing (optional, costs money).** It needs an Apple Developer ID plus notarization, and a Windows signing
-   certificate. It removes the "unidentified developer" and SmartScreen prompts, and it is required for macOS
-   auto-update. Without it, the Download page's unsigned notes stay.
-4. **More desktop targets (optional).** Windows arm64 and Linux arm64 installers aren't built. Add matrix rows to the
+Decided (user, 2026-12-06):
+
+- The v0.2.0 installer works on Windows; the user is developing with the installed Stackon.
+- **Stackon Console** is a hosted Stackon service with **free accounts** that use **bring your own key**.
+- **Stackon Mobile** is a **native iOS app**.
+- **Code signing:** none. Installers stay unsigned, and the Download page's unsigned notes stay.
+- **Never delete the old Vercel project `stackon`** (the former Next.js site). It stays as the rollback.
+
+1. **Build Stackon Console** (hosted, free accounts, BYO keys). Open questions: where it's hosted, how accounts and
+   sign-in work, and how users' provider keys are stored. Before launch, publish its terms and privacy policy on
+   `/legal` (the page says this will happen), and update the Pricing FAQ.
+2. **Build Stackon Mobile** (native iOS). Open questions: which server it talks to (the user's own `stackon serve`
+   via `stackon pair`, Console, or both) and TestFlight/App Store distribution, which needs an Apple Developer account.
+3. When either ships, delete its "Soon" tag from the nav in `site/index.html` and replace its page in
+   `site/tools/make-pages.mjs`.
+4. **Smoke-test the macOS and Linux installers.** Windows is confirmed working. On each, install, launch, connect a
+   provider and run a session. On Linux, also check that the updater reads
+   `stackon.ai/update/api/latest/desktop/stackon/latest-linux.yml`.
+5. **More desktop targets (optional).** Windows arm64 and Linux arm64 installers aren't built. Add matrix rows to the
    `desktop` job; their CLI builds (`cli-windows-arm64`, `cli-linux-arm64`) already exist.
-5. **Clean-ups:**
-   - Delete the old Vercel project `stackon` (the former Next.js site) once you're sure you won't roll back to it.
-   - Under full-suite load, 14 CLI tests time out at 5s (`packages/cli`). They pass when run alone; this predates the
-     rebrand.
+6. **Known issue:** under full-suite load, 14 CLI tests time out at 5s (`packages/cli`). They pass when run alone;
+   this predates the rebrand.
 
 ## Routine: sync with upstream OpenCode
 

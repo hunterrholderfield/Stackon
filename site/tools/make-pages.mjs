@@ -40,18 +40,19 @@ ${points.map((p) => `        <li>${p}</li>`).join("\n")}
 const pages = {
   console: {
     title: "Stackon Console",
-    description: "Stackon Console is coming soon.",
-    main: comingSoon("Stackon Console", "A web console for managing Stackon across your projects and team.", [
-      "Manage providers, models and settings in one place",
-      "Shared configuration for teams",
-      "Usage across your sessions",
+    description: "Stackon Console, a hosted Stackon service with free accounts, is coming soon.",
+    main: comingSoon("Stackon Console", "Stackon as a hosted service. Sign up for a free account and bring your own model provider keys.", [
+      "Free accounts",
+      "Bring your own key: connect Anthropic, OpenAI, Google and other providers with your own API keys, and pay them directly",
+      "Hosted by Stackon, so there's nothing to install",
     ]),
   },
 
   mobile: {
     title: "Stackon Mobile",
-    description: "Stackon Mobile is coming soon.",
-    main: comingSoon("Stackon Mobile", "Stackon on your phone: follow and steer your coding sessions from anywhere.", [
+    description: "Stackon Mobile, a native iOS app, is coming soon.",
+    main: comingSoon("Stackon Mobile", "A native iOS app for Stackon: follow and steer your coding sessions from your iPhone.", [
+      "Native app for iPhone",
       "Check on running sessions and read results",
       "Approve permissions and reply to the agent",
       "Pair with Stackon on your computer",
@@ -141,14 +142,17 @@ const pages = {
       <h2 id="faq-h" class="mono">Questions</h2>
       <dl class="faq">
         <dt>Does Stackon see my prompts or code?</dt>
-        <dd>No. Stackon runs on your machine and sends requests straight to the provider you choose. There's no Stackon server in between.</dd>
+        <dd>Not in the desktop, terminal or web apps. They run on your machine and send requests straight to the provider you
+        choose, with no Stackon server in between. Stackon Console will be hosted by Stackon, and its privacy terms will be
+        published before it launches.</dd>
         <dt>What are OpenCode Zen and OpenCode Go?</dt>
         <dd>Stackon is a fork of OpenCode, and it can use OpenCode's hosted model services as providers, including Zen's free
         models, which work without an account. Those services are run, priced and billed by the OpenCode team (Anomaly
         Innovations), not by Stackon. Using them is optional.</dd>
         <dt>What about Stackon Console and Stackon Mobile?</dt>
-        <dd>Both are in development (see <a href="/console">Console</a> and <a href="/mobile">Mobile</a>). Their pricing
-        hasn't been set. The open source Stackon app stays free either way.</dd>
+        <dd>Both are in development. <a href="/console">Console</a> will be a hosted service with free accounts: you bring
+        your own provider keys and pay the provider directly. <a href="/mobile">Mobile</a> will be a native iOS app. The
+        open source Stackon app stays free.</dd>
       </dl>
     </section>`,
   },
@@ -212,6 +216,8 @@ const pages = {
       <p>Stackon runs on your computer. It sends your prompts and the code context you share to the model provider you
       choose, under that provider's terms, and to no Stackon-operated service. The update check asks stackon.ai for the
       latest version number, which is served from GitHub.</p>
+      <p>Stackon Console, a hosted service, isn't live yet. Its terms and a privacy policy covering the account data it
+      stores will be published here before it launches.</p>
       <p>This website sets no cookies and uses no analytics. It loads fonts from Google Fonts, and it's hosted on Vercel,
       which keeps standard request logs.</p>
 
