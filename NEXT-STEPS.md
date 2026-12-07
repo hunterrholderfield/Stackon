@@ -10,9 +10,8 @@ Everything is shipped, verified and pushed. Nothing is half-done: both repos (`h
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
   Terms and Privacy). All verified end to end on 2026-12-06.
-- **Recommended next:** start **Stackon Mobile** (to-do item 2). First step: a short design doc in `docs/` covering
-  Console sign-in from iOS, pairing with a user's own server (`stackon pair`), and which screens v1 needs; then a new
-  Swift repo. Needs the Apple Developer membership.
+- **In progress:** **Stackon Mobile**. Design draft: `docs/stackon-mobile-design.md` (waiting on its open questions:
+  Mac availability, repo, scope, identity). Upstream was last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
   - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
@@ -92,8 +91,12 @@ Done: Vercel Pro (owner, 2026-12-06); macOS and Linux installer smoke tests (see
    Needs the Apple Developer membership for TestFlight and the App Store.
 3. **More desktop targets (optional):** Windows arm64 and Linux arm64 rows in the `desktop` job (then add them to
    `stackon-smoke`).
-4. **Known issue:** under full-suite load, 14 CLI tests time out at 5s (`packages/cli`); they pass alone. This predates
-   the rebrand.
+4. **Known issues (Windows dev machine, all predate the fork's changes):**
+   - Under full-suite load, 14 CLI tests time out at 5s (`packages/cli`); they pass alone.
+   - 11 core tests fail on Windows (`packages/core`): `location-filesystem`, `machine-path`, `persistent-pty-daemon`,
+     `project-icon`, `session-create` (1 each, `project-icon` 2), `config/command-subagent` (4) and `config/reload`
+     (1). Mostly symlinks, which Windows restricts. They fail identically on `main` before the 2026-12-06 upstream
+     merge, so treat only *new* failures as regressions after a sync.
 
 ## Routine: sync with upstream OpenCode
 
@@ -108,11 +111,11 @@ and the docs generator already have exceptions for them.
 
 ## Routine: release
 
-Run Actions → **stackon-release** → Run workflow with a new version (e.g. `0.3.1`) after `stackon-check` passes on
+Run Actions â†’ **stackon-release** â†’ Run workflow with a new version (e.g. `0.3.1`) after `stackon-check` passes on
 `main`. It takes about 30 minutes. If a desktop job fails, nothing is published; fix the problem and re-run with the
 same version.
 
-Then run Actions → **stackon-smoke** with the same version (about 10 minutes). It doesn't start on its own, because
+Then run Actions â†’ **stackon-smoke** with the same version (about 10 minutes). It doesn't start on its own, because
 releases published with `GITHUB_TOKEN` can't trigger workflows. Its "real session" step is a soft check, so read its
 line in the job summary or log: a green tick alone doesn't prove the free model replied. Screenshots of the desktop
 app on each OS are in the run's artifacts.
