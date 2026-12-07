@@ -242,6 +242,53 @@ edit("packages/core/test/plugin/provider-opencode.test.ts", [
     if (next !== src) fs.writeFileSync(file, next)
   }
 }
+// Remote projects over SSH and WSL install the CLI on the other machine and require its version to match the desktop.
+// Upstream installs OpenCode there (its install script, npm packages, ~/.opencode/bin/opencode), which has no release
+// with Stackon's version, so remote projects could never start. Install Stackon instead: stackon.ai/install for
+// managed installs, and the GitHub release archives (a single `stackon` binary at the archive root) for private ones.
+// The service registration files keep their path: the CLI writes them under its internal app name, `opencode`.
+{
+  const releases = "https://github.com/hunterrholderfield/Stackon/releases/download"
+  const discover = [
+    'if [ -z "$cli" ] && [ -x "$HOME/.opencode/bin/opencode" ]; then cli="$HOME/.opencode/bin/opencode"; fi',
+    'if [ -z "$cli" ] && [ -x "$HOME/.stackon/bin/stackon" ]; then cli="$HOME/.stackon/bin/stackon"; fi',
+  ]
+  const installer = [
+    "curl -fsSL https://raw.githubusercontent.com/anomalyco/opencode/v2/install | bash -s --",
+    "curl -fsSL https://stackon.ai/install | bash -s --",
+  ]
+  edit("packages/gui-plugins/src/ssh/remote-cli.ts", [
+    ['"$(command -v opencode || true)"', '"$(command -v stackon || true)"'],
+    discover,
+    ["${quote(options.cache.prefix)}*/opencode; do", "${quote(options.cache.prefix)}*/stackon; do"],
+    [
+      "return `https://registry.npmjs.org/@opencode/cli-${target}/-/cli-${target}-${requireVersion(version)}.tgz`",
+      `return \`${releases}/v\${requireVersion(version)}/stackon-\${target}.tar.gz\``,
+    ],
+    installer,
+    [`\${verifyScript('"$HOME/.opencode/bin/opencode"', version)}`, `\${verifyScript('"$HOME/.stackon/bin/stackon"', version)}`],
+    ['${input.directory ?? ".opencode/bin"}/opencode', '${input.directory ?? ".stackon/bin"}/stackon'],
+    ['chmod 755 "$stage/package/bin/opencode"', 'chmod 755 "$stage/stackon"'],
+    [`\${verifyScript('"$stage/package/bin/opencode"', version)}`, `\${verifyScript('"$stage/stackon"', version)}`],
+    ['mv "$stage/package/bin/opencode" "$destination"', 'mv "$stage/stackon" "$destination"'],
+  ])
+  edit("packages/gui-plugins/src/ssh/bootstrap.ts", [
+    ['cache: { directory: ".opencode/desktop-ssh", prefix: "0.0.0-beta-" }', 'cache: { directory: ".stackon/desktop-ssh", prefix: "0.0.0-beta-" }'],
+    ["return `$HOME/.opencode/desktop-ssh/${RemoteCli.requireVersion(version)}/opencode`", "return `$HOME/.stackon/desktop-ssh/${RemoteCli.requireVersion(version)}/stackon`"],
+    ["directory: `.opencode/desktop-ssh/${version}`", "directory: `.stackon/desktop-ssh/${version}`"],
+  ])
+  edit("packages/gui-plugins/src/ssh/bootstrap.test.ts", [
+    [
+      '"https://registry.npmjs.org/@opencode/cli-linux-x64-baseline-musl/-/cli-linux-x64-baseline-musl-2.0.0-beta.1.tgz",',
+      `"${releases}/v2.0.0-beta.1/stackon-linux-x64-baseline-musl.tar.gz",`,
+    ],
+  ])
+  edit("packages/gui-plugins/src/wsl/remote-cli.ts", [
+    discover,
+    installer,
+    ['test "$("$HOME/.opencode/bin/opencode" --version', 'test "$("$HOME/.stackon/bin/stackon" --version'],
+  ])
+}
 // Self-update must never pull OpenCode releases over a Stackon install. Until stackon.ai serves this feed,
 // `stackon upgrade` fails with "Could not check for Stackon updates" instead of installing something else.
 edit("packages/cli/src/services/updater.ts", [["https://opencode.ai/update/api/", "https://stackon.ai/update/api/"]])
