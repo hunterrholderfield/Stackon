@@ -10,8 +10,10 @@ Everything is shipped, verified and pushed. Nothing is half-done: both repos (`h
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
   Terms and Privacy). All verified end to end on 2026-12-06.
-- **In progress:** **Stackon Mobile**. Design draft: `docs/stackon-mobile-design.md` (waiting on its open questions:
-  Mac availability, repo, scope, identity). Upstream was last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
+- **In progress:** **Stackon Mobile**. Approved design: `docs/stackon-mobile-design.md`. Code: private repo
+  `hunterrholderfield/stackon-mobile` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-mobile`). Milestone 1 (pairing,
+  computers, projects, sessions) is built; milestone 2 (session screen: transcript, composer, Stop, approvals) is next.
+  The owner builds and runs it on their Mac; CI on a macOS runner builds and tests every push. Upstream was last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
   - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
