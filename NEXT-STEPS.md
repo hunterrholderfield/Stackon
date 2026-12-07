@@ -13,7 +13,13 @@ Everything is shipped, verified and pushed. Nothing is half-done: both repos (`h
 - **Recommended next:** start **Stackon Mobile** (to-do item 2). First step: a short design doc in `docs/` covering
   Console sign-in from iOS, pairing with a user's own server (`stackon pair`), and which screens v1 needs; then a new
   Swift repo. Needs the Apple Developer membership.
-- **Owner-only:** lawyer review of `/terms` and `/privacy` (to-do item 1).
+- **Owner-only, still open:**
+  - Lawyer review of `/terms` and `/privacy` (to-do item 1).
+  - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
+    pauses after about a week without activity and has no backups, which would take Console sign-in and key sync
+    offline.
+  - Try a real remote project from the Windows desktop app (SSH host or WSL). The install scripts are verified on
+    Linux and macOS runners; the end-to-end connection from Windows hasn't been tried.
 - **After any release:** run the `stackon-smoke` workflow (see Routine: release).
 
 ## Where things stand
