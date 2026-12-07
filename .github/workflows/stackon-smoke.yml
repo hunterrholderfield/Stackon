@@ -99,6 +99,57 @@ jobs:
             exit 1
           fi
 
+      # --- Remote install (SSH and WSL) ------------------------------------------------------------------------------
+      # The desktop app installs the CLI on SSH hosts and in WSL with scripts from packages/gui-plugins. Generate those
+      # exact scripts from this commit and run them here, where this runner stands in for the remote machine.
+
+      - name: "Remote install: check out the scripts"
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: "Remote install: set up Bun"
+        uses: ./.github/actions/setup-bun
+
+      - name: "Remote install: SSH and WSL scripts"
+        run: |
+          set -euo pipefail
+          v="${{ steps.version.outputs.version }}"
+          cat > remote-check.ts <<'EOF'
+          import { RemoteCli } from "./packages/gui-plugins/src/ssh/remote-cli"
+          import { binaryPath } from "./packages/gui-plugins/src/ssh/bootstrap"
+          import { discoverScript as wslDiscover, installScript as wslInstall } from "./packages/gui-plugins/src/wsl/remote-cli"
+          const [kind, version, target] = process.argv.slice(2)
+          const out: Record<string, () => string> = {
+            probe: () => RemoteCli.probeScript,
+            ssh: () => RemoteCli.installScript({ version, directory: `.stackon/desktop-ssh/${version}`, source: { type: "download", url: RemoteCli.archiveUrl(target, version) } }),
+            "ssh-path": () => binaryPath(version),
+            "ssh-discover": () => RemoteCli.discoverScript({ fromPath: true }),
+            wsl: () => wslInstall({ version }),
+            "wsl-discover": () => wslDiscover(),
+          }
+          console.log(out[kind]())
+          EOF
+          target="$(sh -c "$(bun remote-check.ts probe)" | sed -n 's/^OPENCODE_REMOTE_TARGET=//p')"
+          echo "remote target: $target"
+
+          # SSH: private install from the GitHub release archive into the per-version cache.
+          bun remote-check.ts ssh "$v" "$target" > ssh-install.sh
+          sh ssh-install.sh
+          ssh_bin="$(eval echo "$(bun remote-check.ts ssh-path "$v")")"
+          echo "SSH install: $ssh_bin -> $("$ssh_bin" --version)"
+
+          # WSL: managed install through stackon.ai/install, from a clean ~/.stackon/bin.
+          rm -rf "$HOME/.stackon/bin"
+          bun remote-check.ts wsl "$v" > wsl-install.sh
+          sh wsl-install.sh
+          echo "WSL install: $("$HOME/.stackon/bin/stackon" --version)"
+
+          # Both discovery scripts find the managed install.
+          found_ssh="$(sh -c "$(bun remote-check.ts ssh-discover)")"
+          found_wsl="$(sh -c "$(bun remote-check.ts wsl-discover)")"
+          echo "discovered: ssh=$found_ssh wsl=$found_wsl"
+          [ -n "$found_ssh" ] && [ -n "$found_wsl" ] || { echo "::error::discovery found no Stackon CLI"; exit 1; }
+          echo "- Remote install (SSH archive, WSL installer, discovery): Stackon $v from target \`$target\`" >> "$GITHUB_STEP_SUMMARY"
+
       # --- Desktop: Linux --------------------------------------------------------------------------------------------
 
       - name: "Desktop (Linux): download"
