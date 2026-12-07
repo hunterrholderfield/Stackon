@@ -4,8 +4,23 @@ Last updated 2026-12-06. Start the next session here.
 
 ## Start here
 
-Everything is shipped, verified and pushed. Nothing is half-done: both repos (`hunterrholderfield/Stackon`,
-`hunterrholderfield/stackon-console`) are clean and match GitHub.
+Everything is shipped, verified and pushed. Nothing is half-done: all three repos (`hunterrholderfield/Stackon`,
+`hunterrholderfield/stackon-console`, `hunterrholderfield/stackon-mobile`) are clean and match GitHub as of the end of
+the 2026-12-06 session on the Windows workstation.
+
+**Next session: pick up here (on the Mac, with the iPhone).**
+
+1. First real run of Stackon Mobile. In `stackon-mobile`: `git pull`, `brew install xcodegen` (once),
+   `xcodegen generate`, open `Stackon.xcodeproj`, set your Team under Signing & Capabilities, run on the iPhone.
+2. On the computer running Stackon (v0.3.2 or newer): `stackon service set hostname 0.0.0.0`, then `stackon pair`;
+   scan the code in the app (Add a computer, then Scan the pairing code).
+3. Walk the checklist in the mobile repo's README ("Pick up here"): projects and sessions, a live reply, steer or queue
+   a message mid-run, Stop, an approval card, an agent question, leaving and returning to the app mid-run.
+4. Write down anything wrong or awkward. Those fixes come first, then milestone 3 (attachments, agent and model
+   choice, full Markdown), then v1.1 push notifications.
+
+Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode) and run `stackon-smoke` after
+any release.
 
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
@@ -14,7 +29,9 @@ Everything is shipped, verified and pushed. Nothing is half-done: both repos (`h
   `hunterrholderfield/stackon-mobile` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-mobile`). Milestones 1 (pairing,
   computers, projects, sessions) and 2 (session screen: live transcript, composer with steer/queue, Stop, approvals,
   agent questions, new session) are built and green in CI; next is the owner's first run on a real iPhone.
-  The owner builds and runs it on their Mac; CI on a macOS runner builds and tests every push. Upstream was last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
+  The owner builds and runs it on their Mac; CI on a macOS runner builds and tests every push (last green: run
+  47729535472, commit `086de29`, 25 tests).
+- **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
   - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
