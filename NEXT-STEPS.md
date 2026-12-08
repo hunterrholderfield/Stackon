@@ -1,6 +1,6 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-06. Start the next session here.
+Last updated 2026-12-07. Start the next session here.
 
 ## Start here
 
@@ -14,7 +14,10 @@ The owner's Mac is a 2017 model; its newest macOS can't run an Xcode able to bui
 and uploaded by GitHub Actions (`stackon-mobile/.github/workflows/testflight.yml`, written 2026-12-07, not yet run) and
 installed on the iPhone from TestFlight.
 
-1. Owner: finish the Apple Developer membership; register App ID `ai.stackon.mobile` and create the app record in App
+0. **Status (2026-12-07): the owner has enrolled in the Apple Developer Program and is waiting for Apple's approval.**
+   Nothing below can start until it's approved (usually hours, up to about 2 days). Resume at step 1 once the approval
+   email arrives; tell Claude and it will walk through the setup and run the workflow.
+1. Owner: once approved, register App ID `ai.stackon.mobile` and create the app record in App
    Store Connect; create an App Store Connect API key (App Manager role); add repo secrets `APPLE_TEAM_ID`,
    `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` to `stackon-mobile`. Details: that repo's README, "Ship to your iPhone
    with TestFlight".
