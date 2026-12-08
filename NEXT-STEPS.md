@@ -8,16 +8,22 @@ Everything is shipped, verified and pushed. Nothing is half-done: all three repo
 `hunterrholderfield/stackon-console`, `hunterrholderfield/stackon-mobile`) are clean and match GitHub as of the end of
 the 2026-12-06 session on the Windows workstation.
 
-**Next session: pick up here (on the Mac, with the iPhone).**
+**Next session: pick up here (TestFlight, no Mac needed).**
 
-1. First real run of Stackon Mobile. In `stackon-mobile`: `git pull`, `brew install xcodegen` (once),
-   `xcodegen generate`, open `Stackon.xcodeproj`, set your Team under Signing & Capabilities, run on the iPhone.
-2. On the computer running Stackon (v0.3.2 or newer): `stackon service set hostname 0.0.0.0`, then `stackon pair`;
-   scan the code in the app (Add a computer, then Scan the pairing code).
-3. Walk the checklist in the mobile repo's README ("Pick up here"): projects and sessions, a live reply, steer or queue
-   a message mid-run, Stop, an approval card, an agent question, leaving and returning to the app mid-run.
-4. Write down anything wrong or awkward. Those fixes come first, then milestone 3 (attachments, agent and model
-   choice, full Markdown), then v1.1 push notifications.
+The owner's Mac is a 2017 model; its newest macOS can't run an Xcode able to build iOS apps. So Mobile is built, signed
+and uploaded by GitHub Actions (`stackon-mobile/.github/workflows/testflight.yml`, written 2026-12-07, not yet run) and
+installed on the iPhone from TestFlight.
+
+1. Owner: finish the Apple Developer membership; register App ID `ai.stackon.mobile` and create the app record in App
+   Store Connect; create an App Store Connect API key (App Manager role); add repo secrets `APPLE_TEAM_ID`,
+   `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` to `stackon-mobile`. Details: that repo's README, "Ship to your iPhone
+   with TestFlight".
+2. Run Actions > testflight > Run workflow. If archive fails with "no devices", register the iPhone's UDID in the
+   developer portal and re-run. Fix whatever else the first real run turns up (signing is the likely spot).
+3. Install from TestFlight, then on the computer running Stackon (v0.3.2 or newer): `stackon service set hostname
+   0.0.0.0`, then `stackon pair`; scan the code in the app.
+4. Walk the checklist in the mobile README ("Pick up here"). Fixes first, then milestone 3 (attachments, agent and
+   model choice, full Markdown), then v1.1 push notifications.
 
 Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode) and run `stackon-smoke` after
 any release.
@@ -28,8 +34,8 @@ any release.
 - **In progress:** **Stackon Mobile**. Approved design: `docs/stackon-mobile-design.md`. Code: private repo
   `hunterrholderfield/stackon-mobile` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-mobile`). Milestones 1 (pairing,
   computers, projects, sessions) and 2 (session screen: live transcript, composer with steer/queue, Stop, approvals,
-  agent questions, new session) are built and green in CI; next is the owner's first run on a real iPhone.
-  The owner builds and runs it on their Mac; CI on a macOS runner builds and tests every push (last green: run
+  agent questions, new session) are built and green in CI; next is the owner's first run on a real iPhone via
+  TestFlight. CI on a macOS runner builds and tests every push (last green: run
   47729535472, commit `086de29`, 25 tests).
 - **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
