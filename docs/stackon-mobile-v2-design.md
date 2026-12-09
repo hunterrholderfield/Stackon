@@ -99,6 +99,11 @@ All four decided as recommended (2026-12-09).
 
 ## Build order
 
+Progress (2026-12-09): steps 1 and 2 are written and tested locally, not deployed or released. Console
+`d6f0958` (migration not applied to production); Stackon `6ce6a45e9c` (`StackonConsole.heartbeat` in
+`packages/core/src/stackon-console.ts`, forked by the server in service mode; a 30-second check instead of a change
+stream, so `start`'s signature and the tunnel code are untouched).
+
 1. **Console:** migration, `POST /api/device/heartbeat`, `GET /api/me/devices` (Bearer JWT). Built and tested on
    the PC like the push relay. Deploying needs the migration applied to the production database (owner approves).
 2. **Stackon (`stackon-agent`):** heartbeat from the service process. Tested with `bun test`; reaches the desktop
