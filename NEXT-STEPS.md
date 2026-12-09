@@ -34,12 +34,13 @@ any release.
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
   Terms and Privacy). All verified end to end on 2026-12-06.
-- **In progress:** **Stackon Mobile**. Approved design: `docs/stackon-mobile-design.md`. Code: private repo
-  `hunterrholderfield/stackon-mobile` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-mobile`). Milestones 1 (pairing,
-  computers, projects, sessions) and 2 (session screen: live transcript, composer with steer/queue, Stop, approvals,
-  agent questions, new session) are built and green in CI; next is the owner's first run on a real iPhone via
-  TestFlight. CI on a macOS runner builds and tests every push (last green: run
-  47729535472, commit `086de29`, 25 tests).
+- **In progress:** **Stackon Mobile**. Designs: `docs/stackon-mobile-design.md` and `docs/stackon-mobile-v2-design.md`.
+  Code: private repo `hunterrholderfield/stackon-mobile` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-mobile`);
+  its README's "Pick up here" is the running log. On the owner's iPhone via TestFlight **build 7** (2026-12-09): v1,
+  milestone 3 (Markdown, agent/model choice, attachments), push notifications (relay in Console), one computer with
+  several addresses, and v2's Console sign-in and computer list. The Console side of v2 is live. Left for v2: the
+  computer's heartbeat (`packages/core/src/stackon-console.ts`), which ships in the next Stackon release (0.3.3).
+  When the macos-26 runner pool has no capacity, run the mobile workflows by hand with `macos-26-intel`.
 - **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
