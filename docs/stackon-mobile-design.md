@@ -3,6 +3,35 @@
 Status: approved, 2026-12-06. The owner confirmed the proposed scope, technical approach and identity, and answered
 the open questions (see [Decided](#decided)).
 
+## Built so far (2026-12-09)
+
+The app lives in the private repo `hunterrholderfield/stackon-mobile`; its README's "Pick up here" is the running log.
+
+| Part | State |
+|---|---|
+| v1: pairing, projects, sessions, live transcript, composer, Stop, approvals, questions | Done, verified on an iPhone (TestFlight) |
+| Milestone 3: full Markdown, agent/model/variant choice, photo and file attachments | Done, verified on an iPhone |
+| v1.1 push notifications | Done, verified: finished runs, questions, permission requests, tap-to-open, withdraw-on-answer |
+| One computer, several addresses (home network and remote) | Written (`ServerProbe`); waiting on CI, then a TestFlight check |
+| v2 Console sign-in and machine discovery | Design next |
+
+What changed from this draft while building:
+
+- **No Mac:** TestFlight builds come from GitHub Actions with an App Store Connect API key (Admin role; App
+  Manager fails at export) and cloud-managed signing. The App Group had to be added to both App IDs by hand.
+- **Push relay:** in Stackon Console as proposed, but stateless: `POST /console/api/push/register` returns a
+  callback URL (`/console/api/push/notify/<ref>`) whose ref is the APNs token, environment and device ID sealed with
+  `PUSH_RELAY_SECRET`, so the relay keeps no database and a Stackon server never sees the token. The box is
+  forwarded as a placeholder alert with `mutable-content` (or a background push for clears); the extension decrypts
+  it. The server's push routes are on by default in 0.3.2; no flag.
+- **Addresses:** `/api/info` lists all of a computer's addresses, remote included, and a pairing token works at
+  every one of them (it's signed with the server password). The app keeps one entry per computer with all its
+  addresses, uses whichever answers, and learns a remote address without pairing again.
+- **Windows:** the CLI is `%APPDATA%\ai.stackon.desktop\cli\<version>\opencode-cli.exe` (not on PATH); a bare
+  `service` in PowerShell is `Get-Service`. Turning on LAN access needed no firewall change on a network Windows
+  calls "Public".
+- **Known limit:** after a model is chosen there's no server route to go back to "server default".
+
 ## Goal
 
 A native iPhone app that lets you follow and steer your Stackon coding sessions away from your computer: see your
@@ -45,7 +74,7 @@ the Stackon codebase (2026-12-06, upstream merged to `fcafe023c4`).
 | Where the phone is | Address | Notes |
 |---|---|---|
 | Same Wi-Fi | `http://<LAN IP>:49374` (macOS, Linux, WSL) or `:28894` (Windows) | The service listens on localhost by default: the user runs `stackon service set hostname 0.0.0.0` (the CLI prints this hint). Plain HTTP needs ATS `NSAllowsLocalNetworking` and the iOS Local Network permission. |
-| Anywhere | `https://<random>.<opentunnel host>` from `stackon pair --remote` | TLS ends on the user's computer, so the relay sees nothing. Plain HTTPS for the app. Verify once that iOS trusts the tunnel's certificate. |
+| Anywhere | `https://<random>.<opentunnel host>` from `stackon pair --remote` | TLS ends on the user's computer, so the relay sees nothing. Plain HTTPS for the app. Verified 2026-12-08: iOS trusts the tunnel's certificate. |
 
 ### API used by v1
 
