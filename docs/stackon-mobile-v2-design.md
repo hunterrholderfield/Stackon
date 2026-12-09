@@ -1,6 +1,6 @@
 # Stackon Mobile v2: Console sign-in and finding your computers (draft)
 
-Status: draft for review, 2026-12-09. Builds on `stackon-mobile-design.md` (v2 paragraph) and
+Status: approved, 2026-12-09. The owner chose the recommendation for each of D1–D4 (see [Decisions](#decisions)). Builds on `stackon-mobile-design.md` (v2 paragraph) and
 `stackon-console-design.md` (v1 feature 5: Mobile signs in to Console to find the user's devices; the connection
 itself stays the existing pairing).
 
@@ -88,7 +88,9 @@ the desktop app, so it's a separate step.
 
 ## Decisions
 
-| | Question | Recommendation |
+All four decided as recommended (2026-12-09).
+
+| | Question | Decision |
 |---|---|---|
 | D1 | Scope of v2 | **List, status and addresses only**; pairing through Console (sealed, approved on the computer) as v2.1 |
 | D2 | What a computer reports | **Remote address only** (plus version and last seen), never home-network addresses |

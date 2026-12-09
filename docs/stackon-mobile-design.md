@@ -13,7 +13,7 @@ The app lives in the private repo `hunterrholderfield/stackon-mobile`; its READM
 | Milestone 3: full Markdown, agent/model/variant choice, photo and file attachments | Done, verified on an iPhone |
 | v1.1 push notifications | Done, verified: finished runs, questions, permission requests, tap-to-open, withdraw-on-answer |
 | One computer, several addresses (home network and remote) | Written (`ServerProbe`); waiting on CI, then a TestFlight check |
-| v2 Console sign-in and machine discovery | Design next |
+| v2 Console sign-in and machine discovery | Design approved: `stackon-mobile-v2-design.md` |
 
 What changed from this draft while building:
 
