@@ -10,13 +10,13 @@ import { hostname } from "node:os"
 import { App } from "../../app.js"
 import { Credential } from "../../credential.js"
 import { Integration } from "../../integration.js"
+import { StackonConsole } from "../../stackon-console.js"
 import { activeCredential } from "./credential-settings.js"
 import { ProviderRefresh } from "./refresh.js"
 
-const integrationID = Integration.ID.make("stackon")
+const integrationID = StackonConsole.integrationID
+const serverDefault = StackonConsole.serverDefault
 const methodID = Integration.MethodID.make("device")
-/** Console base URL including its /console path. STACKON_CONSOLE_URL overrides it (for local Console development). */
-const defaultServer = "https://stackon.ai/console"
 /** Label of the credentials this plugin manages; keys a person added themselves are never touched. */
 const syncLabel = "Stackon Console"
 const syncInterval = Duration.minutes(15)
@@ -174,10 +174,6 @@ function post(http: HttpClient.HttpClient, url: string, body: Record<string, str
     HttpClientRequest.schemaBodyJson(Schema.Record(Schema.String, Schema.String))(body),
     Effect.flatMap((request) => http.execute(request)),
   )
-}
-
-function serverDefault() {
-  return process.env.STACKON_CONSOLE_URL || defaultServer
 }
 
 function normalizeServer(input: unknown) {
