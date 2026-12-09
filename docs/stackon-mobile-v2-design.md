@@ -99,7 +99,9 @@ All four decided as recommended (2026-12-09).
 
 ## Build order
 
-Progress (2026-12-09): steps 1 and 2 are written and tested locally, not deployed or released. Console
+Progress (2026-12-09): steps 1–3 are written; 1 and 2 tested locally, 3 pushed to stackon-mobile (`1cfa1d1`)
+and waiting for a CI runner. Nothing deployed or released. Step 1 also gained `GET /console/api/mobile/config`
+(Supabase URL and publishable key, both public) so the app doesn't hard-code them (Console `7afabce`). Console
 `d6f0958` (migration not applied to production); Stackon `6ce6a45e9c` (`StackonConsole.heartbeat` in
 `packages/core/src/stackon-console.ts`, forked by the server in service mode; a 30-second check instead of a change
 stream, so `start`'s signature and the tunnel code are untouched).
