@@ -2195,7 +2195,7 @@ export type ExperimentalPairingRequested = {
   metadata?: { [x: string]: any }
   type: "experimental.pairing.requested"
   location?: LocationRef
-  data: { id: string; phoneName: string; expiresAt: string }
+  data: { id: string; phoneName: string; createdAt: string; expiresAt: string }
 }
 
 export type ExperimentalPairingResolved = {

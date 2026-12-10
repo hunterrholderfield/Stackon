@@ -26,7 +26,7 @@ export type Outcome = typeof Outcome.Type
 
 const Requested = ephemeral({
   type: "experimental.pairing.requested",
-  schema: { id: Schema.String, phoneName: Schema.String, expiresAt: Schema.String },
+  schema: { id: Schema.String, phoneName: Schema.String, createdAt: Schema.String, expiresAt: Schema.String },
 })
 
 const Resolved = ephemeral({

@@ -8,9 +8,13 @@ import {
   type ApprovalState,
 } from "./approval-machine"
 
-const PHONE = { id: "0b6f7a52-8d0e-4b8f-9a51-3c1f0e2d4a6b", phoneName: "Hunter's iPhone" }
+const PHONE = {
+  id: "0b6f7a52-8d0e-4b8f-9a51-3c1f0e2d4a6b",
+  phoneName: "Hunter's iPhone",
+  createdAt: "2026-12-10T01:50:00.000Z",
+}
 
-const TABLET = { id: "5d1c2e8a-7f3b-4c6d-9e0a-1b2c3d4e5f60", phoneName: "iPad" }
+const TABLET = { id: "5d1c2e8a-7f3b-4c6d-9e0a-1b2c3d4e5f60", phoneName: "iPad", createdAt: "2026-12-10T01:51:00.000Z" }
 
 const replay = (events: readonly ApprovalEvent[], state: ApprovalState = createApprovalState()) =>
   events.reduce<{ state: ApprovalState; effects: ApprovalEffect[] }>(

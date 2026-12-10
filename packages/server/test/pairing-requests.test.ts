@@ -180,7 +180,12 @@ describe("PairingRequests", () => {
       yield* advance(() => started.events.length === 1)
       expect(started.events[0]).toEqual({
         type: "experimental.pairing.requested",
-        data: { id, phoneName: "Hunter's iPhone", expiresAt: new Date(120_000).toISOString() },
+        data: {
+        id,
+        phoneName: "Hunter's iPhone",
+        createdAt: new Date(0).toISOString(),
+        expiresAt: new Date(120_000).toISOString(),
+      },
       })
       expect(yield* started.requests.list()).toEqual([
         {

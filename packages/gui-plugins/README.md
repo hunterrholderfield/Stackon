@@ -833,7 +833,10 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           (requests) => {
             if (ctx.signal.aborted) return
             requests.forEach((request) =>
-              dispatch({ type: "requested", request: { id: request.id, phoneName: request.phoneName } }),
+              dispatch({
+                type: "requested",
+                request: { id: request.id, phoneName: request.phoneName, createdAt: request.createdAt },
+              }),
             )
           },
           // A server without Console pairing has no such route; a dropped connection lists again on reconnect.
@@ -844,7 +847,10 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
       onCleanup(server.data.on("server.connected", refresh))
       onCleanup(
         server.data.on("experimental.pairing.requested", (event) =>
-          dispatch({ type: "requested", request: { id: event.data.id, phoneName: event.data.phoneName } }),
+          dispatch({
+            type: "requested",
+            request: { id: event.data.id, phoneName: event.data.phoneName, createdAt: event.data.createdAt },
+          }),
         ),
       )
       onCleanup(
@@ -862,7 +868,7 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
           void ctx.dialogs
             .confirm({
               title,
-              description: ctx.t("request.description"),
+              description: ctx.t("request.description", { time: requestTime(request.createdAt) }),
               confirm: ctx.t("request.approve"),
               cancel: ctx.t("request.deny"),
             })
@@ -916,6 +922,15 @@ const setup: Plugin.Setup<typeof definition> = (ctx) => {
     group: ctx.t("command.category.server"),
     run: () => layout.settings("pairing"),
   }))
+}
+
+/** When the phone asked, as this computer shows a time of day (e.g. 6:42 PM); the raw value if it doesn't parse. */
+function requestTime(createdAt: string) {
+  const date = new Date(createdAt)
+
+  if (Number.isNaN(date.getTime())) return createdAt
+
+  return new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" }).format(date)
 }
 
 export default setup

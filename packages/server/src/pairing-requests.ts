@@ -104,6 +104,7 @@ const layer = Layer.effect(
           .publish(ConsolePairing.Event.Requested, {
             id: request.id,
             phoneName: request.phoneName,
+            createdAt: request.createdAt,
             expiresAt: request.expiresAt,
           })
           .pipe(Effect.asVoid)

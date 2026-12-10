@@ -33,7 +33,7 @@ export default {
   "address.use": "Use an address",
   "request.title": "Pair {{phone}} with this computer?",
   "request.description":
-    "This request came from your Stackon Console account. Approving lets that phone use Stackon on this computer.",
+    "Requested at {{time}} from your Stackon Console account. Approving lets that phone use Stackon on this computer.",
   "request.notification": "Approve or deny the request in Stackon.",
   "request.approve": "Approve",
   "request.deny": "Deny",

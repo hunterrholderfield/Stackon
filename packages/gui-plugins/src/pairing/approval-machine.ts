@@ -1,5 +1,5 @@
-/** A phone asking through Stackon Console to pair with this computer. */
-export type ApprovalRequest = { readonly id: string; readonly phoneName: string }
+/** A phone asking through Stackon Console to pair with this computer; `createdAt` is when it asked (ISO 8601). */
+export type ApprovalRequest = { readonly id: string; readonly phoneName: string; readonly createdAt: string }
 
 /**
  * One request as this window sees it: `asking` while its dialog waits for the user (one dialog at a time, oldest
