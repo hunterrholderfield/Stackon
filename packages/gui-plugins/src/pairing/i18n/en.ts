@@ -31,4 +31,11 @@ export default {
   "address.invalid": "Enter an HTTPS address without a user name, password, query, or fragment.",
   "address.save": "Save",
   "address.use": "Use an address",
+  "request.title": "Pair {{phone}} with this computer?",
+  "request.description":
+    "This request came from your Stackon Console account. Approving lets that phone use Stackon on this computer.",
+  "request.notification": "Approve or deny the request in Stackon.",
+  "request.approve": "Approve",
+  "request.deny": "Deny",
+  "request.failed": "Could not answer {{phone}}. Ask again from the phone.",
 }
