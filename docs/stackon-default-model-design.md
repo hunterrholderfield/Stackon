@@ -17,6 +17,13 @@ A new session has no chosen model, so it follows 2 or 3, including later changes
 a model, so **nothing can unpin a session**. Stackon Mobile's model list notes it: "Picking the default explicitly
 still pins it".
 
+**Correction while building (2026-12-10):** there is a step between 2 and 3. A session with no chosen model stays on
+the model its last reply used (`SessionStore.lastModel`, `core/src/session/runner/model.ts:108`), and only a session
+with no replies yet falls back to the server default. So an unpinned session does not keep following later default
+changes; it picks a model once and keeps it. Clearing therefore also makes `lastModel` stop at the `model-cleared`
+entry: the next reply uses the current default (or the agent's model), and the session stays on that, like any
+unpinned session.
+
 ## Proposal
 
 Let a client clear a session's chosen model so the session follows the agent's model or the server default again.
