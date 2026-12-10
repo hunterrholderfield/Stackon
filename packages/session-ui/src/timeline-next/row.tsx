@@ -742,7 +742,8 @@ export function createNextTimelineRowRenderer(input: {
   }
 
   const notice = (message: SessionMessageInfo) => {
-    if (message.type === "agent-switched" || message.type === "model-switched") return undefined
+    if (message.type === "agent-switched" || message.type === "model-switched" || message.type === "model-cleared")
+      return undefined
 
     if (message.type === "skill") return { label: i18n.t("ui.tool.skill"), data: message.name }
 
@@ -897,12 +898,20 @@ export function createNextTimelineRowRenderer(input: {
     const switched = createMemo(() => {
       const messages = [message(), props.alongside ? input.projection.messageByID().get(props.alongside) : undefined]
       const agent = messages.find((value) => value?.type === "agent-switched")
-      const model = messages.find((value) => value?.type === "model-switched")
+      const model = messages.find((value) => value?.type === "model-switched" || value?.type === "model-cleared")
 
       const lead =
         agent?.type === "agent-switched"
           ? i18n.t("ui.timeline.notice.agentSwitched", { agent: capitalizeAgent(agent.agent) })
           : undefined
+
+      if (model?.type === "model-cleared")
+        return {
+          lead,
+          label: i18n.t("ui.sessionTimeline.notice.modelDefault"),
+          providerID: undefined,
+          variant: undefined,
+        }
 
       if (model?.type !== "model-switched")
         return lead ? { label: lead, lead: undefined, providerID: undefined, variant: undefined } : undefined

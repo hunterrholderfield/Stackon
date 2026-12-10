@@ -522,6 +522,7 @@ export namespace Timeline {
                 messages.flatMap((message) =>
                   message.type === "compaction" ||
                   message.type === "model-switched" ||
+                  message.type === "model-cleared" ||
                   message.type === "location-switched" ||
                   (message.type === "synthetic" && placeNotice(message, detail, "current") === "separate")
                     ? [message.id]
@@ -909,6 +910,8 @@ function indexUserContext(messages: SessionMessageInfo[]) {
     if (message.type === "agent-switched") agent = message.agent
 
     if (message.type === "model-switched") model = message.model
+
+    if (message.type === "model-cleared") model = { id: "", providerID: "" }
 
     if (message.type === "user") {
       userID = message.id

@@ -2148,6 +2148,7 @@ function SessionMessageView(props: { message: SessionMessageInfo }) {
         when={
           props.message.type === "agent-switched" ||
           props.message.type === "model-switched" ||
+          props.message.type === "model-cleared" ||
           props.message.type === "location-switched"
         }
       >
@@ -2304,6 +2305,7 @@ function SessionSwitchMessageV2(props: { message: SessionMessageInfo }) {
     }
     if (props.message.type === "model-switched")
       return switchLabel(props.message.model, ctx.models(), props.message.previous)
+    if (props.message.type === "model-cleared") return "Switched to the default model"
     return ""
   }
   return (

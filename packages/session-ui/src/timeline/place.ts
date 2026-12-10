@@ -264,6 +264,7 @@ export function sessionEvent(message: SessionMessageInfo) {
   if (
     message.type === "agent-switched" ||
     message.type === "model-switched" ||
+    message.type === "model-cleared" ||
     message.type === "location-switched" ||
     message.type === "compaction"
   )

@@ -723,7 +723,7 @@ export function createSessionTimelineRowRenderer(input: {
           : capitalizeAgent(message.agent),
       }
 
-    if (message.type === "model-switched") return undefined
+    if (message.type === "model-switched" || message.type === "model-cleared") return undefined
 
     if (message.type === "skill") return { label: i18n.t("ui.tool.skill"), data: message.name }
 
@@ -851,6 +851,9 @@ export function createSessionTimelineRowRenderer(input: {
 
     const model = createMemo(() => {
       const value = message()
+
+      if (value?.type === "model-cleared")
+        return { providerID: undefined, variant: undefined, label: i18n.t("ui.sessionTimeline.notice.modelDefault") }
 
       if (value?.type !== "model-switched") return undefined
       const match = data.store.provider?.all?.get(value.model.providerID)

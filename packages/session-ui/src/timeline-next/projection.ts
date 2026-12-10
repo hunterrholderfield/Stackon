@@ -1051,6 +1051,8 @@ function indexUserContext(messages: SessionMessageInfo[]) {
 
     if (message.type === "model-switched") model = message.model
 
+    if (message.type === "model-cleared") model = { id: "", providerID: "" }
+
     if (message.type === "user") {
       userID = message.id
       const local = localSelection(message)

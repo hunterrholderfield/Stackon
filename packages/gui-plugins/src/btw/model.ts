@@ -147,8 +147,9 @@ export function createBtw(ctx: SetupContext<typeof Btw>) {
       (item) => item.type === "assistant" || item.type === "agent-switched",
     )
 
+    // A cleared model means the session follows the default again, which the server picks.
     const lastModel = messages.findLast(
-      (item) => item.type === "assistant" || item.type === "model-switched",
+      (item) => item.type === "assistant" || item.type === "model-switched" || item.type === "model-cleared",
     )
 
     const agent = info?.agent ?? (lastAgent?.type === "assistant" || lastAgent?.type === "agent-switched" ? lastAgent.agent : undefined)
