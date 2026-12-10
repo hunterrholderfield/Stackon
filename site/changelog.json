@@ -1,5 +1,15 @@
 [
   {
+    "tag": "v0.3.5",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "Go back to the default model from your phone",
+        "description": "In Stackon Mobile, choose Server default in a session's model list to stop using the model you picked there. Its next reply uses this computer's default model, and the session's timeline notes the switch. Pairing prompts from Stackon Mobile now also say when the phone asked."
+      }
+    ]
+  },
+  {
     "tag": "v0.3.4",
     "highlights": [
       {
