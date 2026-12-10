@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "tag": "v0.3.3",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "Find this computer from Stackon Mobile",
+        "description": "When this computer is signed in to Stackon Console, it now shares its remote address with your account, so Stackon Mobile signed in to the same account can reach it away from home. Turn on remote access with stackon pair --remote. Home-network addresses never leave this computer."
+      }
+    ]
+  }
+]
