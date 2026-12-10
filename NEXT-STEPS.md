@@ -143,6 +143,15 @@ Done: Vercel Pro (owner, 2026-12-06); macOS and Linux installer smoke tests (see
 Keep OpenCode's hosted services named "OpenCode" (Zen, Go, Console, the OpenCode team and account). The rebrand script
 and the docs generator already have exceptions for them.
 
+Stackon-only changes in session core to carry through each sync (resolve conflicts in their favour; drop them if
+upstream adds its own way to do the same):
+
+- Clearing a session's chosen model (`docs/stackon-default-model-design.md`): durable event `session.model.cleared`
+  (schema `session-event.ts`, projector, `Session.clearModel`), transcript entry `model-cleared` (schema
+  `session-message.ts`, message updater, `to-llm-message.ts`, search index, `SessionStore.lastModel` stopping at it),
+  the route `DELETE /api/experimental/session/{id}/model` (`client.experimental.session.model.clear`), and its display
+  in the TUI, the timeline (`session-ui`) and `client/src/solid/data.ts`.
+
 ## Routine: release
 
 Run Actions â†’ **stackon-release** â†’ Run workflow with a new version (e.g. `0.3.1`) after `stackon-check` passes on
