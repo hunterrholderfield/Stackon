@@ -1,6 +1,8 @@
 # Following the server default model again (draft)
 
-Status: approved, 2026-12-10. The owner chose the recommendation for each of D1–D4. Stackon-only (not in upstream
+Status: **done and verified**, 2026-12-10: Stackon v0.3.5 (smoke-tested on all four platforms) and TestFlight
+build 11; the owner unpinned a session on the iPhone and its next reply came from the default model. Approved
+2026-12-10. The owner chose the recommendation for each of D1–D4. Stackon-only (not in upstream
 OpenCode).
 
 ## Problem
