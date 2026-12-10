@@ -10,14 +10,18 @@ export interface Agreement {
   readonly secret: string
 }
 
-/** Works out the key shared with a phone, or nothing when its public key is not a P-256 point. */
-export const agree = (server: ECDH, phoneKey: string, id: string): Option.Option<Agreement> => {
+/**
+ * Works out the key shared with a phone, or nothing when its public key is not a P-256 point. `info` separates uses of
+ * the same construction (notifications by default; Stackon's Console pairing passes its own), so a box made for one
+ * can never be opened as the other.
+ */
+export const agree = (server: ECDH, phoneKey: string, id: string, info = context): Option.Option<Agreement> => {
   const phone = Buffer.from(phoneKey, "base64")
   if (phone.toString("base64") !== phoneKey) return Option.none()
   if (phone.length !== 65 || phone[0] !== 4) return Option.none()
   return Option.map(computeSecret(server, phone), (shared) => ({
     serverKey: server.getPublicKey("base64"),
-    secret: Buffer.from(hkdfSync("sha256", shared, Buffer.from(id, "utf8"), context, 32)).toString("base64"),
+    secret: Buffer.from(hkdfSync("sha256", shared, Buffer.from(id, "utf8"), info, 32)).toString("base64"),
   }))
 }
 
@@ -30,10 +34,10 @@ export const newServerKey = () => {
   return server
 }
 
-/** Encrypts a message for one phone: base64 of nonce, ciphertext and tag. */
-export const seal = (secret: string, id: string, plaintext: string, nonce = randomBytes(12)) => {
+/** Encrypts a message for one phone: base64 of nonce, ciphertext and tag. `info` must match the one `agree` used. */
+export const seal = (secret: string, id: string, plaintext: string, nonce = randomBytes(12), info = context) => {
   const cipher = createCipheriv("aes-256-gcm", Buffer.from(secret, "base64"), nonce)
-  cipher.setAAD(Buffer.from(`${context}:${id}`, "utf8"))
+  cipher.setAAD(Buffer.from(`${info}:${id}`, "utf8"))
   const ciphertext = Buffer.concat([cipher.update(plaintext, "utf8"), cipher.final()])
   return Buffer.concat([nonce, ciphertext, cipher.getAuthTag()]).toString("base64")
 }

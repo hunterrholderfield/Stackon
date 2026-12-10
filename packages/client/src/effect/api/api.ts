@@ -2202,6 +2202,8 @@ export type EventSubscribeInput = {
         | "form.cancelled"
         | "websearch.updated"
         | "experimental.push.updated"
+        | "experimental.pairing.requested"
+        | "experimental.pairing.resolved"
         | "artifact.updated"
         | "session.status"
         | "session.idle"
@@ -2805,6 +2807,20 @@ export type ExperimentalPushSettingsSetOperation<E = never> = (
   input: ExperimentalPushSettingsSetInput,
 ) => Effect.Effect<ExperimentalPushSettingsSetOutput, E>
 
+export type ExperimentalPairingListOutput = ReadonlyArray<{
+  readonly id: string
+  readonly phoneName: string
+  readonly createdAt: string
+  readonly expiresAt: string
+}>
+export type ExperimentalPairingListOperation<E = never> = () => Effect.Effect<ExperimentalPairingListOutput, E>
+
+export type ExperimentalPairingAnswerInput = { readonly id: string; readonly approve: boolean }
+export type ExperimentalPairingAnswerOutput = void
+export type ExperimentalPairingAnswerOperation<E = never> = (
+  input: ExperimentalPairingAnswerInput,
+) => Effect.Effect<ExperimentalPairingAnswerOutput, E>
+
 export type ExperimentalSpaceWriteInput = {
   readonly changes: ReadonlyArray<{ readonly space: string; readonly key: string; readonly value: string | null }>
 }
@@ -2930,6 +2946,10 @@ export interface ExperimentalApi<E = never> {
       readonly remove: ExperimentalPushSessionRemoveOperation<E>
     }
     readonly settings: { readonly set: ExperimentalPushSettingsSetOperation<E> }
+  }
+  readonly pairing: {
+    readonly list: ExperimentalPairingListOperation<E>
+    readonly answer: ExperimentalPairingAnswerOperation<E>
   }
   readonly space: {
     readonly write: ExperimentalSpaceWriteOperation<E>

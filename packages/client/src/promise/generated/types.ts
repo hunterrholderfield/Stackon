@@ -332,6 +332,8 @@ export type FormWhen1 = { key: string; op: "eq" | "neq"; value: string | number 
 
 export type FormValue1 = string | number | boolean | Array<string>
 
+export type ConsolePairingOutcome = "approved" | "denied" | "expired"
+
 export type SessionStatus =
   | { type: "idle" }
   | {
@@ -404,6 +406,8 @@ export type PushPlatform = "android" | "ios"
 export type PushLevel = "all" | "attention" | "none"
 
 export type PushRegistered = { publicKey: string }
+
+export type ConsolePairingRequest = { id: string; phoneName: string; createdAt: string; expiresAt: string }
 
 export type SpaceCursor = string
 
@@ -2185,6 +2189,24 @@ export type ExperimentalPushUpdated = {
   data: {}
 }
 
+export type ExperimentalPairingRequested = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "experimental.pairing.requested"
+  location?: LocationRef
+  data: { id: string; phoneName: string; expiresAt: string }
+}
+
+export type ExperimentalPairingResolved = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "experimental.pairing.resolved"
+  location?: LocationRef
+  data: { id: string; outcome: ConsolePairingOutcome }
+}
+
 export type ArtifactUpdated = {
   id: EventID
   created: number
@@ -3291,6 +3313,8 @@ export type V2Event =
   | FormCancelled
   | WebsearchUpdated
   | ExperimentalPushUpdated
+  | ExperimentalPairingRequested
+  | ExperimentalPairingResolved
   | ArtifactUpdated
   | SessionStatusUpdated
   | SessionIdle
@@ -3643,6 +3667,14 @@ export type PushDeviceNotFoundError = {
 }
 export const isPushDeviceNotFoundError = (value: unknown): value is PushDeviceNotFoundError =>
   typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "PushDeviceNotFoundError"
+
+export type PairingRequestNotFoundError = {
+  readonly _tag: "PairingRequestNotFoundError"
+  readonly requestID: string
+  readonly message: string
+}
+export const isPairingRequestNotFoundError = (value: unknown): value is PairingRequestNotFoundError =>
+  typeof value === "object" && value !== null && "_tag" in value && value["_tag"] === "PairingRequestNotFoundError"
 
 export type ShellNotFoundError = { readonly _tag: "ShellNotFoundError"; readonly id: string; readonly message: string }
 export const isShellNotFoundError = (value: unknown): value is ShellNotFoundError =>
@@ -4864,6 +4896,8 @@ export type EventSubscribeInput = {
         | "form.cancelled"
         | "websearch.updated"
         | "experimental.push.updated"
+        | "experimental.pairing.requested"
+        | "experimental.pairing.resolved"
         | "artifact.updated"
         | "session.status"
         | "session.idle"
@@ -5240,6 +5274,12 @@ export type ExperimentalPushSessionRemoveOutput = void
 export type ExperimentalPushSettingsSetInput = { readonly paused: boolean; readonly until?: number | undefined }
 
 export type ExperimentalPushSettingsSetOutput = { data: PushSettings }["data"]
+
+export type ExperimentalPairingListOutput = { data: Array<ConsolePairingRequest> }["data"]
+
+export type ExperimentalPairingAnswerInput = { readonly id: string; readonly approve: boolean }
+
+export type ExperimentalPairingAnswerOutput = void
 
 export type ExperimentalSpaceWriteInput = {
   readonly changes: ReadonlyArray<{ readonly space: string; readonly key: string; readonly value: string | null }>

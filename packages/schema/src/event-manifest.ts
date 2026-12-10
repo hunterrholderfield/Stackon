@@ -5,6 +5,7 @@ import { Agent } from "./agent.js"
 import { Artifact } from "./artifact.js"
 import { Command } from "./command.js"
 import { Config } from "./config.js"
+import { ConsolePairing } from "./console-pairing.js"
 import { Credential } from "./credential.js"
 import { Durable } from "./durable-event-manifest.js"
 import { Event } from "./event.js"
@@ -70,6 +71,7 @@ const featureDefinitions = Event.inventory(
   ...Form.Event.Definitions,
   ...WebSearch.Event.Definitions,
   ...Push.Event.Definitions,
+  ...ConsolePairing.Event.Definitions,
   ...Artifact.Event.Definitions,
 )
 

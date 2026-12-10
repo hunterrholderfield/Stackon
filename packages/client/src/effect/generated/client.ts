@@ -320,6 +320,9 @@ import type {
   ExperimentalPushSessionRemoveOutput,
   ExperimentalPushSettingsSetInput,
   ExperimentalPushSettingsSetOutput,
+  ExperimentalPairingListOutput,
+  ExperimentalPairingAnswerInput,
+  ExperimentalPairingAnswerOutput,
   ExperimentalSpaceWriteInput,
   ExperimentalSpaceWriteOutput,
   ExperimentalSpaceSyncInput,
@@ -2038,6 +2041,22 @@ const EndpointExperimentalPushSettingsSet =
       ),
     )
 
+const EndpointExperimentalPairingList = (raw: RawClient["server.experimental"]) => () =>
+  preserveEffect<ExperimentalPairingListOutput>()(
+    raw["pairing.list"]({}).pipe(
+      Effect.mapError(mapClientError),
+      Effect.map((value) => value.data),
+    ),
+  )
+
+const EndpointExperimentalPairingAnswer =
+  (raw: RawClient["server.experimental"]) => (input: ExperimentalPairingAnswerInput) =>
+    preserveEffect<ExperimentalPairingAnswerOutput>()(
+      raw["pairing.answer"]({ params: { id: input["id"] }, payload: { approve: input["approve"] } }).pipe(
+        Effect.mapError(mapClientError),
+      ),
+    )
+
 const EndpointExperimentalSpaceWrite =
   (raw: RawClient["server.experimental"]) => (input: ExperimentalSpaceWriteInput) =>
     preserveEffect<ExperimentalSpaceWriteOutput>()(
@@ -2133,6 +2152,7 @@ const adaptGroupExperimental = (raw: RawClient["server.experimental"]) => ({
     session: { set: EndpointExperimentalPushSessionSet(raw), remove: EndpointExperimentalPushSessionRemove(raw) },
     settings: { set: EndpointExperimentalPushSettingsSet(raw) },
   },
+  pairing: { list: EndpointExperimentalPairingList(raw), answer: EndpointExperimentalPairingAnswer(raw) },
   space: {
     write: EndpointExperimentalSpaceWrite(raw),
     sync: EndpointExperimentalSpaceSync(raw),

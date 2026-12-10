@@ -28,6 +28,7 @@ import { makeJob } from "./job"
 import { makeMachine, makeMachineLink } from "./machine"
 import { makePersistentPtyHandoff } from "./persistent-pty-handoff"
 import { makeMediaGet } from "./media"
+import { makePairingRequests } from "./pairing-requests"
 import { makePush } from "./push"
 import { makeSpace } from "./space"
 import { type Outbound, runPtySocket } from "./pty-socket"
@@ -50,6 +51,7 @@ export const PersistentPtyHandler = HttpApiBuilder.group(Api, "server.experiment
     const machineLink = yield* makeMachineLink
     const browserTunnel = yield* makeBrowserTunnel
     const push = yield* makePush
+    const pairingRequests = yield* makePairingRequests
 
     return handlers
       .handleRaw("media.get", (ctx) => mediaGet(ctx.params.hash, ctx.request))
@@ -81,6 +83,8 @@ export const PersistentPtyHandler = HttpApiBuilder.group(Api, "server.experiment
       .handle("push.session.set", (ctx) => push.setSessionBell(ctx.params.sessionID, ctx.payload))
       .handle("push.session.remove", (ctx) => push.removeSessionBell(ctx.params.sessionID))
       .handle("push.settings.set", (ctx) => push.setSettings(ctx.payload))
+      .handle("pairing.list", () => pairingRequests.list())
+      .handle("pairing.answer", (ctx) => pairingRequests.answer(ctx.params.id, ctx.payload.approve))
       .handle("space.write", (ctx) => space.write(ctx.payload.changes))
       .handle("space.sync", (ctx) => space.sync(ctx.payload.spaces))
       .handle("space.subscribe", (ctx) => space.subscribe(ctx.payload))

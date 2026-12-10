@@ -324,6 +324,9 @@ import type {
   ExperimentalPushSessionRemoveOutput,
   ExperimentalPushSettingsSetInput,
   ExperimentalPushSettingsSetOutput,
+  ExperimentalPairingListOutput,
+  ExperimentalPairingAnswerInput,
+  ExperimentalPairingAnswerOutput,
   ExperimentalSpaceWriteInput,
   ExperimentalSpaceWriteOutput,
   ExperimentalSpaceSyncInput,
@@ -2136,6 +2139,31 @@ export function make(options: ClientOptions) {
               requestOptions,
             ).then((value) => value.data),
         },
+      },
+      pairing: {
+        list: (requestOptions?: RequestOptions) =>
+          request<{ readonly data: ExperimentalPairingListOutput }>(
+            {
+              method: "GET",
+              path: `/api/experimental/pairing/requests`,
+              successStatus: 200,
+              declaredStatuses: [400, 401],
+              empty: false,
+            },
+            requestOptions,
+          ).then((value) => value.data),
+        answer: (input: ExperimentalPairingAnswerInput, requestOptions?: RequestOptions) =>
+          request<ExperimentalPairingAnswerOutput>(
+            {
+              method: "POST",
+              path: `/api/experimental/pairing/requests/${encodeURIComponent(input.id)}`,
+              body: { approve: input["approve"] },
+              successStatus: 204,
+              declaredStatuses: [400, 401, 404, 409, 503],
+              empty: true,
+            },
+            requestOptions,
+          ),
       },
       space: {
         write: (input: ExperimentalSpaceWriteInput, requestOptions?: RequestOptions) =>

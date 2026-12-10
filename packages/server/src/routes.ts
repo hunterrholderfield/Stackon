@@ -66,6 +66,7 @@ import { authorizationLayer } from "./middleware/authorization"
 import { schemaErrorLayer } from "./middleware/schema-error"
 import { defectResponseLayer } from "./middleware/defect-response"
 import { ServerPairing } from "./pairing"
+import { PairingRequests } from "./pairing-requests"
 import { layer } from "./location"
 import { formLocationLayer } from "./middleware/form-location"
 import { sessionLocationLayer } from "./middleware/session-location"
@@ -107,6 +108,8 @@ const applicationServiceNodes = [
   Credential.node,
   WellKnown.node,
   ServerPairing.node,
+  // Stackon-only: phones asking through Stackon Console to pair; polled from the background service (process.ts).
+  PairingRequests.node,
   SpaceStore.node,
   LocationServiceMap.node,
   LocationActivity.node,

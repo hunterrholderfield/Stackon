@@ -22,6 +22,7 @@ import { createServer } from "node:http"
 import { ServerAuth } from "./auth"
 import { isAllowedCorsOrigin } from "./cors"
 import { machinesEnabled } from "./handlers/machine"
+import { PairingRequests } from "./pairing-requests"
 import { authorizedRequest, unauthorizedResponse } from "./middleware/authorization"
 import { REDACTED_URL_PARAMS, withoutParentSpan } from "./request-tracing"
 import { RequestSite } from "./request-site"
@@ -141,8 +142,10 @@ export const start = Effect.fn("ServerProcess.start")(function* <E, R>(
     yield* Effect.forkIn(Context.get(context, SessionSearchBuild.Service).run, applicationScope)
     // Stackon-only: the background service (the one that runs the remote tunnel) tells Stackon Console its remote
     // address, so Stackon Mobile can find it. Quiet unless the install is signed in to Console.
+    // It also answers phones that ask through Console to pair, once someone at the computer approves.
     if (lifecycle && remoteURLs) {
       yield* Effect.forkIn(StackonConsole.heartbeat(remoteURLs).pipe(Effect.provide(context)), applicationScope)
+      yield* Effect.forkIn(Context.get(context, PairingRequests.Service).run, applicationScope)
     }
     const boundAddress = bound.server.address()
     if (boundAddress && typeof boundAddress !== "string") {

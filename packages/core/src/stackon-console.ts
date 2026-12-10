@@ -14,10 +14,25 @@ export const defaultServer = "https://stackon.ai/console"
 export const heartbeatInterval = Duration.minutes(15)
 /** How often the remote address is checked for changes; also absorbs brief tunnel reconnects. */
 export const checkInterval = Duration.seconds(30)
+/**
+ * The HKDF info and AAD prefix of a pairing box (PushCrypto with this in place of the notification context), so a box
+ * made for pairing can never be opened as a notification or the other way round. Stackon Mobile uses the same string.
+ */
+export const pairingContext = "Stackon pairing v1"
 
 export function serverDefault() {
   return process.env.STACKON_CONSOLE_URL || defaultServer
 }
+
+/** The active Console sign-in (credentials are listed active last), or undefined while the install isn't signed in. */
+export const account = Effect.fnUntraced(function* (credentials: Credential.Interface) {
+  const credential = (yield* credentials.list(integrationID)).map((item) => item.value).findLast(isOAuth)
+  if (!credential) return undefined
+  return {
+    token: credential.access,
+    server: typeof credential.metadata?.server === "string" ? credential.metadata.server : serverDefault(),
+  }
+})
 
 /** The remote (OpenTunnel) address among the server's URLs, or null when remote access is off or disconnected. */
 export function remoteURL(urls: ReadonlyArray<string>) {
@@ -38,20 +53,21 @@ export const heartbeat = Effect.fn("StackonConsole.heartbeat")(function* (remote
 
   const send = (remote: string | null) =>
     Effect.gen(function* () {
-      // Credentials are listed active last.
-      const credential = (yield* credentials.list(integrationID)).map((item) => item.value).findLast(isOAuth)
-      if (!credential) return
-      const server = typeof credential.metadata?.server === "string" ? credential.metadata.server : serverDefault()
+      const signedIn = yield* account(credentials)
+      if (!signedIn) return
       const response = yield* http.execute(
-        HttpClientRequest.post(`${server}/api/device/heartbeat`).pipe(
-          HttpClientRequest.bearerToken(credential.access),
+        HttpClientRequest.post(`${signedIn.server}/api/device/heartbeat`).pipe(
+          HttpClientRequest.bearerToken(signedIn.token),
           HttpClientRequest.bodyJsonUnsafe({ remoteURL: remote, version: app.version }),
         ),
       )
       if (response.status === 401) {
-        return yield* Effect.logWarning("Stackon Console no longer accepts this device. Run `stackon login` to reconnect.")
+        return yield* Effect.logWarning(
+          "Stackon Console no longer accepts this device. Run `stackon login` to reconnect.",
+        )
       }
-      if (response.status >= 300) yield* Effect.logWarning("Stackon Console heartbeat failed", { status: response.status })
+      if (response.status >= 300)
+        yield* Effect.logWarning("Stackon Console heartbeat failed", { status: response.status })
     }).pipe(
       Effect.scoped,
       Effect.timeout(Duration.seconds(30)),
