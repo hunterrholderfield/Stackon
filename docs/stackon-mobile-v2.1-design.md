@@ -74,4 +74,10 @@ them all, as it does for a QR code). With remote access off, pairing works only 
 
 ## Progress (2026-12-10)
 
-All three sides are written; nothing deployed or released yet. Console `954c005` (migration `20261210000000_pair_requests`, four routes). Stackon `935c3a7003` (`packages/server/src/pairing-requests.ts`, experimental routes `client.experimental.pairing.list()`/`.answer()`, events `experimental.pairing.requested`/`.resolved`; the 15 s / 60 s switch counts open `/api/event` streams, so any connected client counts) and `71dfc9bc60` (the approval dialog in the desktop pairing feature; Escape counts as Deny). App `0f9d1a5` and a follow-up. Follow-up: show when the request was made in the dialog.
+**Done and verified end to end:** Console deployed with the migration applied; Stackon v0.3.4 released and
+smoke-tested; TestFlight build 10. The owner removed HunterPC on the phone, tapped "Pair from this phone", approved in
+the desktop app, and the phone connected. Along the way: the plugin guide quotes `pairing/renderer.tsx`, so it had to
+be synced (sdk-docs blocks the push otherwise), and TestFlight now revokes CI-leftover development certificates before
+archiving (builds 8 and 9 failed on one).
+
+Written before release: Console `954c005` (migration `20261210000000_pair_requests`, four routes). Stackon `935c3a7003` (`packages/server/src/pairing-requests.ts`, experimental routes `client.experimental.pairing.list()`/`.answer()`, events `experimental.pairing.requested`/`.resolved`; the 15 s / 60 s switch counts open `/api/event` streams, so any connected client counts) and `71dfc9bc60` (the approval dialog in the desktop pairing feature; Escape counts as Deny). App `0f9d1a5` and a follow-up. Follow-up: show when the request was made in the dialog.
