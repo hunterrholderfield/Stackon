@@ -1049,6 +1049,11 @@ function projectSession(db: DatabaseService, event: SessionEvent.DurableEvent): 
         yield* run(db, event)
         yield* setSession(db, event.data.sessionID, { model: event.data.model, time_updated: event.created })
       })
+    case SessionEvent.ModelCleared.type:
+      return Effect.gen(function* () {
+        yield* run(db, event)
+        yield* setSession(db, event.data.sessionID, { model: null, time_updated: event.created })
+      })
     case SessionEvent.Renamed.type:
       return setSession(db, event.data.sessionID, { title: event.data.title, time_updated: event.created })
     case SessionEvent.MetadataUpdated.type:

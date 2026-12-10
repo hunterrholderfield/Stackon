@@ -573,6 +573,12 @@ export type ExperimentalSessionExportOperation<E = never> = (
   input: ExperimentalSessionExportInput,
 ) => Effect.Effect<ExperimentalSessionExportOutput, E>
 
+export type ExperimentalSessionModelClearInput = { readonly sessionID: Session.ID }
+export type ExperimentalSessionModelClearOutput = void
+export type ExperimentalSessionModelClearOperation<E = never> = (
+  input: ExperimentalSessionModelClearInput,
+) => Effect.Effect<ExperimentalSessionModelClearOutput, E>
+
 export type ExperimentalSessionSkillInput = {
   readonly sessionID: Session.ID
   readonly id: Skill.ID
@@ -674,6 +680,17 @@ export type ExperimentalSessionLogOutput =
             readonly model: Model.Ref
             readonly previous?: Model.Ref | undefined
           }
+        }
+      | {
+          readonly id: Event.ID
+          readonly created: number
+          readonly metadata?: { readonly [x: string]: unknown } | undefined
+          readonly type: "session.model.cleared"
+          readonly durable: { readonly aggregateID: string; readonly seq: Event.Seq; readonly version: Event.Version }
+          readonly location?:
+            | { readonly directory: AbsolutePath; readonly workspaceID?: Workspace.ID | undefined }
+            | undefined
+          readonly data: { readonly sessionID: Session.ID; readonly previous: Model.Ref }
         }
       | {
           readonly id: Event.ID
@@ -1462,6 +1479,7 @@ export interface ExperimentalSessionApi<E = never> {
   readonly stats: ExperimentalSessionStatsOperation<E>
   readonly import: ExperimentalSessionImportOperation<E>
   readonly export: ExperimentalSessionExportOperation<E>
+  readonly model: { readonly clear: ExperimentalSessionModelClearOperation<E> }
   readonly skill: ExperimentalSessionSkillOperation<E>
   readonly wait: ExperimentalSessionWaitOperation<E>
   readonly instructions: {
@@ -1482,6 +1500,7 @@ export type MessageListInput = {
   readonly type?:
     | "agent-switched"
     | "model-switched"
+    | "model-cleared"
     | "location-switched"
     | "user"
     | "synthetic"
@@ -2125,6 +2144,7 @@ export type EventSubscribeInput = {
         | "session.created"
         | "session.agent.selected"
         | "session.model.selected"
+        | "session.model.cleared"
         | "session.moved"
         | "session.renamed"
         | "session.metadata.updated"

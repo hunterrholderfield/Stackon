@@ -274,6 +274,8 @@ const modelSwitched = (message: SessionMessage.ModelSelected, model: Model.Ref):
 function toLLMMessage(message: SessionMessage.Info, model: Model.Ref, metadataKey: string): Message[] {
   switch (message.type) {
     case "agent-switched":
+    // The next step resolves the agent's model or the server default, as for a new Session.
+    case "model-cleared":
     case "idle":
       return []
     case "model-switched":

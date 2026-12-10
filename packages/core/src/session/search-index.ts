@@ -30,6 +30,7 @@ export const MessageTypes = {
   compaction: true,
   "agent-switched": false,
   "model-switched": false,
+  "model-cleared": false,
   "location-switched": false,
   synthetic: false,
   system: false,

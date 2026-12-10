@@ -985,6 +985,19 @@ export function createData(config: CreateDataInput) {
         )
         return
       }
+      // Stackon: the session follows its agent's model or the server default again.
+      case "session.model.cleared": {
+        if (store.session.info[event.data.sessionID])
+          setStore("session", "info", event.data.sessionID, "model", undefined)
+        if (!store.session.message[event.data.sessionID]) return
+        message.insert(event.data.sessionID, {
+          id: SessionMessage.ID.fromEvent(event.id),
+          type: "model-cleared",
+          previous: event.data.previous,
+          time: { created: event.created },
+        })
+        return
+      }
       case "session.renamed": {
         // Preserve the live title when it races the session's initial read.
         refresh(() => {

@@ -172,6 +172,54 @@ test("keeps the previous model in a live variant notice until the projected mess
   }
 })
 
+test("clearing the model unpins the session and adds a model-cleared notice", async () => {
+  const previous = { providerID: "provider", id: "model", variant: "high" }
+  const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
+  const api = OpenCode.make({
+    baseUrl: "http://opencode.local",
+    fetch: async (input, init) => {
+      const pathname = new URL((input instanceof Request ? input : new Request(input, init)).url).pathname
+      if (pathname === "/api/session/ses_refresh") return Response.json({ data: { ...session(0), model: previous } })
+      if (pathname === "/api/session/ses_refresh/message") return Response.json({ data: [], cursor: {} })
+      throw new Error(`Unexpected request: ${pathname}`)
+    },
+  })
+  const setup = createRoot((dispose) => ({
+    data: createData({
+      api: () => api,
+      directory: "/project",
+      event: {
+        on: () => () => {},
+        listen(handler) {
+          listeners.add(handler)
+          return () => listeners.delete(handler)
+        },
+      },
+    }),
+    dispose,
+  }))
+
+  try {
+    await setup.data.session.sync("ses_refresh")
+    await setup.data.session.message.sync("ses_refresh")
+    expect(setup.data.session.get("ses_refresh")?.model).toEqual(previous)
+    const event: OpenCodeEvent = {
+      id: "evt_cleared",
+      created: 3,
+      type: "session.model.cleared",
+      durable: { aggregateID: "ses_refresh", seq: 1, version: 1 },
+      data: { sessionID: "ses_refresh", previous },
+    }
+    listeners.forEach((listener) => listener({ name: event.type, details: event }))
+    expect(setup.data.session.get("ses_refresh")?.model).toBeUndefined()
+    expect(setup.data.session.message.list("ses_refresh")).toEqual([
+      { id: "msg_cleared", type: "model-cleared", previous, time: { created: 3 } },
+    ])
+  } finally {
+    setup.dispose()
+  }
+})
+
 test("reconciles a stale running tool when execution settles", async () => {
   const listeners = new Set<Parameters<CreateDataInput["event"]["listen"]>[0]>()
   let completed = false

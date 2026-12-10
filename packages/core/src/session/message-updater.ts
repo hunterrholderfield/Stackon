@@ -133,6 +133,16 @@ export function update(adapter: Adapter, event: SessionEvent.DurableEvent) {
             }),
           )
         }),
+      "session.model.cleared": (event) =>
+        adapter.appendMessage(
+          SessionMessage.ModelCleared.make({
+            id: SessionMessage.ID.fromEvent(event.id),
+            type: "model-cleared",
+            metadata: event.metadata,
+            previous: event.data.previous,
+            time: { created },
+          }),
+        ),
       "session.moved": (event) =>
         Effect.gen(function* () {
           yield* adapter.appendMessage(

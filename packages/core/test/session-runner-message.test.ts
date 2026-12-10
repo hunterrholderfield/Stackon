@@ -104,6 +104,13 @@ describe("toLLMMessages", () => {
           model: { id: Model.ID.make("model"), providerID: Provider.ID.make("provider") },
           time: { created },
         }),
+        // The model sees nothing when the Session goes back to the default model.
+        SessionMessage.ModelCleared.make({
+          id: id("model-cleared"),
+          type: "model-cleared",
+          previous: { id: Model.ID.make("model"), providerID: Provider.ID.make("provider") },
+          time: { created },
+        }),
         SessionMessage.LocationSwitched.make({
           id: id("location"),
           type: "location-switched",

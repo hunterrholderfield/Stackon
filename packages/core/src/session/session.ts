@@ -128,6 +128,12 @@ export const make = Effect.fn("Session.make")(function* () {
       return
     yield* bus.publish(SessionEvent.ModelSelected, { sessionID, model: input.model, previous: session.model })
   })
+  // Stackon: unpin the chosen model so the Session follows its agent's model or the server default again.
+  const clearModel = Effect.fn("Session.clearModel")(function* (sessionID: SessionSchema.ID) {
+    const session = yield* get(sessionID)
+    if (!session.model) return
+    yield* bus.publish(SessionEvent.ModelCleared, { sessionID, previous: session.model })
+  })
   const mutatePending = (
     sessionID: SessionSchema.ID,
     inboxID: SessionMessage.ID,
@@ -352,6 +358,7 @@ export const make = Effect.fn("Session.make")(function* () {
     setPermissions,
     switchAgent,
     switchModel,
+    clearModel,
     inbox,
     prompt,
     synthetic,
@@ -378,6 +385,7 @@ export const make = Effect.fn("Session.make")(function* () {
     const setPermissions = operations.setPermissions.bind(undefined, sessionID)
     const switchAgent = operations.switchAgent.bind(undefined, sessionID)
     const switchModel = operations.switchModel.bind(undefined, sessionID)
+    const clearModel = operations.clearModel.bind(undefined, sessionID)
     const inbox = operations.inbox.bind(undefined, sessionID)
     const prompt = operations.prompt.bind(undefined, sessionID)
     const synthetic = operations.synthetic.bind(undefined, sessionID)
@@ -407,6 +415,7 @@ export const make = Effect.fn("Session.make")(function* () {
       setPermissions,
       switchAgent,
       switchModel,
+      clearModel,
       inbox,
       prompt,
       synthetic,

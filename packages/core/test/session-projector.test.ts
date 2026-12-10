@@ -619,6 +619,28 @@ describe("SessionProjector", () => {
     }),
   )
 
+  it.effect("clears the session model and records a model-cleared message", () =>
+    Effect.gen(function* () {
+      const db = yield* seedSession({ model: previousModel })
+      const bus = yield* Bus.Service
+
+      yield* bus.publish(SessionEvent.ModelCleared, { sessionID, previous: previousModel })
+
+      expect(
+        yield* db.select().from(SessionTable).where(eq(SessionTable.id, sessionID)).get().pipe(Effect.orDie),
+      ).toMatchObject({ model: null })
+      const rows = yield* db
+        .select()
+        .from(SessionMessageTable)
+        .where(eq(SessionMessageTable.session_id, sessionID))
+        .all()
+        .pipe(Effect.orDie)
+      expect(
+        rows.map((row) => Schema.decodeUnknownSync(SessionMessage.Info)({ ...row.data, id: row.id, type: row.type })),
+      ).toMatchObject([{ type: "model-cleared", previous: previousModel }])
+    }),
+  )
+
   it.effect("rejects distinct creator events that reuse one projected message ID", () =>
     Effect.gen(function* () {
       const db = yield* seedSession()

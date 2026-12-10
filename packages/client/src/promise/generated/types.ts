@@ -1218,6 +1218,14 @@ export type SessionMessageModelSelected = {
   previous?: ModelRef
 }
 
+export type SessionMessageModelCleared = {
+  id: SessionMessageID
+  metadata?: { [x: string]: JsonValue }
+  time: { created: number }
+  type: "model-cleared"
+  previous?: ModelRef
+}
+
 export type SessionMessageCompactionCompleted = {
   type: "compaction"
   id: SessionMessageID
@@ -1372,6 +1380,16 @@ export type SessionModelSelected = {
   durable: { aggregateID: string; seq: EventSeq; version: 1 }
   location?: LocationRef
   data: { sessionID: SessionID; model: ModelRef; previous?: ModelRef }
+}
+
+export type SessionModelCleared = {
+  id: EventID
+  created: number
+  metadata?: { [x: string]: any }
+  type: "session.model.cleared"
+  durable: { aggregateID: string; seq: EventSeq; version: 1 }
+  location?: LocationRef
+  data: { sessionID: SessionID; previous: ModelRef }
 }
 
 export type SessionMoved = {
@@ -3120,6 +3138,7 @@ export type FormInfo1 = { id: FormID; sessionID: string; title: string; metadata
 export type SessionMessageInfo =
   | SessionMessageAgentSelected
   | SessionMessageModelSelected
+  | SessionMessageModelCleared
   | SessionMessageLocationSwitched
   | SessionMessageUser
   | SessionMessageSynthetic
@@ -3177,6 +3196,7 @@ export type SessionEventDurable =
   | SessionCreated
   | SessionAgentSelected
   | SessionModelSelected
+  | SessionModelCleared
   | SessionMoved
   | SessionRenamed
   | SessionMetadataUpdated
@@ -3236,6 +3256,7 @@ export type V2Event =
   | SessionCreated
   | SessionAgentSelected
   | SessionModelSelected
+  | SessionModelCleared
   | SessionMoved
   | SessionRenamed
   | SessionMetadataUpdated
@@ -4294,6 +4315,10 @@ export type ExperimentalSessionExportInput = { readonly sessionID: string; reado
 
 export type ExperimentalSessionExportOutput = { data: SessionTransferData }["data"]
 
+export type ExperimentalSessionModelClearInput = { readonly sessionID: string }
+
+export type ExperimentalSessionModelClearOutput = void
+
 export type ExperimentalSessionSkillInput = {
   readonly sessionID: string
   readonly id: string
@@ -4338,6 +4363,7 @@ export type MessageListInput = {
   readonly type?:
     | "agent-switched"
     | "model-switched"
+    | "model-cleared"
     | "location-switched"
     | "user"
     | "synthetic"
@@ -4819,6 +4845,7 @@ export type EventSubscribeInput = {
         | "session.created"
         | "session.agent.selected"
         | "session.model.selected"
+        | "session.model.cleared"
         | "session.moved"
         | "session.renamed"
         | "session.metadata.updated"

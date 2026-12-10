@@ -1354,6 +1354,64 @@ describe("Session.create", () => {
       ).toBe("Session.NotFoundError")
     }),
   )
+
+  it.effect("clears the chosen model once through the durable Session event", () =>
+    Effect.gen(function* () {
+      const session = yield* Session.Service
+      const model = Model.Ref.make({
+        id: Model.ID.make("sonnet"),
+        providerID: Provider.ID.anthropic,
+        variant: Model.VariantID.make("high"),
+      })
+      const created = yield* session.create({ location, model })
+
+      yield* session.clearModel(created.id)
+      yield* session.clearModel(created.id)
+
+      expect((yield* session.get(created.id)).model).toBeUndefined()
+      const { db } = yield* Database.Service
+      expect(
+        (yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, created.id)).all().pipe(Effect.orDie)).map(
+          (event) => event.type,
+        ),
+      ).toEqual(["session.created.1", "session.model.cleared.1"])
+      const bus = Array.from(
+        yield* logEvents(session, created.id, true).pipe(Stream.drop(1), Stream.take(1), Stream.runCollect),
+      )
+      expect(bus[0]?.data).toEqual({ sessionID: created.id, previous: model })
+      expect(yield* session.messages({ sessionID: created.id, order: "asc" })).toMatchObject([
+        { type: "model-cleared", previous: model },
+      ])
+    }),
+  )
+
+  it.effect("ignores clearing when no model is chosen", () =>
+    Effect.gen(function* () {
+      const session = yield* Session.Service
+      const created = yield* session.create({ location })
+
+      yield* session.clearModel(created.id)
+
+      const { db } = yield* Database.Service
+      expect(
+        yield* db.select().from(EventTable).where(eq(EventTable.aggregate_id, created.id)).all().pipe(Effect.orDie),
+      ).toHaveLength(1)
+      expect(yield* session.messages({ sessionID: created.id, order: "asc" })).toEqual([])
+    }),
+  )
+
+  it.effect("rejects clearing the model of a missing Session", () =>
+    Effect.gen(function* () {
+      const session = yield* Session.Service
+
+      expect(
+        yield* session.clearModel(Session.ID.make("ses_missing_model_clear")).pipe(
+          Effect.flip,
+          Effect.map((error) => error._tag),
+        ),
+      ).toBe("Session.NotFoundError")
+    }),
+  )
 })
 
 describe("SessionTransfer", () => {

@@ -9,6 +9,7 @@ import { InvalidCursorError, SessionNotFoundError, UnknownError } from "../error
 const MessageTypes = {
   "agent-switched": true,
   "model-switched": true,
+  "model-cleared": true,
   "location-switched": true,
   user: true,
   synthetic: true,
@@ -54,6 +55,7 @@ const PublicLocationSwitched = Schema.Struct({
 export const PublicSessionMessage = Schema.Union([
   SessionMessage.AgentSelected,
   SessionMessage.ModelSelected,
+  SessionMessage.ModelCleared,
   PublicLocationSwitched,
   SessionMessage.User,
   SessionMessage.Synthetic,
@@ -72,6 +74,7 @@ export const PublicSessionMessage = Schema.Union([
 export const PublicMediaSessionMessage = Schema.Union([
   SessionMessage.AgentSelected,
   SessionMessage.ModelSelected,
+  SessionMessage.ModelCleared,
   PublicLocationSwitched,
   SessionMessage.MediaUser,
   SessionMessage.Synthetic,

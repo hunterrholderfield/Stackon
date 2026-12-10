@@ -59,6 +59,14 @@ export const ModelSelected = Schema.Struct({
   previous: Model.Ref.pipe(optional),
 }).annotate({ identifier: "Session.Message.ModelSelected" })
 
+/** Stackon: the session went back to the agent's model or the server default. */
+export interface ModelCleared extends Schema.Schema.Type<typeof ModelCleared> {}
+export const ModelCleared = Schema.Struct({
+  ...Base,
+  type: Schema.tag("model-cleared"),
+  previous: Model.Ref.pipe(optional),
+}).annotate({ identifier: "Session.Message.ModelCleared" })
+
 export interface LocationSwitched extends Schema.Schema.Type<typeof LocationSwitched> {}
 export const LocationSwitched = Schema.Struct({
   ...Base,
@@ -313,6 +321,7 @@ export const Idle = Schema.Struct({
 export const Info = Schema.Union([
   AgentSelected,
   ModelSelected,
+  ModelCleared,
   LocationSwitched,
   User,
   Synthetic,
@@ -326,6 +335,7 @@ export const Info = Schema.Union([
 export type Info =
   | AgentSelected
   | ModelSelected
+  | ModelCleared
   | LocationSwitched
   | User
   | Synthetic
@@ -341,6 +351,7 @@ export type Type = Info["type"]
 export const MediaInfo = Schema.Union([
   AgentSelected,
   ModelSelected,
+  ModelCleared,
   LocationSwitched,
   MediaUser,
   Synthetic,

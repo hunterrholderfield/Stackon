@@ -1,6 +1,6 @@
 export * as SessionStore from "./store.js"
 
-import { and, asc, desc, eq, gt, isNotNull, isNull, lt, notInArray, or, sql, type SQL } from "drizzle-orm"
+import { and, asc, desc, eq, gt, inArray, isNotNull, isNull, lt, notInArray, or, sql, type SQL } from "drizzle-orm"
 import { Context, Effect, Layer, Option, Schema } from "effect"
 import { Model } from "@opencode/schema/model"
 import { Project } from "@opencode/schema/project"
@@ -212,10 +212,16 @@ const layer = Layer.effect(
       }),
       context: Effect.fn("SessionStore.context")((sessionID) => SessionHistory.load(db, sessionID, "latest")),
       lastModel: Effect.fn("SessionStore.lastModel")(function* (sessionID) {
+        // Stackon: a model-cleared entry has no model, so steps before it don't hold the Session on their model.
         const row = yield* db
           .select({ model: sql<string | null>`json_extract(${SessionMessageTable.data}, '$.model')` })
           .from(SessionMessageTable)
-          .where(and(eq(SessionMessageTable.session_id, sessionID), eq(SessionMessageTable.type, "assistant")))
+          .where(
+            and(
+              eq(SessionMessageTable.session_id, sessionID),
+              inArray(SessionMessageTable.type, ["assistant", "model-cleared"]),
+            ),
+          )
           .orderBy(desc(SessionMessageTable.seq))
           .limit(1)
           .get()

@@ -91,6 +91,8 @@ import type {
   ExperimentalSessionImportOutput,
   ExperimentalSessionExportInput,
   ExperimentalSessionExportOutput,
+  ExperimentalSessionModelClearInput,
+  ExperimentalSessionModelClearOutput,
   ExperimentalSessionSkillInput,
   ExperimentalSessionSkillOutput,
   ExperimentalSessionWaitInput,
@@ -1163,6 +1165,19 @@ export function make(options: ClientOptions) {
             },
             requestOptions,
           ).then((value) => value.data),
+        model: {
+          clear: (input: ExperimentalSessionModelClearInput, requestOptions?: RequestOptions) =>
+            request<ExperimentalSessionModelClearOutput>(
+              {
+                method: "DELETE",
+                path: `/api/experimental/session/${encodeURIComponent(input.sessionID)}/model`,
+                successStatus: 204,
+                declaredStatuses: [400, 401, 404],
+                empty: true,
+              },
+              requestOptions,
+            ),
+        },
         skill: (input: ExperimentalSessionSkillInput, requestOptions?: RequestOptions) =>
           request<ExperimentalSessionSkillOutput>(
             {

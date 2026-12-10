@@ -342,6 +342,21 @@ export const makeSessionGroup = <I extends HttpApiMiddleware.AnyId, S, FormI ext
         }),
       ),
     )
+    // Stackon: unpin the session's chosen model.
+    .add(
+      HttpApiEndpoint.delete("session.clearModel", "/api/experimental/session/:sessionID/model", {
+        params: { sessionID: Session.ID },
+        success: HttpApiSchema.NoContent,
+        error: SessionNotFoundError,
+      }).annotateMerge(
+        OpenApi.annotations({
+          identifier: "experimental.session.model.clear",
+          summary: "Clear session model",
+          description:
+            "Stop using the session's chosen model: from its next model call on it uses the agent's model, or the server default when the agent sets none. Does nothing when no model is chosen. Experimental: may change without compatibility guarantees.",
+        }),
+      ),
+    )
     .add(
       HttpApiEndpoint.patch("session.update", "/api/session/:sessionID", {
         params: { sessionID: Session.ID },

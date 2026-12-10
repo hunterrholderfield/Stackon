@@ -1980,6 +1980,60 @@
         }
       }
     },
+    "/api/experimental/session/{sessionID}/model": {
+      "delete": {
+        "tags": ["session"],
+        "operationId": "experimental.session.model.clear",
+        "parameters": [
+          {
+            "name": "sessionID",
+            "in": "path",
+            "schema": {
+              "$ref": "#/components/schemas/Session.ID"
+            },
+            "required": true
+          }
+        ],
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "<No Content>"
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "SessionNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionNotFoundErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Stop using the session's chosen model: from its next model call on it uses the agent's model, or the server default when the agent sets none. Does nothing when no model is chosen. Experimental: may change without compatibility guarantees.",
+        "summary": "Clear session model"
+      }
+    },
     "/api/session/{sessionID}/move": {
       "post": {
         "tags": ["session"],
@@ -4916,6 +4970,7 @@
                   "enum": [
                     "agent-switched",
                     "model-switched",
+                    "model-cleared",
                     "location-switched",
                     "user",
                     "synthetic",
@@ -10586,6 +10641,7 @@
                     "session.created",
                     "session.agent.selected",
                     "session.model.selected",
+                    "session.model.cleared",
                     "session.moved",
                     "session.renamed",
                     "session.metadata.updated",
@@ -10663,6 +10719,8 @@
                     "form.cancelled",
                     "websearch.updated",
                     "experimental.push.updated",
+                    "experimental.pairing.requested",
+                    "experimental.pairing.resolved",
                     "artifact.updated",
                     "session.status",
                     "session.idle",
@@ -10700,6 +10758,7 @@
                           "session.created",
                           "session.agent.selected",
                           "session.model.selected",
+                          "session.model.cleared",
                           "session.moved",
                           "session.renamed",
                           "session.metadata.updated",
@@ -10777,6 +10836,8 @@
                           "form.cancelled",
                           "websearch.updated",
                           "experimental.push.updated",
+                          "experimental.pairing.requested",
+                          "experimental.pairing.resolved",
                           "artifact.updated",
                           "session.status",
                           "session.idle",
@@ -15874,6 +15935,149 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/Push.Settings"
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
+    "/api/experimental/pairing/requests": {
+      "get": {
+        "tags": ["experimental"],
+        "operationId": "experimental.pairing.list",
+        "parameters": [],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ConsolePairing.Request"
+                      }
+                    }
+                  },
+                  "required": ["data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "List the unanswered requests from phones signed in to this computer's Stackon Console account. Experimental: may change without compatibility guarantees.",
+        "summary": "List pairing requests"
+      }
+    },
+    "/api/experimental/pairing/requests/{id}": {
+      "post": {
+        "tags": ["experimental"],
+        "operationId": "experimental.pairing.answer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "security": [],
+        "responses": {
+          "204": {
+            "description": "<No Content>"
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "PairingRequestNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairingRequestNotFoundErrorEncoded"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ConflictError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConflictErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Approve or deny a phone's request. Approving sends the phone a single-use pairing code through Console, encrypted to the phone's key; the code is never returned here. 404 when the request is unknown or expired, 409 when it was already answered. Experimental: may change without compatibility guarantees.",
+        "summary": "Answer a pairing request",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "approve": {
+                    "type": "boolean"
+                  }
+                },
+                "required": ["approve"],
+                "additionalProperties": false
               }
             }
           },
@@ -21255,6 +21459,33 @@
         "required": ["status", "message"],
         "additionalProperties": false
       },
+      "ConsolePairing.Outcome": {
+        "type": "string",
+        "enum": ["approved", "denied", "expired"]
+      },
+      "ConsolePairing.Request": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Console's id for the request"
+          },
+          "phoneName": {
+            "type": "string",
+            "description": "The name the phone gave, such as Hunter's iPhone"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "When the phone asked, as an ISO 8601 time"
+          },
+          "expiresAt": {
+            "type": "string",
+            "description": "When the request lapses unanswered, as an ISO 8601 time"
+          }
+        },
+        "required": ["id", "phoneName", "createdAt", "expiresAt"],
+        "additionalProperties": false
+      },
       "Credential.CreateInput": {
         "type": "object",
         "properties": {
@@ -25315,6 +25546,23 @@
         "required": ["code", "expires_in"],
         "additionalProperties": false
       },
+      "PairingRequestNotFoundErrorEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": ["PairingRequestNotFoundError"]
+          },
+          "requestID": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": ["_tag", "requestID", "message"],
+        "additionalProperties": false
+      },
       "PairingSession": {
         "type": "object",
         "properties": {
@@ -27062,6 +27310,9 @@
             "$ref": "#/components/schemas/session.model.selected"
           },
           {
+            "$ref": "#/components/schemas/session.model.cleared"
+          },
+          {
             "$ref": "#/components/schemas/session.moved"
           },
           {
@@ -28090,6 +28341,9 @@
             "$ref": "#/components/schemas/Session.Message.ModelSelected"
           },
           {
+            "$ref": "#/components/schemas/Session.Message.ModelCleared"
+          },
+          {
             "$ref": "#/components/schemas/Session.Message.LocationSwitched"
           },
           {
@@ -28175,6 +28429,36 @@
           }
         },
         "required": ["id", "time", "type", "location"],
+        "additionalProperties": false
+      },
+      "Session.Message.ModelCleared": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Session.Message.ID"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "time": {
+            "type": "object",
+            "properties": {
+              "created": {
+                "type": "number"
+              }
+            },
+            "required": ["created"],
+            "additionalProperties": false
+          },
+          "type": {
+            "type": "string",
+            "enum": ["model-cleared"]
+          },
+          "previous": {
+            "$ref": "#/components/schemas/Model.Ref"
+          }
+        },
+        "required": ["id", "time", "type"],
         "additionalProperties": false
       },
       "Session.Message.ModelSelected": {
@@ -29746,6 +30030,9 @@
             "$ref": "#/components/schemas/session.model.selected"
           },
           {
+            "$ref": "#/components/schemas/session.model.cleared"
+          },
+          {
             "$ref": "#/components/schemas/session.moved"
           },
           {
@@ -29975,6 +30262,12 @@
           },
           {
             "$ref": "#/components/schemas/experimental.push.updated"
+          },
+          {
+            "$ref": "#/components/schemas/experimental.pairing.requested"
+          },
+          {
+            "$ref": "#/components/schemas/experimental.pairing.resolved"
           },
           {
             "$ref": "#/components/schemas/artifact.updated"
@@ -30864,6 +31157,84 @@
               }
             },
             "required": ["id", "server", "name", "eventId", "timestamp", "data", "cursor"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "created", "type", "data"],
+        "additionalProperties": false
+      },
+      "experimental.pairing.requested": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["experimental.pairing.requested"]
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "phoneName": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "expiresAt": {
+                "type": "string"
+              }
+            },
+            "required": ["id", "phoneName", "createdAt", "expiresAt"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "created", "type", "data"],
+        "additionalProperties": false
+      },
+      "experimental.pairing.resolved": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["experimental.pairing.resolved"]
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "outcome": {
+                "$ref": "#/components/schemas/ConsolePairing.Outcome"
+              }
+            },
+            "required": ["id", "outcome"],
             "additionalProperties": false
           }
         },
@@ -33033,6 +33404,58 @@
               }
             },
             "required": ["sessionID", "metadata"],
+            "additionalProperties": false
+          }
+        },
+        "required": ["id", "created", "type", "durable", "data"],
+        "additionalProperties": false
+      },
+      "session.model.cleared": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/Event.ID"
+          },
+          "created": {
+            "type": "number"
+          },
+          "metadata": {
+            "type": "object"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["session.model.cleared"]
+          },
+          "durable": {
+            "type": "object",
+            "properties": {
+              "aggregateID": {
+                "type": "string"
+              },
+              "seq": {
+                "$ref": "#/components/schemas/Event.Seq"
+              },
+              "version": {
+                "$ref": "#/components/schemas/Event.VersionEncoded_c77c5abcb68d"
+              }
+            },
+            "required": ["aggregateID", "seq", "version"],
+            "additionalProperties": false
+          },
+          "location": {
+            "$ref": "#/components/schemas/Location.Ref"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "sessionID": {
+                "$ref": "#/components/schemas/Session.ID"
+              },
+              "previous": {
+                "$ref": "#/components/schemas/Model.Ref"
+              }
+            },
+            "required": ["sessionID", "previous"],
             "additionalProperties": false
           }
         },

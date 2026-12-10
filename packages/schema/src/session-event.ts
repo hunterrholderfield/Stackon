@@ -79,6 +79,17 @@ export const ModelSelected = Event.durable({
 })
 export type ModelSelected = typeof ModelSelected.Type
 
+/** Stackon: the session stops using its chosen model and follows the agent's model or the server default again. */
+export const ModelCleared = Event.durable({
+  type: "session.model.cleared",
+  ...options,
+  schema: {
+    ...Base,
+    previous: Model.Ref,
+  },
+})
+export type ModelCleared = typeof ModelCleared.Type
+
 export const Moved = Event.durable({
   type: "session.moved",
   ...options,
@@ -680,6 +691,7 @@ export const Definitions = Event.inventory(
   Created,
   AgentSelected,
   ModelSelected,
+  ModelCleared,
   Moved,
   Renamed,
   MetadataUpdated,
