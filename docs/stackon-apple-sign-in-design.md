@@ -1,6 +1,14 @@
 # Sign in with Apple and in-app account deletion (draft)
 
-Status: **approved 2026-12-10**; the owner chose the recommendation for each of D1–D5. Building. Needed before a public App Store release of Stackon
+Status: **Console side live and verified 2026-12-10; phone side written, waiting for a build.** Approved 2026-12-10;
+the owner chose the recommendation for each of D1–D5. Apple Developer (capability on `ai.stackon.mobile`, Services ID
+`ai.stackon.console`, Sign in with Apple key), Vercel env and the Supabase Apple provider (no secret) are set up.
+Verified on stackon.ai/console: sign in with Apple ("Hide My Email" made a new account), delete it with the Apple
+confirmation in one submit (fixed in `61099d2`; the first version needed a second click), and sign in again, where
+Apple asked for the email choice again, which shows the revoke worked. Not testable by the owner: joining an existing
+account by email (the owner's Apple ID uses a different email from GitHub/Microsoft); Supabase links by verified email
+as it does for GitHub and Microsoft. The phone side (`stackon-mobile` `6fef631`) needs a CI run and a TestFlight build
+once the GitHub Actions allowance resets. Needed before a public App Store release of Stackon
 Mobile. Touches Stackon Mobile and Stackon Console only; no change to Stackon itself.
 
 ## Problem
