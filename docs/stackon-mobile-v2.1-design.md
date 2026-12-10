@@ -71,3 +71,7 @@ them all, as it does for a QR code). With remote access off, pairing works only 
    also carries the What's new heading).
 3. App: "Pair" flow; CI, TestFlight build 8 (also carries the one-pull refresh fix).
 4. Verify: pair a computer from the phone with no QR code, approve on the computer.
+
+## Progress (2026-12-10)
+
+All three sides are written; nothing deployed or released yet. Console `954c005` (migration `20261210000000_pair_requests`, four routes). Stackon `935c3a7003` (`packages/server/src/pairing-requests.ts`, experimental routes `client.experimental.pairing.list()`/`.answer()`, events `experimental.pairing.requested`/`.resolved`; the 15 s / 60 s switch counts open `/api/event` streams, so any connected client counts) and `71dfc9bc60` (the approval dialog in the desktop pairing feature; Escape counts as Deny). App `0f9d1a5` and a follow-up. Follow-up: show when the request was made in the dialog.
