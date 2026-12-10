@@ -1,6 +1,7 @@
 # Following the server default model again (draft)
 
-Status: draft for review, 2026-12-10. Stackon-only (not in upstream OpenCode).
+Status: approved, 2026-12-10. The owner chose the recommendation for each of D1–D4. Stackon-only (not in upstream
+OpenCode).
 
 ## Problem
 
@@ -41,7 +42,7 @@ Let a client clear a session's chosen model so the session follows the agent's m
 
 ## Decisions
 
-| | Question | Recommendation |
+| | Question | Decision |
 |---|---|---|
 | D1 | How the server records "cleared" | **A new durable event `session.model.cleared`**. It only adds to the history format, so older readers (and upstream's own events) are untouched. Making `model` optional in `session.model.selected` would change an upstream event every reader expects to carry a model |
 | D2 | The route | **`DELETE /api/experimental/session/{id}/model`**, experimental as the repo requires for new behavior |
