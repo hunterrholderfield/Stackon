@@ -41,15 +41,20 @@ any release.
   addresses, v2 (Console sign-in, computer list, heartbeat in Stackon 0.3.3), v2.1 (pairing through Console with
   approval in the desktop app, 0.3.4), Server default model (0.3.5), sessions following the phone between networks.
   Designs: `docs/stackon-mobile-design.md`, `stackon-mobile-v2-design.md`, `stackon-mobile-v2.1-design.md`,
-  `stackon-default-model-design.md`. Open: the Supabase plan (below), Xcode 27 before April 2027, and App Store
-  release work only if it goes public. When the macos-26 runner pool has no capacity, run the mobile workflows by hand
+  `stackon-default-model-design.md`. Open: Xcode 27 before April 2027 (the `xcode-27` runner is wired in; waiting for
+  the GitHub Actions monthly allowance, used up 2026-12-10, to reset), and App Store release work only if it goes
+  public. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
   with `macos-26-intel`.
 - **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
   - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
     pauses after about a week without activity and has no backups, which would take Console sign-in and key sync
-    offline.
+    offline. **Decided 2026-12-10: stay on Free for now.** The owner's PC is on daily and its heartbeat and key sync
+    query the database every 15 minutes (usually enough, not guaranteed). Watch for Supabase's pause-warning email;
+    move to Pro once other people rely on Console.
+  - GitHub Actions: the monthly allowance ran out on 2026-12-10 (the mobile repo's macOS builds count 10x). Jobs
+    then fail with "The job was not acquired by Runner". Wait for the reset or set a spending budget.
   - Try a real remote project from the Windows desktop app (SSH host or WSL). The install scripts are verified on
     Linux and macOS runners; the end-to-end connection from Windows hasn't been tried.
 - **After any release:** run the `stackon-smoke` workflow (see Routine: release).
