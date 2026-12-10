@@ -1,5 +1,15 @@
 [
   {
+    "tag": "v0.3.4",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "Pair your iPhone without a QR code",
+        "description": "In Stackon Mobile, tap Pair from this phone on a computer signed in to the same Stackon Console account. This app asks you to approve it here, then the phone connects. The pairing code travels encrypted for your phone; Stackon Console never sees it."
+      }
+    ]
+  },
+  {
     "tag": "v0.3.3",
     "highlights": [
       {

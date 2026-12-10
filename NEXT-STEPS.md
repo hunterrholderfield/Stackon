@@ -56,7 +56,9 @@ any release.
 - **Code:** `main` on `hunterrholderfield/Stackon` is OpenCode (`upstream` remote, anomalyco/opencode) merged up to
   2026-12-06, rebranded by `script/rebrand-stackon.mjs` (which skips Stackon's own `NEXT-STEPS.md`, `docs/` and
   `site/`). CI (`stackon-check`) passes.
-- **Release:** **v0.3.3** (2026-12-10) is the latest: the Stackon Console heartbeat for Stackon Mobile v2
+- **Release:** **v0.3.4** (2026-12-10) is the latest: Stackon Mobile v2.1, pairing through Stackon Console with
+  approval in the desktop app (`packages/server/src/pairing-requests.ts`, `gui-plugins/src/pairing`), and the What's
+  new dialog's heading. Before it, **v0.3.3** (2026-12-10): the Stackon Console heartbeat for Stackon Mobile v2
   (`packages/core/src/stackon-console.ts`), smoke-tested on all four platforms (run 48437476686, the free model replied
   everywhere), with a What's new entry in `site/changelog.json`. Before it, **v0.3.2** (2026-12-06): 12 CLI archives, unsigned desktop installers
   (macOS dmg/zip arm64 and x64, Windows x64 exe, Linux x64 AppImage/deb/rpm), update feeds and `SHA256SUMS`. Built by
