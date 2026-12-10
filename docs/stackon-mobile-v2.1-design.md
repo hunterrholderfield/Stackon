@@ -1,6 +1,6 @@
 # Stackon Mobile v2.1: pair through Stackon Console (draft)
 
-Status: draft for review, 2026-12-10. Follows `stackon-mobile-v2-design.md` (done 2026-12-10), section 4.
+Status: approved, 2026-12-10. The owner chose the recommendation for each of D1–D5. Follows `stackon-mobile-v2-design.md` (done 2026-12-10), section 4.
 
 ## Goal
 
@@ -46,7 +46,7 @@ them all, as it does for a QR code). With remote access off, pairing works only 
 
 ## Decisions
 
-| | Question | Recommendation |
+| | Question | Decision |
 |---|---|---|
 | D1 | Approval | **Always ask on the computer** (desktop app dialog). Auto-approving requests from your own Console account would let anyone with your GitHub/Microsoft login into your computer |
 | D2 | How fast the computer notices | **Poll every 15 s while the desktop app is open, every 60 s otherwise** (about 40 small requests per 10 min while open); approval shows within ~15 s |
