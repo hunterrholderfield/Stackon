@@ -4,6 +4,7 @@ import { Button } from "@opencode/ui/button"
 import { Dialog } from "@opencode/ui/dialog"
 import { usePlugin, type DialogHandle, type SetupContext } from "@opencode/plugin/gui"
 import type definition from "./index"
+import type { WhatsNewContent } from "./whats-new-machine"
 
 const CHANGELOG_URL = "https://stackon.ai/changelog.json"
 
@@ -68,8 +69,10 @@ export async function loadWhatsNewHighlights(input: {
 }
 
 /** Opens What's New above any open dialog. */
-export function openWhatsNew(ctx: SetupContext<typeof definition>, highlights: readonly Highlight[]) {
-  ctx.dialogs.open((dialog) => <DialogReleaseNotes highlights={highlights} dialog={dialog} />)
+export function openWhatsNew(ctx: SetupContext<typeof definition>, content: WhatsNewContent) {
+  ctx.dialogs.open((dialog) => (
+    <DialogReleaseNotes highlights={content.highlights} version={content.version} dialog={dialog} />
+  ))
 }
 
 function releases(changelog: typeof Changelog.Type) {
@@ -167,8 +170,16 @@ function sliceHighlights(list: { tag?: string; highlights: Highlight[] }[], curr
     .slice(0, 5)
 }
 
-export function DialogReleaseNotes(props: { highlights: readonly Highlight[]; dialog: DialogHandle }) {
+/** The release notes; `version` names the release in the heading ("What's new in 0.3.4"), else it reads "What's new". */
+export function DialogReleaseNotes(props: { highlights: readonly Highlight[]; version?: string; dialog: DialogHandle }) {
   const ctx = usePlugin<typeof definition>()
+
+  const heading = () => {
+    const version = normalizeVersion(props.version)
+
+    return version ? ctx.t("releaseNotes.heading.version", { version }) : ctx.t("releaseNotes.heading")
+  }
+
   const [index, setIndex] = createSignal(0)
 
   const total = () => props.highlights.length
@@ -224,6 +235,7 @@ export function DialogReleaseNotes(props: { highlights: readonly Highlight[]; di
         <div class="flex flex-col flex-1 min-w-0 p-8">
           {/* Top section - feature content (fixed position from top) */}
           <div class="flex flex-col gap-2 pt-22">
+            <p class="text-12-medium text-text-weak">{heading()}</p>
             <div class="flex items-center gap-2">
               <h1 class="text-16-medium text-text-strong">{feature()?.title ?? ""}</h1>
             </div>

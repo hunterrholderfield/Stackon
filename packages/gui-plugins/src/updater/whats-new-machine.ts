@@ -3,8 +3,8 @@ import type { Highlight } from "./whats-new"
 /** Bounds the dialog's chunk and the changelog request, so a stalled connection never opens a dialog mid-session. */
 export const WHATS_NEW_TIMEOUT_MS = 15_000
 
-/** What the dialog shows: the changelog's highlights. */
-export type WhatsNewContent = { readonly highlights: readonly Highlight[] }
+/** What the dialog shows: the changelog's highlights, under a heading naming the version just installed. */
+export type WhatsNewContent = { readonly highlights: readonly Highlight[]; readonly version?: string }
 
 export type WhatsNewInit = {
   readonly version: string | undefined

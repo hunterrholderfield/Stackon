@@ -22,7 +22,7 @@ function Open(props: { highlights: Highlight[] }) {
   const open = () =>
     dialog.show(() => (
       <PluginContext.Provider value={context}>
-        <DialogReleaseNotes highlights={props.highlights} dialog={{ close: () => dialog.close() }} />
+        <DialogReleaseNotes highlights={props.highlights} version="0.3.4" dialog={{ close: () => dialog.close() }} />
       </PluginContext.Provider>
     ))
 

@@ -180,14 +180,14 @@ function whatsNew(ctx: SetupContext<typeof definition>) {
       signal: controller.signal,
     })
 
-    return { highlights }
+    return { highlights, version: effect.version }
   }
 
   // The chunk loaded with the notes, so this resolves at once.
   const open = async (content: WhatsNewContent) => {
     const { openWhatsNew } = await import("./whats-new")
 
-    if (!ctx.signal.aborted) openWhatsNew(ctx, content.highlights)
+    if (!ctx.signal.aborted) openWhatsNew(ctx, content)
   }
 
   start.effects.forEach(run)

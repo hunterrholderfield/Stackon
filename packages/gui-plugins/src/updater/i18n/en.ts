@@ -40,6 +40,8 @@ export default {
   "web.reset.title": "Reload from server",
   "web.reset.description": "Clear the saved copy of the app and load the server's current version",
   "web.reset.action": "Reload from server",
+  "releaseNotes.heading": "What's new",
+  "releaseNotes.heading.version": "What's new in {{version}}",
   "releaseNotes.action.getStarted": "Get started",
   "releaseNotes.action.next": "Next",
   "releaseNotes.action.hideFuture": "Don't show these in the future",
