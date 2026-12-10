@@ -100,7 +100,7 @@ All four decided as recommended (2026-12-09).
 ## Build order
 
 Progress (2026-12-09): steps 1–3 are written; 1 and 2 tested locally, 3 pushed to stackon-mobile (`1cfa1d1`)
-and waiting for a CI runner. Console v2 is deployed and its migration applied (2026-12-09); Stackon not yet pushed or released. Step 1 also gained `GET /console/api/mobile/config`
+and waiting for a CI runner. Console v2 is deployed and its migration applied (2026-12-09); Stackon v0.3.3 released 2026-12-10 with the heartbeat; verified: the owner's PC reported to Console at 00:27 UTC. Remaining check: remote access on, phone away from home. Step 1 also gained `GET /console/api/mobile/config`
 (Supabase URL and publishable key, both public) so the app doesn't hard-code them (Console `7afabce`). Console
 `d6f0958` (migration not applied to production); Stackon `6ce6a45e9c` (`StackonConsole.heartbeat` in
 `packages/core/src/stackon-console.ts`, forked by the server in service mode; a 30-second check instead of a change
