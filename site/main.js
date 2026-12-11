@@ -7,6 +7,18 @@ const LINKS = {
   releases: "https://github.com/hunterrholderfield/Stackon/releases",
   readme: "https://github.com/hunterrholderfield/Stackon#readme",
 };
+// Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics → Manage site). While it is empty, the
+// beacon is never requested.
+const CF_BEACON_TOKEN = "";
+
+// Cookieless page-view counting. Local previews are not counted.
+if (CF_BEACON_TOKEN && !["localhost", "127.0.0.1"].includes(location.hostname)) {
+  const beacon = document.createElement("script");
+  beacon.defer = true;
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.dataset.cfBeacon = JSON.stringify({ token: CF_BEACON_TOKEN });
+  document.head.append(beacon);
+}
 
 document.querySelectorAll("[data-link]").forEach((a) => {
   const url = LINKS[a.dataset.link];

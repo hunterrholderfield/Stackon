@@ -2,7 +2,8 @@
 
 The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico` and `assets/`, plus
 generated pages. The only external requests are Google Fonts (Geist, Geist Mono and Hanken Grotesk, the Stackon brand
-fonts) and, on `/changelog`, the GitHub releases API.
+fonts) and, on `/changelog`, the GitHub releases API. Once `CF_BEACON_TOKEN` at the top of `main.js` is set, every page
+also loads the Cloudflare Web Analytics beacon (cookieless visit counts; skipped on `localhost` and `127.0.0.1`).
 
 - `install` is served at `https://stackon.ai/install` (`curl -fsSL https://stackon.ai/install | bash`). It downloads
   `stackon-<target>.tar.gz` from the latest GitHub release of `hunterrholderfield/Stackon` into `~/.stackon/bin`.
