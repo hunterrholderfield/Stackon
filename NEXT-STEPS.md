@@ -41,9 +41,12 @@ any release.
   addresses, v2 (Console sign-in, computer list, heartbeat in Stackon 0.3.3), v2.1 (pairing through Console with
   approval in the desktop app, 0.3.4), Server default model (0.3.5), sessions following the phone between networks.
   Designs: `docs/stackon-mobile-design.md`, `stackon-mobile-v2-design.md`, `stackon-mobile-v2.1-design.md`,
-  `stackon-default-model-design.md`. Open: Xcode 27 before April 2027 (the `xcode-27` runner is wired in; waiting for
-  the GitHub Actions monthly allowance, used up 2026-12-10, to reset), and App Store release work only if it goes
-  public. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
+  `stackon-default-model-design.md`, `stackon-apple-sign-in-design.md`. Open: Xcode 27 before April 2027 (the
+  `xcode-27` runner is wired in; waiting for the GitHub Actions monthly allowance, used up 2026-12-10, to reset).
+  App Store release work is under way: Sign in with Apple and account deletion are live on Console (the phone side
+  waits for a build), the App Review server is planned on Hetzner (waiting for account verification), and the
+  privacy/terms/support pages are drafted in `site/` but not deployed. The step-by-step resume point is "Pick up
+  here" in the stackon-mobile README. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
   with `macos-26-intel`.
 - **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
 - **Owner-only, still open:**
