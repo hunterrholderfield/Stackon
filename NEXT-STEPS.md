@@ -68,7 +68,8 @@ A local-only dashboard and agent team for growth and money lives in its own priv
 `hunterrholderfield/stackon-hq` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). Start it with
 `powershell -ExecutionPolicy Bypass -File scripts\start-all.ps1`, then open http://127.0.0.1:3300. Its
 `docs/OPERATING_GUIDE.md` covers daily use; `docs/PLAN.md` holds the decisions and what is parked for a later
-session.
+session. **Its own `NEXT-STEPS.md` is the pick-up point for HQ work**, including the exact steps to connect
+Console and site numbers once the branches below come off hold.
 
 - **On hold (owner, 2026-12-10):** two local branches written for it, each one local commit, not pushed or
   deployed: `console-stats` in `stackon-console` (counts-only owner stats endpoint and its migration) and
