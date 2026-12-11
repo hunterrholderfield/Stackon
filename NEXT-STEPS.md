@@ -44,7 +44,8 @@ any release.
   `stackon-default-model-design.md`, `stackon-apple-sign-in-design.md`. Open: Xcode 27 before April 2027 (the
   `xcode-27` runner is wired in; waiting for the GitHub Actions monthly allowance, used up 2026-12-10, to reset).
   App Store release work is under way: Sign in with Apple and account deletion are live on Console (the phone side
-  waits for a build), the App Review server is planned on Hetzner (waiting for account verification), and the
+  waits for a build), the App Review server moves to DigitalOcean (Hetzner denied the account on 2026-12-11; the
+  app has not been submitted yet), and the
   privacy/terms/legal/support pages for the phone are live (deployed 2026-12-10). The step-by-step resume point is "Pick up
   here" in the stackon-mobile README. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
   with `macos-26-intel`.
