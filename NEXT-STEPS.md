@@ -45,7 +45,7 @@ any release.
   `xcode-27` runner is wired in; waiting for the GitHub Actions monthly allowance, used up 2026-12-10, to reset).
   App Store release work is under way: Sign in with Apple and account deletion are live on Console (the phone side
   waits for a build), the App Review server is planned on Hetzner (waiting for account verification), and the
-  privacy/terms/support pages are drafted in `site/` but not deployed. The step-by-step resume point is "Pick up
+  privacy/terms/legal/support pages for the phone are live (deployed 2026-12-10). The step-by-step resume point is "Pick up
   here" in the stackon-mobile README. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
   with `macos-26-intel`.
 - **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
@@ -61,6 +61,23 @@ any release.
   - Try a real remote project from the Windows desktop app (SSH host or WSL). The install scripts are verified on
     Linux and macOS runners; the end-to-end connection from Windows hasn't been tried.
 - **After any release:** run the `stackon-smoke` workflow (see Routine: release).
+
+## Stackon HQ (added 2026-12-10)
+
+A local-only dashboard and agent team for growth and money lives in its own private repo,
+`hunterrholderfield/stackon-hq` (local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). Start it with
+`powershell -ExecutionPolicy Bypass -File scripts\start-all.ps1`, then open http://127.0.0.1:3300. Its
+`docs/OPERATING_GUIDE.md` covers daily use; `docs/PLAN.md` holds the decisions and what is parked for a later
+session.
+
+- **On hold (owner, 2026-12-10):** two local branches written for it, each one local commit, not pushed or
+  deployed: `console-stats` in `stackon-console` (counts-only owner stats endpoint and its migration) and
+  `site-analytics` in this repo (Cloudflare Web Analytics in `site/main.js`, off until `CF_BEACON_TOKEN` is
+  filled in, plus the privacy-page text). Until they ship, the HQ panel shows Console and site numbers as "not
+  connected".
+- **Do not run `site/tools/make-pages.mjs` on `main` yet.** Its text is older than the committed privacy, terms
+  and legal pages (the Mobile draft was edited in the generated files), so running it would revert them. The
+  `site-analytics` branch brings the generator up to date.
 
 ## Where things stand
 
