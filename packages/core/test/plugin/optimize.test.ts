@@ -182,6 +182,36 @@ describe("OptimizePlugin", () => {
     }),
   )
 
+  // Stackon-only: Stackon Plan models and Claude-family models whose IDs don't say "claude".
+  it.effect("appends the Anthropic prompt for Stackon Plan models and Claude-family models", () =>
+    Effect.gen(function* () {
+      const catalog = yield* Provider.Service
+      const hooks = yield* PluginHooks.Service
+      const pluginHost = yield* makeHost
+      yield* catalog.transform((editor) => {
+        editor.models.update(Provider.ID.make("test"), Model.ID.make("house-sonnet"), (model) => {
+          model.family = Model.Family.make("claude-sonnet")
+        })
+        editor.models.update(Provider.ID.make("test"), Model.ID.make("house-gemini"), (model) => {
+          model.family = Model.Family.make("gemini-pro")
+        })
+      })
+      yield* OptimizePlugin.AnthropicPlugin.effect(pluginHost)
+      const system = (event: SessionHooks["context"]) =>
+        hooks.trigger("session", "context", event).pipe(Effect.map(() => event.system.map((part) => part.text)))
+      const plan = {
+        ...context("stackon-medium"),
+        model: Model.Ref.make({ providerID: Provider.ID.make("stackon-plan"), id: Model.ID.make("stackon-medium") }),
+      }
+      const expected = [SessionSystemPrompt.render(appended, Object.keys(plan.tools))]
+      expect(yield* system(plan)).toEqual(expected)
+      expect(yield* system(context("house-sonnet"))).toEqual(expected)
+      expect(yield* system(context("house-gemini"))).toEqual([
+        SessionSystemPrompt.render(fallback, Object.keys(plan.tools)),
+      ])
+    }),
+  )
+
   it.effect("appends the Meta prompt for Muse model IDs", () =>
     Effect.gen(function* () {
       const catalog = yield* Provider.Service

@@ -190,6 +190,10 @@ upstream adds its own way to do the same):
   `api-types/src/types.rs`, `opencode-plugin.d.ts`); test `packages/core/test/plugin/provider-stackon-plan.test.ts`.
   It relies on upstream's `experimental.model.resolve` session hook and `ModelResolver` giving an OAuth token to
   `@opencode/ai/providers/anthropic` as `authToken` (a bearer token); recheck both after a sync.
+- Claude instructions for Stackon Plan models: `AnthropicPlugin` in `packages/core/src/plugin/optimize.ts` also
+  appends the Claude prompt for models of the `stackon-plan` provider and models whose `family` starts with
+  `claude`, not only IDs containing "claude" (test: `packages/core/test/plugin/optimize.test.ts`, "appends the
+  Anthropic prompt for Stackon Plan models and Claude-family models").
 
 ## Routine: release
 

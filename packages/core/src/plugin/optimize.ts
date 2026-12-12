@@ -35,7 +35,9 @@ export const AnthropicPlugin = make(
   "opencode.prompt.anthropic",
   (model) => {
     const id = model.id.toLowerCase()
-    if (!id.includes("claude")) return undefined
+    // Stackon-only: Stackon Plan models (ids like stackon-medium) run Claude, as do models whose family is Claude.
+    const claude = id.includes("claude") || model.providerID === "stackon-plan" || model.family?.startsWith("claude")
+    if (!claude) return undefined
     return PROMPT_ANTHROPIC
   },
   "append",
