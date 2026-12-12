@@ -25,7 +25,8 @@ const Usage = Schema.Struct({
   credits: Schema.optional(Schema.NullOr(Schema.Struct({ available: Schema.Number }))),
   manageUrl: Schema.String,
 })
-// The contract's error body: Anthropic's error shape, plus `manage_url` on plan errors (read at either level).
+// The contract's error body: Anthropic's error shape, plus a top-level `manage_url` on plan errors. One inside `error`
+// is still read as a fallback.
 const PlanError = Schema.Struct({
   error: Schema.Struct({ type: Schema.String, manage_url: Schema.optional(Schema.String) }),
   manage_url: Schema.optional(Schema.String),
@@ -72,6 +73,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
     const usage = yield* HttpClientResponse.filterStatusOk(response).pipe(
       Effect.flatMap(HttpClientResponse.schemaBodyJson(Usage)),
     )
+    // "active" covers every usable state, a payment grace period included; "ended" and a null plan hide the provider.
     if (usage.plan?.status !== "active") return undefined
     return {
       connection,
@@ -147,13 +149,16 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
       const message = describe(status, body.error.type, manage)
       if (!message) return
       yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
-      // 429 and 503 are retried, so they keep the server's wait.
+      // 429 and `plan_unavailable` are retried, so they keep the server's wait. A switched-off plan is not retried.
       const wait = event.response.headers.get("retry-after")
+      const disabled = body.error.type === "plan_disabled"
+      const headers = disabled
+        ? { "x-should-retry": "false" }
+        : wait && (status === 429 || status === 503)
+          ? { "retry-after": wait }
+          : undefined
       // The type stays, so `request_too_large` still reads as a context overflow, which compacts the session.
-      event.response = Response.json(
-        { type: "error", error: { type: body.error.type, message } },
-        { status, headers: wait && (status === 429 || status === 503) ? { "retry-after": wait } : undefined },
-      )
+      event.response = Response.json({ type: "error", error: { type: body.error.type, message } }, { status, headers })
       // A sign-in or plan error can mean the plan ended or the credits changed; refresh without holding the reply.
       if (status === 401 || status === 402 || status === 403) yield* Effect.forkIn(check, scope)
     }),
@@ -185,6 +190,8 @@ function describe(status: number, type: string, manage: string) {
     return `Your Stackon plan isn't active. Subscribe or renew it at ${manage}, or choose another model.`
   if (status === 429 && type === "rate_limit_error")
     return "Stackon is limiting requests right now (at most 4 at a time per account). Retrying shortly."
+  if (status === 503 && type === "plan_disabled") return "The Stackon Plan is switched off right now."
+  // Also how the gateway reports Anthropic rejecting its own key, so it never reads as this device's sign-in.
   if (status === 503 && type === "plan_unavailable")
     return "The Stackon plan is unavailable right now. Try again in a few minutes, or choose another model."
   return undefined

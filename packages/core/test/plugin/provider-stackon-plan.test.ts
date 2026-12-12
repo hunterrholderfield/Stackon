@@ -1,4 +1,4 @@
-import { ai, AI, Message, ToolDefinition } from "@opencode/ai/effect"
+import { ai, AI, AIError, Message, ToolDefinition } from "@opencode/ai/effect"
 import { RequestExecutor } from "@opencode/ai/internal"
 import { Agent } from "@opencode/core/agent"
 import { Credential } from "@opencode/core/credential"
@@ -75,7 +75,8 @@ const planError = (status: number, type: string, message: string) =>
 const consoleServer = Effect.acquireRelease(
   Effect.sync(() => {
     const state = {
-      plan: "active" as "active" | "none",
+      // "never": the account never had a plan (`plan: null`).
+      plan: "active" as "active" | "ended" | "never",
       usageRequests: 0,
       keyRequests: 0,
       messages: [] as { url: string; headers: Headers; body: Record<string, unknown> }[],
@@ -94,7 +95,8 @@ const consoleServer = Effect.acquireRelease(
         }
         if (path === "/console/api/plan/usage") {
           state.usageRequests++
-          return state.plan === "active" ? Response.json(usage) : planError(403, "no_plan", "No active plan")
+          if (state.plan === "never") return Response.json({ ...usage, plan: null, credits: null })
+          return Response.json({ ...usage, plan: { ...usage.plan, status: state.plan } })
         }
         if (path !== "/console/api/plan/v1/messages") return new Response("Not found", { status: 404 })
         const body = (await request.json()) as Record<string, unknown>
@@ -224,24 +226,31 @@ it.live("keeps a configured default model", () =>
 it.live("stays hidden without a plan, and goes away when the plan ends or the install signs out", () =>
   Effect.gen(function* () {
     const test = yield* fixture()
-    yield* shown
-
-    // Signing in again checks again: the account no longer has a plan.
-    test.state.plan = "none"
-    const again = yield* test.signIn
-    yield* hidden
-
-    test.state.plan = "active"
     const integrations = yield* Integration.Service
-    yield* integrations.connection.remove(again.id)
+    // The name follows the last check, so it shows when a check has run; the provider alone hides as soon as the
+    // sign-in changes.
+    const named = (name: string) =>
+      eventually(integrations.get(integrationID).pipe(Effect.filterOrFail((integration) => integration?.name === name)))
+    const credits = "Stackon Console · Base plan: 1,234 credits left"
     yield* shown
+    yield* named(credits)
+
+    // Signing in again checks again: the plan has ended, or the account never had one (`plan: null`).
+    for (const plan of ["ended", "never"] as const) {
+      test.state.plan = plan
+      const again = yield* test.signIn
+      yield* named("Stackon Console")
+      expect(yield* offered).toBe(false)
+      test.state.plan = "active"
+      yield* integrations.connection.remove(again.id)
+      yield* shown
+      yield* named(credits)
+    }
+
     if (!test.signedIn) throw new Error("Expected a sign-in")
     yield* integrations.connection.remove(test.signedIn.id)
     yield* hidden
-    // The provider hides as soon as the sign-in changes; the credits leave the name once the check has run.
-    yield* eventually(
-      integrations.get(integrationID).pipe(Effect.filterOrFail((integration) => integration?.name === "Stackon Console")),
-    )
+    yield* named("Stackon Console")
   }),
 )
 
@@ -323,7 +332,9 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     const failure = (response: () => Response) =>
       Effect.gen(function* () {
         test.state.error = response
-        return yield* send(StackonPlan.medium).pipe(Effect.flip)
+        const error = yield* send(StackonPlan.medium).pipe(Effect.flip)
+        if (!(error instanceof AIError)) return yield* Effect.die(error)
+        return error
       })
 
     const exhausted = yield* failure(() => planError(402, "plan_exhausted", "No credits left"))
@@ -343,6 +354,20 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     const revoked = yield* failure(() => planError(401, "authentication_error", "Unknown device token"))
     expect(revoked.message).toContain("Run `stackon login` to sign in again.")
 
+    // Switched off: shown once, never retried.
+    const disabled = yield* failure(() => planError(503, "plan_disabled", "Plan disabled"))
+    expect(disabled.message).toBe("The Stackon Plan is switched off right now.")
+    expect(disabled.isRetryable).toBe(false)
+    // Unavailable, including Anthropic rejecting the gateway's key: retried after the gateway's wait.
+    const unavailable = yield* failure(() => {
+      const response = planError(503, "plan_unavailable", "Upstream unavailable")
+      response.headers.set("retry-after", "30")
+      return response
+    })
+    expect(unavailable.message).toContain("unavailable right now")
+    expect(unavailable.isRetryable).toBe(true)
+    expect(unavailable.retryAfterMs).toBe(30_000)
+
     // Anthropic's own errors pass through unchanged.
     const overloaded = yield* failure(() => planError(529, "overloaded_error", "Overloaded"))
     expect(overloaded.message).toContain("Overloaded")
@@ -350,7 +375,7 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     expect(invalid.message).toContain("messages: bad")
 
     test.state.error = undefined
-    test.state.plan = "none"
+    test.state.plan = "ended"
     const ended = yield* send(StackonPlan.medium).pipe(Effect.flip)
     expect(ended.message).toBe(
       "Your Stackon plan isn't active. Subscribe or renew it at https://stackon.test/console/plan?from=app, or choose another model.",
@@ -390,9 +415,11 @@ it.live("keeps the wait on retried plan errors", () =>
       retryAfter: "3",
       body: { type: "error", error: { type: "rate_limit_error", message: expect.stringContaining("Retrying shortly") } },
     })
-    expect(yield* respond(planError(503, "plan_unavailable", "Plan disabled"))).toMatchObject({
+    const unavailable = planError(503, "plan_unavailable", "Upstream unavailable")
+    unavailable.headers.set("retry-after", "30")
+    expect(yield* respond(unavailable)).toMatchObject({
       status: 503,
-      retryAfter: null,
+      retryAfter: "30",
       body: { error: { type: "plan_unavailable", message: expect.stringContaining("unavailable right now") } },
     })
     // Another 403, such as Anthropic's permission_error, passes through.
