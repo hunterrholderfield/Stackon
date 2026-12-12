@@ -188,6 +188,12 @@ upstream adds its own way to do the same):
   `/api/plan/usage`, error copy), started from `stackon.ts`; the flag in `packages/schema/src/config/flag.ts` and its
   generated lines (`protocol/openapi.json`, `client/src/promise/generated/types.ts`, and in `cli-rs`: `flags.rs`,
   `api-types/src/types.rs`, `opencode-plugin.d.ts`); test `packages/core/test/plugin/provider-stackon-plan.test.ts`.
+  New-session default in the TUI and the desktop app: `stackonPlanModel` (`packages/client/src/solid/stackon-plan.ts`,
+  exported from `@opencode/client/solid`) picks Thinking: Medium after the configured and recent models and before the
+  first listed model, called from `tui/src/context/local.tsx` (`fallbackModel`), `app/src/providers/models/selection.tsx`
+  (`fallback`) and `app/src/composer/selection.ts` (`key`). It reads the server's flag, so `stackon_plan` is in
+  `ConfigFlag.ui` (which `server/test/flag.test.ts` expects); tests in `tui/test/context/local-selection.test.tsx` and
+  `app/test-browser/fixtures/model-selection.ts`.
   It relies on upstream's `experimental.model.resolve` session hook and `ModelResolver` giving an OAuth token to
   `@opencode/ai/providers/anthropic` as `authToken` (a bearer token); recheck both after a sync.
 - Claude instructions for Stackon Plan models: `AnthropicPlugin` in `packages/core/src/plugin/optimize.ts` also

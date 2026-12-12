@@ -105,7 +105,16 @@ afterEach(() =>
     .forEach((dispose) => dispose()),
 )
 
-function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigModel; preferred?: string } = {}) {
+function fixture(
+  input: {
+    session?: Commit
+    agents?: Agent[]
+    config?: ConfigModel
+    preferred?: string
+    // Stackon-only: the server offers the Stackon Plan provider, with its `stackon_plan` flag on or off.
+    plan?: { flag: boolean }
+  } = {},
+) {
   const directory = `/selection-test/${crypto.randomUUID()}`
 
   // SAFETY: fixture transitions clear the route as well as selecting session IDs.
@@ -118,11 +127,19 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
     agents: input.agents ?? [agent("build"), agent("plan")],
     config: input.config,
     sessions: Object.fromEntries([["ses_a", input.session]]),
-    providers: [{ id: "provider", name: "Provider", package: "@ai-sdk/test", activation: "enabled" }],
-    models: ["a", "b", "c"].map((id) => ({
+    providers: [
+      { id: "provider", name: "Provider", package: "@ai-sdk/test", activation: "enabled" },
+      ...(input.plan
+        ? [{ id: "stackon-plan", name: "Stackon", package: "@opencode/ai/providers/anthropic", activation: "enabled" }]
+        : []),
+    ],
+    models: [
+      ...["a", "b", "c"].map((id) => ({ id, providerID: "provider" })),
+      ...(input.plan ? [{ id: "stackon-medium", providerID: "stackon-plan" }] : []),
+    ].map(({ id, providerID }) => ({
       id,
       modelID: id,
-      providerID: "provider",
+      providerID,
       name: `Model ${id}`,
       settings: {},
       headers: {},
@@ -163,6 +180,7 @@ function fixture(input: { session?: Commit; agents?: Agent[]; config?: ConfigMod
     data: {
       session: { get: (id: string) => state.sessions[id] },
       location: {
+        flag: (name: string) => name === "stackon_plan" && input.plan?.flag === true,
         agent: { list: () => state.agents, sync: async () => undefined },
         config: {
           list: () => (state.configLoaded ? [{ type: "document", info: { model: state.config } }] : undefined),
@@ -443,6 +461,25 @@ test("sessions without a selection fall through agent, global, recent, and conne
   expect(local.model.current()?.id).toBe("a")
   f.set("providers", [])
   expect(local.model.current()).toBeUndefined()
+})
+
+// Stackon-only: Thinking: Medium comes after the user's configured and recent models, before the connected default.
+test("a new Stackon Plan user starts on Thinking: Medium in sessions and drafts", () => {
+  const f = fixture({ plan: { flag: true } })
+  const { local } = f.mount()
+  expect(local.model.current()?.id).toBe("stackon-medium")
+  f.setPreferences("recent", [key("b")])
+  expect(local.model.current()?.id).toBe("b")
+  f.set("config", "provider/c")
+  expect(local.model.current()?.id).toBe("c")
+
+  const draft = fixture({ plan: { flag: true } })
+  draft.set("route", "id", undefined)
+  const { composer } = draft.mount(true)
+  expect(composer?.current()?.id).toBe("stackon-medium")
+
+  const off = fixture({ plan: { flag: false } })
+  expect(off.mount().local.model.current()?.id).toBe("a")
 })
 
 test("global and agent model/variant defaults react to configuration replacement", () => {

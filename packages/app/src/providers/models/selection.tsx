@@ -38,6 +38,7 @@ import {
 } from "./variant"
 import { useWorkspaceLocation } from "@/workspaces/location"
 import { pathKey } from "@/workspaces/path-key"
+import { stackonPlanModel } from "@opencode/client/solid"
 import { useData } from "@/runtime/server/current"
 import { normalizeAgentList } from "@/runtime/server/global-sync/utils"
 import { useServerSDK } from "@/runtime/server/client"
@@ -407,7 +408,11 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
       }
     }
 
-    const fallback = createMemo(() => firstModel(configuredModel, recentModel, defaultModel))
+    // Stackon-only: a new Stackon Plan user starts on Thinking: Medium instead of the first listed model.
+    const planModel = () =>
+      stackonPlanModel({ flag: data.location.flag("stackon_plan", { directory: directory() }), valid: validModel })
+
+    const fallback = createMemo(() => firstModel(configuredModel, recentModel, planModel, defaultModel))
 
     const durable = () => {
       const session = id()

@@ -26,6 +26,7 @@ import { useData } from "./data"
 import { usePermission } from "./permission"
 import { useLocation } from "./location"
 import { parse } from "../util/model"
+import { stackonPlanModel } from "@opencode/client/solid"
 
 export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
   name: "Local",
@@ -214,6 +215,12 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
             return item
           }
         }
+
+        const plan = stackonPlanModel({
+          flag: data.location.flag("stackon_plan", location.ref),
+          valid: isModelValid,
+        })
+        if (plan) return plan
 
         const model = models()?.[0]
         if (!model) return undefined

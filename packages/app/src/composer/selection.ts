@@ -22,6 +22,7 @@ import { useComposerState } from "./persistence"
 import { useConfiguredModel } from "@/providers/models/configured"
 import { useGlobal } from "@/runtime/server/runtime"
 import { composerModelLabelKey, composerModelLabels, composerProviderName } from "./model-label"
+import { stackonPlanModel } from "@opencode/client/solid"
 
 export function createComposerControls(input: { model?: ModelSelection; sessionID?: () => string | undefined } = {}) {
   const local = useLocal()
@@ -142,6 +143,7 @@ export function createComposerModelSelection(input: {
   agent: () => { name: string; model?: ModelKey; variant?: string } | undefined
 }) {
   const sdk = useWorkspaceLocation()
+  const data = useData()
   const models = useModels()
   const local = useLocal()
   const prompt = useComposerState()
@@ -171,6 +173,9 @@ export function createComposerModelSelection(input: {
 
   const recent = () => models.recent.list().find(valid)
 
+  // Stackon-only: a new Stackon Plan user starts on Thinking: Medium instead of the first listed model.
+  const plan = () => stackonPlanModel({ flag: data.location.flag("stackon_plan", { directory: sdk().directory }), valid })
+
   const fallback = () =>
     providers.connected().flatMap((provider) => {
       const modelID = Object.values(provider.models)[0]?.id
@@ -181,7 +186,7 @@ export function createComposerModelSelection(input: {
   const key = () => {
     if (!configuredModel.ready()) return
 
-    return [prompt.model.current(), input.agent()?.model, configuredModel(), recent(), fallback()].find(
+    return [prompt.model.current(), input.agent()?.model, configuredModel(), recent(), plan(), fallback()].find(
       (item): item is ModelKey => !!item && valid(item),
     )
   }
