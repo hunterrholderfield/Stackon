@@ -70,6 +70,12 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
     )
     // 401: Console no longer accepts this device. 403: no plan on the account.
     if (response.status === 401 || response.status === 403) return undefined
+    // The plan is switched off for everyone: hide it until a later check finds it on. Any other 503 (such as
+    // plan_unavailable) fails below and keeps the last known state.
+    if (response.status === 503) {
+      const body = Option.getOrUndefined(decodeError(yield* response.text))
+      if (body?.error.type === "plan_disabled") return undefined
+    }
     const usage = yield* HttpClientResponse.filterStatusOk(response).pipe(
       Effect.flatMap(HttpClientResponse.schemaBodyJson(Usage)),
     )

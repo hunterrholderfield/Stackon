@@ -81,6 +81,7 @@ const consoleServer = Effect.acquireRelease(
       keyRequests: 0,
       messages: [] as { url: string; headers: Headers; body: Record<string, unknown> }[],
       error: undefined as (() => Response) | undefined,
+      usageError: undefined as (() => Response) | undefined,
     }
     const server = Bun.serve({
       hostname: "127.0.0.1",
@@ -95,6 +96,7 @@ const consoleServer = Effect.acquireRelease(
         }
         if (path === "/console/api/plan/usage") {
           state.usageRequests++
+          if (state.usageError) return state.usageError()
           if (state.plan === "never") return Response.json({ ...usage, plan: null, credits: null })
           return Response.json({ ...usage, plan: { ...usage.plan, status: state.plan } })
         }
@@ -251,6 +253,42 @@ it.live("stays hidden without a plan, and goes away when the plan ends or the in
     yield* integrations.connection.remove(test.signedIn.id)
     yield* hidden
     yield* named("Stackon Console")
+  }),
+)
+
+it.live("hides the plan while it is switched off, and keeps it through an outage", () =>
+  Effect.gen(function* () {
+    const test = yield* fixture()
+    yield* shown
+    const hooks = yield* PluginHooks.Service
+    // A 402 makes the plugin check the plan again, as a 15-minute sync would.
+    const recheck = Effect.gen(function* () {
+      const before = test.state.usageRequests
+      yield* hooks.trigger("session", "http.response", {
+        sessionID: Session.ID.make("ses_plan"),
+        agent: Agent.ID.make("build"),
+        model: Model.Ref.make({ providerID: StackonPlan.providerID, id: StackonPlan.medium }),
+        kind: "primary",
+        request: new Request("https://stackon.test/console/api/plan/v1/messages"),
+        response: planError(402, "plan_exhausted", "No credits left"),
+      })
+      yield* eventually(Effect.sync(() => test.state.usageRequests).pipe(Effect.filterOrFail((n) => n > before)))
+    })
+
+    // Unavailable (or unreachable) keeps the last known state. Nothing changes, so give the check a moment to finish.
+    test.state.usageError = () => planError(503, "plan_unavailable", "Upstream unavailable")
+    yield* recheck
+    yield* Effect.sleep("200 millis")
+    expect(yield* offered).toBe(true)
+
+    test.state.usageError = () => planError(503, "plan_disabled", "Plan disabled")
+    yield* recheck
+    yield* hidden
+
+    // The next check that finds it on shows it again.
+    test.state.usageError = undefined
+    yield* recheck
+    yield* shown
   }),
 )
 
