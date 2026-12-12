@@ -72,11 +72,11 @@ A local-only dashboard and agent team for growth and money lives in its own priv
 session. **Its own `NEXT-STEPS.md` is the pick-up point for HQ work**, including the exact steps to connect
 Console and site numbers once the branches below come off hold.
 
-- **On hold (owner, 2026-12-10):** two local branches written for it, each one local commit, not pushed or
-  deployed: `console-stats` in `stackon-console` (counts-only owner stats endpoint and its migration) and
-  `site-analytics` in this repo (Cloudflare Web Analytics in `site/main.js`, off until `CF_BEACON_TOKEN` is
-  filled in, plus the privacy-page text). Until they ship, the HQ panel shows Console and site numbers as "not
-  connected".
+- **Console stats: live (2026-12-11).** The counts-only owner stats endpoint and its migration are on
+  `stackon-console` `main`, applied and deployed; the HQ panel reads it.
+- **Site analytics: waiting on the Cloudflare site token.** The `site-analytics` branch in this repo (one local
+  commit: Cloudflare Web Analytics in `site/main.js`, off until `CF_BEACON_TOKEN` is filled in, plus the
+  privacy-page text) is merged and deployed once the owner sends the token.
 - **Do not run `site/tools/make-pages.mjs` on `main` yet.** Its text is older than the committed privacy, terms
   and legal pages (the Mobile draft was edited in the generated files), so running it would revert them. The
   `site-analytics` branch brings the generator up to date.
