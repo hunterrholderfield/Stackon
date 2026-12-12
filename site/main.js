@@ -9,7 +9,7 @@ const LINKS = {
 };
 // Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics → Manage site). While it is empty, the
 // beacon is never requested.
-const CF_BEACON_TOKEN = "";
+const CF_BEACON_TOKEN = "a83f2a0f95294bc3b42582e23f080790";
 
 // Cookieless page-view counting. Local previews are not counted.
 if (CF_BEACON_TOKEN && !["localhost", "127.0.0.1"].includes(location.hostname)) {

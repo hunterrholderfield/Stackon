@@ -6,10 +6,11 @@
 import { writePage } from "./shell.mjs"
 
 const repo = "https://github.com/hunterrholderfield/Stackon"
-// Terms and Privacy Policy: operator, contact and effective date. Change `effective` whenever their text changes.
+// Terms and Privacy Policy: operator, contact and effective dates. Change a page's date whenever its text changes.
 const operator = "Hunter Holderfield"
 const contact = "privacy@stackon.ai"
-const effective = "December 10, 2026"
+const termsEffective = "December 10, 2026"
+const privacyEffective = "December 11, 2026"
 const latest = (file) => `${repo}/releases/latest/download/${file}`
 const install = "curl -fsSL https://stackon.ai/install | bash"
 
@@ -229,7 +230,7 @@ const pages = {
     title: "Terms of Service",
     description: "The terms for using Stackon Console and Stackon Mobile.",
     main: `${hero("Terms of Service", `These terms cover Stackon Console and its use from the Stackon Mobile app. Effective
-      ${effective}.`)}
+      ${termsEffective}.`)}
 
     <section class="block prose" aria-labelledby="terms-h">
       <h2 id="terms-h" class="mono">1. Who you're agreeing with</h2>
@@ -310,7 +311,7 @@ const pages = {
     title: "Privacy Policy",
     description: "What Stackon Console and stackon.ai collect, why, and your choices.",
     main: `${hero("Privacy Policy", `How Stackon Console, the Stackon Mobile app and stackon.ai handle your information. Effective
-      ${effective}.`)}
+      ${privacyEffective}.`)}
 
     <section class="block prose" aria-labelledby="privacy-h">
       <h2 id="privacy-h" class="mono">Who we are</h2>
