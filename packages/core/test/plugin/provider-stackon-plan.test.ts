@@ -1,4 +1,4 @@
-import { ai, AI, Message } from "@opencode/ai/effect"
+import { ai, AI, Message, ToolDefinition } from "@opencode/ai/effect"
 import { RequestExecutor } from "@opencode/ai/internal"
 import { Agent } from "@opencode/core/agent"
 import { Credential } from "@opencode/core/credential"
@@ -16,6 +16,7 @@ import { Provider } from "@opencode/core/provider"
 import { Session } from "@opencode/core/session"
 import { SessionModelRequest } from "@opencode/core/session/model-request"
 import { SessionModelTransport } from "@opencode/core/session/model-transport"
+import { Tool } from "@opencode/core/tool"
 import { expect } from "bun:test"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { Socket } from "effect/socket"
@@ -102,6 +103,12 @@ const consoleServer = Effect.acquireRelease(
         if (state.error) return state.error()
         if (!["stackon-medium", "stackon-high", "stackon-small"].includes(String(body.model)))
           return planError(400, "invalid_model", "Unknown model")
+        // Only plain custom tools: Anthropic-defined client tools and server tools carry another `type`.
+        const tools = Array.isArray(body.tools) ? (body.tools as Record<string, unknown>[]) : []
+        if (tools.some((tool) => tool.type !== undefined && tool.type !== "custom"))
+          return planError(400, "tool_not_allowed", "Tool not allowed")
+        if (JSON.stringify(body).length / 3.5 > 200_000)
+          return planError(400, "request_too_large", "Request too large")
         return new Response(reply, { headers: { "content-type": "text/event-stream" } })
       },
     })
@@ -143,7 +150,7 @@ const offered = Effect.gen(function* () {
 const shown = eventually(offered.pipe(Effect.filterOrFail((value) => value)))
 const hidden = eventually(offered.pipe(Effect.filterOrFail((value) => !value)))
 
-const send = Effect.fn(function* (modelID: Model.ID) {
+const send = Effect.fn(function* (modelID: Model.ID, tools?: Tool.Snapshot) {
   const models = yield* Model.Service
   const sessions = yield* Session.Service
   const location = yield* Location.Service
@@ -158,6 +165,7 @@ const send = Effect.fn(function* (modelID: Model.ID) {
       session,
       agent: Agent.ID.make("build"),
       model: resolved,
+      tools,
       system: [],
       messages: [Message.user("Hello")],
     })
@@ -179,6 +187,11 @@ it.live("offers Thinking: Medium and High with an active plan, keeps the backgro
     ])
     // No effort or variant control: the gateway decides both.
     expect(listed.every((model) => model.variants.length === 0)).toBe(true)
+    // Below the gateway's ~200k-token cap, so sessions compact first.
+    expect(listed.map((model) => model.limit)).toEqual([
+      { context: 160_000, output: 64_000 },
+      { context: 160_000, output: 64_000 },
+    ])
     expect(yield* models.get(StackonPlan.providerID, StackonPlan.small)).toMatchObject({ enabled: false })
     expect(yield* models.default()).toMatchObject({ providerID: "stackon-plan", id: "stackon-medium" })
 
@@ -259,13 +272,27 @@ it.live("streams Anthropic Messages from the Console's gateway with the device t
   Effect.gen(function* () {
     const test = yield* fixture()
     yield* shown
-    const events = yield* send(StackonPlan.high)
+    const events = yield* send(StackonPlan.high, {
+      definitions: [
+        ToolDefinition.make({ name: "bash", description: "Run a command", inputSchema: { type: "object" } }),
+        ToolDefinition.make({ name: "edit", description: "Edit a file", inputSchema: { type: "object" } }),
+      ],
+      execute: () => Effect.die("unused"),
+    })
     expect(events).toContainEqual(expect.objectContaining({ type: "text-delta", text: "Hello" }))
     const sent = test.state.messages[0]
     expect(sent?.url).toBe(`${test.url}/api/plan/v1/messages`)
     expect(sent?.headers.get("authorization")).toBe(`Bearer ${token}`)
     expect(sent?.headers.has("x-api-key")).toBe(false)
+    // The only beta the plan models ask for; the gateway forwards it.
+    expect(sent?.headers.get("anthropic-beta")).toBe("interleaved-thinking-2025-05-14")
     expect(sent?.body).toMatchObject({ model: "stackon-high", stream: true })
+    // Plain custom tools, even for names Anthropic also defines tools for.
+    const tools = sent?.body.tools as Record<string, unknown>[]
+    expect(tools.map((tool) => [tool.name, "type" in tool])).toEqual([
+      ["bash", false],
+      ["edit", false],
+    ])
   }),
 )
 
@@ -305,6 +332,13 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     )
     // A quota error, which sessions show once instead of retrying.
     expect(exhausted).toMatchObject({ reason: { _tag: "QuotaExceeded" } })
+
+    const tooLarge = yield* failure(() => planError(400, "request_too_large", "Request too large"))
+    expect(tooLarge.message).toBe(
+      "This conversation is larger than a Stackon plan request allows (about 200,000 tokens). Compact the session or start a new one.",
+    )
+    // Still a context overflow, so a session compacts instead of failing.
+    expect(tooLarge).toMatchObject({ reason: { _tag: "InvalidRequest", classification: "context-overflow" } })
 
     const revoked = yield* failure(() => planError(401, "authentication_error", "Unknown device token"))
     expect(revoked.message).toContain("Run `stackon login` to sign in again.")

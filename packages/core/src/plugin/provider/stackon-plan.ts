@@ -136,7 +136,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
     "http.response",
     Effect.fn(function* (event) {
       const status = event.response.status
-      if (![401, 402, 403, 429, 503].includes(status)) return
+      if (![400, 401, 402, 403, 429, 503].includes(status)) return
       const body = Option.getOrUndefined(decodeError(yield* Effect.promise(() => event.response.clone().text())))
       if (!body) return
       const manage =
@@ -149,6 +149,7 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
       yield* Effect.promise(() => event.response.body?.cancel() ?? Promise.resolve())
       // 429 and 503 are retried, so they keep the server's wait.
       const wait = event.response.headers.get("retry-after")
+      // The type stays, so `request_too_large` still reads as a context overflow, which compacts the session.
       event.response = Response.json(
         { type: "error", error: { type: body.error.type, message } },
         { status, headers: wait && (status === 429 || status === 503) ? { "retry-after": wait } : undefined },
@@ -168,13 +169,16 @@ function model(id: Model.ID, name: string, family: string, enabled: boolean): Mo
     name,
     family: Model.Family.make(family),
     capabilities: { tools: true, input: ["text", "image", "pdf"], output: ["text"], temperature: false },
-    // The gateway caps prompts at about 200k tokens and max_tokens at 64k.
-    limit: { context: 200_000, output: 64_000 },
+    // The gateway refuses prompts over about 200k tokens, estimated at 3.5 characters per token, and caps max_tokens at
+    // 64k. A 160k window makes sessions compact well before that estimate can reach the cap.
+    limit: { context: 160_000, output: 64_000 },
     enabled,
   }
 }
 
 function describe(status: number, type: string, manage: string) {
+  if (status === 400 && type === "request_too_large")
+    return "This conversation is larger than a Stackon plan request allows (about 200,000 tokens). Compact the session or start a new one."
   if (status === 401) return "Stackon Console no longer accepts this device. Run `stackon login` to sign in again."
   if (status === 402) return `Your Stackon plan's usage is used up for now. Upgrade or top up at ${manage}.`
   if (status === 403 && type === "no_plan")
