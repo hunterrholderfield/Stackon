@@ -1,35 +1,20 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-07. Start the next session here.
+Last updated 2026-12-11 (end of session). Start the next session here.
 
 ## Start here
 
-Everything is shipped, verified and pushed. Nothing is half-done: all three repos (`hunterrholderfield/Stackon`,
-`hunterrholderfield/stackon-console`, `hunterrholderfield/stackon-mobile`) are clean and match GitHub as of the end of
-the 2026-12-06 session on the Windows workstation.
+**The main pick-up point for all work is `stackon-hq/NEXT-STEPS.md`** (private repo `hunterrholderfield/stackon-hq`,
+local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). It lists what is waiting on the owner, Claude's next
+tasks in order, and every branch that exists only on this PC. This file keeps the history and the routines for this
+repo (upstream sync, release, site, Console).
 
-**Next session: pick up here (TestFlight, no Mac needed).**
+At the end of the 2026-12-11 session: `main` here, in `stackon-console` and in `stackon-mobile` is clean and matches
+GitHub. Work in progress sits on branches listed in the HQ file (some are local only on purpose).
 
-The owner's Mac is a 2017 model; its newest macOS can't run an Xcode able to build iOS apps. So Mobile is built, signed
-and uploaded by GitHub Actions (`stackon-mobile/.github/workflows/testflight.yml`, written 2026-12-07, not yet run) and
-installed on the iPhone from TestFlight.
-
-0. **Status (2026-12-07): the owner has enrolled in the Apple Developer Program and is waiting for Apple's approval.**
-   Nothing below can start until it's approved (usually hours, up to about 2 days). Resume at step 1 once the approval
-   email arrives; tell Claude and it will walk through the setup and run the workflow.
-1. Owner: once approved, register App ID `ai.stackon.mobile` and create the app record in App
-   Store Connect; create an App Store Connect API key (App Manager role); add repo secrets `APPLE_TEAM_ID`,
-   `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8` to `stackon-mobile`. Details: that repo's README, "Ship to your iPhone
-   with TestFlight".
-2. Run Actions > testflight > Run workflow. If archive fails with "no devices", register the iPhone's UDID in the
-   developer portal and re-run. Fix whatever else the first real run turns up (signing is the likely spot).
-3. Install from TestFlight, then on the computer running Stackon (v0.3.2 or newer): `stackon service set hostname
-   0.0.0.0`, then `stackon pair`; scan the code in the app.
-4. Walk the checklist in the mobile README ("Pick up here"). Fixes first, then milestone 3 (attachments, agent and
-   model choice, full Markdown), then v1.1 push notifications.
-
-Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode) and run `stackon-smoke` after
-any release.
+Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode; `dev` tracks
+upstream and is 69 commits behind it as of 2026-12-11, last merged 2026-12-06) and run `stackon-smoke` after any
+release.
 
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
@@ -70,16 +55,13 @@ A local-only dashboard and agent team for growth and money lives in its own priv
 `powershell -ExecutionPolicy Bypass -File scripts\start-all.ps1`, then open http://127.0.0.1:3300. Its
 `docs/OPERATING_GUIDE.md` covers daily use; `docs/PLAN.md` holds the decisions and what is parked for a later
 session. **Its own `NEXT-STEPS.md` is the pick-up point for HQ work**, including the exact steps to connect
-Console and site numbers once the branches below come off hold.
+Console and site numbers.
 
 - **Console stats: live (2026-12-11).** The counts-only owner stats endpoint and its migration are on
   `stackon-console` `main`, applied and deployed; the HQ panel reads it.
-- **Site analytics: waiting on the Cloudflare site token.** The `site-analytics` branch in this repo (one local
-  commit: Cloudflare Web Analytics in `site/main.js`, off until `CF_BEACON_TOKEN` is filled in, plus the
-  privacy-page text) is merged and deployed once the owner sends the token.
-- **Do not run `site/tools/make-pages.mjs` on `main` yet.** Its text is older than the committed privacy, terms
-  and legal pages (the Mobile draft was edited in the generated files), so running it would revert them. The
-  `site-analytics` branch brings the generator up to date.
+- **Site analytics: live (2026-12-11).** Cloudflare Web Analytics loads from `site/main.js` (`CF_BEACON_TOKEN`);
+  the privacy page is effective December 11, 2026. `site/tools/make-pages.mjs` is up to date with the committed
+  pages again, so it is safe to run on `main`.
 
 ## Where things stand
 
