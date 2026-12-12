@@ -20629,6 +20629,9 @@
               "google_ai_plan": {
                 "type": "boolean"
               },
+              "stackon_plan": {
+                "type": "boolean"
+              },
               "browser_stream_tunnel": {
                 "type": "boolean"
               },

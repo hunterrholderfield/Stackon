@@ -181,6 +181,15 @@ upstream adds its own way to do the same):
   `session-message.ts`, message updater, `to-llm-message.ts`, search index, `SessionStore.lastModel` stopping at it),
   the route `DELETE /api/experimental/session/{id}/model` (`client.experimental.session.model.clear`), and its display
   in the TUI, the timeline (`session-ui`) and `client/src/solid/data.ts`.
+- Stackon Plan, the paid subscription's app side (design: `stackon-hq` `docs/paid-plan-design.md`, "API contract
+  v1"), behind flag `stackon_plan` (on in local and dev builds, off in releases until `OPENCODE_FLAGS=stackon_plan`
+  or `experimental.stackon_plan: true`): `packages/core/src/plugin/provider/stackon-plan.ts` (the "Stackon" provider
+  `stackon-plan` with Thinking: Medium and High and the hidden `stackon-small` for titles, plan checks against
+  `/api/plan/usage`, error copy), started from `stackon.ts`; the flag in `packages/schema/src/config/flag.ts` and its
+  generated lines (`protocol/openapi.json`, `client/src/promise/generated/types.ts`, and in `cli-rs`: `flags.rs`,
+  `api-types/src/types.rs`, `opencode-plugin.d.ts`); test `packages/core/test/plugin/provider-stackon-plan.test.ts`.
+  It relies on upstream's `experimental.model.resolve` session hook and `ModelResolver` giving an OAuth token to
+  `@opencode/ai/providers/anthropic` as `authToken` (a bearer token); recheck both after a sync.
 
 ## Routine: release
 
@@ -216,3 +225,6 @@ signed in on this PC).
 - In PowerShell 5.1, write commit messages to a file with `[IO.File]::WriteAllText` (no byte-order mark) and use
   `git commit -F`.
 - Git Bash is at `C:\Program Files\Git\bin\bash.exe` for scripts such as the installer check.
+- `packages/cli-rs` `bun run generate` fails on Windows (its generators build paths with `URL.pathname`, giving
+  `/C:/...`). Its generated files also lag behind Stackon's own API additions (`model-cleared`, Console pairing), so
+  a full regeneration there brings unrelated changes; take only the hunks for what you changed.
