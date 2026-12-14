@@ -1,6 +1,6 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-11 (end of session). Start the next session here.
+Last updated 2026-12-13 (end of session). Start the next session here.
 
 ## Start here
 
@@ -9,7 +9,7 @@ local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). It lists what is wai
 tasks in order, and every branch that exists only on this PC. This file keeps the history and the routines for this
 repo (upstream sync, release, site, Console).
 
-At the end of the 2026-12-11 session: `main` here, in `stackon-console` and in `stackon-mobile` is clean and matches
+At the end of the 2026-12-13 session: `main` here, in `stackon-console` and in `stackon-mobile` is clean and matches
 GitHub. Work in progress sits on branches listed in the HQ file (some are local only on purpose).
 
 Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode; `dev` tracks
