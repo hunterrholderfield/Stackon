@@ -1,6 +1,7 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-13 (end of session). Start the next session here.
+Last updated 2026-12-14 (end of session). Start the next session here. The pick-up point for all Stackon work is
+`stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
 
@@ -13,7 +14,8 @@ At the end of the 2026-12-13 session: `main` here, in `stackon-console` and in `
 GitHub. Work in progress sits on branches listed in the HQ file (some are local only on purpose).
 
 Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode; `dev` tracks
-upstream and is 69 commits behind it as of 2026-12-11, last merged 2026-12-06) and run `stackon-smoke` after any
+upstream; measured 2026-12-14, `main` is 889 merged pull requests and three releases, v2.4.6 to v2.5.1, behind
+`upstream/dev`, last merged 2026-12-06, with 794 files changed on both sides) and run `stackon-smoke` after any
 release.
 
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
