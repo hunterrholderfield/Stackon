@@ -13,7 +13,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-import { site, writePage, escapeHtml } from "./shell.mjs"
+import { site, writePage, writeSitemap, escapeHtml } from "./shell.mjs"
 
 const root = path.resolve(site, "..")
 const upstream = path.join(root, "services/site/src/docs")
@@ -299,4 +299,4 @@ if (errors.length) {
   console.error(errors.join("\n"))
   process.exit(1)
 }
-console.log(`wrote ${pages.length} docs pages`)
+console.log(`wrote ${pages.length} docs pages and a sitemap of ${writeSitemap()} URLs`)

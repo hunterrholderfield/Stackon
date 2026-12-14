@@ -50,3 +50,23 @@ ${main}
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(path.join(dir, "index.html"), html)
 }
+
+/** Writes site/sitemap.xml from every index.html under site/, using the same URLs as the pages' canonical links. */
+export function writeSitemap() {
+  const routes = []
+  const walk = (dir, route) => {
+    if (fs.existsSync(path.join(dir, "index.html"))) routes.push(route)
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (entry.isDirectory() && !["assets", "tools"].includes(entry.name))
+        walk(path.join(dir, entry.name), route ? `${route}/${entry.name}` : entry.name)
+    }
+  }
+  walk(site, "")
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${routes.map((r) => `  <url><loc>https://stackon.ai/${r}</loc></url>`).join("\n")}
+</urlset>
+`
+  fs.writeFileSync(path.join(site, "sitemap.xml"), xml)
+  return routes.length
+}

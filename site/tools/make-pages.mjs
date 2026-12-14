@@ -3,7 +3,7 @@
 // privacy) inside the home page's shell. /console is not here: vercel.json rewrites it to the Console app.
 // Re-run after editing index.html's header, nav or footer:   node site/tools/make-pages.mjs
 // Docs pages come from build-docs.mjs.
-import { writePage } from "./shell.mjs"
+import { writePage, writeSitemap } from "./shell.mjs"
 
 const repo = "https://github.com/hunterrholderfield/Stackon"
 // Terms and Privacy Policy: operator, contact and effective dates. Change a page's date whenever its text changes.
@@ -427,4 +427,4 @@ const pages = {
 }
 
 for (const [route, page] of Object.entries(pages)) writePage({ route, ...page })
-console.log(`wrote ${Object.keys(pages).length} pages`)
+console.log(`wrote ${Object.keys(pages).length} pages and a sitemap of ${writeSitemap()} URLs`)
