@@ -256,7 +256,7 @@ describe("DialogSelectModel visibility filtering", () => {
 })
 
 describe("ProviderModelSections direct provider visibility menu", () => {
-  test("lists every provider flat under its name as sent, with Enable all / Disable all, and Stackon Free last", () => {
+  test("lists every provider flat under its name as sent, with Enable all / Disable all, and OpenCode Free last", () => {
     const sonnet = makeModel({ id: "sonnet", name: "Sonnet", providerID: "anthropic", providerName: "Qux" })
 
     const paid = makeModel({
@@ -320,7 +320,7 @@ describe("ProviderModelSections direct provider visibility menu", () => {
       "Foo / Stackon",
       "Foo / Bar",
       "Qux",
-      "Stackon Free",
+      "OpenCode Free",
     ])
 
     clickMenuAction(sections[2], "Enable all models")
@@ -338,7 +338,7 @@ describe("ProviderModelSections direct provider visibility menu", () => {
     ])
   })
 
-  test("separates paid Stackon from Stackon Free", () => {
+  test("separates paid Stackon from OpenCode Free", () => {
     const paid = makeModel({ id: "opus", name: "Opus", providerID: "opencode", providerName: "Stackon", inputCost: 5 })
 
     const free = makeModel({
