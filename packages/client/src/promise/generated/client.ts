@@ -382,6 +382,8 @@ import type {
   WebsearchQueryOutput,
   ExperimentalUsageLimitsInput,
   ExperimentalUsageLimitsOutput,
+  ExperimentalUsagePlanInput,
+  ExperimentalUsagePlanOutput,
   ExperimentalFlagGetInput,
   ExperimentalFlagGetOutput,
   ConfigGetInput,
@@ -2262,6 +2264,18 @@ export function make(options: ClientOptions) {
             {
               method: "GET",
               path: `/api/experimental/usage/limits`,
+              query: { location: input?.["location"] },
+              successStatus: 200,
+              declaredStatuses: [400, 401, 404, 503],
+              empty: false,
+            },
+            requestOptions,
+          ),
+        plan: (input?: ExperimentalUsagePlanInput, requestOptions?: RequestOptions) =>
+          request<ExperimentalUsagePlanOutput>(
+            {
+              method: "GET",
+              path: `/api/experimental/usage/plan`,
               query: { location: input?.["location"] },
               successStatus: 200,
               declaredStatuses: [400, 401, 404, 503],

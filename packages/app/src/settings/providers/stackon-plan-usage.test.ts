@@ -1,0 +1,65 @@
+import { describe, expect, test } from "bun:test"
+import type { StackonPlanUsageInfo } from "@opencode/client/promise"
+import { planUsageView } from "./stackon-plan-usage"
+
+const info: StackonPlanUsageInfo = {
+  plan: { id: "base", name: "Base", periodEnd: 1799625600000 },
+  credits: {
+    available: 1234.56,
+    thisPeriod: 800,
+    carriedOver: 334.56,
+    topUps: 100,
+    nextExpiry: { credits: 334.56, at: 1798761600000 },
+  },
+  used: { medium: 210.4, high: 55, background: 0.9 },
+  manageURL: "https://stackon.ai/console/plan",
+}
+
+describe("planUsageView", () => {
+  test("rounds balances down and usage up, and fills the meter by the share of credits used", () => {
+    const view = planUsageView(info)
+
+    expect(view).toMatchObject({ plan: "Base", renewsAt: 1799625600000, available: 1234, empty: false })
+    expect(view.overdueUntil).toBeUndefined()
+    expect(view.fill).toBeCloseTo(266.3 / (266.3 + 1234.56), 10)
+    expect(view.credits).toEqual([
+      { kind: "period", credits: 800 },
+      { kind: "carried", credits: 334 },
+      { kind: "topups", credits: 100 },
+      { kind: "expiring", credits: 334, at: 1798761600000 },
+    ])
+    expect(view.used).toEqual([
+      { kind: "medium", credits: 211 },
+      { kind: "high", credits: 55 },
+      { kind: "background", credits: 1 },
+    ])
+  })
+
+  test("a used-up plan in a payment grace period reads as empty and overdue, without the rows that hold nothing", () => {
+    const view = planUsageView({
+      ...info,
+      plan: { ...info.plan, graceUntil: 1799884800000 },
+      // A request that overran the last credits leaves a sliver; it isn't a credit to spend.
+      credits: { available: 0.4, thisPeriod: 1000, carriedOver: 0, topUps: 0 },
+      used: { medium: 999.6, high: 0, background: 0 },
+    })
+
+    expect(view).toMatchObject({ available: 0, empty: true, overdueUntil: 1799884800000 })
+    expect(view.fill).toBeCloseTo(0.9996, 10)
+    expect(view.credits).toEqual([{ kind: "period", credits: 1000 }])
+    expect(view.used).toEqual([
+      { kind: "medium", credits: 1000 },
+      { kind: "high", credits: 0 },
+    ])
+  })
+
+  test("a plan with no credits and no usage shows a full meter, not an empty one", () => {
+    const view = planUsageView({
+      ...info,
+      credits: { available: 0, thisPeriod: 0, carriedOver: 0, topUps: 0 },
+      used: { medium: 0, high: 0, background: 0 },
+    })
+
+    expect(view).toMatchObject({ fill: 1, empty: true })
+  })
+})

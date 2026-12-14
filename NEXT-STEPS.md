@@ -196,6 +196,21 @@ upstream adds its own way to do the same):
   `app/test-browser/fixtures/model-selection.ts`.
   It relies on upstream's `experimental.model.resolve` session hook and `ModelResolver` giving an OAuth token to
   `@opencode/ai/providers/anthropic` as `authToken` (a bearer token); recheck both after a sync.
+- Stackon Plan usage meter (2026-12-14): `GET /api/experimental/usage/plan` (`experimental.usage.plan`, next to
+  upstream's `usage.limits` in `protocol/src/groups/usage.ts` and `server/src/handlers/usage.ts`) answers
+  `StackonPlanUsage.Info` (`schema/src/stackon-plan-usage.ts`) or null. The reader is the Location service
+  `core/src/stackon-plan-usage.ts` (registered in `core/src/instance.ts`): null without asking Console while
+  `stackon_plan` is off, signed out, or without an active plan. The plan provider reads Console through the same
+  `StackonPlanUsage.read`. Clients: `data.location.usage.plan` in `client/src/solid/data.ts` (refreshed with the
+  usage limits; a 404 from an older server is null), the "Stackon plan" section at the top of Settings > Providers
+  (`app/src/settings/providers/stackon-plan.tsx`, view model `stackon-plan-usage.ts`, English strings
+  `settings.providers.plan.*`), and a plan view in the TUI's `/usage` (`tui/src/component/usage.tsx`,
+  `tui/src/util/stackon-plan-usage.ts`). Generated: `protocol/openapi.json`, the `client` promise and effect
+  clients, `namespaceTypes("StackonPlanUsage", ...)` in `client/script/generate.ts`, and `["limits", "plan"]` in
+  `client/test/promise.test.ts`; `cli-rs` was not regenerated (see below). Tests:
+  `core/test/stackon-plan-usage.test.ts`, `server/test/usage-plan.test.ts`,
+  `app/src/settings/providers/stackon-plan-usage.test.ts`, `tui/test/util/stackon-plan-usage.test.ts`. The Console
+  integration still carries "· Base plan: 1,234 credits left" in its name.
 - Claude instructions for Stackon Plan models: `AnthropicPlugin` in `packages/core/src/plugin/optimize.ts` also
   appends the Claude prompt for models of the `stackon-plan` provider and models whose `family` starts with
   `claude`, not only IDs containing "claude" (test: `packages/core/test/plugin/optimize.test.ts`, "appends the

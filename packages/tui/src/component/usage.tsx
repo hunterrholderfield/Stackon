@@ -24,6 +24,7 @@ import {
   usageLevel,
   type ModelUsage,
 } from "../util/usage-limits"
+import { planUsage, type PlanUsageLine } from "../util/stackon-plan-usage"
 
 /**
  * The OpenCode Console limits on this location's models. Limits load once; `refresh` reloads them, since spend moves
@@ -72,6 +73,7 @@ export function DialogUsage() {
   const limits = useUsageLimits()
   const dialog = useDialog()
   const theme = useTheme().surface("dialog")
+  const plan = useStackonPlanUsage()
   onMount(() => limits.load(true))
   const key = (model: ModelInfo) => `${model.providerID}/${model.id}`
   const rows = createMemo(() =>
@@ -119,6 +121,8 @@ export function DialogUsage() {
           />
         )}
       </Match>
+      {/* Stackon-only: the Stackon Plan's meter, for installs without OpenCode Console limits to show. */}
+      <Match when={plan()}>{(usage) => <StackonPlanUsage usage={usage()} />}</Match>
       <Match when={limits.info() === null}>
         <DialogLayout header={<DialogHeader title="Usage" />}>
           <text fg={theme.text.muted} wrapMode="word">
@@ -132,6 +136,82 @@ export function DialogUsage() {
         </DialogLayout>
       </Match>
     </Switch>
+  )
+}
+
+/**
+ * Stackon-only (not in upstream): the usage of the active Stackon Plan this location's Stackon Console sign-in has.
+ * The server answers null without asking Console while its `stackon_plan` flag is off. Credits move with every
+ * request, so it reloads each time it is opened.
+ */
+function useStackonPlanUsage() {
+  const data = useData()
+  const location = useLocation()
+  const ref = () => location.ref ?? data.location.default()
+  onMount(() => {
+    data.location.usage.plan.invalidate(ref())
+    void data.location.usage.plan.sync(ref()).catch(() => undefined)
+  })
+  return createMemo(() => {
+    const info = data.location.usage.plan.info(ref())
+    return info ? planUsage(info) : undefined
+  })
+}
+
+function StackonPlanUsage(props: { usage: ReturnType<typeof planUsage> }) {
+  const theme = useTheme().surface("dialog")
+  const lines = (items: readonly PlanUsageLine[]) => (
+    <For each={items}>
+      {(item) => (
+        <box flexDirection="row" justifyContent="space-between">
+          <text fg={theme.text.base}>{item.label}</text>
+          <text fg={theme.text.muted}>{item.value}</text>
+        </box>
+      )}
+    </For>
+  )
+
+  return (
+    <DialogLayout
+      header={
+        <DialogHeader
+          titleView={
+            <text fg={theme.text.base}>
+              <span style={{ fg: theme.text.muted }}>Usage › </span>
+              Stackon {props.usage.plan}
+            </text>
+          }
+        />
+      }
+    >
+      <box gap={1}>
+        <box>
+          <text
+            fg={props.usage.empty ? theme.text.feedback.error.base : theme.text.base}
+            attributes={TextAttributes.BOLD}
+          >
+            {props.usage.available}
+          </text>
+          <text fg={props.usage.overdue ? theme.text.feedback.warning.base : theme.text.muted} wrapMode="word">
+            {props.usage.status}
+          </text>
+        </box>
+        <box>
+          <text fg={theme.text.muted}>Credits</text>
+          {lines(props.usage.credits)}
+        </box>
+        <box>
+          <text fg={theme.text.muted}>Used this billing period</text>
+          {lines(props.usage.used)}
+        </box>
+        <box>
+          <text fg={theme.text.muted} wrapMode="word">
+            1 credit is $0.01 of Claude usage. Upgrade, top up or manage billing:
+          </text>
+          <Link href={props.usage.manageURL} fg={theme.text.base} wrapMode="word" />
+        </box>
+      </box>
+    </DialogLayout>
   )
 }
 

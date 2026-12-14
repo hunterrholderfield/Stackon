@@ -434,6 +434,19 @@ export type WebSearchResult = { url: string; title?: string; content?: string; t
 
 export type UsageLimitsMeter = { percent: number; limited: boolean; resetsAt: number }
 
+export type StackonPlanUsageInfo = {
+  plan: { id: string; name: string; periodEnd: number; graceUntil?: number }
+  credits: {
+    available: number
+    thisPeriod: number
+    carriedOver: number
+    topUps: number
+    nextExpiry?: { credits: number; at: number }
+  }
+  used: { medium: number; high: number; background: number }
+  manageURL: string
+}
+
 export type ConfigModelShort = string
 
 export type McpProtocol = "legacy" | "auto" | "2026-07-28"
@@ -5478,6 +5491,10 @@ export type ExperimentalUsageLimitsInput = {
 }
 
 export type ExperimentalUsageLimitsOutput = { location: LocationPublicRef; data: UsageLimitsInfo | null }
+
+export type ExperimentalUsagePlanInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
+
+export type ExperimentalUsagePlanOutput = { location: LocationPublicRef; data: StackonPlanUsageInfo | null }
 
 export type ExperimentalFlagGetInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
 

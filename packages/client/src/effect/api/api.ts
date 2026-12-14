@@ -47,6 +47,7 @@ import type { Worktree } from "@opencode/schema/worktree"
 import type { Vcs } from "@opencode/schema/vcs"
 import type { WebSearch } from "@opencode/schema/websearch"
 import type { UsageLimits } from "@opencode/schema/usage-limits"
+import type { StackonPlanUsage } from "@opencode/schema/stackon-plan-usage"
 import type { Config } from "@opencode/schema/config"
 
 export type ServerInfoOutput = {
@@ -3206,8 +3207,18 @@ export type ExperimentalUsageLimitsOperation<E = never> = (
   input?: ExperimentalUsageLimitsInput,
 ) => Effect.Effect<ExperimentalUsageLimitsOutput, E>
 
+export type ExperimentalUsagePlanInput = { readonly location?: { readonly directory?: string | undefined } | undefined }
+export type ExperimentalUsagePlanOutput = {
+  readonly location: Location.PublicRef
+  readonly data: StackonPlanUsage.Info | null
+}
+export type ExperimentalUsagePlanOperation<E = never> = (
+  input?: ExperimentalUsagePlanInput,
+) => Effect.Effect<ExperimentalUsagePlanOutput, E>
+
 export interface ExperimentalUsageApi<E = never> {
   readonly limits: ExperimentalUsageLimitsOperation<E>
+  readonly plan: ExperimentalUsagePlanOperation<E>
 }
 
 export type ExperimentalFlagGetInput = { readonly location?: { readonly directory?: string | undefined } | undefined }

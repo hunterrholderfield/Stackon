@@ -18622,6 +18622,111 @@
         "summary": "Get usage limits"
       }
     },
+    "/api/experimental/usage/plan": {
+      "get": {
+        "tags": ["usage"],
+        "operationId": "experimental.usage.plan",
+        "parameters": [
+          {
+            "name": "location",
+            "in": "query",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "directory": {
+                  "anyOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Absolute path of the directory."
+                }
+              },
+              "additionalProperties": false
+            },
+            "required": false,
+            "style": "deepObject",
+            "explode": true,
+            "description": "Location to run the request in, sent as location[directory]. Omit to use the server's default location."
+          }
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "location": {
+                      "$ref": "#/components/schemas/Location.PublicRef"
+                    },
+                    "data": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/StackonPlanUsage.Info"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["location", "data"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "InvalidRequestError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvalidRequestErrorEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "UnauthorizedError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedErrorEncoded"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "LocationNotFoundError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationNotFoundErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "ServiceUnavailableError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServiceUnavailableErrorEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Return the credits and this billing period's usage of the active Stackon Plan the location's Stackon Console sign-in has, or null when it has none. Experimental: may change without compatibility guarantees.",
+        "summary": "Get Stackon plan usage"
+      }
+    },
     "/api/experimental/flag": {
       "get": {
         "tags": ["flag"],
@@ -29700,6 +29805,94 @@
       },
       "Space.Value": {
         "type": "string"
+      },
+      "StackonPlanUsage.Info": {
+        "type": "object",
+        "properties": {
+          "plan": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "periodEnd": {
+                "type": "number",
+                "description": "Milliseconds since the Unix epoch"
+              },
+              "graceUntil": {
+                "type": "number",
+                "description": "Milliseconds since the Unix epoch"
+              }
+            },
+            "required": ["id", "name", "periodEnd"],
+            "additionalProperties": false
+          },
+          "credits": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "thisPeriod": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "carriedOver": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "topUps": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "nextExpiry": {
+                "type": "object",
+                "properties": {
+                  "credits": {
+                    "type": "number",
+                    "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+                  },
+                  "at": {
+                    "type": "number",
+                    "description": "Milliseconds since the Unix epoch"
+                  }
+                },
+                "required": ["credits", "at"],
+                "additionalProperties": false
+              }
+            },
+            "required": ["available", "thisPeriod", "carriedOver", "topUps"],
+            "additionalProperties": false
+          },
+          "used": {
+            "type": "object",
+            "properties": {
+              "medium": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "high": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              },
+              "background": {
+                "type": "number",
+                "description": "Stackon Plan credits; 1 credit is $0.01 of model usage"
+              }
+            },
+            "required": ["medium", "high", "background"],
+            "additionalProperties": false
+          },
+          "manageURL": {
+            "type": "string"
+          }
+        },
+        "required": ["plan", "credits", "used", "manageURL"],
+        "additionalProperties": false
       },
       "TokenUsage.Info": {
         "type": "object",

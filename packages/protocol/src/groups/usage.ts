@@ -1,4 +1,5 @@
 import { Location } from "@opencode/schema/location"
+import { StackonPlanUsage } from "@opencode/schema/stackon-plan-usage"
 import { UsageLimits } from "@opencode/schema/usage-limits"
 import { Schema } from "effect"
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api"
@@ -19,6 +20,23 @@ export const UsageGroup = HttpApiGroup.make("server.usage")
           summary: "Get usage limits",
           description:
             "Return the OpenCode Go allowance and Console budgets of the OpenCode Console workspace the location is signed in to, or null when it isn't signed in.",
+        }),
+      ),
+  )
+  // Stackon-only (not in upstream): the Stackon Plan's usage meter.
+  .add(
+    HttpApiEndpoint.get("usage.plan", "/api/experimental/usage/plan", {
+      query: LocationQuery,
+      success: Location.response(Schema.NullOr(StackonPlanUsage.Info)),
+      error: ServiceUnavailableError,
+    })
+      .annotateMerge(locationQueryOpenApi)
+      .annotateMerge(
+        OpenApi.annotations({
+          identifier: "experimental.usage.plan",
+          summary: "Get Stackon plan usage",
+          description:
+            "Return the credits and this billing period's usage of the active Stackon Plan the location's Stackon Console sign-in has, or null when it has none. Experimental: may change without compatibility guarantees.",
         }),
       ),
   )

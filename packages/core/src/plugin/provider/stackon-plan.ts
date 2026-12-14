@@ -9,9 +9,10 @@ export * as StackonPlan from "./stackon-plan.js"
 import type { Context } from "@opencode/plugin/effect/plugin"
 import { Model } from "@opencode/schema/model"
 import { Duration, Effect, Option, Schema, Scope, Semaphore } from "effect"
-import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
+import type { HttpClient } from "effect/http"
 import { Provider } from "../../provider.js"
 import { StackonConsole } from "../../stackon-console.js"
+import { StackonPlanUsage } from "../../stackon-plan-usage.js"
 import { activeCredential } from "./credential-settings.js"
 
 export const providerID = Provider.ID.make("stackon-plan")
@@ -20,11 +21,6 @@ export const high = Model.ID.make("stackon-high")
 /** Background calls such as session titles. Hidden from the model list; the subscriber's credits pay for them. */
 export const small = Model.ID.make("stackon-small")
 
-const Usage = Schema.Struct({
-  plan: Schema.NullOr(Schema.Struct({ name: Schema.String, status: Schema.String })),
-  credits: Schema.optional(Schema.NullOr(Schema.Struct({ available: Schema.Number }))),
-  manageUrl: Schema.String,
-})
 // The contract's error body: Anthropic's error shape, plus a top-level `manage_url` on plan errors. One inside `error`
 // is still read as a fallback.
 const PlanError = Schema.Struct({
@@ -62,25 +58,11 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
     if (!connection || credential?.type !== "oauth") return undefined
     const server =
       typeof credential.metadata?.server === "string" ? credential.metadata.server : StackonConsole.serverDefault()
-    const response = yield* http.execute(
-      HttpClientRequest.get(`${server}/api/plan/usage`).pipe(
-        HttpClientRequest.acceptJson,
-        HttpClientRequest.bearerToken(credential.access),
-      ),
-    )
-    // 401: Console no longer accepts this device. 403: no plan on the account.
-    if (response.status === 401 || response.status === 403) return undefined
-    // The plan is switched off for everyone: hide it until a later check finds it on. Any other 503 (such as
-    // plan_unavailable) fails below and keeps the last known state.
-    if (response.status === 503) {
-      const body = Option.getOrUndefined(decodeError(yield* response.text))
-      if (body?.error.type === "plan_disabled") return undefined
-    }
-    const usage = yield* HttpClientResponse.filterStatusOk(response).pipe(
-      Effect.flatMap(HttpClientResponse.schemaBodyJson(Usage)),
-    )
+    // Nothing to show (signed out of Console, no plan, or the plan switched off for everyone) hides the provider
+    // until a later check. A failure that may be transient, such as `plan_unavailable`, keeps the last known state.
+    const usage = yield* StackonPlanUsage.read(http, server, credential.access)
     // "active" covers every usable state, a payment grace period included; "ended" and a null plan hide the provider.
-    if (usage.plan?.status !== "active") return undefined
+    if (usage?.plan?.status !== "active") return undefined
     return {
       connection,
       server,

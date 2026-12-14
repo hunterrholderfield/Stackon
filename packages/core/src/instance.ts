@@ -20,6 +20,7 @@ import { FileSystem } from "./filesystem.js"
 import { FileSystemSearch } from "./filesystem/search.js"
 import { Generate } from "./generate.js"
 import { Voice } from "./voice.js"
+import { StackonPlanUsage } from "./stackon-plan-usage.js"
 import { UsageLimits } from "./usage-limits.js"
 import { Form } from "./form.js"
 import { Image } from "./image.js"
@@ -111,6 +112,7 @@ const nodes = [
   Generate.node,
   Voice.node,
   UsageLimits.node,
+  StackonPlanUsage.node,
   McpTool.node,
   SessionInstructions.node,
   SessionRunnerModel.node,

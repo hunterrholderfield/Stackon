@@ -35,6 +35,7 @@ import type {
   SessionInboxCompaction,
   ShellInfo,
   SkillInfo,
+  StackonPlanUsageInfo,
   ToolContent,
   UsageLimitsInfo,
   VcsInfo,
@@ -121,6 +122,8 @@ type LocationData = {
   // The Go allowance and Console budgets of the OpenCode Console workspace the location is signed in to; null when it
   // isn't signed in.
   usageLimits?: UsageLimitsInfo | null
+  // Stackon-only: the usage of the active Stackon Plan the location's Stackon Console sign-in has; null when it has none.
+  stackonPlan?: StackonPlanUsageInfo | null
   // Currently running shell commands for this location, keyed by shell id. Entries are removed
   // once the command exits or is deleted, so this only ever holds in-flight shells.
   shell?: Record<string, ShellWithLocation>
@@ -1682,6 +1685,12 @@ export function createData(config: CreateDataInput) {
       sync.has(`location.usageLimits:${locationKey(location)}`)
     usageLimits.invalidate(location)
     if (loaded) refresh(() => usageLimits.sync(location))
+    // The same holds for the Stackon Plan's usage, which asks Stackon Console.
+    const planLoaded =
+      store.location[locationKey(location)]?.stackonPlan !== undefined ||
+      sync.has(`location.stackonPlan:${locationKey(location)}`)
+    stackonPlan.invalidate(location)
+    if (planLoaded) refresh(() => stackonPlan.sync(location))
   }
 
   function locationResource<Field extends keyof LocationData>(
@@ -1708,6 +1717,15 @@ export function createData(config: CreateDataInput) {
 
   const vcs = locationResource("vcs", (location) => api().vcs.get({ location }))
   const usageLimits = locationResource("usageLimits", (location) => api().experimental.usage.limits({ location }))
+  // Stackon-only. A server older than the plan usage endpoint answers it with a 404: it has no plan to show.
+  const stackonPlan = locationResource("stackonPlan", (location) =>
+    api()
+      .experimental.usage.plan({ location })
+      .catch((error) => {
+        if (!missingEndpoint(error)) throw error
+        return { location: { directory: location.directory }, data: null }
+      }),
+  )
   // Locations whose flags were invalidated by location.shutdown; reconnects skip them until something syncs them again.
   const dormantFlags = new Set<string>()
   const [canonicalDirectory, setCanonicalDirectory] = createStore<Record<string, string>>({})
@@ -2539,7 +2557,12 @@ export function createData(config: CreateDataInput) {
         return flags.list(ref)?.[key] === true
       },
       flags: { list: flags.list, sync: flags.sync, invalidate: flags.invalidate },
-      usage: { limits: usageLimits.list, sync: usageLimits.sync, invalidate: usageLimits.invalidate },
+      usage: {
+        limits: usageLimits.list,
+        sync: usageLimits.sync,
+        invalidate: usageLimits.invalidate,
+        plan: { info: stackonPlan.list, sync: stackonPlan.sync, invalidate: stackonPlan.invalidate },
+      },
       agent: locationResource("agent", (location) => api().agent.list({ location })),
       command: locationResource("command", (location) => api().command.list({ location })),
       config: locationResource("config", async (location) => ({
