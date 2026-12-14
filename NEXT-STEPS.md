@@ -210,7 +210,8 @@ upstream adds its own way to do the same):
   `client/test/promise.test.ts`; `cli-rs` was not regenerated (see below). Tests:
   `core/test/stackon-plan-usage.test.ts`, `server/test/usage-plan.test.ts`,
   `app/src/settings/providers/stackon-plan-usage.test.ts`, `tui/test/util/stackon-plan-usage.test.ts`. The Console
-  integration still carries "· Base plan: 1,234 credits left" in its name.
+  sign-in is named plain "Stackon Console" again: the credits it used to carry in its name (and so in toasts) are
+  the meter's job, and the plan check no longer reloads integrations.
 - Claude instructions for Stackon Plan models: `AnthropicPlugin` in `packages/core/src/plugin/optimize.ts` also
   appends the Claude prompt for models of the `stackon-plan` provider and models whose `family` starts with
   `claude`, not only IDs containing "claude" (test: `packages/core/test/plugin/optimize.test.ts`, "appends the

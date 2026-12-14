@@ -205,10 +205,9 @@ it.live("offers Thinking: Medium and High with an active plan, keeps the backgro
       integrationID: "stackon",
       settings: { baseURL: `${test.url}/api/plan/v1` },
     })
+    // The plan's credits are shown by the usage meter, not in the sign-in's name.
     const integrations = yield* Integration.Service
-    expect((yield* integrations.get(integrationID))?.name).toBe(
-      "Stackon Console · Base plan: 1,234 credits left",
-    )
+    expect((yield* integrations.get(integrationID))?.name).toBe("Stackon Console")
   }),
 )
 
@@ -229,30 +228,27 @@ it.live("stays hidden without a plan, and goes away when the plan ends or the in
   Effect.gen(function* () {
     const test = yield* fixture()
     const integrations = yield* Integration.Service
-    // The name follows the last check, so it shows when a check has run; the provider alone hides as soon as the
-    // sign-in changes.
-    const named = (name: string) =>
-      eventually(integrations.get(integrationID).pipe(Effect.filterOrFail((integration) => integration?.name === name)))
-    const credits = "Stackon Console · Base plan: 1,234 credits left"
     yield* shown
-    yield* named(credits)
 
-    // Signing in again checks again: the plan has ended, or the account never had one (`plan: null`).
+    // Every change of sign-in checks again. The plan has ended, or the account never had one (`plan: null`).
     for (const plan of ["ended", "never"] as const) {
       test.state.plan = plan
       const again = yield* test.signIn
-      yield* named("Stackon Console")
-      expect(yield* offered).toBe(false)
-      test.state.plan = "active"
+      // Back on the first sign-in, the provider would still show from the plan it was last checked with, so it is
+      // hidden only once a check has found the plan gone.
       yield* integrations.connection.remove(again.id)
+      yield* hidden
+      // A new sign-in hides the provider until its own check, so it shows only once that check finds the plan.
+      test.state.plan = "active"
+      const back = yield* test.signIn
       yield* shown
-      yield* named(credits)
+      yield* integrations.connection.remove(back.id)
+      yield* shown
     }
 
     if (!test.signedIn) throw new Error("Expected a sign-in")
     yield* integrations.connection.remove(test.signedIn.id)
     yield* hidden
-    yield* named("Stackon Console")
   }),
 )
 

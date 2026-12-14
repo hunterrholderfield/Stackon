@@ -39,8 +39,6 @@ export const models: readonly Model.Info[] = [
 type Active = {
   readonly connection: NonNullable<Effect.Success<ReturnType<Context["integration"]["connection"]["active"]>>>
   readonly server: string
-  readonly plan: string
-  readonly credits: number
   readonly manageUrl: string
 }
 
@@ -66,8 +64,6 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
     return {
       connection,
       server,
-      plan: usage.plan.name,
-      credits: usage.credits?.available ?? 0,
       manageUrl: usage.manageUrl,
     } satisfies Active
   }).pipe(Effect.scoped, Effect.timeout(Duration.seconds(30)))
@@ -78,20 +74,12 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
         Effect.flatMap((next) => {
           if (JSON.stringify(next) === JSON.stringify(state.current)) return Effect.void
           state.current = next
-          return Effect.all([ctx.provider.reload(), ctx.integration.reload()], { discard: true })
+          return ctx.provider.reload()
         }),
       ),
     )
     .pipe(Effect.catchCause((cause) => Effect.logWarning("Stackon plan check failed", cause)))
 
-  // The plan's credits, where the Console sign-in is listed (the connect dialog and `stackon login`).
-  yield* ctx.integration.transform((editor) => {
-    const active = state.current
-    if (!active || !editor.get(StackonConsole.integrationID)) return
-    editor.update(StackonConsole.integrationID, (integration) => {
-      integration.name = `${integration.name} · ${active.plan} plan: ${Math.floor(active.credits).toLocaleString("en-US")} credits left`
-    })
-  })
   yield* ctx.provider.transform((editor) => {
     const active = state.current
     if (!active) return
