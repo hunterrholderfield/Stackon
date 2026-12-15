@@ -17,7 +17,7 @@ const info: StackonPlanUsageInfo = {
 }
 
 describe("planUsage", () => {
-  test("writes whole credits: balances rounded down, usage rounded up", () => {
+  test("writes whole credits: balances rounded down, usage rounded to the nearest credit", () => {
     expect(planUsage(info)).toEqual({
       plan: "Base plan",
       empty: false,
@@ -31,12 +31,27 @@ describe("planUsage", () => {
         { label: "Expiring Jan 1, 2027", value: "334" },
       ],
       used: [
-        { label: "Thinking: Medium", value: "211" },
+        { label: "Thinking: Medium", value: "210" },
         { label: "Thinking: High", value: "55" },
         { label: "Background (titles and summaries)", value: "1" },
       ],
       manageURL: "https://stackon.ai/console/plan",
     })
+  })
+
+  // Seen in the first desktop trial: 3.45 credits read as 4 and 0.01 as 1, beside 996 available.
+  test("usage under half a credit reads as less than one", () => {
+    expect(
+      planUsage({
+        ...info,
+        credits: { available: 996.54, thisPeriod: 996.54, carriedOver: 0, topUps: 0 },
+        used: { medium: 3.45, high: 0, background: 0.01 },
+      }).used,
+    ).toEqual([
+      { label: "Thinking: Medium", value: "3" },
+      { label: "Thinking: High", value: "0" },
+      { label: "Background (titles and summaries)", value: "less than 1" },
+    ])
   })
 
   test("a used-up plan in a payment grace period says so, and leaves out the lines that hold nothing", () => {

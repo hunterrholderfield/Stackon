@@ -6,7 +6,7 @@ export * as StackonPlanUsage from "./stackon-plan-usage.js"
 import { StackonPlanUsage } from "@opencode/schema/stackon-plan-usage"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { httpClient } from "@opencode/util/effect/app-node-platform"
-import { Context, Duration, Effect, Layer, Option, Schema } from "effect"
+import { Context, Duration, Effect, Layer, Option, PubSub, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { Flag } from "./flag.js"
 import { Integration } from "./integration.js"
@@ -25,6 +25,11 @@ export interface Interface {
    * is off, the install isn't signed in, or the account has no active plan.
    */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
+  /**
+   * Whether each answer `get` had from Console showed an active plan. The plan provider checks its own state 15 minutes
+   * apart, so it follows this to offer the plan's models as soon as the meter has seen a plan start or end.
+   */
+  readonly reads: Stream.Stream<boolean>
 }
 
 export class Service extends Context.Service<Service, Interface>()("@opencode/StackonPlanUsage") {}
@@ -120,6 +125,7 @@ export const layer = Layer.effect(
     const integrations = yield* Integration.Service
     const flags = yield* Flag.Service
     const http = yield* HttpClient.HttpClient
+    const reads = yield* PubSub.sliding<boolean>(1)
 
     const get = Effect.fn("StackonPlanUsage.get")(function* () {
       if (!(yield* flags.enabled("stackon_plan"))) return undefined
@@ -141,10 +147,12 @@ export const layer = Layer.effect(
           orElse: () => Effect.fail(new UnavailableError({ message: "Stackon plan usage timed out" })),
         }),
       )
-      return wire ? info(wire) : undefined
+      const result = wire ? info(wire) : undefined
+      yield* PubSub.publish(reads, result !== undefined)
+      return result
     })
 
-    return Service.of({ get })
+    return Service.of({ get, reads: Stream.fromPubSub(reads) })
   }),
 )
 

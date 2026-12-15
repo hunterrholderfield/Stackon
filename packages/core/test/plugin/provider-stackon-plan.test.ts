@@ -13,6 +13,7 @@ import { PluginHost } from "@opencode/core/plugin/host"
 import { StackonPlugin } from "@opencode/core/plugin/provider/stackon"
 import { StackonPlan } from "@opencode/core/plugin/provider/stackon-plan"
 import { Provider } from "@opencode/core/provider"
+import { StackonPlanUsage } from "@opencode/core/stackon-plan-usage"
 import { Session } from "@opencode/core/session"
 import { SessionModelRequest } from "@opencode/core/session/model-request"
 import { SessionModelTransport } from "@opencode/core/session/model-transport"
@@ -21,10 +22,18 @@ import { expect } from "bun:test"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { Socket } from "effect/socket"
 import { testEffect } from "../lib/effect"
-import { PluginTestLayer } from "./fixture"
+import { makePluginTestLayer, PluginTestLayer } from "./fixture"
 
-const it = testEffect(
-  Layer.merge(PluginTestLayer, SessionModelTransport.layer.pipe(Layer.provide(Socket.layerWebSocketConstructorGlobal))),
+const transport = SessionModelTransport.layer.pipe(Layer.provide(Socket.layerWebSocketConstructorGlobal))
+const it = testEffect(Layer.merge(PluginTestLayer, transport))
+// The usage meter reads the location's own flags, not the ones the plugin is started with here.
+const withPlanFlag = testEffect(
+  Layer.merge(
+    makePluginTestLayer(undefined, undefined, [
+      Flag.node.replace(Flag.testLayer([], { app: { channel: "dev" }, overrides: "stackon_plan" })),
+    ]),
+    transport,
+  ),
 )
 const integrationID = Integration.ID.make("stackon")
 const token = "stk_dev_token"
@@ -121,8 +130,11 @@ const consoleServer = Effect.acquireRelease(
   (fake) => Effect.promise(() => fake.server.stop(true)),
 )
 
-const fixture = Effect.fn(function* (options: { flag?: string; signedIn?: boolean } = {}) {
+const fixture = Effect.fn(function* (
+  options: { flag?: string; signedIn?: boolean; plan?: "active" | "ended" | "never" } = {},
+) {
   const fake = yield* consoleServer
+  fake.state.plan = options.plan ?? "active"
   const credentials = yield* Credential.Service
   const signIn = credentials.create({
     integrationID,
@@ -414,6 +426,26 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     expect(ended.message).toBe(
       "Your Stackon plan isn't active. Subscribe or renew it at https://stackon.test/console/plan?from=app, or choose another model.",
     )
+    yield* hidden
+  }),
+)
+
+// Seen in the first desktop trial: signed in, then subscribed on the website, and the plan's models only appeared at
+// the next 15-minute check although the usage meter already showed the plan.
+withPlanFlag.live("offers the plan as soon as the usage meter reads that it started", () =>
+  Effect.gen(function* () {
+    const test = yield* fixture({ plan: "never" })
+    yield* eventually(Effect.sync(() => test.state.usageRequests).pipe(Effect.filterOrFail((count) => count > 0)))
+    expect(yield* offered).toBe(false)
+
+    test.state.plan = "active"
+    const usage = yield* StackonPlanUsage.Service
+    expect(yield* usage.get()).toMatchObject({ plan: { id: "base" } })
+    yield* shown
+
+    // And the other way: the meter reading that the plan ended hides the models without waiting either.
+    test.state.plan = "ended"
+    expect(yield* usage.get()).toBeUndefined()
     yield* hidden
   }),
 )

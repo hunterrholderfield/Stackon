@@ -1622,6 +1622,7 @@ export const dict = {
   "settings.providers.plan.used.description": "Credits used this billing period",
   "settings.providers.plan.background.title": "Used in the background",
   "settings.providers.plan.background.description": "Session titles and summaries, this billing period",
+  "settings.providers.plan.lessThanOne": "Less than 1",
   "settings.providers.tag.environment": "Environment",
   "settings.providers.tag.config": "Config",
   "settings.providers.tag.custom": "Custom",

@@ -83,7 +83,9 @@ export function StackonPlanSection(props: { directory: string | undefined }) {
       title={language.t(ROW_COPY[item.kind].title)}
       description={language.t(ROW_COPY[item.kind].description, { date: item.at === undefined ? "" : date(item.at) })}
     >
-      <span class="tabular-nums text-v2-text-text-base">{credits(item.credits)}</span>
+      <span class="tabular-nums text-v2-text-text-base">
+        {item.lessThanOne ? language.t("settings.providers.plan.lessThanOne") : credits(item.credits)}
+      </span>
     </SettingsRow>
   )
 

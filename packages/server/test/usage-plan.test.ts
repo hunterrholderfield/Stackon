@@ -4,7 +4,7 @@ import path from "node:path"
 import { expect } from "bun:test"
 import { StackonPlanUsage } from "@opencode/core/stackon-plan-usage"
 import { makeLocationNode } from "@opencode/util/effect/app-node"
-import { Effect, Layer } from "effect"
+import { Effect, Layer, Stream } from "effect"
 import { tmpdir } from "../../core/test/fixture/tmpdir"
 import { it } from "../../core/test/lib/effect"
 import { ServerFetch } from "../src/fetch"
@@ -27,7 +27,7 @@ const request = (get: StackonPlanUsage.Interface["get"]) =>
           StackonPlanUsage.node.replace(
             makeLocationNode({
               service: StackonPlanUsage.Service,
-              layer: Layer.succeed(StackonPlanUsage.Service, StackonPlanUsage.Service.of({ get })),
+              layer: Layer.succeed(StackonPlanUsage.Service, StackonPlanUsage.Service.of({ get, reads: Stream.never })),
               deps: [],
             }),
           ),

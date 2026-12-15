@@ -1,5 +1,5 @@
 import type { ModelInfo } from "@opencode/client"
-import { createMemo, createSignal, Show } from "solid-js"
+import { createMemo, createSignal, onMount, Show } from "solid-js"
 import { useLocal } from "../context/local"
 import { DialogSelect } from "../ui/dialog-select"
 import { useDialog } from "../ui/dialog"
@@ -38,6 +38,17 @@ export function DialogModel(props: { integrationID?: string }) {
   const dialog = useDialog()
   const newDesigns = useNewDesigns()
   const connected = useConnected()
+  const data = useData()
+  const location = useLocation()
+
+  // Stackon-only: reading the plan's usage also tells the server to offer the plan's models when a plan started since
+  // its last check, so someone who subscribed a moment ago finds them here. Without a Console sign-in the server
+  // answers without asking Console.
+  onMount(() => {
+    const ref = location.ref ?? data.location.default()
+    data.location.usage.plan.invalidate(ref)
+    void data.location.usage.plan.sync(ref).catch(() => undefined)
+  })
 
   function select(providerID: string, modelID: string) {
     local.model.set({ providerID, modelID }, { recent: true })

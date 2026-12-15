@@ -6,12 +6,15 @@ export type PlanUsageLine = { readonly label: string; readonly value: string }
 const whole = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
 const day = (at: number) => new Date(at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
 
-/** Credits are written whole: a balance rounds down, usage rounds up, so neither promises nor hides a credit. */
+/**
+ * Credits are written whole: a balance rounds down, so it never promises a credit, and usage rounds to the nearest
+ * credit, so used and available add up to what the plan granted. Usage under half a credit reads "less than 1".
+ */
 export function planUsage(info: StackonPlanUsageInfo) {
   const available = Math.max(0, info.credits.available)
   const expiring = info.credits.nextExpiry
   const left = (value: number) => whole.format(Math.floor(value))
-  const used = (value: number) => whole.format(Math.ceil(value))
+  const used = (value: number) => (value > 0 && value < 0.5 ? "less than 1" : whole.format(Math.round(value)))
   const credits: PlanUsageLine[] = [
     { label: "This billing period", value: left(info.credits.thisPeriod) },
     ...(info.credits.carriedOver >= 1 ? [{ label: "Carried over", value: left(info.credits.carriedOver) }] : []),

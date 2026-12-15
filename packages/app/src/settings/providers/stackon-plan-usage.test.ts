@@ -16,7 +16,7 @@ const info: StackonPlanUsageInfo = {
 }
 
 describe("planUsageView", () => {
-  test("rounds balances down and usage up, and fills the meter by the share of credits used", () => {
+  test("rounds balances down and usage to the nearest credit, and fills the meter by the share of credits used", () => {
     const view = planUsageView(info)
 
     expect(view).toMatchObject({ plan: "Base", renewsAt: 1799625600000, available: 1234, empty: false })
@@ -29,9 +29,26 @@ describe("planUsageView", () => {
       { kind: "expiring", credits: 334, at: 1798761600000 },
     ])
     expect(view.used).toEqual([
-      { kind: "medium", credits: 211 },
+      { kind: "medium", credits: 210 },
       { kind: "high", credits: 55 },
       { kind: "background", credits: 1 },
+    ])
+  })
+
+  // Seen in the first desktop trial: 3.45 credits on Medium read as 4 and 0.01 in the background as 1, beside 996
+  // available, more than the plan granted.
+  test("usage under half a credit reads as less than one, not as a whole credit", () => {
+    const view = planUsageView({
+      ...info,
+      credits: { available: 996.54, thisPeriod: 996.54, carriedOver: 0, topUps: 0 },
+      used: { medium: 3.45, high: 0, background: 0.01 },
+    })
+
+    expect(view.available).toBe(996)
+    expect(view.used).toEqual([
+      { kind: "medium", credits: 3 },
+      { kind: "high", credits: 0 },
+      { kind: "background", credits: 0, lessThanOne: true },
     ])
   })
 

@@ -56,6 +56,13 @@ export function createModelUsage(options: { refresh?: boolean } = {}) {
   onMount(() => {
     if (options.refresh) data.location.usage.invalidate(location().ref)
     void data.location.usage.sync(location().ref).catch(() => undefined)
+    // Stackon-only: reading the plan's usage also tells the server to offer the plan's models when a plan started since
+    // its last check, so someone who subscribed a moment ago finds them in the picker. Without a Console sign-in the
+    // server answers without asking Console.
+
+    if (!options.refresh) return
+    data.location.usage.plan.invalidate(location().ref)
+    void data.location.usage.plan.sync(location().ref).catch(() => undefined)
   })
 
   return (model: Parameters<typeof modelUsage>[1] & Parameters<typeof isFreeModel>[0]): ModelUsageLabel | undefined => {

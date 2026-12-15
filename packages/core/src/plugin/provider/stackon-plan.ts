@@ -1,14 +1,15 @@
 // Stackon-only (not in upstream): the "Stackon" provider of the paid Stackon Plan (stackon-hq
 // docs/paid-plan-design.md, "API contract v1"; Console side: hunterrholderfield/stackon-console, /api/plan/*). It is
 // offered only while this install is signed in to Stackon Console and `GET {console}/api/plan/usage` reports an active
-// plan; the Console plugin (stackon.ts) runs `check` at sign-in, at startup and on its 15-minute sync. Requests use
-// Anthropic's Messages format at `{console}/api/plan/v1` with the device token as a bearer token. The Console's gateway
-// picks the real model and effort, so users only choose a thinking level and get no effort or variant control.
+// plan; the Console plugin (stackon.ts) runs `check` at sign-in, at startup and on its 15-minute sync, and it runs
+// again when the usage meter's read of Console disagrees with what it has. Requests use Anthropic's Messages format at
+// `{console}/api/plan/v1` with the device token as a bearer token. The Console's gateway picks the real model and
+// effort, so users only choose a thinking level and get no effort or variant control.
 export * as StackonPlan from "./stackon-plan.js"
 
 import type { Context } from "@opencode/plugin/effect/plugin"
 import { Model } from "@opencode/schema/model"
-import { Duration, Effect, Option, Schema, Scope, Semaphore } from "effect"
+import { Duration, Effect, Option, Schema, Scope, Semaphore, Stream } from "effect"
 import type { HttpClient } from "effect/http"
 import { Provider } from "../../provider.js"
 import { StackonConsole } from "../../stackon-console.js"
@@ -42,7 +43,11 @@ type Active = {
   readonly manageUrl: string
 }
 
-export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.HttpClient) {
+export const make = Effect.fnUntraced(function* (
+  ctx: Context,
+  http: HttpClient.HttpClient,
+  usage: StackonPlanUsage.Interface,
+) {
   const scope = yield* Scope.Scope
   const loading = Semaphore.makeUnsafe(1)
   // The active plan and the sign-in it was checked for; undefined while there is none.
@@ -79,6 +84,15 @@ export const make = Effect.fnUntraced(function* (ctx: Context, http: HttpClient.
       ),
     )
     .pipe(Effect.catchCause((cause) => Effect.logWarning("Stackon plan check failed", cause)))
+
+  // Someone who signs in and then subscribes would otherwise wait for the next 15-minute check. The meter reads Console
+  // whenever the app shows usage (the model picker opening, Settings), so a read that disagrees with this state checks
+  // at once.
+  yield* usage.reads.pipe(
+    Stream.filter((active) => active !== (state.current !== undefined)),
+    Stream.runForEach(() => check),
+    Effect.forkIn(scope),
+  )
 
   yield* ctx.provider.transform((editor) => {
     const active = state.current

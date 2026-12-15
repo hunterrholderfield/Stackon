@@ -12,6 +12,7 @@ import { Credential } from "../../credential.js"
 import { Flag } from "../../flag.js"
 import { Integration } from "../../integration.js"
 import { StackonConsole } from "../../stackon-console.js"
+import { StackonPlanUsage } from "../../stackon-plan-usage.js"
 import { activeCredential } from "./credential-settings.js"
 import { ProviderRefresh } from "./refresh.js"
 import { StackonPlan } from "./stackon-plan.js"
@@ -135,7 +136,9 @@ export const StackonPlugin = define({
     )
 
     // The Stackon Plan provider follows this sign-in and is checked alongside the key sync.
-    const plan = (yield* Flag.enabled("stackon_plan")) ? yield* StackonPlan.make(ctx, http) : undefined
+    const plan = (yield* Flag.enabled("stackon_plan"))
+      ? yield* StackonPlan.make(ctx, http, yield* StackonPlanUsage.Service)
+      : undefined
     const refresh = plan ? Effect.all([sync, plan.check], { concurrency: 2, discard: true }) : sync
 
     // Sync right after signing in (the new credential becomes active), at startup, and every 15 minutes.

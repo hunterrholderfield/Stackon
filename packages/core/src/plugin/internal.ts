@@ -46,6 +46,7 @@ import { Global } from "@opencode/util/global"
 import { Image } from "../image.js"
 import { InstructionDiscovery } from "../instruction-discovery.js"
 import { Integration } from "../integration.js"
+import { StackonPlanUsage } from "../stackon-plan-usage.js"
 import { Job } from "../job.js"
 import { KV } from "../kv.js"
 import { Location } from "../location.js"
@@ -182,6 +183,8 @@ const nodes = [
   SessionSearchBuild.node,
   SubagentJob.node,
   SharedCache.node,
+  // Stackon-only: the Stackon Plan provider follows the usage meter's reads.
+  StackonPlanUsage.node,
   Shell.node,
   ShellSelect.node,
   Snapshot.node,

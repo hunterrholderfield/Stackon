@@ -38,6 +38,7 @@ import { PushSender } from "@opencode/core/push/sender"
 import { Session } from "@opencode/core/session"
 import { SessionInbox } from "@opencode/core/session/inbox"
 import { SharedCache } from "@opencode/core/shared-cache"
+import { StackonPlanUsage } from "@opencode/core/stackon-plan-usage"
 import { InstructionEntry } from "@opencode/core/session/instruction-entry"
 import { PersistentPty } from "@opencode/core/persistent-pty"
 import { LocationServiceMap } from "@opencode/core/location-service-map"
@@ -148,6 +149,7 @@ export const makePluginTestLayer = (
       SessionInbox.node,
       Session.node,
       SharedCache.node,
+      StackonPlanUsage.node,
       InstructionEntry.node,
       PersistentPty.node,
       LocationServiceMap.node,

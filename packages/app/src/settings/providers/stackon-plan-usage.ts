@@ -5,6 +5,8 @@ export type PlanUsageRow = {
   readonly kind: "period" | "carried" | "topups" | "expiring" | "medium" | "high" | "background"
   /** Whole credits, as written on the row. */
   readonly credits: number
+  /** Some usage, but less than half a credit: written as "Less than 1" rather than 0. */
+  readonly lessThanOne?: true
   /** When an `expiring` row's credits expire. */
   readonly at?: number
 }
@@ -27,8 +29,9 @@ export type PlanUsageView = {
 
 /**
  * Credits are written whole: a balance rounds down, so the meter never promises a credit that isn't there, and usage
- * rounds up, so a request that cost a fraction of a credit still shows. Rows with nothing in them are left out, except
- * this period's credits and the two thinking levels, which are always there to read.
+ * rounds to the nearest credit, so used and available add up to what the plan granted. Usage under half a credit is
+ * "Less than 1", so a request that cost a fraction of a credit still shows. Rows with nothing in them are left out,
+ * except this period's credits and the two thinking levels, which are always there to read.
  */
 export function planUsageView(info: StackonPlanUsageInfo): PlanUsageView {
   const used = info.used.medium + info.used.high + info.used.background
@@ -51,10 +54,16 @@ export function planUsageView(info: StackonPlanUsageInfo): PlanUsageView {
     empty: available < 1,
     credits: credits.filter((row) => row.kind === "period" || row.credits > 0),
     used: [
-      { kind: "medium" as const, credits: Math.ceil(info.used.medium) },
-      { kind: "high" as const, credits: Math.ceil(info.used.high) },
-      { kind: "background" as const, credits: Math.ceil(info.used.background) },
-    ].filter((row) => row.kind !== "background" || row.credits > 0),
+      usedRow("medium", info.used.medium),
+      usedRow("high", info.used.high),
+      ...(info.used.background > 0 ? [usedRow("background", info.used.background)] : []),
+    ],
     manageURL: info.manageURL,
   }
+}
+
+function usedRow(kind: "medium" | "high" | "background", value: number): PlanUsageRow {
+  const credits = Math.round(value)
+
+  return value > 0 && credits === 0 ? { kind, credits, lessThanOne: true } : { kind, credits }
 }
