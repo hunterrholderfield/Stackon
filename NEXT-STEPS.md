@@ -212,6 +212,15 @@ upstream adds its own way to do the same):
   `app/src/settings/providers/stackon-plan-usage.test.ts`, `tui/test/util/stackon-plan-usage.test.ts`. The Console
   sign-in is named plain "Stackon Console" again: the credits it used to carry in its name (and so in toasts) are
   the meter's job, and the plan check no longer reloads integrations.
+  Since 2026-12-14 the meter also drives the plan provider: `StackonPlanUsage.Service.reads` publishes whether each
+  Console read found an active plan, and the provider (`StackonPlan.make`, given the service by `stackon.ts`) checks at
+  once when a read disagrees with it, instead of waiting for its 15-minute check. For that, `StackonPlanUsage.node` is
+  in the built-in plugins' node list in `core/src/plugin/internal.ts` (an upstream file: keep the line through syncs)
+  and in `core/test/plugin/fixture.ts`. The model pickers read the meter when they open (`refreshStackonPlanOnMount`
+  in `app/src/usage/model.tsx`, called by `createModelUsage` and by the free-models picker `providers/models/unpaid.tsx`;
+  `DialogModel` in `tui/src/component/dialog-model.tsx`). Test: "offers the plan as soon as the usage meter reads that
+  it started" in `provider-stackon-plan.test.ts`. Usage on the meter rounds to the nearest credit, with less than half
+  a credit written "Less than 1".
 - Claude instructions for Stackon Plan models: `AnthropicPlugin` in `packages/core/src/plugin/optimize.ts` also
   appends the Claude prompt for models of the `stackon-plan` provider and models whose `family` starts with
   `claude`, not only IDs containing "claude" (test: `packages/core/test/plugin/optimize.test.ts`, "appends the
