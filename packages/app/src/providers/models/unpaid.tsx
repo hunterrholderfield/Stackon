@@ -12,6 +12,7 @@ import { isFreeModel } from "@/providers/models/models"
 import { useIntegrations } from "@/providers/catalog/integrations"
 import { decode64 } from "@/runtime/persistence/base64"
 import { useLanguage } from "@/runtime/i18n/language"
+import { refreshStackonPlanOnMount } from "@/usage/model"
 import { ModelTooltip } from "./tooltip"
 
 type ModelState = ModelSelection
@@ -28,6 +29,12 @@ export const DialogSelectModelUnpaid: Component<{ model?: ModelState }> = (props
   const directory = () => decode64(local.slug())
   const integrations = useIntegrations(directory)
   const language = useLanguage()
+  // Stackon-only: a new subscriber has only free models, so this is the picker they open to look for the plan's.
+  refreshStackonPlanOnMount(() => {
+    const value = directory()
+
+    return value ? { directory: value } : undefined
+  })
   const modelKey = (item: ReturnType<ModelState["list"]>[number]) => `${item.provider.id}:${item.id}`
 
   const currentKey = createMemo(() => {

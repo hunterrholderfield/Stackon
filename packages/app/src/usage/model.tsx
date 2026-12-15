@@ -56,14 +56,9 @@ export function createModelUsage(options: { refresh?: boolean } = {}) {
   onMount(() => {
     if (options.refresh) data.location.usage.invalidate(location().ref)
     void data.location.usage.sync(location().ref).catch(() => undefined)
-    // Stackon-only: reading the plan's usage also tells the server to offer the plan's models when a plan started since
-    // its last check, so someone who subscribed a moment ago finds them in the picker. Without a Console sign-in the
-    // server answers without asking Console.
-
-    if (!options.refresh) return
-    data.location.usage.plan.invalidate(location().ref)
-    void data.location.usage.plan.sync(location().ref).catch(() => undefined)
   })
+
+  if (options.refresh) refreshStackonPlanOnMount(() => location().ref)
 
   return (model: Parameters<typeof modelUsage>[1] & Parameters<typeof isFreeModel>[0]): ModelUsageLabel | undefined => {
     const info = data.location.usage.limits(location().ref)
@@ -81,6 +76,22 @@ export function createModelUsage(options: { refresh?: boolean } = {}) {
     }
   }
 }
+
+/**
+ * Stackon-only: the model pickers read the Stackon Plan's usage when they open. The read also tells the server to offer
+ * the plan's models when a plan started since its last check, so someone who subscribed a moment ago finds them there.
+ * Without a Console sign-in the server answers without asking Console.
+ */
+export function refreshStackonPlanOnMount(location: () => PlanLocation | undefined) {
+  const data = useData()
+  onMount(() => {
+    const ref = location() ?? data.location.default()
+    data.location.usage.plan.invalidate(ref)
+    void data.location.usage.plan.sync(ref).catch(() => undefined)
+  })
+}
+
+type PlanLocation = ReturnType<ReturnType<typeof useData>["location"]["default"]>
 
 /** What the member's Console budgets leave for a paid model, always shown on its row in the model picker. */
 export function ModelUsageTag(props: { usage: ModelUsageLabel }) {
