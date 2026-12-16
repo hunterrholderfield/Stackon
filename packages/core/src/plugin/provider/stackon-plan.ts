@@ -147,7 +147,8 @@ export const make = Effect.fnUntraced(function* (
         : wait && (status === 429 || status === 503)
           ? { "retry-after": wait }
           : undefined
-      // The type stays, so `request_too_large` still reads as a context overflow, which compacts the session.
+      // The type stays, so `request_too_large` still reads as too large (PayloadTooLarge): the session trims older
+      // media or compacts.
       event.response = Response.json({ type: "error", error: { type: body.error.type, message } }, { status, headers })
       // A sign-in or plan error can mean the plan ended or the credits changed; refresh without holding the reply.
       if (status === 401 || status === 402 || status === 403) yield* Effect.forkIn(check, scope)

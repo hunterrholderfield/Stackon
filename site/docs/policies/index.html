@@ -10,6 +10,12 @@
   <meta property="og:description" content="Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration." />
   <meta property="og:url" content="https://stackon.ai/docs/policies" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -159,7 +165,7 @@ merges into <code>policies</code>:</p>
 </thead>
 <tbody><tr>
 <td><code>action</code></td>
-<td><code>provider.use</code>, <code>tool.use</code>, <code>integration.connect</code>, <code>integration.use</code>, <code>mcp.use</code>, <code>skill.use</code>, <code>plugin.use</code>, <code>websearch.use</code></td>
+<td><code>provider.use</code>, <code>tool.use</code>, <code>integration.connect</code>, <code>integration.use</code>, <code>mcp.use</code>, <code>skill.use</code>, <code>plugin.use</code>, <code>websearch.use</code>, <code>experimental.server.pair</code></td>
 <td>The operation being controlled</td>
 </tr>
 <tr>
@@ -328,7 +334,13 @@ delivers; its own policies keep applying either way.</p>
 <td>A <a href="/docs/plugins">plugin</a> by unversioned package name or absolute path</td>
 </tr>
 </tbody></table>
-</div><pre><code class="language-jsonc">{
+</div><p>A Git or URL plugin is allowed by its exact source as npm records it: a plugin listed as
+<code>https://github.com/acme/plugin</code> is recorded as <code>git+https://github.com/acme/plugin.git</code>,
+and <code>acme/plugin</code> as <code>github:acme/plugin</code>. Wildcards don&#39;t allow these, since a wildcard
+over a URL is not a safe boundary; only a bare <code>*</code> does. A <code>file:</code> or other local plugin
+is matched by its absolute path, and an npm alias by the package it installs. A deny also
+matches the plugin as written in config.</p>
+<pre><code class="language-jsonc">{
   &quot;policies&quot;: [
     { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
     { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;github&quot;, &quot;effect&quot;: &quot;allow&quot; },
@@ -377,6 +389,20 @@ the ID of a provider a plugin adds.</p>
 <p>Denied providers are removed even when they work without an API key, such as Exa and
 TinyFish. When every provider is denied, the <code>websearch</code> tool is no longer offered.
 Clients older than 2.2.6 ignore <code>websearch.use</code>.</p>
+<h2 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true">#</a>Remote access</h2>
+<p><code>experimental.server.pair</code> with resource <code>*</code> and <code>deny</code> turns off remote access to the
+background service. Stackon refuses pairing links, devices that already paired, and
+connections from other machines, and doesn&#39;t start the <code>stackon pair --remote</code> tunnel.
+The CLI, desktop app and editors on the same machine keep working.</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;experimental.server.pair&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<p>Put it in managed configuration to enforce it from the moment the service starts and keep
+the tunnel from starting. A Console workspace policy loads asynchronously after startup,
+so once loaded it refuses pairing, paired sessions, and non-loopback connections without
+preventing the tunnel from starting. Run <code>stackon service restart</code> after changing managed
+configuration to stop a running tunnel and close open connections.</p>
 <h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true">#</a>Precedence</h2>
 <p>Ordinary settings let the nearest configuration win. Policies reverse that: statements
 from broader configuration are evaluated later, so they override narrower ones. Managed
@@ -390,7 +416,7 @@ configuration and the connected Console always outrank user and project files.</
 </thead>
 <tbody><tr>
 <td>1 (highest)</td>
-<td>macOS managed preferences (<code>/Library/Managed Preferences/ai.opencode.managed.plist</code>)</td>
+<td>MDM / Group Policy: macOS managed preferences (<code>/Library/Managed Preferences/ai.opencode.managed.plist</code>) or the Windows registry (<code>HKLM\SOFTWARE\Policies\opencode</code>)</td>
 </tr>
 <tr>
 <td>2</td>

@@ -10,6 +10,12 @@
   <meta property="og:description" content="Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles." />
   <meta property="og:url" content="https://stackon.ai/docs/troubleshooting" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -289,7 +295,20 @@ Writing a heap snapshot can pause the process and temporarily increase its memor
 <p><code>OPENCODE_DB</code> can override the database location.</p>
 <div class="callout callout-warning"><p>Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
 daemon, and make a backup before inspecting persistent data with external tools.</p>
-</div><h2 id="report-an-issue"><a class="anchor" href="#report-an-issue" aria-hidden="true">#</a>Report an issue</h2>
+</div><h2 id="illegal-instruction-at-startup"><a class="anchor" href="#illegal-instruction-at-startup" aria-hidden="true">#</a>Illegal instruction at startup</h2>
+<p>If <code>stackon</code> exits right away with <code>Illegal instruction</code> or <code>SIGILL</code>, or the desktop app reports
+<code>Server process terminated by SIGILL</code>, the CPU is probably missing instructions that Stackon needs. Check it against the
+<a href="/docs#system-requirements">system requirements</a>:</p>
+<p><strong>Linux</strong></p>
+<pre><code class="language-bash">grep -o -w -E &#39;sse4_2|popcnt|avx|avx2&#39; /proc/cpuinfo | sort -u
+</code></pre>
+<p><strong>macOS</strong></p>
+<pre><code class="language-bash">sysctl hw.optional.sse4_2 hw.optional.avx1_0 hw.optional.avx2_0
+</code></pre>
+<p>On a CPU without AVX, every crash report includes <code>CPU lacks AVX support</code>, whatever caused the crash. If the CPU meets
+the requirements, or Stackon crashes later instead of at startup, <a href="#report-an-issue">report an issue</a> with the full
+crash output, including the <code>bun.report</code> link.</p>
+<h2 id="report-an-issue"><a class="anchor" href="#report-an-issue" aria-hidden="true">#</a>Report an issue</h2>
 <p>Include the following when reporting a reproducible problem:</p>
 <ul>
 <li>Output from <code>stackon --version</code></li>

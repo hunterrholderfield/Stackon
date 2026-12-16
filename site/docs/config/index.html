@@ -10,6 +10,12 @@
   <meta property="og:description" content="Configure Stackon in opencode.json or opencode.jsonc, and see where config files live, how they take precedence, and how to substitute variables." />
   <meta property="og:url" content="https://stackon.ai/docs/config" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -176,11 +182,17 @@ machine-wide one:</p>
 <pre><code class="language-text">/Library/Managed Preferences/&lt;user&gt;/ai.opencode.managed.plist
 /Library/Managed Preferences/ai.opencode.managed.plist
 </code></pre>
+<p>On Windows, Stackon also reads the <code>Config</code> string value of the
+<code>HKLM\SOFTWARE\Policies\opencode</code> registry key, which Intune and Group Policy
+can set and only administrators can change. It holds the same JSON as
+<code>opencode.json</code>:</p>
+<pre><code class="language-cmd">reg add HKLM\SOFTWARE\Policies\opencode /v Config /t REG_SZ /d &quot;{\&quot;share\&quot;:\&quot;disabled\&quot;}&quot; /f
+</code></pre>
 <p>Managed settings have the highest precedence, so users and projects cannot
-override the values they set, and managed preferences override the system
-directory. Settings alone cannot stop users from adding providers, MCP servers,
-agents, or plugins; use <a href="/docs/policies#precedence">policies</a> in managed
-configuration to enforce restrictions.</p>
+override the values they set, and managed preferences and the registry key
+override the system directory. Settings alone cannot stop users from adding
+providers, MCP servers, agents, or plugins; use <a href="/docs/policies#precedence">policies</a>
+in managed configuration to enforce restrictions.</p>
 <p>Put user settings for every project in the global configuration:</p>
 <pre><code class="language-text">~/.config/opencode/opencode.json(c)
 </code></pre>
@@ -595,8 +607,9 @@ workflows.</p>
 <h3 id="todos"><a class="anchor" href="#todos" aria-hidden="true">#</a>Todos</h3>
 <p>Set <code>todo</code> to <code>true</code> to give agents a <code>todowrite</code> tool for tracking multi-step work. Defaults to <code>false</code>.</p>
 <h3 id="subagent-depth"><a class="anchor" href="#subagent-depth" aria-hidden="true">#</a>Subagent depth</h3>
-<p><code>subagent_depth</code> sets how deeply subagents can start their own subagents. Defaults to <code>1</code>, so a subagent cannot
-start another subagent.</p>
+<p><code>subagent_depth</code> sets how deeply subagents can start their own subagents. Defaults to <code>2</code>, so a subagent can start its own
+subagents, but those cannot start any more.
+The built-in <code>general</code> subagent can start subagents up to this limit, but <code>explore</code> can&#39;t.</p>
 <h3 id="image-generation"><a class="anchor" href="#image-generation" aria-hidden="true">#</a>Image generation</h3>
 <p><code>image_generate</code> sets the default model for the <a href="/docs/tools#image-generate"><code>generate_image</code></a> tool, as
 <code>providerID/modelID</code>, optionally with <code>#variant</code>. When that model isn&#39;t available or can&#39;t handle a request, Stackon

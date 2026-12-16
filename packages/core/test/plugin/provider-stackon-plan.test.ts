@@ -1,5 +1,4 @@
 import { ai, AI, AIError, Message, ToolDefinition } from "@opencode/ai/effect"
-import { RequestExecutor } from "@opencode/ai/internal"
 import { Agent } from "@opencode/core/agent"
 import { Credential } from "@opencode/core/credential"
 import { Flag } from "@opencode/core/flag"
@@ -187,7 +186,7 @@ const send = Effect.fn(function* (modelID: Model.ID, tools?: Tool.Snapshot) {
     })
     return yield* ai
       .stream(prepared.request, prepared.options)
-      .pipe(Stream.runCollect, Effect.provide(AI.layer.pipe(Layer.provide(RequestExecutor.layer), Layer.fresh)))
+      .pipe(Stream.runCollect, Effect.provide(AI.layerFetch.pipe(Layer.fresh)))
   }).pipe(Effect.provide(SessionModelRequest.layer), Effect.provide(ModelResolver.layer))
 })
 
@@ -394,8 +393,8 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     expect(tooLarge.message).toBe(
       "This conversation is larger than a Stackon plan request allows (about 200,000 tokens). Compact the session or start a new one.",
     )
-    // Still a context overflow, so a session compacts instead of failing.
-    expect(tooLarge).toMatchObject({ reason: { _tag: "InvalidRequest", classification: "context-overflow" } })
+    // Still read as too large, so a session trims older media or compacts instead of failing.
+    expect(tooLarge).toMatchObject({ reason: { _tag: "PayloadTooLarge" } })
 
     const revoked = yield* failure(() => planError(401, "authentication_error", "Unknown device token"))
     expect(revoked.message).toContain("Run `stackon login` to sign in again.")

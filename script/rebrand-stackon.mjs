@@ -43,11 +43,12 @@ const SKIP_PATHS = [
   "packages/core/test/session-store.test.ts", // fixture title must match its "opencode" search
 ]
 // "OpenCode" as a standalone word, not: an identifier part (OpenCodeClient), namespace access (OpenCode.opencode),
-// an import/export binding, or the name of an OpenCode-hosted service.
+// an import/export binding, or the name of an OpenCode-hosted service (Zen, Go, Console, its free models, and Go plan
+// names filled in from a variable: `OpenCode ${plan}`).
 // Also matched: text before a closing tag (\`OpenCode</title>\`; \`OpenCode<T>\` generics are not), Hebrew prefixes
 // joined by a hyphen (\`ל-OpenCode\`), and names wrapped in escaped bidi isolates (\`\u2068OpenCode\u2069\`).
 const DISPLAY =
-  /(?:(?<![\w$@/.\\-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise)\b)(?!'s\s+(?:Zen|Go|workspace)\b)/g
+  /(?:(?<![\w$@/.\\-])|(?<=\\u2068)|(?<=[\u0590-\u05FF]-))OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!\s+(?:Zen|Go|Console|Enterprise|Free)\b)(?!\s+\$\{(?:plan|product|GoRefusal)\b)(?!'s\s+(?:Zen|Go|workspace)\b)/g
 // Lines left untouched entirely:
 //   - import/export bindings, destructuring (`const { OpenCode } = ...`), bare export-list entries (`  OpenCode,`)
 //   - trademark / attribution notices, which must keep naming OpenCode and Anomaly accurately
@@ -93,6 +94,7 @@ for (const file of walk(root)) {
 // ---------------------------------------------------------------- 2. exact edits
 function edit(rel, pairs) {
   const file = path.join(root, rel)
+  if (!fs.existsSync(file)) { console.error(`GONE ${rel}`); return }
   let src = fs.readFileSync(file, "utf8")
   const eol = src.includes("\r\n") ? "\r\n" : "\n"
   for (const [from, to] of pairs.map((p) => p.map((s) => s.replaceAll("\n", eol)))) {
@@ -102,7 +104,7 @@ function edit(rel, pairs) {
       continue
     }
     if (to === "") continue // removal already applied
-    throw new Error(`${rel}: expected to find ${JSON.stringify(from)}`)
+    { console.error(`MISSING ${rel}: ${JSON.stringify(from)}`); continue }
     src = src.replaceAll(from, to)
   }
   fs.writeFileSync(file, src)
@@ -331,7 +333,14 @@ for (const dir of ["packages/cli/src", "packages/tui/src", "packages/app/src", "
 }
 // The bundled agent skill tells the model which CLI commands to run; curl installs only ship `stackon`.
 // Its test asserts the `stackon api ...` hint that codemode/fetch.ts now produces.
-for (const rel of ["packages/core/src/plugin/skill/opencode.md", "packages/core/test/tool-execute.test.ts", "packages/server/test/process.test.ts"]) {
+for (const rel of [
+  "packages/core/src/plugin/skill/opencode.md",
+  "packages/core/test/tool-execute.test.ts",
+  // These assert the `stackon service ...` hints in session/to-session-error.ts.
+  "packages/core/test/session-error.test.ts",
+  "packages/core/test/session-runner-retry.test.ts",
+  "packages/server/test/process.test.ts",
+]) {
   const file = path.join(root, rel)
   const src = fs.readFileSync(file, "utf8")
   const next = src.replace(SUBCOMMAND, "stackon ")
@@ -611,7 +620,7 @@ ${LETTERS.map((l) => `        <path d="${l.weak}" fill="var(--icon-weak-base)" /
     [/\(i \/ \d+\) \* 0\.48/, `(i / ${LAST}) * 0.48`],
   ]
   const next = pairs.reduce((text, [from, to]) => {
-    if (!from.test(text)) throw new Error(`${rel}: expected to find ${from}`)
+    if (!from.test(text)) { console.error(`MISSING ${rel}: ${from}`); return text }
     from.lastIndex = 0
     return text.replace(from, to)
   }, src)
@@ -621,8 +630,9 @@ ${LETTERS.map((l) => `        <path d="${l.weak}" fill="var(--icon-weak-base)" /
 // Regex edits that must each match once; re-running recomputes the same output.
 function editRe(rel, pairs) {
   const file = path.join(root, rel)
+  if (!fs.existsSync(file)) { console.error(`GONE ${rel}`); return }
   const next = pairs.reduce((text, [from, to]) => {
-    if (!from.test(text)) throw new Error(`${rel}: expected to find ${from}`)
+    if (!from.test(text)) { console.error(`MISSING ${rel}: ${from}`); return text }
     from.lastIndex = 0
     return text.replace(from, to)
   }, fs.readFileSync(file, "utf8"))

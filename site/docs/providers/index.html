@@ -4,12 +4,18 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Providers · Docs — Stackon</title>
-  <meta name="description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
+  <meta name="description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, a Google AI Ultra plan, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
   <link rel="canonical" href="https://stackon.ai/docs/providers" />
   <meta property="og:title" content="Providers · Docs — Stackon" />
-  <meta property="og:description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
+  <meta property="og:description" content="Connect Stackon to model providers such as OpenCode Go, ChatGPT, a Google AI Ultra plan, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one." />
   <meta property="og:url" content="https://stackon.ai/docs/providers" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -123,7 +129,7 @@
     </nav>
       <article class="docs-body">
         <h1>Providers</h1>
-        <p class="docs-lede">Connect Stackon to model providers such as OpenCode Go, ChatGPT, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one.</p>
+        <p class="docs-lede">Connect Stackon to model providers such as OpenCode Go, ChatGPT, a Google AI Ultra plan, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one.</p>
 <p>Stackon includes a provider and model catalog from <a href="https://models.dev" rel="noopener">models.dev</a>. For most providers, connect an
 account first, then select a model.</p>
 <h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true">#</a>Setup</h2>
@@ -182,6 +188,15 @@ as <code>claude-agent/opus#high</code>.</p>
 /models
 </code></pre>
 <p>See <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> for details.</p>
+<h2 id="google"><a class="anchor" href="#google" aria-hidden="true">#</a>Google</h2>
+<p>Stackon supports Gemini models from Google with a Google AI Ultra plan or a Gemini API key. Run <code>/connect</code>, pick
+Google AI Ultra plan and choose Sign in with Google (AI Ultra), or pick Gemini API key and paste a key from
+<a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a>.</p>
+<p>Signing in with your Google AI Ultra plan is a pilot. It includes a monthly allowance shared across all Gemini models,
+separate from your limits in other Google apps. These requests follow Google&#39;s
+<a href="https://ai.google.dev/gemini-api/terms#unpaid-services" rel="noopener">Unpaid Services Terms</a>: Google logs prompts, code, tool calls
+and responses to improve its models, including through human review. Use a Gemini API key if you need Google&#39;s paid
+data terms. <a href="https://ai.dev/connect" rel="noopener">Learn more</a> about using your plan in other apps.</p>
 <h2 id="custom"><a class="anchor" href="#custom" aria-hidden="true">#</a>Custom</h2>
 <p>Add a provider when its API is not already in the catalog. This OpenAI-compatible example defines the credential,
 runtime package, endpoint, and first model together.</p>
@@ -442,6 +457,10 @@ ID sent to the provider.</p>
 <td>Runtime override for this model. A transcription model names its transcription protocol, such as <code>@opencode/ai/protocols/openai-transcription</code>; a realtime model takes none, since voice sessions start through its API.</td>
 </tr>
 <tr>
+<td><code>realtime</code></td>
+<td>Voice protocol (<code>openai-realtime</code>, <code>openai-live</code>, <code>xai-realtime</code>, or <code>gemini-live</code>), optional supported <code>transports</code> (<code>webrtc</code>, <code>websocket</code>), and optional WebSocket <code>auth</code> mode (<code>ephemeral</code>, <code>none</code>, or <code>direct</code>) for custom gateway or local realtime models.</td>
+</tr>
+<tr>
 <td><code>settings</code></td>
 <td>Model-level Stackon controls and package-specific JSON settings.</td>
 </tr>
@@ -638,6 +657,37 @@ by GitHub when available; otherwise it derives the endpoint from the enterprise 
 <p>The connected account needs Copilot Chat access. If GitHub reports no entitlement, sign up for Copilot Free or ask the
 organization to assign a Copilot seat, then connect again. Stackon fetches the account&#39;s current model list after login
 and whenever the active Copilot account changes.</p>
+<h2 id="kong-ai-gateway"><a class="anchor" href="#kong-ai-gateway" aria-hidden="true">#</a>Kong AI Gateway</h2>
+<p>Point Stackon at a Kong route that runs the <a href="https://developer.konghq.com/plugins/ai-proxy/" rel="noopener">AI Proxy</a> or AI Proxy
+Advanced plugin in its default OpenAI format. Use the route&#39;s URL as Kong serves it, without <code>/chat/completions</code>. Run
+<code>/connect</code>, select Kong AI Gateway, and enter the route URL and your key; the URL is skipped when config or
+<code>KONG_BASE_URL</code> sets it. You can also provide <code>KONG_API_KEY</code> to the Stackon server. The key goes in the <code>apikey</code> header
+that Kong&#39;s <a href="https://developer.konghq.com/plugins/key-auth/" rel="noopener">key-auth</a> plugin reads by default; for a route whose
+<code>key_names</code> name another header, set that header in <code>headers</code> instead of saving a key.</p>
+<p>Kong has no endpoint that lists models. When a route answers <code>GET &lt;route&gt;/models</code> with an OpenAI model list, as Kong&#39;s
+guides set up for clients that need one, Stackon adds those models and refreshes them every 10 minutes. Otherwise list
+the model IDs under <code>models</code>. A route that pins one model in AI Proxy takes only that ID. Models that
+models.dev knows, such as <code>gpt-5.2</code> or <code>openai/gpt-5.2</code>, get its limits, tool and image support and reasoning efforts;
+configured values win.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;kong&quot;: {
+      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://kong.example.com/openai&quot; },
+      &quot;models&quot;: {
+        &quot;gpt-5.2&quot;: {},
+        &quot;coder&quot;: { &quot;modelID&quot;: &quot;house-coder&quot;, &quot;limit&quot;: { &quot;context&quot;: 128000, &quot;output&quot;: 16000 } },
+      },
+    },
+  },
+}
+</code></pre>
+<p>Coding agents send large requests. Raise the AI Proxy plugin&#39;s <code>max_request_body_size</code> on the route, which defaults to
+8 KB in Kong 3.9; a request over it fails with &quot;request body doesn&#39;t contain valid prompts&quot;.</p>
+<p>Discovery authenticates like chat requests. For a route behind Kong&#39;s OpenID Connect plugin, set the provider&#39;s
+<code>identity</code> to one of your <a href="https://opencode.ai/docs/enterprise#company-sign-in" rel="noopener">identities</a>: <code>/connect</code> then offers only its sign-in, and discovery and chat
+send its token. A token in <code>headers</code> works too, for example <code>&quot;Authorization&quot;: &quot;Bearer {env:KONG_TOKEN}&quot;</code>. For Kong
+Konnect&#39;s AI Gateway with company sign-in, see <a href="https://opencode.ai/docs/enterprise#kong-ai-gateway" rel="noopener">AI gateways</a>.</p>
 <h2 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true">#</a>Ollama</h2>
 <p>Start Ollama and pull a model. Stackon probes <code>http://127.0.0.1:11434</code>, discovers completion models, and adds them to
 <code>/models</code> without an account connection.</p>
@@ -679,6 +729,47 @@ models do not appear because Stackon only adds models whose Ollama metadata incl
 <p>LM Studio discovers language models from <code>/api/v1/models</code>. vLLM checks <code>/health</code> before reading <code>/v1/models</code>; its
 discovery cannot infer tool support, so discovered vLLM models start with tools disabled. For another OpenAI-compatible
 runtime, use the <a href="#custom">custom provider</a> recipe and list its models explicitly.</p>
+<h2 id="portkey"><a class="anchor" href="#portkey" aria-hidden="true">#</a>Portkey</h2>
+<div class="callout callout-warning"><p>Portkey support is experimental and may change in any release. It&#39;s on in development builds; in releases, turn it on
+with <code>&quot;experimental&quot;: { &quot;portkey&quot;: true }</code> or <code>OPENCODE_FLAGS=portkey</code>.</p>
+</div><p>Run <code>/connect</code>, select Portkey, and enter a Portkey API key. Stackon lists the models in that workspace&#39;s
+<a href="https://portkey.ai/docs/product/model-catalog" rel="noopener">Model Catalog</a> by their full ID, such as <code>portkey/@openai-prod/gpt-4o</code>.
+Leave the gateway URL empty for Portkey Cloud, or enter your self-hosted or hybrid gateway&#39;s URL, with or without <code>/v1</code>.
+You can also provide <code>PORTKEY_API_KEY</code> and <code>PORTKEY_BASE_URL</code> to the Stackon server, or set them in config:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;experimental&quot;: { &quot;portkey&quot;: true },
+  &quot;providers&quot;: {
+    &quot;portkey&quot;: {
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://portkey-gateway.example.com/v1&quot;,
+        &quot;apiKey&quot;: &quot;{env:PORTKEY_API_KEY}&quot;,
+      },
+      &quot;headers&quot;: { &quot;x-portkey-config&quot;: &quot;pc-team-defaults&quot; },
+    },
+  },
+}
+</code></pre>
+<p>Stackon sends the key in <code>x-portkey-api-key</code> and as a bearer token. Discovery reads <code>/v1/models</code> with the same headers as
+chat requests, so a key or JWT set in <code>headers</code> works without <code>/connect</code>. With a config or <code>x-portkey-provider</code> header,
+Portkey <a href="https://portkey.ai/docs/api-reference/inference-api/models/models" rel="noopener">lists</a> that provider&#39;s own models instead;
+add <code>&quot;x-portkey-fetch-integrated-models&quot;: &quot;true&quot;</code> to keep the catalog&#39;s. The key needs the <code>models.list</code> or
+<code>completions.write</code> scope. A rejected key shows as needing a new key in <code>/connect</code>.</p>
+<p>Portkey Enterprise also accepts a JWT from your identity provider as the key. Define the identity under <code>identities</code>
+(see <a href="https://opencode.ai/docs/enterprise#company-sign-in" rel="noopener">company sign-in</a>), name it as the provider&#39;s <code>identity</code>, and put its token in Portkey&#39;s header, as below.
+Without the header, the token goes as the bearer token, which Portkey reads too. Discovery and chat send the same token,
+<code>/connect</code> offers only <strong>Sign in with</strong> that identity, and while it is signed out the discovered models are hidden.</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;portkey&quot;: { &quot;identity&quot;: &quot;acme&quot;, &quot;headers&quot;: { &quot;x-portkey-api-key&quot;: &quot;{identity:acme}&quot; } },
+  },
+}
+</code></pre>
+<p>Portkey&#39;s list has no limits, capabilities or prices, so Stackon takes them from the same model on models.dev, and leaves
+out the embedding, image and audio models it knows of. A model models.dev doesn&#39;t know keeps tool calling on, takes text
+only, and uses the default limits. Claude models get Anthropic prompt-cache breakpoints. The list refreshes every 10
+minutes and when the key or config changes, and the last list stays during an outage. Override a model under <code>models</code>;
+your values win and the rest comes from discovery.</p>
 <h2 id="gateways"><a class="anchor" href="#gateways" aria-hidden="true">#</a>Gateways</h2>
 <p>OpenRouter uses its native runtime and catalog. Provide <code>OPENROUTER_API_KEY</code> to the Stackon server or connect an
 OpenRouter account, then refer to models with the full OpenRouter model ID after the provider prefix.</p>
@@ -722,6 +813,67 @@ The configuration key becomes the provider prefix and each <code>models</code> k
   },
 }
 </code></pre>
+<h2 id="litellm"><a class="anchor" href="#litellm" aria-hidden="true">#</a>LiteLLM</h2>
+<p>For a team, put the proxy&#39;s URL in the <a href="/docs/config#locations">system config</a> on every machine. Add
+<a href="/docs/policies#providers">policies</a> if LiteLLM should be the only provider:</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;litellm&quot;: { &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://ai.company.example&quot; } },
+  },
+  &quot;policies&quot;: [
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
+    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;litellm&quot;, &quot;effect&quot;: &quot;allow&quot; },
+  ],
+}
+</code></pre>
+<p>Each developer then runs <code>/connect</code>, selects LiteLLM, and picks <strong>Sign in with LiteLLM</strong>. The browser opens the proxy&#39;s
+sign-in page: your identity provider when LiteLLM has SSO set up, otherwise LiteLLM&#39;s username and password. After
+signing in, they pick a team and approve. Stackon lists the models that user and team can use, and renews the
+sign-in by itself, so nobody pastes a key or signs in daily. Removing the connection signs it out on the proxy too.</p>
+<p>To have people sign in with your company&#39;s identity provider instead, through LiteLLM&#39;s JWT auth, see
+<a href="https://opencode.ai/docs/enterprise#litellm" rel="noopener">AI gateways</a>.</p>
+<p>Browser sign-in needs LiteLLM v1.99.0 or later. See LiteLLM&#39;s
+<a href="https://docs.litellm.ai/docs/proxy/cli_sso#browser-sign-in-with-pkce" rel="noopener">CLI sign-in</a> docs for the proxy side, including
+how long a sign-in&#39;s key lasts. LiteLLM&#39;s <a href="https://docs.litellm.ai/docs/proxy/admin_ui_sso" rel="noopener">SSO</a> is free for up to
+5 users and needs a LiteLLM Enterprise license beyond that.</p>
+<p>Without the system config, <code>/connect</code> asks for the proxy URL first. For a single machine, CI or an older proxy, pick
+<strong>LiteLLM API key</strong> instead and enter a LiteLLM key; a virtual key lists only the models it can call. You can also
+provide <code>LITELLM_API_KEY</code> (or <code>LITELLM_PROXY_API_KEY</code>) and <code>LITELLM_BASE_URL</code> (or <code>LITELLM_PROXY_URL</code>) to the
+Stackon server, or set them in config. The URL works with or without <code>/v1</code>. Discovery authenticates like chat
+requests do: with the sign-in or a saved key, the provider&#39;s <code>env</code> variables or <code>settings.apiKey</code>, plus any <code>headers</code>
+set on the provider.</p>
+<pre><code class="language-jsonc">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;providers&quot;: {
+    &quot;litellm&quot;: {
+      &quot;settings&quot;: {
+        &quot;baseURL&quot;: &quot;https://litellm.example.com&quot;,
+        &quot;apiKey&quot;: &quot;{env:LITELLM_API_KEY}&quot;,
+      },
+    },
+  },
+}
+</code></pre>
+<p>Stackon reads the proxy&#39;s <code>/v1/model/info</code> and adds its chat models with their context and output limits, tool calling,
+image and PDF input, reasoning efforts, and prices. Embedding, image, audio and other non-chat models are left out. Tools
+and images stay off for a model unless LiteLLM reports them. Claude models get Anthropic prompt-cache breakpoints. When a
+model name has several deployments, Stackon uses the smallest limits among them. A key that may not read model info
+falls back to <code>/v1/models</code>, which gives limits but no capabilities. Without a cache price, cached tokens are priced as
+input. The list refreshes every 10 minutes and when the key or config changes, and the last list stays during an outage.</p>
+<p>Override a discovered model under <code>models</code>; your values win and the rest comes from LiteLLM. LiteLLM reports no type
+for some image models, so disable one that shows up as a chat model:</p>
+<pre><code class="language-jsonc">{
+  &quot;providers&quot;: {
+    &quot;litellm&quot;: {
+      &quot;models&quot;: {
+        &quot;qwen-coder&quot;: { &quot;capabilities&quot;: { &quot;tools&quot;: true }, &quot;limit&quot;: { &quot;context&quot;: 32768 } },
+        &quot;dall-e&quot;: { &quot;disabled&quot;: true },
+      },
+    },
+  },
+}
+</code></pre>
 <h2 id="errors"><a class="anchor" href="#errors" aria-hidden="true">#</a>Errors</h2>
 <p>Provider and model errors usually identify the failed stage. Check the server process environment and the exact model
 ID before changing packages.</p>
@@ -759,6 +911,10 @@ ID before changing packages.</p>
 <tr>
 <td>Ollama has no models</td>
 <td>Confirm the server exposes <code>/api/tags</code> and <code>/api/show</code> at the path derived from <code>baseURL</code>, and that <code>/api/show</code> reports the <code>completion</code> capability.</td>
+</tr>
+<tr>
+<td><code>Your Google account doesn&#39;t have an eligible Google AI Ultra plan</code></td>
+<td>Sign in with the Google Account that has the plan, or check it at <a href="https://ai.dev/ultra" rel="noopener">ai.dev/ultra</a>.</td>
 </tr>
 <tr>
 <td>Copilot has no models</td>

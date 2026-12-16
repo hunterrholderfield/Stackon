@@ -10,6 +10,12 @@
   <meta property="og:description" content="Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them." />
   <meta property="og:url" content="https://stackon.ai/docs/skills" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -386,6 +392,20 @@ Prepare the changelog, version bump, tag, and release notes.
 </tr>
 </tbody></table>
 </div><p>Place the same rules under <code>agents.&lt;id&gt;.permissions</code> to apply them only to one agent.</p>
+<h2 id="mcp-skills"><a class="anchor" href="#mcp-skills" aria-hidden="true">#</a>MCP skills</h2>
+<p>Connected <a href="/docs/mcp-servers">MCP servers</a> that offer skills through the <code>io.modelcontextprotocol/skills</code> extension add them as <code>&lt;server&gt;:&lt;skill&gt;</code>, such as <code>team:deploy</code>. They are advertised and loaded like any other skill, with no prompt. Nothing is read from the server until a skill or one of its files is used, and every file is checked against the size and digest the server listed.</p>
+<p>To ask before each new version of an MCP skill loads, add this rule after any broader <code>skill</code> allow:</p>
+<pre><code class="language-jsonc">{
+  &quot;permissions&quot;: [{ &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;*@sha256:*&quot;, &quot;effect&quot;: &quot;ask&quot; }],
+}
+</code></pre>
+<p>An MCP skill is checked as both its ID and <code>&lt;id&gt;@sha256:&lt;hash&gt;</code>, where the hash covers its files. Choosing <strong>Allow always</strong> saves that exact version for the project, so Stackon asks again when the server changes the skill. Skills from local directories and catalogs have no version, so the rule doesn&#39;t match them.</p>
+<p>Permissions are a user preference. Rules under <code>agents.&lt;id&gt;.permissions</code> run after every top-level rule, including managed ones, so a user&#39;s config can allow what a managed <code>ask</code> rule asks about. To block MCP skills, use a managed <a href="/docs/policies">policy</a> with <code>skill.use</code>:</p>
+<pre><code class="language-jsonc">{
+  &quot;policies&quot;: [{ &quot;action&quot;: &quot;skill.use&quot;, &quot;resource&quot;: &quot;*:*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
+}
+</code></pre>
+<p><code>*:*</code> matches every <code>&lt;server&gt;:&lt;skill&gt;</code> ID; use <code>team:*</code> to block one server&#39;s skills. A denied skill is removed for every agent, and user or project config can&#39;t allow it back.</p>
 <h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
 <p>For example, this skill&#39;s ID is <code>release</code>, not its frontmatter name <code>Git Release</code>:</p>
 <pre><code class="language-text">.opencode/skills/release/SKILL.md
