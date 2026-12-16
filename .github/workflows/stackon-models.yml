@@ -41,14 +41,15 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
         run: |
-          # A run started by hand always goes ahead.
-          if [ -z "$SCHEDULE" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          hour="$(echo "$SCHEDULE" | cut -d' ' -f2)"
           zone="$(TZ=America/Chicago date +%Z)"
+          echo "Chicago: $(TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z')"
           if [ "$zone" != "CST" ] && [ "$zone" != "CDT" ]; then
             echo "::error::Expected Chicago to be on CST or CDT, got '$zone' (is tzdata missing on the runner?)"
             exit 1
           fi
+          # A run started by hand always goes ahead.
+          if [ -z "$SCHEDULE" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          hour="$(echo "$SCHEDULE" | cut -d' ' -f2)"
           case "$zone:$hour" in
             CDT:13 | CDT:22 | CST:14 | CST:23) echo "run=true" >> "$GITHUB_OUTPUT" ;;
             *) echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not this one: Chicago is on $zone." ;;
