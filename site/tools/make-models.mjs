@@ -3,6 +3,7 @@
 // (Subscriptions tab), inside the home page's shell. The model table, the lab stack and the price line are a snapshot of
 // models.dev (prices and the labs' logos), taken when this runs:
 //   node site/tools/make-models.mjs        (needs network; re-run to refresh prices, then deploy the site)
+// .github/workflows/stackon-models.yml runs it at 8 AM and 5 PM Central and redeploys stackon.ai.
 // The tabs, lab filter, search, sorting and "View all" are in main.js; without JavaScript every section and model shows.
 import { escapeHtml, writePage, writeSitemap } from "./shell.mjs"
 
@@ -30,7 +31,11 @@ const DEFAULT_FREE = "big-pickle"
 const STACK = ["anthropic", "openai", "google", "deepseek", "moonshotai", "zen"]
 
 const api = await (await fetch("https://models.dev/api.json")).json()
-const snapshot = new Date().toISOString().slice(0, 10)
+// When models.dev was checked. The page shows it in the visitor's own time zone (main.js); the stackon-models
+// workflow re-runs this at 8 AM and 5 PM Central. Kept on one line marked data-checked, so the workflow can tell a
+// new check time from a real price change.
+const checked = new Date().toISOString().replace(/\.\d+Z$/, "Z")
+const checkedFallback = `${checked.slice(0, 10)} ${checked.slice(11, 16)} UTC`
 
 const usable = (m) =>
   m.tool_call === true &&
@@ -313,6 +318,8 @@ ${ticks.map(([x, label, minor]) => `            <span${minor ? ' class="minor"' 
           <h3 class="mono">Models you can use</h3>
           <p class="catalog-count" aria-live="polite"><span data-count>${rows.length} models</span> · Prices per 1M tokens</p>
         </div>
+        <p class="catalog-updated"><span class="live-dot" aria-hidden="true"></span>Prices checked
+          <time datetime="${checked}" data-checked data-local-time>${checkedFallback}</time><span class="ago" data-ago></span></p>
         <div class="catalog-tools" data-tools hidden>
           <div class="lab-chips" role="group" aria-label="Filter by lab">
             <button type="button" class="chip" data-lab="" aria-pressed="true">All <span class="n">${rows.length}</span></button>
@@ -360,7 +367,7 @@ ${tableRows}
           <span><span class="na">—</span> Not listed</span>
         </p>
         <p class="catalog-note">Prices are each provider's list prices in US dollars per 1M tokens, from
-        <a href="https://models.dev" rel="noopener">models.dev</a> as of ${snapshot}. The list shows the latest model in
+        <a href="https://models.dev" rel="noopener">models.dev</a>, checked twice a day at 8 AM and 5 PM Central time. The list shows the latest model in
         each family from the major labs; Stackon connects to many more providers and models. Your provider bills you
         directly at its current prices. OpenCode Zen is a separate service run by the OpenCode team, and which of its
         models are free changes often. Lab logos from models.dev.</p>

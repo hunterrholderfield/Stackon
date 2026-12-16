@@ -1,0 +1,104 @@
+name: stackon-models
+run-name: "refresh model prices"
+
+# Keeps stackon.ai/models current: at 8 AM and 5 PM Central it re-runs site/tools/make-models.mjs (prices and logos
+# from models.dev), commits the page to main when a price or model changed, and deploys site/ to stackon.ai so the
+# page also shows when it was last checked. Deploying publishes everything in site/ on main, as `vercel deploy
+# --prod` from site/ does, so site changes that aren't ready belong on a branch.
+#
+# Needs the repository secret VERCEL_TOKEN (a Vercel access token for the team that owns the stackon-site project) and
+# the repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID (from site/.vercel/project.json).
+
+on:
+  schedule:
+    # GitHub schedules are UTC. Each local time has one entry per Central offset; the first step runs only the one that
+    # matches Chicago's clock today, so daylight saving needs no edits.
+    - cron: "0 13 * * *" # 8 AM CDT
+    - cron: "0 14 * * *" # 8 AM CST
+    - cron: "0 22 * * *" # 5 PM CDT
+    - cron: "0 23 * * *" # 5 PM CST
+  workflow_dispatch:
+
+concurrency:
+  group: stackon-models
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  refresh:
+    if: github.repository == 'hunterrholderfield/Stackon'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Only at 8 AM and 5 PM Central
+        id: when
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          # A run started by hand always goes ahead.
+          if [ -z "$SCHEDULE" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          hour="$(echo "$SCHEDULE" | cut -d' ' -f2)"
+          zone="$(TZ=America/Chicago date +%Z)"
+          if [ "$zone" != "CST" ] && [ "$zone" != "CDT" ]; then
+            echo "::error::Expected Chicago to be on CST or CDT, got '$zone' (is tzdata missing on the runner?)"
+            exit 1
+          fi
+          case "$zone:$hour" in
+            CDT:13 | CDT:22 | CST:14 | CST:23) echo "run=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not this one: Chicago is on $zone." ;;
+          esac
+
+      - name: Check out
+        if: steps.when.outputs.run == 'true'
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Set up Node
+        if: steps.when.outputs.run == 'true'
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24"
+
+      - name: Refresh from models.dev
+        if: steps.when.outputs.run == 'true'
+        run: node site/tools/make-models.mjs
+
+      - name: Commit price changes
+        if: steps.when.outputs.run == 'true'
+        run: |
+          # The check time changes on every run; only a change on any other line (a price, a model) is committed.
+          changed="$(git diff -U0 -- site | grep -E '^[+-][^+-]' | grep -v 'data-checked' || true)"
+          if [ -z "$changed" ]; then
+            echo "No price or model changes; deploying with the new check time only."
+            echo "- No price or model changes" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "$changed" | head -40
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site
+          git commit -m "chore(site): refresh model prices from models.dev"
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "- Prices or models changed: committed to main" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Deploy stackon.ai
+        if: steps.when.outputs.run == 'true'
+        working-directory: site
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+          VERCEL_TELEMETRY_DISABLED: "1"
+        run: |
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ] || [ -z "$VERCEL_PROJECT_ID" ]; then
+            echo "::error::Set the VERCEL_TOKEN secret and the VERCEL_ORG_ID and VERCEL_PROJECT_ID variables (see the top of this file)"
+            exit 1
+          fi
+          npx --yes vercel@68.6.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+          echo "- Deployed stackon.ai: prices checked $(grep -o 'datetime="[^"]*" data-checked' models/index.html | cut -d'"' -f2)" >> "$GITHUB_STEP_SUMMARY"

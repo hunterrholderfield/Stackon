@@ -284,3 +284,23 @@ if (catalog) {
   );
   render();
 }
+
+// Times written in UTC by the generators (<time data-local-time>), shown in the visitor's own time zone. Next to the
+// Models page's "Prices checked" time, how long ago that was, updated every minute.
+document.querySelectorAll("time[data-local-time]").forEach((t) => {
+  const when = new Date(t.dateTime);
+  if (Number.isNaN(when.getTime())) return;
+  t.textContent = when.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  t.title = when.toISOString();
+  const ago = t.parentElement.querySelector("[data-ago]");
+  if (!ago) return;
+  const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  const tick = () => {
+    const minutes = Math.round((when.getTime() - Date.now()) / 60000);
+    const [value, unit] =
+      Math.abs(minutes) < 60 ? [minutes, "minute"] : Math.abs(minutes) < 1440 ? [Math.round(minutes / 60), "hour"] : [Math.round(minutes / 1440), "day"];
+    ago.textContent = ` · ${relative.format(value, unit)}`;
+  };
+  tick();
+  setInterval(tick, 60000);
+});

@@ -490,3 +490,9 @@ body.docs main { max-width: none; padding-right: 32px; }
   .model-table td.free-cell { grid-column: 1 / -1; text-align: left !important; }
   .free-band { white-space: normal; border-radius: 12px; }
 }
+/* Models page: when prices were last checked (shown in the visitor's time zone by main.js) */
+.catalog-updated { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; margin: 6px 0 0; color: var(--muted); font: 12.5px var(--mono); }
+.catalog-updated time { color: var(--fg); }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 60%, transparent); animation: live-pulse 2.4s ease-out infinite; margin-right: 2px; }
+@keyframes live-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--live) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live-dot { animation: none; } }
