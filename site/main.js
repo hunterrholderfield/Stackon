@@ -200,34 +200,81 @@ if (tabNav) {
 
 const catalog = document.querySelector("[data-catalog]");
 if (catalog) {
-  const rows = [...catalog.querySelectorAll("tbody tr")];
+  const tbody = catalog.querySelector("tbody");
+  const rows = [...tbody.rows];
   const search = catalog.querySelector("[data-search]");
-  const provider = catalog.querySelector("[data-provider-filter]");
-  const count = catalog.querySelector("[data-count]");
-  let all = false;
-  // Search and the provider filter apply to every model; with neither, only the featured rows show until "View all".
+  const chips = [...catalog.querySelectorAll(".chip")];
+  const headers = [...catalog.querySelectorAll("thead th[aria-sort]")];
+  const state = { lab: "", all: false, sort: null, dir: 1 };
+
+  // Lab chips, search, sorting and "View all" together decide which rows show and in what order. With no lab and no
+  // search, only the featured rows show until "View all".
   const render = () => {
     const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    const filtering = words.length > 0 || provider.value !== "";
+    const filtering = words.length > 0 || state.lab !== "";
     const shown = new Set(
       rows.filter(
         (r) =>
-          (!provider.value || r.dataset.provider === provider.value) &&
+          (!state.lab || r.dataset.provider === state.lab) &&
           words.every((w) => r.dataset.search.includes(w)) &&
-          (filtering || all || r.hasAttribute("data-featured"))
+          (filtering || state.all || r.hasAttribute("data-featured"))
       )
     );
-    rows.forEach((r) => (r.hidden = !shown.has(r)));
-    count.textContent = `Showing ${shown.size} of ${rows.length} models`;
+    const ordered = state.sort ? [...rows].sort(compare) : rows;
+    ordered.forEach((r) => {
+      r.hidden = !shown.has(r);
+      tbody.append(r);
+    });
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.lab === state.lab)));
+    headers.forEach((h) => {
+      const key = h.querySelector("[data-sort]").dataset.sort;
+      h.setAttribute("aria-sort", key === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none");
+    });
+    catalog.querySelector("[data-count]").textContent = `Showing ${shown.size} of ${rows.length} models`;
     catalog.querySelector("[data-empty]").hidden = shown.size > 0;
-    catalog.querySelector("[data-more-wrap]").hidden = filtering || all;
+    catalog.querySelector("[data-more-wrap]").hidden = filtering || state.all;
   };
+  // Names sort alphabetically, numbers numerically; prices a model doesn't list always go last.
+  const compare = (a, b) => {
+    const x = a.dataset[camel(state.sort)];
+    const y = b.dataset[camel(state.sort)];
+    if (x === "" || y === "") return x === y ? 0 : x === "" ? 1 : -1;
+    if (state.sort === "name") return x.localeCompare(y) * state.dir;
+    return (Number(x) - Number(y)) * state.dir;
+  };
+  const camel = (key) => key.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+
   catalog.querySelector("[data-tools]").hidden = false;
   search.addEventListener("input", render);
-  provider.addEventListener("change", render);
+  chips.forEach((c) =>
+    c.addEventListener("click", () => {
+      state.lab = c.dataset.lab;
+      render();
+    })
+  );
+  // A header sorts ascending, then descending (names A to Z first, numbers lowest first), then back to the default.
+  headers.forEach((h) =>
+    h.querySelector("[data-sort]").addEventListener("click", (e) => {
+      const key = e.currentTarget.dataset.sort;
+      if (state.sort !== key) Object.assign(state, { sort: key, dir: 1 });
+      else if (state.dir > 0) state.dir = -1;
+      else state.sort = null;
+      render();
+    })
+  );
   catalog.querySelector("[data-more]").addEventListener("click", () => {
-    all = true;
+    state.all = true;
     render();
   });
+  // A layer of the hero's lab stack opens the table filtered to that lab.
+  document.querySelectorAll("[data-stack] [data-lab]").forEach((slab) =>
+    slab.addEventListener("click", () => {
+      document.querySelector('[data-tab="models"]')?.click();
+      state.lab = slab.dataset.lab;
+      search.value = "";
+      render();
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
   render();
 }

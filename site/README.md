@@ -23,9 +23,11 @@ after editing those parts of `index.html`. Commit the output.
   `privacy/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
 - `node tools/make-models.mjs` writes `models/`: the Models, Data and Subscriptions tabs. The model table is a snapshot
   of [models.dev](https://models.dev) (the latest model in each family from the labs in `LABS`, plus OpenCode Zen's
-  free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The Data tab
-  is a "coming soon" placeholder, and the Subscriptions tab shows free Console sign-in. The tabs, search, provider
-  filter and "View all" are in `main.js`; without JavaScript every tab and every model shows.
+  free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The labs'
+  logos (models.dev, single colour) are inlined into the page as SVG symbols, so it makes no extra requests. The hero's
+  lab stack (`STACK`) and the "From free to frontier" price line are built from the same snapshot. The Data tab is a
+  "coming soon" placeholder, and the Subscriptions tab shows free Console sign-in. The tabs, lab chips, search,
+  column sorting and "View all" are in `main.js`; without JavaScript every tab and every model shows.
 - The generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
   hand and points to it. The home page's structured data (JSON-LD) sits after the footer, so it stays on the home page
   only.
