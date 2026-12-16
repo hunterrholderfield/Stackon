@@ -1,5 +1,25 @@
 [
   {
+    "tag": "v0.3.6",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "Search every session from Home",
+        "description": "Home search now finds sessions by title across everything on this computer's Stackon server, not only your recent sessions."
+      },
+      {
+        "source": "desktop",
+        "title": "The model picker follows your phone",
+        "description": "When Stackon Mobile or another window changes a session's model or agent, the picker in the desktop app updates to match. Windows with many open tabs also stay more responsive."
+      },
+      {
+        "source": "desktop",
+        "title": "Fewer connections to remote MCP servers",
+        "description": "A remote MCP server now shares one connection across all your open projects instead of opening one per project. Set pool: false on a server to keep the old behavior."
+      }
+    ]
+  },
+  {
     "tag": "v0.3.5",
     "highlights": [
       {
