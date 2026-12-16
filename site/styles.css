@@ -309,6 +309,8 @@ body.docs main { max-width: none; padding-right: 32px; }
 /* Models page (/models): the lab stack, tabs, the price line and the model table. Without JavaScript every panel and
    every model shows. Logos are single-colour symbols in currentColor, so they follow the theme. */
 .models-page { --tile: color-mix(in srgb, var(--fg) 6%, var(--bg)); --row-hover: color-mix(in srgb, var(--fg) 4%, transparent); }
+/* Anything the page hides with the hidden attribute stays hidden, even where a rule here sets display. */
+.models-page [hidden] { display: none !important; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .logo { width: 18px; height: 18px; display: block; color: var(--fg); }
 .icon { width: 16px; height: 16px; display: block; flex: none; }

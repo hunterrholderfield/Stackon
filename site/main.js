@@ -205,6 +205,7 @@ if (catalog) {
   const search = catalog.querySelector("[data-search]");
   const chips = [...catalog.querySelectorAll(".chip")];
   const headers = [...catalog.querySelectorAll("thead th[aria-sort]")];
+  const more = catalog.querySelector("[data-more]");
   const state = { lab: "", all: false, sort: null, dir: 1 };
 
   // Lab chips, search, sorting and "View all" together decide which rows show and in what order. With no lab and no
@@ -232,7 +233,10 @@ if (catalog) {
     });
     catalog.querySelector("[data-count]").textContent = `Showing ${shown.size} of ${rows.length} models`;
     catalog.querySelector("[data-empty]").hidden = shown.size > 0;
-    catalog.querySelector("[data-more-wrap]").hidden = filtering || state.all;
+    // The toggle expands to every model and collapses back to the featured ones; a lab or a search shows every match.
+    catalog.querySelector("[data-more-wrap]").hidden = filtering;
+    more.textContent = state.all ? "Show fewer models" : `View all ${rows.length} models`;
+    more.setAttribute("aria-expanded", String(state.all));
   };
   // Names sort alphabetically, numbers numerically; prices a model doesn't list always go last.
   const compare = (a, b) => {
@@ -262,9 +266,11 @@ if (catalog) {
       render();
     })
   );
-  catalog.querySelector("[data-more]").addEventListener("click", () => {
-    state.all = true;
+  more.addEventListener("click", () => {
+    state.all = !state.all;
     render();
+    // After collapsing, the button would be far below the shortened list; bring the table back into view.
+    if (!state.all && catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
   });
   // A layer of the hero's lab stack opens the table filtered to that lab.
   document.querySelectorAll("[data-stack] [data-lab]").forEach((slab) =>
