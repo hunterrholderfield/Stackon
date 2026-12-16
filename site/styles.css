@@ -305,3 +305,51 @@ body.docs main { max-width: none; padding-right: 32px; }
 .status-pill { display: inline-block; font: 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); border: 1px solid var(--accent); padding: 4px 10px; margin-bottom: 20px; }
 .faq-list { color: var(--muted); padding-left: 20px; margin: 0 0 24px; }
 .faq-list li { margin: 6px 0; }
+
+/* Models page (/models): tabs, the model table, subscription cards. Without JavaScript every panel shows. */
+.models-page .hero .lede { margin-bottom: 24px; }
+.tabs { display: flex; gap: 4px; margin: 48px 0 32px; border-bottom: 1px solid var(--line); max-width: 1100px; }
+.tabs a { font: 15px var(--mono); padding: 10px 16px; text-decoration: none; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tabs a:hover { color: var(--fg); }
+.tabs a[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--accent); }
+.tab-panel { max-width: 1100px; scroll-margin-top: 84px; }
+.tabs-ready .tab-panel[hidden] { display: none; }
+.tab-panel + .tab-panel { padding-top: 72px; }
+.tabs-ready .tab-panel + .tab-panel { padding-top: 0; }
+.tab-panel h2.mono { font: 500 32px var(--display); letter-spacing: -0.02em; margin: 0 0 12px; }
+.tab-panel > p { color: var(--muted); max-width: 760px; }
+.tab-panel a:not(.btn) { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+.steps-2 { grid-template-columns: repeat(2, 1fr); }
+.steps .faq-list { font-size: 15px; margin: -8px 0 20px; }
+.steps .faq-list li { border: 0; padding: 0; display: list-item; }
+.tab-panel .lede { margin-bottom: 16px; }
+.model-catalog { margin: 56px 0 24px; }
+.catalog-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.catalog-head h3 { font-size: 22px; font-weight: 500; margin: 0; }
+.catalog-count { color: var(--muted); font: 13px var(--mono); margin: 0; }
+.catalog-tools { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 4px; }
+.catalog-tools input, .catalog-tools select { font: 14px var(--mono); color: var(--fg); background: var(--bg); border: 1px solid var(--line); padding: 8px 12px; }
+.catalog-tools input { flex: 1 1 260px; }
+.catalog-tools input:focus, .catalog-tools select:focus { border-color: var(--accent); outline: none; }
+.model-table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+.model-table th, .model-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; white-space: nowrap; }
+.model-table thead th { font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 400; }
+.model-table tbody th { font-weight: 400; }
+.model-table .model-name { font-weight: 500; display: block; }
+.model-table code { font: 12px var(--mono); color: var(--muted); }
+.model-table .num { text-align: right; font-family: var(--mono); font-size: 13.5px; padding-right: 0; padding-left: 16px; }
+.model-table td.num[colspan] { text-align: left; }
+.model-table tr[hidden] { display: none; }
+.model-table .tags { white-space: normal; }
+.na { color: var(--muted); font-size: 12px; }
+.tag { display: inline-block; font: 11px var(--mono); color: var(--muted); border: 1px solid var(--line); padding: 1px 6px; margin: 0 4px 4px 0; }
+.tag-free { color: var(--live); border-color: currentColor; }
+.catalog-empty { color: var(--muted); }
+.model-catalog .actions { margin-top: 16px; }
+.catalog-note { color: var(--muted); font-size: 13.5px; max-width: 860px; margin-top: 20px; }
+@media (max-width: 900px) {
+  .tabs { margin-top: 32px; }
+  .tabs a { padding: 10px 12px; }
+  .steps-2 { grid-template-columns: 1fr; }
+  .model-table th:nth-child(3), .model-table td.tags { display: none; }
+}

@@ -140,3 +140,94 @@ if (releaseList) {
       releaseList.append(li);
     });
 }
+
+// Models page: the Models / Data / Subscriptions tabs (the URL hash picks one), and the model table's search, provider
+// filter and "View all". Without JavaScript every section shows in order and every model is listed.
+const tabNav = document.querySelector("[data-tabs]");
+if (tabNav) {
+  const tabLinks = [...tabNav.querySelectorAll("[data-tab]")];
+  const panels = [...document.querySelectorAll("[data-panel]")];
+  tabNav.setAttribute("role", "tablist");
+  tabLinks.forEach((a) => {
+    a.setAttribute("role", "tab");
+    a.setAttribute("aria-controls", a.dataset.tab);
+    a.id = `tab-${a.dataset.tab}`;
+  });
+  panels.forEach((p) => {
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", `tab-${p.dataset.panel}`);
+  });
+  const selectTab = (wanted) => {
+    const id = panels.some((p) => p.dataset.panel === wanted) ? wanted : panels[0].dataset.panel;
+    tabLinks.forEach((a) => {
+      const on = a.dataset.tab === id;
+      a.setAttribute("aria-selected", String(on));
+      a.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+  };
+  const openTab = (id) => {
+    history.replaceState(null, "", `#${id}`);
+    selectTab(id);
+  };
+  document.body.classList.add("tabs-ready");
+  selectTab(location.hash.slice(1));
+  tabLinks.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openTab(a.dataset.tab);
+    })
+  );
+  // Arrow keys, Home and End move between tabs, as in any tab list.
+  tabNav.addEventListener("keydown", (e) => {
+    const i = tabLinks.indexOf(document.activeElement);
+    if (i < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const n = tabLinks.length;
+    const next = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
+    openTab(tabLinks[next].dataset.tab);
+    tabLinks[next].focus();
+  });
+  document.querySelectorAll("[data-tab-link]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openTab(a.dataset.tabLink);
+      tabNav.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
+  window.addEventListener("hashchange", () => selectTab(location.hash.slice(1)));
+}
+
+const catalog = document.querySelector("[data-catalog]");
+if (catalog) {
+  const rows = [...catalog.querySelectorAll("tbody tr")];
+  const search = catalog.querySelector("[data-search]");
+  const provider = catalog.querySelector("[data-provider-filter]");
+  const count = catalog.querySelector("[data-count]");
+  let all = false;
+  // Search and the provider filter apply to every model; with neither, only the featured rows show until "View all".
+  const render = () => {
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = words.length > 0 || provider.value !== "";
+    const shown = new Set(
+      rows.filter(
+        (r) =>
+          (!provider.value || r.dataset.provider === provider.value) &&
+          words.every((w) => r.dataset.search.includes(w)) &&
+          (filtering || all || r.hasAttribute("data-featured"))
+      )
+    );
+    rows.forEach((r) => (r.hidden = !shown.has(r)));
+    count.textContent = `Showing ${shown.size} of ${rows.length} models`;
+    catalog.querySelector("[data-empty]").hidden = shown.size > 0;
+    catalog.querySelector("[data-more-wrap]").hidden = filtering || all;
+  };
+  catalog.querySelector("[data-tools]").hidden = false;
+  search.addEventListener("input", render);
+  provider.addEventListener("change", render);
+  catalog.querySelector("[data-more]").addEventListener("click", () => {
+    all = true;
+    render();
+  });
+  render();
+}

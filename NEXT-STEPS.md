@@ -211,8 +211,10 @@ app on each OS are in the run's artifacts.
 
 Edit `site/index.html` (shared header, nav, footer) or `site/tools/make-pages.mjs` (page content). Then:
 
-    node site/tools/make-pages.mjs && bun site/tools/build-docs.mjs
+    node site/tools/make-pages.mjs && node site/tools/make-models.mjs && bun site/tools/build-docs.mjs
     cd site && vercel deploy --prod
+
+`make-models.mjs` also refreshes the `/models` price snapshot from models.dev, so re-run it now and then.
 
 Commit the generated files too. Details: `site/README.md`.
 

@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Models — Stackon</title>
+  <meta name="description" content="The models you can use with Stackon, with list prices per 1M tokens, plus free models and subscriptions: bring your own key, start free, or sign in to Stackon Console for free." />
+  <link rel="canonical" href="https://stackon.ai/models" />
+  <meta property="og:title" content="Models — Stackon" />
+  <meta property="og:description" content="The models you can use with Stackon, with list prices per 1M tokens, plus free models and subscriptions: bring your own key, start free, or sign in to Stackon Console for free." />
+  <meta property="og:url" content="https://stackon.ai/models" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stackon" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
+  <meta property="og:image:width" content="1024" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:alt" content="The Stackon logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("stackon-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body class="models-page">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Stackon home">
+      <img class="logo" src="/assets/mark.svg" alt="" width="30" height="30" />
+      <span class="brand-name">Stack<span class="on">on</span></span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+  </header>
+
+  <nav id="primary-nav" class="sidenav" aria-label="Primary">
+    <ol>
+      <li><a href="/docs"><span>[1]</span> Docs</a></li>
+      <li><a href="/download"><span>[2]</span> Download</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
+      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
+      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
+      <li><a href="/console"><span>[6]</span> Console</a></li>
+      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
+    </ol>
+  </nav>
+
+  <main id="content">
+    <section class="hero">
+      <h1 class="mono">Models<span class="caret" aria-hidden="true"></span></h1>
+      <p class="lede">Use the frontier models from every major lab, open-weight models, or free ones, all from one app. Bring your
+      own key and pay the provider directly: Stackon adds nothing on top.</p>
+      <div class="actions">
+        <a class="btn" href="/download">Download Stackon</a>
+        <a class="btn btn-ghost" href="/docs/providers">Connect a provider</a>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Models page" data-tabs>
+      <a href="#models" data-tab="models">Models</a>
+      <a href="#data" data-tab="data">Data</a>
+      <a href="#subscriptions" data-tab="subscriptions">Subscriptions</a>
+    </nav>
+
+    <section class="tab-panel" id="models" aria-labelledby="models-h" data-panel="models">
+      <h2 id="models-h" class="sr-only">Models</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-n mono">BYO</span>
+          <h3 class="mono">Your keys</h3>
+          <p>Connect Anthropic, OpenAI, Google and 75+ other providers with your own API key. You pay them at their list prices.</p>
+          <a class="btn btn-ghost" href="/docs/providers">Providers</a>
+        </li>
+        <li>
+          <span class="step-n mono">$0</span>
+          <h3 class="mono">Free to start</h3>
+          <p>With no provider connected, OpenCode Zen's free models work without an account. Big Pickle is the default.</p>
+          <a class="btn btn-ghost" href="/download">Download</a>
+        </li>
+        <li>
+          <span class="step-n mono">Local</span>
+          <h3 class="mono">Your hardware</h3>
+          <p>Run models with Ollama, LM Studio or any OpenAI-compatible server, with no per-token cost at all.</p>
+          <a class="btn btn-ghost" href="/docs/models">Models docs</a>
+        </li>
+      </ol>
+
+      <div class="model-catalog" data-catalog>
+        <div class="catalog-head">
+          <h3 class="mono">Models you can use</h3>
+          <p class="catalog-count" aria-live="polite" data-count>47 models</p>
+        </div>
+        <div class="catalog-tools" data-tools hidden>
+          <label class="sr-only" for="model-search">Search models</label>
+          <input id="model-search" type="search" placeholder="Search models" autocomplete="off" data-search />
+          <label class="sr-only" for="model-provider">Provider</label>
+          <select id="model-provider" data-provider-filter>
+            <option value="">All providers</option>
+            <option value="anthropic">Anthropic</option>
+            <option value="openai">OpenAI</option>
+            <option value="google">Google</option>
+            <option value="xai">SpaceXSI</option>
+            <option value="deepseek">DeepSeek</option>
+            <option value="mistral">Mistral</option>
+            <option value="moonshotai">Moonshot AI</option>
+            <option value="zai">Z.AI</option>
+            <option value="alibaba">Alibaba</option>
+            <option value="minimax">MiniMax</option>
+            <option value="zen">OpenCode Zen</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="model-table">
+            <caption class="sr-only">Models with their context window and list prices in US dollars per 1M tokens</caption>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Provider</th>
+                <th scope="col">Features</th>
+                <th scope="col" class="num">Context</th>
+                <th scope="col" class="num">Input</th>
+                <th scope="col" class="num">Output</th>
+                <th scope="col" class="num">Cache read</th>
+                <th scope="col" class="num">Cache write</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr data-provider="anthropic" data-search="claude fable 5.2 claude-fable-5-2 anthropic" data-featured>
+            <th scope="row"><span class="model-name">Claude Fable 5.2</span> <code>claude-fable-5-2</code></th>
+            <td>Anthropic</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$8.00</td><td class="num">$40.00</td><td class="num">$0.20</td><td class="num">$10.00</td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-6.3 astra gpt-6.3-astra openai" data-featured>
+            <th scope="row"><span class="model-name">GPT-6.3 Astra</span> <code>gpt-6.3-astra</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$8.00</td><td class="num">$40.00</td><td class="num">$0.40</td><td class="num">$10.00</td>
+          </tr>
+          <tr data-provider="google" data-search="gemini 4 neon gemini-4-neon google" data-featured>
+            <th scope="row"><span class="model-name">Gemini 4 Neon</span> <code>gemini-4-neon</code></th>
+            <td>Google</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.15</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="xai" data-search="grok 4.7 grok-4.7 spacexsi" data-featured>
+            <th scope="row"><span class="model-name">Grok 4.7</span> <code>grok-4.7</code></th>
+            <td>SpaceXSI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">500K</td>
+            <td class="num">$2.00</td><td class="num">$6.00</td><td class="num">$0.50</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="deepseek" data-search="deepseek v4.1 flash 1214 deepseek-flash deepseek" data-featured>
+            <th scope="row"><span class="model-name">DeepSeek V4.1 Flash 1214</span> <code>deepseek-flash</code></th>
+            <td>DeepSeek</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.003</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="mistral" data-search="mistral large 4 mistral-large-4 mistral" data-featured>
+            <th scope="row"><span class="model-name">Mistral Large 4</span> <code>mistral-large-4</code></th>
+            <td>Mistral</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.70</td><td class="num">$2.10</td><td class="num">$0.07</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="moonshotai" data-search="kimi k3.1 pro kimi-k3.1-pro moonshot ai" data-featured>
+            <th scope="row"><span class="model-name">Kimi K3.1 Pro</span> <code>kimi-k3.1-pro</code></th>
+            <td>Moonshot AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.20</td><td class="num">$2.00</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-5.4 glm-5.4 z.ai" data-featured>
+            <th scope="row"><span class="model-name">GLM-5.4</span> <code>glm-5.4</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$1.40</td><td class="num">$4.40</td><td class="num">$0.26</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="alibaba" data-search="qwen4 35b-a3b qwen4-35b-a3b alibaba" data-featured>
+            <th scope="row"><span class="model-name">Qwen4 35B-A3B</span> <code>qwen4-35b-a3b</code></th>
+            <td>Alibaba</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.06</td><td class="num">$0.36</td><td class="num">$0.003</td><td class="num">$0.075</td>
+          </tr>
+          <tr data-provider="minimax" data-search="minimax-m4-highspeed minimax-m4-highspeed minimax" data-featured>
+            <th scope="row"><span class="model-name">MiniMax-M4-Highspeed</span> <code>MiniMax-M4-Highspeed</code></th>
+            <td>MiniMax</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$1.60</td><td class="num">$6.20</td><td class="num">$0.10</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="big pickle big-pickle opencode zen" data-featured>
+            <th scope="row"><span class="model-name">Big Pickle</span> <code>big-pickle</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span></td>
+            <td class="num">200K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="anthropic" data-search="claude haiku 5.5 claude-haiku-5-5 anthropic">
+            <th scope="row"><span class="model-name">Claude Haiku 5.5</span> <code>claude-haiku-5-5</code></th>
+            <td>Anthropic</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.10</td><td class="num">$0.50</td><td class="num">$0.01</td><td class="num">$0.125</td>
+          </tr>
+          <tr data-provider="anthropic" data-search="claude sonnet 5.5 claude-sonnet-5-5 anthropic">
+            <th scope="row"><span class="model-name">Claude Sonnet 5.5</span> <code>claude-sonnet-5-5</code></th>
+            <td>Anthropic</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td><td class="num">$2.50</td>
+          </tr>
+          <tr data-provider="anthropic" data-search="claude opus 5.5 claude-opus-5-5 anthropic">
+            <th scope="row"><span class="model-name">Claude Opus 5.5</span> <code>claude-opus-5-5</code></th>
+            <td>Anthropic</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$4.00</td><td class="num">$20.00</td><td class="num">$0.20</td><td class="num">$5.00</td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-6.2 sol gpt-6.2-sol openai">
+            <th scope="row"><span class="model-name">GPT-6.2 Sol</span> <code>gpt-6.2-sol</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$2.00</td><td class="num">$10.00</td><td class="num">$0.10</td><td class="num">$2.50</td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-6.1 terra gpt-6.1-terra openai">
+            <th scope="row"><span class="model-name">GPT-6.1 Terra</span> <code>gpt-6.1-terra</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$1.00</td><td class="num">$5.00</td><td class="num">$0.05</td><td class="num">$1.25</td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-6 luna gpt-6-luna openai">
+            <th scope="row"><span class="model-name">GPT-6 Luna</span> <code>gpt-6-luna</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.10</td><td class="num">$0.50</td><td class="num">$0.01</td><td class="num">$0.125</td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-5.5 gpt-5.5 openai">
+            <th scope="row"><span class="model-name">GPT-5.5</span> <code>gpt-5.5</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$5.00</td><td class="num">$30.00</td><td class="num">$0.50</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-5.5 pro gpt-5.5-pro openai">
+            <th scope="row"><span class="model-name">GPT-5.5 Pro</span> <code>gpt-5.5-pro</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$30.00</td><td class="num">$180.00</td><td class="num"><span class="na">Not listed</span></td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="openai" data-search="gpt-5.4 mini gpt-5.4-mini openai">
+            <th scope="row"><span class="model-name">GPT-5.4 mini</span> <code>gpt-5.4-mini</code></th>
+            <td>OpenAI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">400K</td>
+            <td class="num">$0.75</td><td class="num">$4.50</td><td class="num">$0.075</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="google" data-search="gemini 3.8 flash gemini-3.8-flash google">
+            <th scope="row"><span class="model-name">Gemini 3.8 Flash</span> <code>gemini-3.8-flash</code></th>
+            <td>Google</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.75</td><td class="num">$3.75</td><td class="num">$0.075</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="google" data-search="gemini 3.5 flash lite gemini-3.5-flash-lite google">
+            <th scope="row"><span class="model-name">Gemini 3.5 Flash Lite</span> <code>gemini-3.5-flash-lite</code></th>
+            <td>Google</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.30</td><td class="num">$2.50</td><td class="num">$0.03</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="google" data-search="gemma 4 31b it gemma-4-31b-it google">
+            <th scope="row"><span class="model-name">Gemma 4 31B IT</span> <code>gemma-4-31b-it</code></th>
+            <td>Google</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">262K</td>
+            <td class="num">$0</td><td class="num">$0</td><td class="num"><span class="na">Not listed</span></td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="deepseek" data-search="deepseek v4 pro deepseek-v4-pro deepseek">
+            <th scope="row"><span class="model-name">DeepSeek V4 Pro</span> <code>deepseek-v4-pro</code></th>
+            <td>DeepSeek</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$0.66</td><td class="num">$1.98</td><td class="num">$0.022</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="mistral" data-search="mistral small 4 mistral-small-2603 mistral">
+            <th scope="row"><span class="model-name">Mistral Small 4</span> <code>mistral-small-2603</code></th>
+            <td>Mistral</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">262K</td>
+            <td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.015</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="mistral" data-search="ministral 3 8b ministral-8b-2512 mistral">
+            <th scope="row"><span class="model-name">Ministral 3 8B</span> <code>ministral-8b-2512</code></th>
+            <td>Mistral</td>
+            <td class="tags"><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">262K</td>
+            <td class="num">$0.15</td><td class="num">$0.15</td><td class="num">$0.015</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="moonshotai" data-search="kimi k3 kimi-k3 moonshot ai">
+            <th scope="row"><span class="model-name">Kimi K3</span> <code>kimi-k3</code></th>
+            <td>Moonshot AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num">$3.00</td><td class="num">$15.00</td><td class="num">$0.30</td><td class="num">$3.00</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-5.3-flashx glm-5.3-flashx z.ai">
+            <th scope="row"><span class="model-name">GLM-5.3-FlashX</span> <code>glm-5.3-flashx</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.37</td><td class="num">$1.25</td><td class="num">$0.075</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-5v-turbo glm-5v-turbo z.ai">
+            <th scope="row"><span class="model-name">GLM-5V-Turbo</span> <code>glm-5v-turbo</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">203K</td>
+            <td class="num">$1.20</td><td class="num">$4.00</td><td class="num">$0.24</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-5-turbo glm-5-turbo z.ai">
+            <th scope="row"><span class="model-name">GLM-5-Turbo</span> <code>glm-5-turbo</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span></td>
+            <td class="num">203K</td>
+            <td class="num">$1.20</td><td class="num">$4.00</td><td class="num">$0.24</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-4.6v glm-4.6v z.ai">
+            <th scope="row"><span class="model-name">GLM-4.6V</span> <code>glm-4.6v</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">131K</td>
+            <td class="num">$0.30</td><td class="num">$0.90</td><td class="num">$0.05</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-4.6v-flash glm-4.6v-flash z.ai">
+            <th scope="row"><span class="model-name">GLM-4.6V-Flash</span> <code>glm-4.6v-flash</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">131K</td>
+            <td class="num">$0</td><td class="num">$0</td><td class="num">$0</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="zai" data-search="glm-4.5-air glm-4.5-air z.ai">
+            <th scope="row"><span class="model-name">GLM-4.5-Air</span> <code>glm-4.5-air</code></th>
+            <td>Z.AI</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Open weights</span></td>
+            <td class="num">131K</td>
+            <td class="num">$0.20</td><td class="num">$1.10</td><td class="num">$0.03</td><td class="num">$0</td>
+          </tr>
+          <tr data-provider="alibaba" data-search="qwen4 max qwen4-max alibaba">
+            <th scope="row"><span class="model-name">Qwen4 Max</span> <code>qwen4-max</code></th>
+            <td>Alibaba</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$1.41</td><td class="num">$4.24</td><td class="num">$0.071</td><td class="num">$1.77</td>
+          </tr>
+          <tr data-provider="alibaba" data-search="qwen3.8 omni flash qwen3.8-omni-flash alibaba">
+            <th scope="row"><span class="model-name">Qwen3.8 Omni Flash</span> <code>qwen3.8-omni-flash</code></th>
+            <td>Alibaba</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.15</td><td class="num">$0.47</td><td class="num">$0.016</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="alibaba" data-search="qwen3.8 flash qwen3.8-flash alibaba">
+            <th scope="row"><span class="model-name">Qwen3.8 Flash</span> <code>qwen3.8-flash</code></th>
+            <td>Alibaba</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.113</td><td class="num">$0.382</td><td class="num">$0.014</td><td class="num">$0.177</td>
+          </tr>
+          <tr data-provider="alibaba" data-search="qwen3.7 plus qwen3.7-plus alibaba">
+            <th scope="row"><span class="model-name">Qwen3.7 Plus</span> <code>qwen3.7-plus</code></th>
+            <td>Alibaba</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.276</td><td class="num">$1.10</td><td class="num">$0.056</td><td class="num">$0.344</td>
+          </tr>
+          <tr data-provider="minimax" data-search="minimax-m3.1-flash minimax-m3.1-flash minimax">
+            <th scope="row"><span class="model-name">MiniMax-M3.1-Flash</span> <code>MiniMax-M3.1-Flash</code></th>
+            <td>MiniMax</td>
+            <td class="tags"><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1M</td>
+            <td class="num">$0.15</td><td class="num">$0.60</td><td class="num">$0.015</td><td class="num"><span class="na">Not listed</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="deepseek v4.1 flash 1214 free deepseek-v4.1-flash-free opencode zen">
+            <th scope="row"><span class="model-name">DeepSeek V4.1 Flash 1214 Free</span> <code>deepseek-v4.1-flash-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">200K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="flint 1.1 free flint-v1.1-free opencode zen">
+            <th scope="row"><span class="model-name">Flint 1.1 Free</span> <code>flint-v1.1-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Open weights</span></td>
+            <td class="num">262K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="hy4 flash free hy4-flash-free opencode zen">
+            <th scope="row"><span class="model-name">Hy4 flash Free</span> <code>hy4-flash-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="iceman free iceman-free opencode zen">
+            <th scope="row"><span class="model-name">Iceman Free</span> <code>iceman-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span></td>
+            <td class="num">262K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="mimo-v2.6-flash free mimo-v2.6-flash-free opencode zen">
+            <th scope="row"><span class="model-name">MiMo-V2.6-Flash Free</span> <code>mimo-v2.6-flash-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">200K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="muse ember 1.1 free muse-ember-1.1-free opencode zen">
+            <th scope="row"><span class="model-name">Muse Ember 1.1 Free</span> <code>muse-ember-1.1-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Images</span></td>
+            <td class="num">1.05M</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="nemotron 3.5 lightning free nemotron-3.5-lightning-free opencode zen">
+            <th scope="row"><span class="model-name">Nemotron 3.5 Lightning Free</span> <code>nemotron-3.5-lightning-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Open weights</span></td>
+            <td class="num">262K</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="nemotron 3.5 super vl free nemotron-3.5-super-vl-free opencode zen">
+            <th scope="row"><span class="model-name">Nemotron 3.5 Super VL Free</span> <code>nemotron-3.5-super-vl-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span><span class="tag">Images</span><span class="tag">Open weights</span></td>
+            <td class="num">1.05M</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+          <tr data-provider="zen" data-search="tidepool alpha free tidepool-alpha-free opencode zen">
+            <th scope="row"><span class="model-name">Tidepool Alpha Free</span> <code>tidepool-alpha-free</code></th>
+            <td>OpenCode Zen</td>
+            <td class="tags"><span class="tag tag-free">Free</span><span class="tag">Reasoning</span></td>
+            <td class="num">1.05M</td>
+            <td class="num" colspan="4"><strong>Free</strong> <span class="na">through OpenCode Zen</span></td>
+          </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="catalog-empty" data-empty hidden>No models match. Stackon connects to many more providers than this list shows: see <a href="/docs/providers">Providers</a>.</p>
+        <div class="actions" data-more-wrap hidden><button class="btn btn-ghost" type="button" data-more>View all 47 models</button></div>
+        <p class="catalog-note">Prices are each provider's list prices in US dollars per 1M tokens, from
+        <a href="https://models.dev" rel="noopener">models.dev</a> as of 2026-12-16. The list shows the latest model in
+        each family from the major labs; Stackon connects to many more providers and models. Your provider bills you
+        directly at its current prices. OpenCode Zen is a separate service run by the OpenCode team, and which of its
+        models are free changes often.</p>
+      </div>
+
+      <div class="callout callout-note">
+        <p><strong>Looking for a subscription?</strong> Stackon Console is free, and plans you already pay for, such as
+        ChatGPT, GitHub Copilot or Google AI Ultra, connect without an API key. <a href="#subscriptions" data-tab-link="subscriptions">See subscriptions</a>.</p>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="data" aria-labelledby="data-h" data-panel="data">
+      <span class="status-pill">Coming soon</span>
+      <h2 id="data-h" class="mono">Model data</h2>
+      <p class="lede">Which models people use with Stackon, how that changes over time, and what they cost.</p>
+      <ul class="faq-list">
+        <li>Top models by usage, this week and over time</li>
+        <li>Trends by model and by lab</li>
+        <li>Prices, cache use and typical cost per session</li>
+      </ul>
+      <p>Stackon doesn't collect model usage today. Anything published here will be aggregated across users, and the
+      <a href="/privacy">Privacy Policy</a> will say what is collected before it starts. Until then, see
+      <a href="https://models.dev" rel="noopener">models.dev</a> for each model's capabilities and prices.</p>
+    </section>
+
+    <section class="tab-panel" id="subscriptions" aria-labelledby="subscriptions-h" data-panel="subscriptions">
+      <h2 id="subscriptions-h" class="sr-only">Subscriptions</h2>
+      <ol class="steps steps-2">
+        <li>
+          <span class="step-n mono">Free</span>
+          <h3 class="mono">Stackon Console</h3>
+          <p>Sign in with GitHub, Microsoft or Apple. Save your provider keys once, encrypted, and every Stackon you sign in
+          to uses them. See and remove the devices you've signed in. No subscription and no card.</p>
+          <ul class="faq-list">
+            <li>$0, with every Console feature</li>
+            <li>Keys stay yours: you pay your providers directly</li>
+            <li>Sign in from the desktop app or with <code>stackon login</code></li>
+          </ul>
+          <a class="btn" href="/console">Sign in to Console</a>
+        </li>
+        <li>
+          <span class="step-n mono">BYO</span>
+          <h3 class="mono">A plan you already have</h3>
+          <p>Use a subscription instead of an API key: a ChatGPT Plus or Pro plan, GitHub Copilot, or a Google AI Ultra
+          plan. Run <code>/connect</code> in Stackon and sign in with it.</p>
+          <a class="btn btn-ghost" href="/docs/providers">How to connect</a>
+        </li>
+      </ol>
+      <p class="catalog-note">The Stackon app itself is free and open source. See <a href="/pricing">Pricing</a>.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav aria-label="Secondary">
+      <ul>
+        <li><a data-link="community" href="#">Community</a></li>
+        <li><a href="/changelog">Changelog</a></li>
+        <li><a href="/brand">Brand</a></li>
+        <li><a href="/legal">Legal</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+      </ul>
+    </nav>
+    <div class="foot-row">
+      <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
+      <span class="copy">© <span id="year"></span> Stackon</span>
+    </div>
+    <div class="wordmark" aria-label="Stackon" role="img">
+      <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
+    </div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <script src="/main.js" defer></script>
+</body>
+</html>
