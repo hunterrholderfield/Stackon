@@ -342,7 +342,7 @@ stackon mcp list
 <tr>
 <td><code>pool</code></td>
 <td>No</td>
-<td>Share one connection across directories. Defaults to <code>false</code>. See <a href="#shared-connections">Shared connections</a>.</td>
+<td>Share one connection across directories. Defaults to <code>true</code>. See <a href="#shared-connections">Shared connections</a>.</td>
 </tr>
 </tbody></table>
 </div><p>Use <code>oauth: false</code> only when the server exclusively uses an API key or another header credential:</p>
@@ -555,7 +555,7 @@ stackon mcp list
 </tbody></table>
 </div><p>Probing an older local server adds a short-lived extra process and can wait up to the startup timeout when the server ignores unknown requests, so set <code>legacy</code> on servers you know predate the 2026-07-28 revision.</p>
 <h2 id="shared-connections"><a class="anchor" href="#shared-connections" aria-hidden="true">#</a>Shared connections</h2>
-<p>One Stackon server can have many directories open, and each one connects to every MCP server on its own. Set <code>pool</code> to <code>true</code> to let directories with the same server settings share one connection and one tool list:</p>
+<p>One Stackon server can have many directories open. Directories with the same settings for a remote server share one connection and one tool list. Set <code>pool</code> to <code>false</code> to give each directory its own:</p>
 <pre><code class="language-jsonc">{
   &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
   &quot;mcp&quot;: {
@@ -563,12 +563,13 @@ stackon mcp list
       &quot;cloudflare&quot;: {
         &quot;type&quot;: &quot;remote&quot;,
         &quot;url&quot;: &quot;https://mcp.cloudflare.com/mcp&quot;,
-        &quot;pool&quot;: true,
+        &quot;pool&quot;: false,
       },
     },
   },
 }
 </code></pre>
+<p>Local servers run once per directory unless you set <code>pool</code> to <code>true</code>.</p>
 <ul>
 <li>Only connections on the 2026-07-28 revision are shared. A server that answers with an older revision, or one set to <code>legacy</code>, keeps one connection per directory.</li>
 <li>Directories share a connection only when everything that changes it matches: the URL, headers, OAuth settings and signed-in account for a remote server, and the command, working directory and environment for a local one. Timeouts and <code>protocol</code> must match too. The server&#39;s name doesn&#39;t need to, but sign-ins are stored per name, so an OAuth server is shared only under the same name.</li>

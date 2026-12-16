@@ -73,6 +73,16 @@ Desktop installers for macOS, Windows and Linux are on the [Download](/download)
 
 Open the Stackon web interface from a browser with the \`stackon pair\` command. See [Web](/docs/cli/web).
 
+## System requirements
+
+Stackon runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.
+
+On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
+or newer. Intel Macs also need AVX (Sandy Bridge or newer). Stackon does not run on older CPUs, such as Intel Core 2 or
+AMD Athlon II and Phenom II.
+
+The \`baseline\` downloads are for x64 CPUs without AVX2. The install script chooses them automatically.
+
 ---
 
 ## Connect
@@ -145,6 +155,13 @@ function mdxToMarkdown(slug, source) {
         .replace(/<CardGroup[^>]*>([\s\S]*?)<\/CardGroup>/g, (_, inner) => `<div class="doc-cards">\n${inner.trim()}\n</div>`)
         .replace(/<Card\s+([^>]*)>([\s\S]*?)<\/Card>/g, (_, attrs, inner) =>
           `<a class="doc-card" href="${attr(attrs, "href")}"><strong>${attr(attrs, "title")}</strong><span>${dedent(inner).replace(/\s*\n\s*/g, " ")}</span></a>`,
+        )
+        // Tabbed code (one command per platform): a static page shows every tab, each under its label.
+        .replace(/<CodeTabs\s[\s\S]*?tabs=\{\[([\s\S]*?)\]\}\s*\/>/g, (_, tabs) =>
+          Array.from(
+            tabs.matchAll(/\{\s*label:\s*("(?:[^"\\]|\\.)*")\s*,\s*code:\s*("(?:[^"\\]|\\.)*")\s*\}/g),
+            ([, label, code]) => `**${JSON.parse(label)}**\n\n\`\`\`bash\n${JSON.parse(code)}\n\`\`\`\n`,
+          ).join("\n"),
         )
       const stray = text.match(/^\s*<[A-Z][\w.]*/m)
       if (stray) throw new Error(`${slug}: unsupported MDX component ${stray[0].trim()}`)

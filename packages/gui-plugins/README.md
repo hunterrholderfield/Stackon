@@ -958,6 +958,7 @@ export const builtins = compose({
   "microsoft-office": microsoftOffice,
   sources,
   goal,
+  "mcp-app": mcpApp,
 })
 ```
 
@@ -983,6 +984,7 @@ export const builtins = compose({
   "microsoft-office": { ...microsoftOffice, windowEntry: eager(microsoftOfficeRenderer) },
   sources: { ...sources, windowEntry: eager(sourcesRenderer) },
   goal: { ...goal, windowEntry: eager(goalRenderer) },
+  "mcp-app": { ...mcpApp, windowEntry: eager(mcpAppRenderer) },
 })
 ```
 

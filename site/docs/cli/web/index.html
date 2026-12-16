@@ -143,8 +143,9 @@ TUI. It&#39;s available by default and password-protected.</p>
 </code></pre>
 <p>Opening a link in a browser signs it in with a session cookie and loads the web
 UI. Scanning the QR code from the Stackon app, or pasting the link into its
-server address field, connects the app the same way. Sessions last 30 days;
-changing the server password signs every session out.</p>
+server address field, connects the app the same way. Paired sessions stay signed
+in until you change the server password, which signs every session out (browser
+cookies expire after 400 days).</p>
 <h3 id="over-ssh"><a class="anchor" href="#over-ssh" aria-hidden="true">#</a>Over SSH</h3>
 <p>When the server listens only on localhost, forward its port from your machine
 and open the printed link locally:</p>
@@ -191,6 +192,20 @@ remote address:</p>
 <p>Without an interactive terminal, the command fails unless you pass <code>--yes</code> to
 accept. Once accepted, later runs skip the prompt, even after remote access has
 been turned off with <code>stackon service set remote false</code>.</p>
+<p>Remote access uses the public relay at <code>opentunnel.xyz</code>. To use your own
+OpenTunnel server instead, set <code>OPENTUNNEL_API</code> to its URL. <code>pair --remote</code>
+creates the tunnel from your shell and the background server connects it, so
+both need the variable:</p>
+<pre><code class="language-bash">$ stackon service set env OPENTUNNEL_API https://tunnel.example.com
+$ OPENTUNNEL_API=https://tunnel.example.com stackon pair --remote
+</code></pre>
+<p>A device keeps one tunnel, on the relay that created it. To move to another
+relay, first delete that tunnel with the
+<a href="https://github.com/anomalyco/opentunnel" rel="noopener">OpenTunnel CLI</a>, with <code>OPENTUNNEL_API</code>
+pointing at the old relay (unset for <code>opentunnel.xyz</code>), then turn remote access
+on again as above:</p>
+<pre><code class="language-bash">$ opentunnel delete --yes
+</code></pre>
 <h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
 <p>Set any option with <code>stackon service set</code>:</p>
 <pre><code class="language-bash"># Listen on every network interface

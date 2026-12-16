@@ -693,6 +693,12 @@ const { answers } = await ctx.experimental.generate.decisions({
   input: [{ type: &quot;text&quot;, text: &quot;I was charged twice, please refund one.&quot; }],
   questions: [{ type: &quot;predicate&quot;, name: &quot;refund&quot;, instructions: &quot;Is this a refund request?&quot; }],
 })
+
+const { text } = await ctx.experimental.generate.transcription({
+  model: { providerID: &quot;opencode&quot;, id: &quot;gpt-transcribe&quot; },
+  audio: { data: Buffer.from(recording).toString(&quot;base64&quot;), mime: &quot;audio/wav&quot; },
+  language: &quot;en&quot;,
+})
 </code></pre>
 <h3 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h3>
 <p>Ask for permission before performing an action. <code>assert</code> evaluates the session&#39;s <a href="/docs/permissions">permission rules</a>,
