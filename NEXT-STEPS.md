@@ -1,6 +1,6 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-14 (end of session). Start the next session here. The pick-up point for all Stackon work is
+Last updated 2026-12-15 (upstream sync). Start the next session here. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
@@ -13,10 +13,9 @@ repo (upstream sync, release, site, Console).
 At the end of the 2026-12-13 session: `main` here, in `stackon-console` and in `stackon-mobile` is clean and matches
 GitHub. Work in progress sits on branches listed in the HQ file (some are local only on purpose).
 
-Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode; `dev` tracks
-upstream; measured 2026-12-14, `main` is 889 merged pull requests and three releases, v2.4.6 to v2.5.1, behind
-`upstream/dev`, last merged 2026-12-06, with 794 files changed on both sides) and run `stackon-smoke` after any
-release.
+Ongoing upkeep in this repo: sync upstream when it moves (see Routine: sync with upstream OpenCode) and run
+`stackon-smoke` after any release. **Upstream replaced its desktop app on 2026-12-13** (see "Upstream: the Rune
+desktop app" below): syncing past `e63e5a4b3f` needs the owner's decision first.
 
 - **Live:** Stackon **v0.3.2** (CLI + desktop on Windows, macOS, Linux), stackon.ai, and **Stackon Console** at
   stackon.ai/console (sign-in, encrypted provider keys, `stackon login` device sign-in, key sync, devices, rate limits,
@@ -36,7 +35,8 @@ release.
   privacy/terms/legal/support pages for the phone are live (deployed 2026-12-10). The step-by-step resume point is "Pick up
   here" in the stackon-mobile README. Supabase plan: staying on Free for now (decided 2026-12-10; see below). When the macos-26 runner pool has no capacity, run the mobile workflows by hand
   with `macos-26-intel`.
-- **Upstream:** last synced 2026-12-06 (`62b3f71366`, 0 commits behind).
+- **Upstream:** merged up to `e63e5a4b3f` (2026-12-13, OpenCode v2.5.1 plus fixes) on 2026-12-15, the last upstream
+  commit with the Electron desktop app. Not yet released as a Stackon version.
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
   - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
@@ -141,10 +141,11 @@ Done: Vercel Pro (owner, 2026-12-06); macOS and Linux installer smoke tests (see
    `stackon-smoke`).
 4. **Known issues (Windows dev machine, all predate the fork's changes):**
    - Under full-suite load, 14 CLI tests time out at 5s (`packages/cli`); they pass alone.
-   - 11 core tests fail on Windows (`packages/core`): `location-filesystem`, `machine-path`, `persistent-pty-daemon`,
-     `project-icon`, `session-create` (1 each, `project-icon` 2), `config/command-subagent` (4) and `config/reload`
-     (1). Mostly symlinks, which Windows restricts. They fail identically on `main` before the 2026-12-06 upstream
-     merge, so treat only *new* failures as regressions after a sync.
+   - 17 core tests fail on Windows (`packages/core`, after the 2026-12-15 merge): `location-filesystem`,
+     `machine-path`, `persistent-pty-daemon`, `session-create`, `shell-retention`, `vcs`, `artifact` (1 each),
+     `project-icon` (3), `env-secret` (2), `config/command-subagent` (4) and `config/reload` (1). Mostly symlinks,
+     which Windows restricts. All 17 fail identically on plain upstream `e63e5a4b3f`, so treat only *new* failures as
+     regressions after a sync: run the failing files on a plain upstream worktree to compare.
 
 ## Routine: sync with upstream OpenCode
 
@@ -154,8 +155,37 @@ Done: Vercel Pro (owner, 2026-12-06); macOS and Linux installer smoke tests (see
     # tests: cd packages/app && bun run test:unit (and other changed packages); bun run lint:changed
     git checkout main && git merge --ff-only upstream-sync && git push origin main
 
-Keep OpenCode's hosted services named "OpenCode" (Zen, Go, Console, the OpenCode team and account). The rebrand script
-and the docs generator already have exceptions for them.
+Keep OpenCode's hosted services named "OpenCode" (Zen, Go, Console, its free models "OpenCode Free", the OpenCode team
+and account). The rebrand script and the docs generator already have exceptions for them. The script only renames
+one way: when an exception is added, put the already-renamed lines back by hand.
+
+**Large syncs: merge the rebranded trees (used 2026-12-15).** A plain `git merge upstream/dev` conflicts on almost every
+file the rebrand touched. Instead, rebrand both sides and merge those with an explicit base, so only Stackon's own
+changes can conflict (2026-12-15: 8 files instead of hundreds):
+
+    # T = upstream target, B = git merge-base main T; two scratch worktrees, at B and at T
+    # in each: copy script/rebrand-stackon.mjs, script/stackon-brand/ and site/assets/mark.svg from main,
+    #   run the script (STACKON_BRAND_DIR = the brand repo), commit: B' and T'
+    git merge-tree --write-tree --merge-base=B' main T'        # prints the tree and the conflicted files
+    git checkout -b upstream-sync main && git merge --no-commit --no-ff -s ours T
+    git read-tree -u --reset <tree>                             # conflicts arrive with markers; resolve them
+    node script/rebrand-stackon.mjs                             # must now change nothing
+
+Run the script on T first with a copy whose `edit` logs instead of throwing, to list every edit upstream broke. Generated
+files (`packages/client` `bun run generate`; its cli-rs step fails on Windows) are regenerated after `bun install`.
+
+### Upstream: the Rune desktop app (decision pending)
+
+On 2026-12-13 upstream deleted the Electron/SolidJS desktop app (`packages/app`, `gui-plugins`, `session-ui`,
+`patchmark`, `lab`: `3dfd0fbe39`, `29e0256eb0`) and imported "Rune", a Rust desktop app
+(`packages/desktop/apps/desktop`, `packages/desktop/crates`), whose `opencode serve` also serves a web build. OpenCode's
+last release before it, v2.5.1, still shipped Electron. Every Stackon desktop feature lives in the deleted packages:
+the rebrand, the pairing approval for Stackon Mobile, What's new and the update feed, the Electron installers in
+`stackon-release.yml`, and on `stackon-plan` the usage meter and the plan's model pickers. The owner chose
+(2026-12-15) to sync only up to `e63e5a4b3f`, the last commit before the removal, and decide about Rune later. Merging
+anything past it brings the deletion. Options then: move Stackon's desktop to Rune (a port to Rust of all of the above,
+many sessions), or keep Electron and take only server/core/CLI/TUI changes (more divergence each sync; upstream also
+changed server pairing for Rune Web, `GET /auth/connect/:code`).
 
 Stackon-only changes in session core to carry through each sync (resolve conflicts in their favour; drop them if
 upstream adds its own way to do the same):
