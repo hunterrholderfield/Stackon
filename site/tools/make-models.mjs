@@ -257,7 +257,7 @@ const main = `    <svg class="sprite" aria-hidden="true" focusable="false">${sym
       <div class="lab-stack" data-stack>
         <div class="slab slab-top" style="--i:${STACK.length + 1}">
           <span class="logo-tile"><img src="/assets/mark.svg" alt="" width="22" height="22" /></span>
-          <span class="slab-text"><strong>Your code</strong><span>Stackon, on any model below</span></span>
+          <span class="slab-text"><strong>Your code</strong><span>Stackon any model below</span></span>
         </div>
 ${stackLayers}
       </div>
