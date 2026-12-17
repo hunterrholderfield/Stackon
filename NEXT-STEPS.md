@@ -1,6 +1,6 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-15 (end of session: upstream sync, v0.3.6, the Models page and its price refresh). Start the next session here. The pick-up point for all Stackon work is
+Last updated 2026-12-16 (Models refresh started by a Vercel Cron in the Console, link-preview image, support@ on the support page; Rune waits for an OpenCode release). Start the next session here. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
