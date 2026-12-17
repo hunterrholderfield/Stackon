@@ -186,7 +186,11 @@ changes can conflict (2026-12-15: 8 files instead of hundreds):
 Run the script on T first with a copy whose `edit` logs instead of throwing, to list every edit upstream broke. Generated
 files (`packages/client` `bun run generate`; its cli-rs step fails on Windows) are regenerated after `bun install`.
 
-### Upstream: the Rune desktop app (decision pending)
+### Upstream: the Rune desktop app (on hold until Rune ships in an OpenCode release)
+
+Owner, 2026-12-16: no decision until Rune is in an OpenCode release; stay synced up to `e63e5a4b3f` until then.
+Check OpenCode's releases when syncing.
+
 
 On 2026-12-13 upstream deleted the Electron/SolidJS desktop app (`packages/app`, `gui-plugins`, `session-ui`,
 `patchmark`, `lab`: `3dfd0fbe39`, `29e0256eb0`) and imported "Rune", a Rust desktop app
