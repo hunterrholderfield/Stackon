@@ -57,25 +57,69 @@
   </nav>
 
   <main id="content">
-    <section class="hero">
+    <section class="hero home-hero">
+      <div>
       <h1 class="mono">The coding agent<br />you stack on<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon is an open source, MIT-licensed coding agent. Bring your own model provider keys, run local models, or start with free hosted ones. It runs on your machine, and you can drive it from your desktop, your terminal, a browser or your own code.</p>
+      <p class="lede">An open source AI coding agent that runs on your machine. Bring your own model, run one locally, or start with a free hosted model.</p>
+      <div class="actions">
+        <a class="btn" href="/download">Download Stackon <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="/docs">Explore the docs <span aria-hidden="true">→</span></a>
+      </div>
+      </div>
+      <a class="blueprint" href="#products-h" aria-label="Explore one session across four interfaces">
+        <svg viewBox="0 0 400 340" aria-hidden="true" fill="none">
+          <defs>
+            <pattern id="mesh" width="48" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 12 24 0 48 12 24 24Z" stroke="currentColor" stroke-opacity=".16" stroke-width=".75"/>
+            </pattern>
+            <path id="plate" d="M200 54 306 107 200 160 94 107Z"/>
+            <path id="rim" d="M94 107 200 160 306 107V122L200 175 94 122Z"/>
+          </defs>
+          <rect width="400" height="340" fill="url(#mesh)"/>
+          <g stroke="currentColor" opacity=".5" stroke-dasharray="2 5">
+            <path d="M94 44V271M306 44V271M200 6V336M17 199 383 16M17 16 383 199M17 323 383 140M17 140 383 323"/>
+          </g>
+          <g class="base-plate">
+            <use href="#rim" y="124" fill="#98999a"/>
+            <use href="#plate" y="124" fill="#ececec"/>
+          </g>
+          <use href="#rim" y="62" fill="#b85e37"/>
+          <use href="#plate" y="62" fill="#e07a4f"/>
+          <g class="top-plate">
+            <use href="#rim" fill="#1f2326" stroke="#53575a"/>
+            <use href="#plate" fill="#343a40" stroke="#797e81"/>
+            <path d="M176 95 156 107 176 119M224 95 244 107 224 119M208 86 192 128" stroke="#fafafa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g stroke="var(--accent)" stroke-width="2">
+            <path class="signal" d="M12 128 94 169M306 169 388 210"/>
+            <circle cx="12" cy="128" r="4"/><circle cx="388" cy="210" r="4"/>
+          </g>
+        </svg>
+      </a>
     </section>
 
     <section class="products" aria-labelledby="products-h">
-      <h2 id="products-h" class="sr-only">Products</h2>
-      <div class="carousel" tabindex="0">
+      <h2 id="products-h">One session. Every way you work.</h2>
+      <p class="demo-intro">Follow a login fix across four views of the same project. Select a picture to preview it.</p>
+      <div class="views">
         <article class="card">
-          <a class="card-art art-desktop" href="/download" aria-label="Desktop">
-            <div class="mock-window">
-              <div class="mock-word">Stack<span class="on">on</span></div>
-              <div class="mock-input">
+          <button class="card-art art-desktop" aria-label="Preview Desktop: fix the login test by trimming the email" aria-pressed="false">
+            <span class="mock-window still">
+              <span class="mock-word">Stack<span class="on">on</span></span>
+              <span class="mock-input">
                 <span>Ask anything · / for commands · @ for files</span>
-                <div class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></div>
-              </div>
-              <div class="mock-meta"><span>▣ my-app</span><span>⌂ Local</span><span>⑂ main</span></div>
-            </div>
-          </a>
+                <span class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></span>
+              </span>
+              <span class="mock-meta"><span>▣ my-app</span><span>⌂ Local</span><span>⑂ main</span></span>
+            </span>
+            <span class="scene">
+              <span class="request">Fix the failing login test.</span>
+              <span>auth.ts <small>+1 −1</small></span>
+              <span class="minus">− login(email)</span>
+              <span class="plus">+ login(email.trim())</span>
+              <span class="result">✓ Login test passed</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/download">Desktop</a></h3>
           <p>Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
           <div class="split">
@@ -85,52 +129,66 @@
         </article>
 
         <article class="card">
-          <a class="card-art art-term" href="/docs/cli" aria-label="Terminal">
-            <div class="term mono">
-              <div class="term-cursor">▌</div>
-              <div><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</div>
-              <div class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></div>
-            </div>
-          </a>
+          <button class="card-art art-term" aria-label="Preview Terminal: run the test suite after the login fix" aria-pressed="false">
+            <span class="term mono still">
+              <span class="term-cursor">▌</span>
+              <span><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</span>
+              <span class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></span>
+            </span>
+            <span class="scene">
+              <span class="type">› Run all tests</span>
+              <span class="accent">$ bun test</span>
+              <span>✓ auth.test.ts</span>
+              <span>✓ session.test.ts</span>
+              <span class="result">12 passed · 0 failed</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/docs/cli">Terminal</a></h3>
           <p>A fast TUI that works in any shell, any editor and over SSH on any server.</p>
-          <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash">Install <span class="dim-btn">▾</span></button>
+          <a class="btn" href="/download">Install</a>
         </article>
 
         <article class="card">
-          <a class="card-art art-mobile" href="/docs/cli/web" aria-label="Web">
-            <div class="layers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </a>
+          <button class="card-art art-web" aria-label="Preview Web: a paired browser connects to your Stackon server and project" aria-pressed="false">
+            <span class="layers" aria-hidden="true"><i>my-app · auth.ts</i><i>Stackon server</i><i>Login fix</i><i>Paired browser</i></span>
+          </button>
           <h3 class="mono"><a href="/docs/cli/web">Web</a></h3>
-          <p>Pair a browser with <code>stackon pair</code> and work with the same sessions from another device on your network.</p>
+          <p>Run <code>stackon pair</code> and open the one-time link in your browser to continue the session.</p>
           <a class="btn" href="/docs/cli/web">Read docs</a>
         </article>
 
         <article class="card">
-          <a class="card-art art-sdk" href="/docs/build/client" aria-label="API">
-            <pre class="code mono"><span class="k">import</span> { OpenCode } <span class="k">from</span> <span class="s">"@opencode/client"</span>
+          <button class="card-art art-sdk" aria-label="Preview API: queue a prompt to summarize the login fix" aria-pressed="false">
+            <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
+  baseUrl
+})
 
-<span class="k">const</span> api = OpenCode.<span class="f">make</span>({ baseUrl })
-<span class="k">await</span> api.session.<span class="f">prompt</span>({ sessionID, text: <span class="s">"fix the failing tests"</span> })</pre>
-          </a>
+<span class="k">await</span> api.session.<span class="f">prompt</span>({
+  sessionID,
+  text: <span class="s">"Summarize"</span>
+})</span>
+            <span class="scene">
+              <span class="accent">api.session.prompt(…)</span>
+              <span>“Summarize the login fix”</span>
+              <span class="wire"></span>
+              <span>HTTP 200 OK</span>
+              <span class="result">✓ Prompt queued</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/docs/build/client">API</a></h3>
           <p>Run <code>stackon serve</code> and drive it over HTTP from your own scripts, CI pipelines and tools.</p>
-          <a class="btn" href="/docs/build/client">Read docs</a>
+          <a class="btn" href="/docs/build/client">JavaScript client</a>
         </article>
-      </div>
-      <div class="carousel-nav">
-        <button class="cbtn" data-dir="-1" aria-label="Previous">‹</button>
-        <button class="cbtn" data-dir="1" aria-label="Next">›</button>
       </div>
     </section>
 
     <section class="block" aria-labelledby="what-h">
       <h2 id="what-h" class="mono">What is Stackon?</h2>
-      <p>Stackon is an open coding agent you can stack your whole workflow on. Use it in the desktop app, the terminal, a browser, or from your own code through its HTTP API. Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>. <a href="/docs">Read the docs</a>.</p>
+      <p>Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>. Your sessions live on your Stackon server, so you can switch interfaces without starting over. <a href="/docs">Read the docs</a>.</p>
       <ul class="features">
         <li><a href="/models"><strong>Any model</strong><span>Hosted frontier models, open-weight models, or models running locally on your own hardware</span></a></li>
         <li><a href="/docs"><strong>Any surface</strong><span>A desktop app, a terminal UI, a web UI and an HTTP API, all on the same local server and sessions</span></a></li>
-        <li><a href="/docs/agents"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project without stepping on each other</span></a></li>
+        <li><a href="/docs/agents"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project</span></a></li>
         <li><a href="/docs/plugins"><strong>Plugins</strong><span>Hook into agent events and extend Stackon with your own logic</span></a></li>
         <li><a href="/docs/mcp-servers"><strong>MCP servers</strong><span>Connect local and remote MCP servers to give agents new tools</span></a></li>
         <li><a href="/docs/agents"><strong>Custom agents</strong><span>Define specialized agents with their own prompts, models and toolsets</span></a></li>
@@ -169,17 +227,36 @@
     <section class="block" aria-labelledby="byo-h">
       <h2 id="byo-h" class="mono">Bring your own models</h2>
       <p>Use the providers and subscriptions you already have, or point Stackon at a local model server.</p>
-      <ul class="chips" aria-label="Example model providers">
-        <li>Anthropic</li><li>OpenAI</li><li>Google</li><li>Mistral</li><li>DeepSeek</li><li>xAI</li><li>Groq</li><li>OpenRouter</li><li>Ollama</li><li>LM Studio</li><li>Any OpenAI‑compatible API</li>
+      <ul class="chips" data-examples aria-label="Example model providers">
+        <li data-provider="anthropic">Anthropic</li>
+        <li data-provider="openai">OpenAI</li>
+        <li data-provider="google">Google</li>
+        <li data-provider="mistral">Mistral</li>
+        <li data-provider="deepseek">DeepSeek</li>
+        <li data-provider="xai">xAI</li>
+        <li data-guide="setup" data-example="Connect your Groq API key, then choose a model from your account.">Groq</li>
+        <li data-guide="gateways" data-example="Use one OpenRouter account to switch between models from different labs.">OpenRouter</li>
+        <li data-guide="ollama" data-example="Run Ollama locally and pick a model you’ve downloaded.">Ollama</li>
+        <li data-guide="runtimes" data-example="Start the local server in LM Studio so Stackon can discover your models.">LM Studio</li>
+        <li data-guide="custom" data-example="Add your server’s base URL and the model ID it exposes.">Any OpenAI‑compatible API</li>
       </ul>
+      <div class="example-line"><span role="status"></span><a href="/models">Browse models →</a></div>
     </section>
 
     <section class="block" aria-labelledby="tools-h">
       <h2 id="tools-h" class="mono">Bring your own tools</h2>
       <p>Connect any service that has an <a href="/docs/mcp-servers">MCP server</a>, hook into Stackon with <a href="/docs/plugins">plugins</a>, and teach agents your team's workflows with <a href="/docs/skills">skills</a>.</p>
-      <ul class="chips" aria-label="Examples of services with MCP servers">
-        <li>GitHub</li><li>Linear</li><li>Figma</li><li>Sentry</li><li>Notion</li><li>Slack</li><li>Supabase</li><li>Stripe</li>
+      <ul class="chips" data-examples aria-label="Examples of services with MCP servers">
+        <li data-example="Summarize the review comments on my latest pull request.">GitHub</li>
+        <li data-example="Which issues in this cycle are blocked, and by what?">Linear</li>
+        <li data-example="Compare our checkout component with this Figma frame.">Figma</li>
+        <li data-example="Find the most frequent new error since our last release.">Sentry</li>
+        <li data-example="Turn the launch notes in Notion into a QA checklist.">Notion</li>
+        <li data-example="Summarize the decisions in this thread and list who owns each task.">Slack</li>
+        <li data-example="Which tables in the public schema have row-level security disabled?">Supabase</li>
+        <li data-example="Check whether this customer’s latest invoice was paid.">Stripe</li>
       </ul>
+      <div class="example-line"><span role="status"></span><a href="/docs/mcp-servers">Set up MCP →</a></div>
     </section>
 
     <section class="block" aria-labelledby="oss-h">
@@ -198,12 +275,30 @@
         <p>Stackon is free and open source. Your prompts go straight to the model provider you choose, and you pay them directly. OpenCode's hosted services (Zen, Go, Console) also work as providers; they're run and billed by the OpenCode team.</p>
         <a class="btn btn-invert" href="/pricing">How pricing works</a>
       </div>
-      <div class="console-art" aria-hidden="true">
-        <div class="stat"><span class="mono">Where your models run</span></div>
-        <div class="meter"><span class="mono">frontier</span><i style="--w:72%"></i></div>
-        <div class="meter"><span class="mono">open-weight</span><i style="--w:48%"></i></div>
-        <div class="meter"><span class="mono">local</span><i style="--w:26%"></i></div>
-      </div>
+      <label class="console-art">
+        <input type="checkbox" aria-label="Keep Stackon layers expanded: Your code, Your models, Your infrastructure" />
+        <svg viewBox="0 -9 64 50" aria-hidden="true">
+          <g class="stack-base">
+            <polygon points="4,22 16,28 28,22 28,24.5 16,30.5 4,24.5" fill="#b9b9b9"/>
+            <polygon points="16,16 28,22 16,28 4,22" fill="#ececec"/>
+            <path d="M28 22h4"/>
+            <text x="34" y="22">Your infrastructure</text>
+          </g>
+          <g>
+            <polygon points="4,15 16,21 28,15 28,17.5 16,23.5 4,17.5" fill="#b85e37"/>
+            <polygon points="16,9 28,15 16,21 4,15" fill="#e07a4f"/>
+            <path d="M28 15h4"/>
+            <text x="34" y="15" fill="var(--accent)">Your models</text>
+          </g>
+          <g class="stack-code">
+            <polygon points="4,8 16,14 28,8 28,10.5 16,16.5 4,10.5" fill="#1f2326"/>
+            <polygon points="16,2 28,8 16,14 4,8" fill="#343a40"/>
+            <path d="M13.2 6.6 11 8l2.2 1.4M18.8 6.6 21 8l-2.2 1.4M16.9 5.6l-1.8 4.8" fill="none" stroke="#fafafa" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 8h4"/>
+            <text x="34" y="8">Your code</text>
+          </g>
+        </svg>
+      </label>
     </section>
   </main>
 
