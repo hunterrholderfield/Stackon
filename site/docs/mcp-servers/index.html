@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">MCP servers</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,111 +106,137 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#config">Config</a></li>
+        <li><a href="#local">Local</a></li>
+        <li><a href="#remote">Remote</a></li>
+        <li><a href="#oauth">OAuth</a></li>
+        <li class="sub"><a href="#browser-on-another-machine">Browser on another machine</a></li>
+        <li class="sub"><a href="#client-registration">Client registration</a></li>
+        <li class="sub"><a href="#pre-registered-clients">Pre-registered clients</a></li>
+        <li><a href="#timeouts">Timeouts</a></li>
+        <li><a href="#protocol-version">Protocol version</a></li>
+        <li><a href="#shared-connections">Shared connections</a></li>
+        <li><a href="#names">Names</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#server-instructions">Server instructions</a></li>
+        <li><a href="#input-requests">Input requests</a></li>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#management">Management</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>MCP servers</h1>
         <p class="docs-lede">Connect Stackon to local and remote Model Context Protocol servers with stackon mcp add or in config, including OAuth sign-in.</p>
 <p>Stackon connects to <a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a> servers and exposes capabilities such as tools, prompts, resources, and instructions. MCP tools consume model context, so add only the servers you need.</p>
-<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true">#</a>Setup</h2>
+<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true" tabindex="-1">#</a>Setup</h2>
 <p>Add a remote server from the project that should use it, then check its connection:</p>
-<pre><code class="language-sh">stackon mcp add context7 --url https://mcp.context7.com/mcp
-stackon mcp list
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp
+<span class="tok-function">stackon </span>mcp list
+</code></pre></figure>
 <p>The command writes the server to the project <a href="/docs/config">configuration</a>. Add <code>--global</code> to make it available in every project:</p>
-<pre><code class="language-sh">stackon mcp add context7 --global --url https://mcp.context7.com/mcp
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--global --url </span>https://mcp.context7.com/mcp
+</code></pre></figure>
 <p>Remote servers use OAuth by default. If the list shows <code>needs authentication</code>, open Stackon, run <code>/mcps</code>, select the server, and sign in. A connected server is ready for an agent to use:</p>
-<pre><code class="language-text">✓ context7  connected
-</code></pre>
-<h2 id="config"><a class="anchor" href="#config" aria-hidden="true">#</a>Config</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">✓ context7  connected
+</code></pre></figure>
+<h2 id="config"><a class="anchor" href="#config" aria-hidden="true" tabindex="-1">#</a>Config</h2>
 <p>To configure a server by hand, give it a unique name under <code>mcp.servers</code>. V2 does not place server names directly under <code>mcp</code>.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;my-server&quot;: {
-        &quot;type&quot;: &quot;local&quot;,
-        &quot;command&quot;: [&quot;npx&quot;, &quot;-y&quot;, &quot;example-mcp-server&quot;],
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;my-server&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;local&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;command&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;npx&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;-y&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;example-mcp-server&quot;</span><span class="tok-punct">],</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Servers connect automatically. Use <code>disabled</code>, not an <code>enabled</code> field, to keep one configured without connecting it:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;my-server&quot;: {
-        &quot;type&quot;: &quot;local&quot;,
-        &quot;command&quot;: [&quot;npx&quot;, &quot;-y&quot;, &quot;example-mcp-server&quot;],
-        &quot;disabled&quot;: true,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;my-server&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;local&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;command&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;npx&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;-y&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;example-mcp-server&quot;</span><span class="tok-punct">],</span>
+        <span class="tok-key">&quot;disabled&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A higher-precedence project config replaces the entire server object with the same name. Use different names for separate connections or accounts; otherwise repeat every required field in the override:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;my-server&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;,
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="local"><a class="anchor" href="#local" aria-hidden="true">#</a>Local</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;my-server&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com/mcp&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="local"><a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a>Local</h2>
 <p>A local server is a command that Stackon starts over the MCP stdio transport. Add one with a command after <code>--</code>:</p>
-<pre><code class="language-sh">stackon mcp add everything -- npx -y @modelcontextprotocol/server-everything
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add everything <span class="tok-flag">-- </span>npx <span class="tok-flag">-y </span>@modelcontextprotocol/server-everything
+</code></pre></figure>
 <p>Pass environment variables with repeated <code>--env</code> flags:</p>
-<pre><code class="language-sh">stackon mcp add everything --env LOG_LEVEL=info -- npx -y @modelcontextprotocol/server-everything
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add everything <span class="tok-flag">--env </span>LOG_LEVEL=info <span class="tok-flag">-- </span>npx <span class="tok-flag">-y </span>@modelcontextprotocol/server-everything
+</code></pre></figure>
 <p>Use configuration for other process options such as a working directory:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;everything&quot;: {
-        &quot;type&quot;: &quot;local&quot;,
-        &quot;command&quot;: [&quot;npx&quot;, &quot;-y&quot;, &quot;@modelcontextprotocol/server-everything&quot;],
-        &quot;cwd&quot;: &quot;.&quot;,
-        &quot;environment&quot;: {
-          &quot;LOG_LEVEL&quot;: &quot;info&quot;,
-          &quot;MCP_API_KEY&quot;: &quot;{env:MCP_API_KEY}&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;everything&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;local&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;command&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;npx&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;-y&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;@modelcontextprotocol/server-everything&quot;</span><span class="tok-punct">],</span>
+        <span class="tok-key">&quot;cwd&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;.&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;environment&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;LOG_LEVEL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;info&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;MCP_API_KEY&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:MCP_API_KEY}&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -261,36 +292,36 @@ stackon mcp list
 </tr>
 </tbody></table>
 </div><p>Use <code>{env:NAME}</code> for environment substitution. Shell expressions such as <code>$NAME</code> are not expanded in JSON strings:</p>
-<pre><code class="language-jsonc">{
-  &quot;environment&quot;: {
-    &quot;MCP_API_KEY&quot;: &quot;{env:MCP_API_KEY}&quot;,
-  },
-}
-</code></pre>
-<h2 id="remote"><a class="anchor" href="#remote" aria-hidden="true">#</a>Remote</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;environment&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;MCP_API_KEY&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:MCP_API_KEY}&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="remote"><a class="anchor" href="#remote" aria-hidden="true" tabindex="-1">#</a>Remote</h2>
 <p>A remote server uses the MCP Streamable HTTP transport and requires an absolute URL:</p>
-<pre><code class="language-sh">stackon mcp add context7 --url https://mcp.context7.com/mcp
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp
+</code></pre></figure>
 <p>Pass request headers with repeated <code>--header</code> flags. Quote <code>{env:NAME}</code> references so the shell writes them literally:</p>
-<pre><code class="language-sh">stackon mcp add context7 --url https://mcp.context7.com/mcp --header &#39;CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}&#39;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp <span class="tok-flag">--header </span><span class="tok-string">'CONTEXT7_API_KEY={env:CONTEXT7_API_KEY}'</span>
+</code></pre></figure>
 <p>Use configuration for other options. Store secrets in environment variables rather than in the file:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;context7&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.context7.com/mcp&quot;,
-        &quot;oauth&quot;: false,
-        &quot;headers&quot;: {
-          &quot;CONTEXT7_API_KEY&quot;: &quot;{env:CONTEXT7_API_KEY}&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;context7&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.context7.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;oauth&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;CONTEXT7_API_KEY&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:CONTEXT7_API_KEY}&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -346,37 +377,37 @@ stackon mcp list
 </tr>
 </tbody></table>
 </div><p>Use <code>oauth: false</code> only when the server exclusively uses an API key or another header credential:</p>
-<pre><code class="language-jsonc">{
-  &quot;type&quot;: &quot;remote&quot;,
-  &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;,
-  &quot;oauth&quot;: false,
-  &quot;headers&quot;: { &quot;Authorization&quot;: &quot;Bearer {env:MCP_API_KEY}&quot; },
-}
-</code></pre>
-<h2 id="oauth"><a class="anchor" href="#oauth" aria-hidden="true">#</a>OAuth</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com/mcp&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;oauth&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;Authorization&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Bearer {env:MCP_API_KEY}&quot; </span><span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="oauth"><a class="anchor" href="#oauth" aria-hidden="true" tabindex="-1">#</a>OAuth</h2>
 <p>OAuth is enabled for remote servers unless <code>oauth</code> is <code>false</code>. Stackon discovers the authorization server, signs in with PKCE, and refreshes tokens. Credentials are stored outside project configuration.</p>
 <p>Most servers need only the URL:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;sentry&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.sentry.dev/mcp&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;sentry&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.sentry.dev/mcp&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>If the server needs authentication, run <code>/mcps</code>, select it, and complete authorization in the browser. The CLI can start the same flow:</p>
-<pre><code class="language-sh">stackon mcp auth sentry
-</code></pre>
-<h3 id="browser-on-another-machine"><a class="anchor" href="#browser-on-another-machine" aria-hidden="true">#</a>Browser on another machine</h3>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp auth sentry
+</code></pre></figure>
+<h3 id="browser-on-another-machine"><a class="anchor" href="#browser-on-another-machine" aria-hidden="true" tabindex="-1">#</a>Browser on another machine</h3>
 <p>When Stackon runs over SSH, in a container, or on a remote server, the browser cannot reach Stackon after you sign in and shows a page that does not load. Copy that page&#39;s URL from the address bar and paste it into the sign-in prompt:</p>
-<pre><code class="language-text">http://127.0.0.1:52817/callback?code=...&amp;state=...
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">http://127.0.0.1:52817/callback?code=...&amp;state=...
+</code></pre></figure>
 <p>The prompt appears in <code>/mcps</code>, in <code>stackon mcp auth</code>, and in the desktop and web app&#39;s sign-in dialog while Stackon waits for the browser.</p>
-<h3 id="client-registration"><a class="anchor" href="#client-registration" aria-hidden="true">#</a>Client registration</h3>
+<h3 id="client-registration"><a class="anchor" href="#client-registration" aria-hidden="true" tabindex="-1">#</a>Client registration</h3>
 <p>Stackon identifies itself to the authorization server with the first method that applies:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -399,15 +430,15 @@ stackon mcp list
 </tr>
 </tbody></table>
 </div><p>An authorization server opts into CIMD through its metadata:</p>
-<pre><code class="language-json">{
-  &quot;issuer&quot;: &quot;https://auth.example.com&quot;,
-  &quot;client_id_metadata_document_supported&quot;: true,
-  &quot;token_endpoint_auth_methods_supported&quot;: [&quot;none&quot;]
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;issuer&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://auth.example.com&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;client_id_metadata_document_supported&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;token_endpoint_auth_methods_supported&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;none&quot;</span><span class="tok-punct">]</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>With CIMD, Stackon sends its metadata document URL as the <code>client_id</code> and skips registration:</p>
-<pre><code class="language-text">https://opencode.ai/oauth/opencode/client.json
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">https://opencode.ai/oauth/opencode/client.json
+</code></pre></figure>
 <p>The document allows these loopback redirects without a port:</p>
 <ul>
 <li><code>http://127.0.0.1/callback</code></li>
@@ -416,27 +447,27 @@ stackon mcp list
 </ul>
 <p>Authorization servers accept any loopback port for these redirects, as <a href="https://datatracker.ietf.org/doc/html/rfc8252#section-7.3" rel="noopener">RFC 8252</a> requires, so <code>callback_port</code> works with CIMD. A custom <code>redirect_uri</code> does not, so Stackon falls back to DCR.</p>
 <p>If the authorization server supports neither CIMD nor DCR, configure a pre-registered client.</p>
-<h3 id="pre-registered-clients"><a class="anchor" href="#pre-registered-clients" aria-hidden="true">#</a>Pre-registered clients</h3>
+<h3 id="pre-registered-clients"><a class="anchor" href="#pre-registered-clients" aria-hidden="true" tabindex="-1">#</a>Pre-registered clients</h3>
 <p>When a provider gives you client credentials, use V2&#39;s snake_case OAuth fields:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;company-tools&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;,
-        &quot;oauth&quot;: {
-          &quot;client_id&quot;: &quot;{env:MCP_CLIENT_ID}&quot;,
-          &quot;client_secret&quot;: &quot;{env:MCP_CLIENT_SECRET}&quot;,
-          &quot;scope&quot;: &quot;tools:read tools:execute&quot;,
-          &quot;callback_port&quot;: 19876,
-          &quot;redirect_uri&quot;: &quot;http://127.0.0.1:19876/callback&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;company-tools&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;oauth&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;client_id&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:MCP_CLIENT_ID}&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;client_secret&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:MCP_CLIENT_SECRET}&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;scope&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tools:read tools:execute&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;callback_port&quot;</span><span class="tok-punct">: </span><span class="tok-number">19876</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;redirect_uri&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://127.0.0.1:19876/callback&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -470,30 +501,30 @@ stackon mcp list
 </tr>
 </tbody></table>
 </div><p>Remove stored OAuth credentials when you need to sign in again or switch accounts:</p>
-<pre><code class="language-sh">stackon mcp logout sentry
-</code></pre>
-<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true">#</a>Timeouts</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp logout sentry
+</code></pre></figure>
+<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true" tabindex="-1">#</a>Timeouts</h2>
 <p>Timeouts are positive integer milliseconds. Set defaults under <code>mcp.timeout</code>; a server&#39;s <code>timeout</code> object overrides matching defaults.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;timeout&quot;: {
-      &quot;startup&quot;: 45000,
-      &quot;catalog&quot;: 30000,
-      &quot;execution&quot;: 600000,
-    },
-    &quot;servers&quot;: {
-      &quot;slow-tools&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;,
-        &quot;timeout&quot;: {
-          &quot;catalog&quot;: 60000,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;timeout&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;startup&quot;</span><span class="tok-punct">: </span><span class="tok-number">45000</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;catalog&quot;</span><span class="tok-punct">: </span><span class="tok-number">30000</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;execution&quot;</span><span class="tok-punct">: </span><span class="tok-number">600000</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;slow-tools&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;timeout&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;catalog&quot;</span><span class="tok-punct">: </span><span class="tok-number">60000</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -518,21 +549,21 @@ stackon mcp list
 <td>Tool calls, prompt retrieval, and resource reads.</td>
 </tr>
 </tbody></table>
-</div><h2 id="protocol-version"><a class="anchor" href="#protocol-version" aria-hidden="true">#</a>Protocol version</h2>
+</div><h2 id="protocol-version"><a class="anchor" href="#protocol-version" aria-hidden="true" tabindex="-1">#</a>Protocol version</h2>
 <p>Stackon probes every server for the 2026-07-28 revision by default and falls back to the classic MCP <code>initialize</code> handshake when the server does not support it. Set a server&#39;s <code>protocol</code> to <code>legacy</code> to skip the probe:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;older&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.example.com/mcp&quot;,
-        &quot;protocol&quot;: &quot;legacy&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;older&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;protocol&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;legacy&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -554,21 +585,21 @@ stackon mcp list
 </tr>
 </tbody></table>
 </div><p>Probing an older local server adds a short-lived extra process and can wait up to the startup timeout when the server ignores unknown requests, so set <code>legacy</code> on servers you know predate the 2026-07-28 revision.</p>
-<h2 id="shared-connections"><a class="anchor" href="#shared-connections" aria-hidden="true">#</a>Shared connections</h2>
+<h2 id="shared-connections"><a class="anchor" href="#shared-connections" aria-hidden="true" tabindex="-1">#</a>Shared connections</h2>
 <p>One Stackon server can have many directories open. Directories with the same settings for a remote server share one connection and one tool list. Set <code>pool</code> to <code>false</code> to give each directory its own:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;cloudflare&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.cloudflare.com/mcp&quot;,
-        &quot;pool&quot;: false,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;cloudflare&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.cloudflare.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;pool&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Local servers run once per directory unless you set <code>pool</code> to <code>true</code>.</p>
 <ul>
 <li>Only connections on the 2026-07-28 revision are shared. A server that answers with an older revision, or one set to <code>legacy</code>, keeps one connection per directory.</li>
@@ -577,47 +608,47 @@ stackon mcp list
 <li>A shared connection has no roots. When a tool asks for input, the request appears in the directory that called it.</li>
 <li>The connection closes as soon as the last directory using it closes or disconnects the server.</li>
 </ul>
-<h2 id="names"><a class="anchor" href="#names" aria-hidden="true">#</a>Names</h2>
+<h2 id="names"><a class="anchor" href="#names" aria-hidden="true" tabindex="-1">#</a>Names</h2>
 <p>Stackon names a tool <code>&lt;server&gt;_&lt;tool&gt;</code>. It replaces characters other than letters, numbers, <code>_</code>, and <code>-</code> with <code>_</code>:</p>
-<pre><code class="language-text">server: context 7
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">server: context 7
 tool:   resolve.library/id
 name:   context_7_resolve_library_id
-</code></pre>
+</code></pre></figure>
 <p>MCP prompts become commands named <code>&lt;server&gt;:&lt;prompt&gt;</code> with the same normalization. For example:</p>
-<pre><code class="language-text">/context_7:find_docs
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/context_7:find_docs
+</code></pre></figure>
 <p>Command text fills the prompt&#39;s arguments in order. Separate them with spaces and quote values that contain spaces:</p>
-<pre><code class="language-text">/context_7:find_docs react &quot;server components&quot;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/context_7:find_docs react &quot;server components&quot;
+</code></pre></figure>
 <p>Choose short server names that remain unique after normalization. Under the default Code Mode, tools are grouped by the normalized server name:</p>
-<pre><code class="language-text">tools.context_7.resolve_library_id(...)
-</code></pre>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">tools.context_7.resolve_library_id(...)
+</code></pre></figure>
+<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
 <p>Code Mode is the default. Set <code>codemode</code> to <code>false</code> when a server&#39;s tools must stay on the provider&#39;s native tool list:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;context7&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.context7.com/mcp&quot;,
-        &quot;codemode&quot;: false,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;context7&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.context7.com/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;codemode&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use permission actions to hide or deny tools without disconnecting their server. Match the normalized <code>&lt;server&gt;_&lt;tool&gt;</code> name:</p>
-<pre><code class="language-jsonc">{
-  &quot;permissions&quot;: [
-    {
-      &quot;action&quot;: &quot;context7_*&quot;,
-      &quot;resource&quot;: &quot;*&quot;,
-      &quot;effect&quot;: &quot;deny&quot;,
-    },
-  ],
-}
-</code></pre>
-<h2 id="resources"><a class="anchor" href="#resources" aria-hidden="true">#</a>Resources</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;context7_*&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="resources"><a class="anchor" href="#resources" aria-hidden="true" tabindex="-1">#</a>Resources</h2>
 <p>Agents read MCP resources through two built-in tools, <code>list_mcp_resources</code> and <code>read_mcp_resource</code>. Control them with these permission actions:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -636,42 +667,42 @@ name:   context_7_resolve_library_id
 </tr>
 </tbody></table>
 </div><p>For example, allow every read from the <code>docs</code> server:</p>
-<pre><code class="language-jsonc">{
-  &quot;permissions&quot;: [
-    {
-      &quot;action&quot;: &quot;opencode_read_mcp_resource&quot;,
-      &quot;resource&quot;: &quot;docs:*&quot;,
-      &quot;effect&quot;: &quot;allow&quot;,
-    },
-  ],
-}
-</code></pre>
-<h2 id="server-instructions"><a class="anchor" href="#server-instructions" aria-hidden="true">#</a>Server instructions</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode_read_mcp_resource&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;docs:*&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="server-instructions"><a class="anchor" href="#server-instructions" aria-hidden="true" tabindex="-1">#</a>Server instructions</h2>
 <p>When a server returns instructions during initialization, Stackon adds them to the system prompt:</p>
-<pre><code class="language-text">&lt;mcp_instructions&gt;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">&lt;mcp_instructions&gt;
   &lt;server name=&quot;sentry&quot;&gt;
     Search for an existing issue before creating a new one.
   &lt;/server&gt;
 &lt;/mcp_instructions&gt;
-</code></pre>
+</code></pre></figure>
 <p>For servers that use Code Mode, Stackon adds a line that says where the agent can find the server&#39;s tools.</p>
 <p>A server&#39;s instructions are omitted when the agent&#39;s permissions deny every one of its tools. When they deny <code>execute</code>, the server&#39;s tools are listed directly and its instructions are kept without the Code Mode line.</p>
-<h2 id="input-requests"><a class="anchor" href="#input-requests" aria-hidden="true">#</a>Input requests</h2>
+<h2 id="input-requests"><a class="anchor" href="#input-requests" aria-hidden="true" tabindex="-1">#</a>Input requests</h2>
 <p>Servers can ask for input during a call through MCP elicitation. Stackon shows the request as a form, or as a link to open for URL requests:</p>
-<pre><code class="language-text">sentry is requesting input
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">sentry is requesting input
+</code></pre></figure>
 <p>Dismissing the form cancels the request.</p>
-<h2 id="context"><a class="anchor" href="#context" aria-hidden="true">#</a>Context</h2>
+<h2 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h2>
 <p>For calls made on behalf of a session, Stackon sends the session ID in <code>CallToolRequest.params._meta[&quot;ai.opencode/sessionID&quot;]</code>. This applies to direct tools and Code Mode over stdio and Streamable HTTP:</p>
-<pre><code class="language-json">{
-  &quot;method&quot;: &quot;tools/call&quot;,
-  &quot;params&quot;: {
-    &quot;name&quot;: &quot;lookup&quot;,
-    &quot;arguments&quot;: { &quot;query&quot;: &quot;example&quot; },
-    &quot;_meta&quot;: { &quot;ai.opencode/sessionID&quot;: &quot;ses_...&quot; }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;method&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tools/call&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;params&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;lookup&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;arguments&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;query&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;example&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-key">&quot;_meta&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;ai.opencode/sessionID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ses_...&quot; </span><span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The ID is request metadata, not a tool argument, so it is absent from the model-visible schema. Treat it as an opaque correlation value:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -697,38 +728,38 @@ name:   context_7_resolve_library_id
 <td>Remote servers receive the raw ID and may log or retain it.</td>
 </tr>
 </tbody></table>
-</div><h2 id="management"><a class="anchor" href="#management" aria-hidden="true">#</a>Management</h2>
+</div><h2 id="management"><a class="anchor" href="#management" aria-hidden="true" tabindex="-1">#</a>Management</h2>
 <p>List servers and their current connection state from any project:</p>
-<pre><code class="language-sh">stackon mcp list
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp list
+</code></pre></figure>
 <p>Use <code>/mcps</code> in Stackon to view, connect, disconnect, or authenticate servers. Use the CLI to add servers and manage OAuth credentials:</p>
-<pre><code class="language-sh">stackon mcp add sentry --url https://mcp.sentry.dev/mcp
-stackon mcp auth sentry
-stackon mcp logout sentry
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add sentry <span class="tok-flag">--url </span>https://mcp.sentry.dev/mcp
+<span class="tok-function">stackon </span>mcp auth sentry
+<span class="tok-function">stackon </span>mcp logout sentry
+</code></pre></figure>
 <p>Run <code>stackon mcp auth</code> without a name to pick from the OAuth-capable servers:</p>
-<pre><code class="language-sh">stackon mcp auth
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp auth
+</code></pre></figure>
 <p>To remove a server, delete its entry from the project or global configuration where it was added:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {},
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Disconnecting a server in <code>/mcps</code> does not change configuration. Edit configuration directly for OAuth client settings, timeouts, working directories, or to keep a server disconnected:</p>
-<pre><code class="language-jsonc">{
-  &quot;mcp&quot;: {
-    &quot;servers&quot;: {
-      &quot;sentry&quot;: {
-        &quot;type&quot;: &quot;remote&quot;,
-        &quot;url&quot;: &quot;https://mcp.sentry.dev/mcp&quot;,
-        &quot;disabled&quot;: true,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;servers&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;sentry&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;remote&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.sentry.dev/mcp&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;disabled&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/tools"><span>Previous</span>Tools</a><a class="next" href="/docs/permissions"><span>Next</span>Permissions</a></footer>
         <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
@@ -758,5 +789,6 @@ stackon mcp logout sentry
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Skills</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,61 +106,80 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#create">Create</a></li>
+        <li><a href="#discovery">Discovery</a></li>
+        <li><a href="#sources">Sources</a></li>
+        <li><a href="#catalogs">Catalogs</a></li>
+        <li><a href="#frontmatter">Frontmatter</a></li>
+        <li><a href="#ids">IDs</a></li>
+        <li><a href="#precedence">Precedence</a></li>
+        <li><a href="#loading">Loading</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#mcp-skills">MCP skills</a></li>
+        <li><a href="#troubleshooting">Troubleshooting</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Skills</h1>
         <p class="docs-lede">Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them.</p>
 <p>Create a skill to give an agent reusable instructions for a specific task. Put a <code>SKILL.md</code> file in <code>.opencode/skills/&lt;skill-id&gt;</code> and describe when to use it in <code>description</code>.</p>
-<pre><code class="language-markdown">---
-name: Git Release
-description: Prepare release notes, version bumps, and GitHub releases
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/skills/git-release/SKILL.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-markdown"><span class="tok-punct">---</span>
+<span class="tok-key">name</span><span class="tok-punct">: </span>Git Release
+<span class="tok-key">description</span><span class="tok-punct">: </span>Prepare release notes, version bumps, and GitHub releases
+<span class="tok-punct">---</span>
 
-## Workflow
+<span class="tok-punct">## </span><span class="tok-heading">Workflow</span>
 
-1. Read `references/release-policy.md`.
-2. Summarize merged changes since the previous tag.
-3. Propose the version bump before changing files.
-4. Run `scripts/changelog.ts` only after the user approves the version.
-</code></pre>
+<span class="tok-punct">1. </span>Read <span class="tok-punct">`</span><span class="tok-string">references/release-policy.md</span><span class="tok-punct">`</span>.
+<span class="tok-punct">2. </span>Summarize merged changes since the previous tag.
+<span class="tok-punct">3. </span>Propose the version bump before changing files.
+<span class="tok-punct">4. </span>Run <span class="tok-punct">`</span><span class="tok-string">scripts/changelog.ts</span><span class="tok-punct">`</span> only after the user approves the version.
+</code></pre></figure>
 <p>Stackon advertises this skill when it is relevant. The agent can then load its instructions with the <code>skill</code> tool instead of adding every skill to every prompt.</p>
-<h2 id="create"><a class="anchor" href="#create" aria-hidden="true">#</a>Create</h2>
+<h2 id="create"><a class="anchor" href="#create" aria-hidden="true" tabindex="-1">#</a>Create</h2>
 <p>Keep related scripts, references, and templates beside <code>SKILL.md</code>:</p>
-<pre><code class="language-text">.opencode/skills/
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/skills/
 └── git-release/
     ├── SKILL.md
     ├── scripts/
     │   └── changelog.ts
     └── references/
         └── release-policy.md
-</code></pre>
+</code></pre></figure>
 <p>Paths written inside the skill are relative to the directory containing <code>SKILL.md</code>. The directory form is recommended because it gives supporting files a private base directory.</p>
-<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true">#</a>Discovery</h2>
+<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true" tabindex="-1">#</a>Discovery</h2>
 <p>Stackon automatically searches these locations:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -183,11 +207,11 @@ description: Prepare release notes, version bumps, and GitHub releases
 </tbody></table>
 </div><p>For project sources, Stackon searches from the current directory to the filesystem root and includes matching directories at every level.</p>
 <p>Each source can contain either form:</p>
-<pre><code class="language-text">skills/
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">skills/
 ├── review.md
 └── git-release/
     └── SKILL.md
-</code></pre>
+</code></pre></figure>
 <ul>
 <li>Markdown files must be at the source root, such as <code>skills/review.md</code>.</li>
 <li>Files named exactly <code>SKILL.md</code> can be nested in grouping directories, such as <code>skills/git-release/SKILL.md</code> or <code>skills/teams/release/SKILL.md</code>.</li>
@@ -195,18 +219,18 @@ description: Prepare release notes, version bumps, and GitHub releases
 <li>Hidden files and directories and <code>node_modules</code> are skipped.</li>
 <li>Search stops six directories below the source root.</li>
 </ul>
-<h2 id="sources"><a class="anchor" href="#sources" aria-hidden="true">#</a>Sources</h2>
+<h2 id="sources"><a class="anchor" href="#sources" aria-hidden="true" tabindex="-1">#</a>Sources</h2>
 <p>Add more local directories or HTTP catalogs with the <code>skills</code> array in any <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;skills&quot;: [
-    &quot;./team-skills&quot;,
-    &quot;~/shared/opencode-skills&quot;,
-    &quot;/opt/company-skills&quot;,
-    &quot;https://example.com/opencode/skills/&quot;,
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;skills&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-string">&quot;./team-skills&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;~/shared/opencode-skills&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;/opt/company-skills&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;https://example.com/opencode/skills/&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -233,18 +257,18 @@ description: Prepare release notes, version bumps, and GitHub releases
 </tbody></table>
 </div><p>Every discovered config file contributes its entries. <code>skills</code> arrays are combined rather than replaced.</p>
 <p>A connected <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace can also share skills.</p>
-<h2 id="catalogs"><a class="anchor" href="#catalogs" aria-hidden="true">#</a>Catalogs</h2>
+<h2 id="catalogs"><a class="anchor" href="#catalogs" aria-hidden="true" tabindex="-1">#</a>Catalogs</h2>
 <p>An HTTP catalog is a base URL with an <code>index.json</code> file:</p>
-<pre><code class="language-json">{
-  &quot;skills&quot;: [
-    {
-      &quot;name&quot;: &quot;git-release&quot;,
-      &quot;version&quot;: &quot;3&quot;,
-      &quot;files&quot;: [&quot;git-release.md&quot;, &quot;references/release-policy.md&quot;]
-    }
-  ]
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">index.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;skills&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;git-release&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;version&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;3&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;files&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;git-release.md&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;references/release-policy.md&quot;</span><span class="tok-punct">]</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">]</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>For that entry, Stackon downloads each file from <code>&lt;base-url&gt;/git-release/&lt;file&gt;</code>.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -267,17 +291,17 @@ description: Prepare release notes, version bumps, and GitHub releases
 </tr>
 </tbody></table>
 </div><p>Each downloaded skill directory becomes a source root named after the entry, so both <code>git-release.md</code> and <code>SKILL.md</code> have the ID <code>git-release</code>.</p>
-<h2 id="frontmatter"><a class="anchor" href="#frontmatter" aria-hidden="true">#</a>Frontmatter</h2>
+<h2 id="frontmatter"><a class="anchor" href="#frontmatter" aria-hidden="true" tabindex="-1">#</a>Frontmatter</h2>
 <p>Use frontmatter to name the skill and control where it appears:</p>
-<pre><code class="language-markdown">---
-name: Git Release
-description: Prepare a repository release
-metadata:
-  opencode/autoinvoke: false
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">SKILL.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-markdown"><span class="tok-punct">---</span>
+<span class="tok-key">name</span><span class="tok-punct">: </span>Git Release
+<span class="tok-key">description</span><span class="tok-punct">: </span>Prepare a repository release
+<span class="tok-key">metadata</span><span class="tok-punct">:</span>
+  <span class="tok-key">opencode/autoinvoke</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+<span class="tok-punct">---</span>
 
 Prepare the changelog, version bump, tag, and release notes.
-</code></pre>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -304,7 +328,7 @@ Prepare the changelog, version bump, tag, and release notes.
 </tbody></table>
 </div><p>All frontmatter is optional at runtime. Add a clear <code>description</code> when the model should discover the skill; skills without one are not advertised.</p>
 <p><code>opencode/autoinvoke: false</code> only hides the skill from the model&#39;s available list. The skill remains registered and can still be loaded explicitly by ID. When both <code>disable-model-invocation</code> and <code>opencode/autoinvoke</code> are set, <code>opencode/autoinvoke</code> wins. V2 accepts portability fields such as <code>license</code> and <code>compatibility</code> but does not interpret them.</p>
-<h2 id="ids"><a class="anchor" href="#ids" aria-hidden="true">#</a>IDs</h2>
+<h2 id="ids"><a class="anchor" href="#ids" aria-hidden="true" tabindex="-1">#</a>IDs</h2>
 <p>The file path determines the skill ID. The frontmatter <code>name</code> is only a display label.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -327,14 +351,14 @@ Prepare the changelog, version bump, tag, and release notes.
 </tr>
 </tbody></table>
 </div><p>IDs are exact and case-sensitive. For portable skills, use a unique lowercase kebab-case ID of 1–64 characters and keep it aligned with the directory name:</p>
-<pre><code class="language-text">^[a-z0-9]+(-[a-z0-9]+)*$
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">^[a-z0-9]+(-[a-z0-9]+)*$
+</code></pre></figure>
 <p>V2 currently does not enforce this pattern, the 1–64 character recommendation, a match between <code>name</code> and the directory, or a maximum description length.</p>
-<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true">#</a>Precedence</h2>
+<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true" tabindex="-1">#</a>Precedence</h2>
 <p>Skills are selected by ID. If two sources define <code>git-release</code>, the source registered later supplies the skill that Stackon loads:</p>
-<pre><code class="language-text">~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
 .opencode/skills/git-release/SKILL.md           ← loaded
-</code></pre>
+</code></pre></figure>
 <p>Sources are registered from lower to higher precedence:</p>
 <ol>
 <li>Built-in skills</li>
@@ -345,13 +369,13 @@ Prepare the changelog, version bump, tag, and release notes.
 <li>Explicit <code>skills</code> config entries, in config priority and array order</li>
 </ol>
 <p>Avoid duplicate IDs unless you intend to override an earlier skill.</p>
-<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true">#</a>Loading</h2>
+<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true" tabindex="-1">#</a>Loading</h2>
 <p>At each model step, Stackon lists permitted skills that have a description and do not set <code>opencode/autoinvoke</code> to <code>false</code>. The list includes only the ID, name, and description, not the full Markdown body.</p>
 <p>The model loads a skill by calling the <code>skill</code> tool with its exact ID:</p>
-<pre><code class="language-json">{
-  &quot;id&quot;: &quot;git-release&quot;
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">skill tool input</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;id&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;git-release&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon then:</p>
 <ol>
 <li>Selects the current definition for that ID.</li>
@@ -361,16 +385,16 @@ Prepare the changelog, version bump, tag, and release notes.
 </ol>
 <p>To load a skill yourself, mention it in your prompt as <code>@skill-id</code>.</p>
 <p>Supporting file contents are not loaded automatically. The agent reads them when the skill directs it to do so. The file sample is available for directory-based <code>SKILL.md</code> skills; flat Markdown skills do not receive a neighboring file list.</p>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h2>
+<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
 <p>Use the <code>skill</code> action and the skill ID as the resource. Rules run in order, and the last matching rule wins:</p>
-<pre><code class="language-jsonc">{
-  &quot;permissions&quot;: [
-    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;allow&quot; },
-    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;internal-*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;experimental-*&quot;, &quot;effect&quot;: &quot;ask&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;internal-*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;experimental-*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ask&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -392,25 +416,25 @@ Prepare the changelog, version bump, tag, and release notes.
 </tr>
 </tbody></table>
 </div><p>Place the same rules under <code>agents.&lt;id&gt;.permissions</code> to apply them only to one agent.</p>
-<h2 id="mcp-skills"><a class="anchor" href="#mcp-skills" aria-hidden="true">#</a>MCP skills</h2>
+<h2 id="mcp-skills"><a class="anchor" href="#mcp-skills" aria-hidden="true" tabindex="-1">#</a>MCP skills</h2>
 <p>Connected <a href="/docs/mcp-servers">MCP servers</a> that offer skills through the <code>io.modelcontextprotocol/skills</code> extension add them as <code>&lt;server&gt;:&lt;skill&gt;</code>, such as <code>team:deploy</code>. They are advertised and loaded like any other skill, with no prompt. Nothing is read from the server until a skill or one of its files is used, and every file is checked against the size and digest the server listed.</p>
 <p>To ask before each new version of an MCP skill loads, add this rule after any broader <code>skill</code> allow:</p>
-<pre><code class="language-jsonc">{
-  &quot;permissions&quot;: [{ &quot;action&quot;: &quot;skill&quot;, &quot;resource&quot;: &quot;*@sha256:*&quot;, &quot;effect&quot;: &quot;ask&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*@sha256:*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ask&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>An MCP skill is checked as both its ID and <code>&lt;id&gt;@sha256:&lt;hash&gt;</code>, where the hash covers its files. Choosing <strong>Allow always</strong> saves that exact version for the project, so Stackon asks again when the server changes the skill. Skills from local directories and catalogs have no version, so the rule doesn&#39;t match them.</p>
 <p>Permissions are a user preference. Rules under <code>agents.&lt;id&gt;.permissions</code> run after every top-level rule, including managed ones, so a user&#39;s config can allow what a managed <code>ask</code> rule asks about. To block MCP skills, use a managed <a href="/docs/policies">policy</a> with <code>skill.use</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;skill.use&quot;, &quot;resource&quot;: &quot;*:*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*:*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>*:*</code> matches every <code>&lt;server&gt;:&lt;skill&gt;</code> ID; use <code>team:*</code> to block one server&#39;s skills. A denied skill is removed for every agent, and user or project config can&#39;t allow it back.</p>
-<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true">#</a>Troubleshooting</h2>
+<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
 <p>For example, this skill&#39;s ID is <code>release</code>, not its frontmatter name <code>Git Release</code>:</p>
-<pre><code class="language-text">.opencode/skills/release/SKILL.md
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/skills/release/SKILL.md
                       └─ ID: release
-</code></pre>
+</code></pre></figure>
 <p>If a skill is missing or loads the wrong content:</p>
 <ol>
 <li>Confirm the file is either a root-level <code>*.md</code> or a nested file named exactly <code>SKILL.md</code>.</li>
@@ -449,5 +473,6 @@ Prepare the changelog, version bump, tag, and release notes.
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

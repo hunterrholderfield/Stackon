@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Settings</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,54 +106,76 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#configuration-file">Configuration file</a></li>
+        <li class="sub"><a href="#legacy-tuijson">Legacy tui.json</a></li>
+        <li><a href="#inline-config">Inline config</a></li>
+        <li><a href="#appearance">Appearance</a></li>
+        <li><a href="#input">Input</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#tabs">Tabs</a></li>
+        <li><a href="#diffs">Diffs</a></li>
+        <li><a href="#alerts">Alerts</a></li>
+        <li><a href="#terminal">Terminal</a></li>
+        <li><a href="#mini">Mini</a></li>
+        <li><a href="#keybinds">Keybinds</a></li>
+        <li><a href="#plugins">Plugins</a></li>
+        <li><a href="#debug-and-experimental">Debug and experimental</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>Settings</h1>
         <p class="docs-lede">Configure every Stackon CLI and TUI setting.</p>
 <p>CLI settings control the terminal clients only. They are separate from the server and project settings in
 <code>opencode.json(c)</code>.</p>
 <p>Press <code>Ctrl+P</code>, then select <strong>Open settings</strong> to change common settings from the TUI.</p>
 <p>&lt;img src={<code>${import.meta.env.BASE_URL}assets/cli/settings.png</code>} alt=&quot;OpenCode TUI settings dialog&quot; /&gt;</p>
-<h2 id="configuration-file"><a class="anchor" href="#configuration-file" aria-hidden="true">#</a>Configuration file</h2>
+<h2 id="configuration-file"><a class="anchor" href="#configuration-file" aria-hidden="true" tabindex="-1">#</a>Configuration file</h2>
 <p>Stackon stores CLI settings in one global file:</p>
-<pre><code class="language-text">~/.config/opencode/cli.json
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/cli.json
+</code></pre></figure>
 <p>When <code>$XDG_CONFIG_HOME</code> is set, Stackon uses:</p>
-<pre><code class="language-text">$XDG_CONFIG_HOME/opencode/cli.json
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">$XDG_CONFIG_HOME/opencode/cli.json
+</code></pre></figure>
 <p>There is no project-local CLI settings file. Add the published JSON Schema for validation and autocomplete:</p>
-<pre><code class="language-json">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/v2/cli.json&quot;
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/v2/cli.json&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon adds <code>$schema</code> when it creates or migrates this file. Valid edits reload while the TUI is running.</p>
 <p>Unknown settings are ignored. Keep <code>$schema</code> so your editor flags invalid values.</p>
-<h3 id="legacy-tuijson"><a class="anchor" href="#legacy-tuijson" aria-hidden="true">#</a>Legacy <code>tui.json</code></h3>
+<h3 id="legacy-tuijson"><a class="anchor" href="#legacy-tuijson" aria-hidden="true" tabindex="-1">#</a>Legacy <code>tui.json</code></h3>
 <p>V1 kept terminal client settings in <code>tui.json</code>. V2 reads it once, as a migration source, and never layers it under
 <code>cli.json</code>:</p>
 <ul>
@@ -159,26 +186,26 @@ from the saved preferences in <code>kv.json</code> in the state directory.</li>
 <li>The legacy files are never changed or deleted.</li>
 <li>Only the global <code>tui.json</code> is read. Project-local <code>tui.json</code> files and <code>tui.jsonc</code> are not migrated.</li>
 </ul>
-<h2 id="inline-config"><a class="anchor" href="#inline-config" aria-hidden="true">#</a>Inline config</h2>
+<h2 id="inline-config"><a class="anchor" href="#inline-config" aria-hidden="true" tabindex="-1">#</a>Inline config</h2>
 <p>Set <code>OPENCODE_CLI_CONFIG_CONTENT</code> to apply CLI settings from inline JSON:</p>
-<pre><code class="language-sh">OPENCODE_CLI_CONFIG_CONTENT=&#39;{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}&#39; opencode
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-variable">OPENCODE_CLI_CONFIG_CONTENT</span><span class="tok-punct">=</span><span class="tok-string">'{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}' </span><span class="tok-function">opencode</span>
+</code></pre></figure>
 <p>Stackon merges the inline settings over the global <code>cli.json</code>. Nested objects are merged, while arrays and scalar
 values from the environment replace global values. Inline settings remain authoritative while the variable is set.</p>
-<h2 id="appearance"><a class="anchor" href="#appearance" aria-hidden="true">#</a>Appearance</h2>
+<h2 id="appearance"><a class="anchor" href="#appearance" aria-hidden="true" tabindex="-1">#</a>Appearance</h2>
 <p>Choose a theme, control interface motion, and override the terminal cursor:</p>
-<pre><code class="language-json">{
-  &quot;theme&quot;: {
-    &quot;name&quot;: &quot;tokyonight&quot;,
-    &quot;mode&quot;: &quot;system&quot;
-  },
-  &quot;animations&quot;: true,
-  &quot;cursor&quot;: {
-    &quot;style&quot;: &quot;block&quot;,
-    &quot;blinking&quot;: true
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;theme&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tokyonight&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;mode&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;system&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;animations&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;cursor&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;style&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;block&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;blinking&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Appearance settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -214,22 +241,22 @@ values from the environment replace global values. Inline settings remain author
 </tr>
 </tbody></table>
 </div></div><p>See <a href="/docs/cli/theme">Theme</a> for selecting and creating themes.</p>
-<h2 id="input"><a class="anchor" href="#input" aria-hidden="true">#</a>Input</h2>
+<h2 id="input"><a class="anchor" href="#input" aria-hidden="true" tabindex="-1">#</a>Input</h2>
 <p>Configure mouse capture, scrolling, editor context, pastes, and prompt image previews:</p>
-<pre><code class="language-json">{
-  &quot;mouse&quot;: true,
-  &quot;scroll&quot;: {
-    &quot;speed&quot;: 3,
-    &quot;acceleration&quot;: false
-  },
-  &quot;prompt&quot;: {
-    &quot;editor&quot;: true,
-    &quot;paste&quot;: &quot;compact&quot;,
-    &quot;image_preview&quot;: false,
-    &quot;hints&quot;: true
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mouse&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;scroll&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;speed&quot;</span><span class="tok-punct">: </span><span class="tok-number">3</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;acceleration&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;prompt&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;editor&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;paste&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;compact&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;image_preview&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;hints&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Input settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -274,23 +301,23 @@ values from the environment replace global values. Inline settings remain author
 <td>Shows the agent and command shortcut hints under the prompt input.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+</div></div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
 <p>Configure how full-screen TUI sessions are presented and where new sessions start:</p>
-<pre><code class="language-json">{
-  &quot;session&quot;: {
-    &quot;sidebar&quot;: &quot;auto&quot;,
-    &quot;scrollbar&quot;: false,
-    &quot;submit_scroll&quot;: &quot;bottom&quot;,
-    &quot;thinking&quot;: &quot;hide&quot;,
-    &quot;grouping&quot;: &quot;auto&quot;,
-    &quot;image_preview&quot;: false,
-    &quot;tps&quot;: true,
-    &quot;markdown&quot;: &quot;rendered&quot;,
-    &quot;new_location&quot;: &quot;launch&quot;,
-    &quot;permissions&quot;: &quot;prompt&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;session&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;sidebar&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;auto&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;scrollbar&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;submit_scroll&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;bottom&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;thinking&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;hide&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;grouping&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;auto&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;image_preview&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;tps&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;markdown&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;rendered&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;new_location&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;launch&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;prompt&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Session settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -350,17 +377,17 @@ values from the environment replace global values. Inline settings remain author
 <td>Prompts for permission requests or accepts every request automatically.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true">#</a>Tabs</h2>
+</div></div><h2 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true" tabindex="-1">#</a>Tabs</h2>
 <p>Configure the persistent session tab strip:</p>
-<pre><code class="language-json">{
-  &quot;tabs&quot;: {
-    &quot;mode&quot;: &quot;auto&quot;,
-    &quot;scope&quot;: &quot;cwd&quot;,
-    &quot;layout&quot;: &quot;horizontal&quot;,
-    &quot;indicators&quot;: &quot;status&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;tabs&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;mode&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;auto&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;scope&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;cwd&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;layout&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;horizontal&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;indicators&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;status&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The legacy boolean <code>tabs.enabled</code> setting remains supported: <code>true</code> is <code>on</code> and <code>false</code> is <code>off</code>. Stackon reads it without rewriting the config file.</p>
 <div class="docs-table-scroll" role="region" aria-label="Tab settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
@@ -393,18 +420,18 @@ values from the environment replace global values. Inline settings remain author
 </tbody></table>
 </div></div><p>Number indicators retain status colors and background animations. Ctrl+number shortcuts switch tabs in either indicator
 mode.</p>
-<h2 id="diffs"><a class="anchor" href="#diffs" aria-hidden="true">#</a>Diffs</h2>
+<h2 id="diffs"><a class="anchor" href="#diffs" aria-hidden="true" tabindex="-1">#</a>Diffs</h2>
 <p>Configure the initial diff scope and presentation:</p>
-<pre><code class="language-json">{
-  &quot;diffs&quot;: {
-    &quot;source&quot;: &quot;branch&quot;,
-    &quot;wrap&quot;: &quot;word&quot;,
-    &quot;tree&quot;: true,
-    &quot;single&quot;: false,
-    &quot;view&quot;: &quot;auto&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;diffs&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;source&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;branch&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;wrap&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;word&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;tree&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;single&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;view&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;auto&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Diff settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -444,20 +471,20 @@ unstaged, and untracked changes. <code>turn</code> shows <strong>Last turn</stro
 refreshes when the session finishes a turn and falls back to <code>branch</code> when <code>/diff</code> is not opened from a session.</p>
 <p>In <code>/diff</code>, press <code>d</code> to change the scope or choose a comparison branch from <strong>Base</strong>. These in-view choices last until
 the TUI exits and do not change <code>cli.json</code>.</p>
-<h2 id="alerts"><a class="anchor" href="#alerts" aria-hidden="true">#</a>Alerts</h2>
+<h2 id="alerts"><a class="anchor" href="#alerts" aria-hidden="true" tabindex="-1">#</a>Alerts</h2>
 <p>Enable system notifications and attention sounds independently:</p>
-<pre><code class="language-json">{
-  &quot;attention&quot;: {
-    &quot;notifications&quot;: true,
-    &quot;sound&quot;: true,
-    &quot;volume&quot;: 0.4,
-    &quot;sound_pack&quot;: &quot;opencode.default&quot;,
-    &quot;sounds&quot;: {
-      &quot;permission&quot;: &quot;/home/me/sounds/permission.wav&quot;
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;attention&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;notifications&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;sound&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;volume&quot;</span><span class="tok-punct">: </span><span class="tok-number">0.4</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;sound_pack&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode.default&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;sounds&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;permission&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;/home/me/sounds/permission.wav&quot;</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Alert settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -495,19 +522,19 @@ the TUI exits and do not change <code>cli.json</code>.</p>
 </div></div><p>An invalid or unreadable override falls back to the built-in sound for that event.</p>
 <p>After an update, the TUI shows the new release&#39;s highlights once on the home screen. Run <code>/highlights</code> to see them
 again, or turn the dialog off:</p>
-<pre><code class="language-json">{
-  &quot;highlights&quot;: false
-}
-</code></pre>
-<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true">#</a>Terminal</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;highlights&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true" tabindex="-1">#</a>Terminal</h2>
 <p>Configure terminal integration:</p>
-<pre><code class="language-json">{
-  &quot;terminal&quot;: {
-    &quot;title&quot;: true,
-    &quot;copy&quot;: &quot;select&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;terminal&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;title&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;copy&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;select&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Terminal settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -527,23 +554,23 @@ again, or turn the dialog off:</p>
 <td>Copies manually or immediately after selection. The platform default is <code>manual</code> on Windows and <code>select</code> elsewhere.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>Mini</h2>
+</div></div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>Mini</h2>
 <p>The <code>mini</code> group controls <a href="/docs/cli#mini"><code>stackon mini</code></a>, the minimal interactive interface:</p>
-<pre><code class="language-json">{
-  &quot;mini&quot;: {
-    &quot;thinking&quot;: &quot;show&quot;,
-    &quot;tools&quot;: &quot;hide&quot;,
-    &quot;shell_output&quot;: &quot;hide&quot;,
-    &quot;turn_summary&quot;: &quot;show&quot;,
-    &quot;footer&quot;: &quot;show&quot;,
-    &quot;splash&quot;: &quot;show&quot;,
-    &quot;work_spinner&quot;: &quot;block-soft-slide&quot;,
-    &quot;mono&quot;: false,
-    &quot;replay&quot;: true,
-    &quot;replay_limit&quot;: 200
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;mini&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;thinking&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;show&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;tools&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;hide&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;shell_output&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;hide&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;turn_summary&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;show&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;footer&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;show&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;splash&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;show&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;work_spinner&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;block-soft-slide&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;mono&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;replay&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;replay_limit&quot;</span><span class="tok-punct">: </span><span class="tok-number">200</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Mini settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -604,31 +631,31 @@ again, or turn the dialog off:</p>
 </tr>
 </tbody></table>
 </div></div><p>Available spinner IDs are:</p>
-<pre><code class="language-text">block-soft-slide  block-soft-sweep  block-low-comet  block-low-duet
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">block-soft-slide  block-soft-sweep  block-low-comet  block-low-duet
 block-shuttle     block-bridge      block-squeeze    small-toggle
 square-toggle     grow-shrink       quadrant-orbit   crosshatch
 density-wave      seed
-</code></pre>
+</code></pre></figure>
 <p>Command-line <code>mini</code> replay flags override these settings for that invocation.</p>
-<h2 id="keybinds"><a class="anchor" href="#keybinds" aria-hidden="true">#</a>Keybinds</h2>
+<h2 id="keybinds"><a class="anchor" href="#keybinds" aria-hidden="true" tabindex="-1">#</a>Keybinds</h2>
 <p>Override a command binding and the leader-key timeout:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;leader&quot;: &quot;ctrl+x&quot;,
-    &quot;app.exit&quot;: [&quot;ctrl+c&quot;, &quot;ctrl+d&quot;, &quot;&lt;leader&gt;q&quot;],
-    &quot;prompt.paste&quot;: {
-      &quot;key&quot;: &quot;ctrl+v&quot;,
-      &quot;event&quot;: &quot;press&quot;,
-      &quot;preventDefault&quot;: false,
-      &quot;fallthrough&quot;: false
-    },
-    &quot;help.show&quot;: false
-  },
-  &quot;leader&quot;: {
-    &quot;timeout&quot;: 2000
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+x&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;app.exit&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;ctrl+c&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;ctrl+d&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;&lt;leader&gt;q&quot;</span><span class="tok-punct">],</span>
+    <span class="tok-key">&quot;prompt.paste&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;key&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+v&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;event&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;press&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;preventDefault&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;fallthrough&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+    <span class="tok-punct">},</span>
+    <span class="tok-key">&quot;help.show&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;timeout&quot;</span><span class="tok-punct">: </span><span class="tok-number">2000</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Keybind settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -675,20 +702,20 @@ density-wave      seed
 </tbody></table>
 </div></div><p>A binding value can be a string, an array of alternatives, or an object. Use <code>&quot;none&quot;</code> or <code>false</code> to disable a binding.
 See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every command ID, and every default binding.</p>
-<h2 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true">#</a>Plugins</h2>
+<h2 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true" tabindex="-1">#</a>Plugins</h2>
 <p>Load terminal-only plugins in order:</p>
-<pre><code class="language-json">{
-  &quot;plugins&quot;: [
-    &quot;-opencode.notifications&quot;,
-    {
-      &quot;package&quot;: &quot;./plugins/status&quot;,
-      &quot;options&quot;: {
-        &quot;compact&quot;: true
-      }
-    }
-  ]
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-string">&quot;-opencode.notifications&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;./plugins/status&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;options&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;compact&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
+      <span class="tok-punct">}</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">]</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Plugin settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -714,17 +741,17 @@ See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every com
 </tr>
 </tbody></table>
 </div></div><p>See <a href="/docs/cli/plugins">Plugins</a> for package forms, local discovery, wildcards, and disable directives.</p>
-<h2 id="debug-and-experimental"><a class="anchor" href="#debug-and-experimental" aria-hidden="true">#</a>Debug and experimental</h2>
+<h2 id="debug-and-experimental"><a class="anchor" href="#debug-and-experimental" aria-hidden="true" tabindex="-1">#</a>Debug and experimental</h2>
 <p>Enable diagnostics or opt in to a currently available experiment:</p>
-<pre><code class="language-json">{
-  &quot;debug&quot;: {
-    &quot;devtools&quot;: false,
-    &quot;timing&quot;: false,
-    &quot;turn_tokens&quot;: &quot;verbose&quot;
-  },
-  &quot;experimental&quot;: {}
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;debug&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;devtools&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;timing&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;turn_tokens&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;verbose&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;experimental&quot;</span><span class="tok-punct">: {}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="docs-table-scroll" role="region" aria-label="Debug and experimental settings" tabIndex={0}><div class="table-scroll"><table>
 <thead>
 <tr>
@@ -784,5 +811,6 @@ See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every com
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

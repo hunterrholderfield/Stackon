@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Attachments</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,68 +106,82 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#attach">Attach</a></li>
+        <li><a href="#syntax">Syntax</a></li>
+        <li><a href="#formats">Formats</a></li>
+        <li><a href="#images">Images</a></li>
+        <li><a href="#processing">Processing</a></li>
+        <li><a href="#limits">Limits</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Attachments</h1>
         <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
-<h2 id="attach"><a class="anchor" href="#attach" aria-hidden="true">#</a>Attach</h2>
+<h2 id="attach"><a class="anchor" href="#attach" aria-hidden="true" tabindex="-1">#</a>Attach</h2>
 <p>Attach a local file, then ask Stackon to use it in your prompt. In the desktop
 or web client, choose <strong>Attach file</strong>, paste a file, or drag it into the prompt.</p>
-<pre><code class="language-text">Summarize the attached README.md and list the required setup steps.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Summarize the attached README.md and list the required setup steps.
+</code></pre></figure>
 <p>Desktop file-picker selections can total up to 20 MiB. Other interfaces may
 apply lower client-side limits.</p>
-<div class="callout callout-warning"><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
+<div class="callout callout-warning" role="note"><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
 provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the
 request.</p>
-</div><h2 id="syntax"><a class="anchor" href="#syntax" aria-hidden="true">#</a>Syntax</h2>
+</div><h2 id="syntax"><a class="anchor" href="#syntax" aria-hidden="true" tabindex="-1">#</a>Syntax</h2>
 <p>V2 prompt and command inputs describe an attachment with a <code>uri</code> and optional
 <code>name</code> and <code>description</code>:</p>
-<pre><code class="language-json">{
-  &quot;uri&quot;: &quot;file:///home/me/project/src/server.ts&quot;,
-  &quot;name&quot;: &quot;server.ts&quot;,
-  &quot;description&quot;: &quot;HTTP server entrypoint&quot;
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;uri&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;file:///home/me/project/src/server.ts&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;server.ts&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;description&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;HTTP server entrypoint&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use an absolute <code>file:</code> URL for a file or directory that is available to the
 server. For text files, positive <code>start</code> and <code>end</code> parameters select one-based
 lines.</p>
-<pre><code class="language-text">file:///home/me/project/src/server.ts?start=20&amp;end=60
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">file:///home/me/project/src/server.ts?start=20&amp;end=60
+</code></pre></figure>
 <p>Use a <code>data:</code> URL to send content inline:</p>
-<pre><code class="language-json">{
-  &quot;uri&quot;: &quot;data:text/plain;base64,SGVsbG8sIE9wZW5Db2RlIQ==&quot;,
-  &quot;name&quot;: &quot;greeting.txt&quot;
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;uri&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;data:text/plain;base64,SGVsbG8sIE9wZW5Db2RlIQ==&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;greeting.txt&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>HTTP and HTTPS attachment URLs are not supported. See the generated
 <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for programmatic prompt submission.</p>
-<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true">#</a>Formats</h2>
+<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>Formats</h2>
 <p>Current V2 sessions make these attachment types visible to the model:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -203,20 +222,20 @@ PNG before attaching it.</p>
 URLs, unreadable paths, paths other than files or directories, and decoded
 attachments over 20 MiB. Media type is detected from the bytes, so changing a
 filename or <code>data:</code> URL media type does not make an unsupported binary visible.</p>
-<h2 id="images"><a class="anchor" href="#images" aria-hidden="true">#</a>Images</h2>
+<h2 id="images"><a class="anchor" href="#images" aria-hidden="true" tabindex="-1">#</a>Images</h2>
 <p>Configure image normalization in <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;media&quot;: {
-    &quot;image&quot;: {
-      &quot;auto_resize&quot;: true,
-      &quot;max_width&quot;: 2000,
-      &quot;max_height&quot;: 2000,
-      &quot;max_base64_bytes&quot;: 5242880,
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;media&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;image&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;auto_resize&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;max_width&quot;</span><span class="tok-punct">: </span><span class="tok-number">2000</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;max_height&quot;</span><span class="tok-punct">: </span><span class="tok-number">2000</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;max_base64_bytes&quot;</span><span class="tok-punct">: </span><span class="tok-number">5242880</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>All fields are optional:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -248,39 +267,39 @@ filename or <code>data:</code> URL media type does not make an unsupported binar
 </tr>
 </tbody></table>
 </div><p>For example, this rejects rather than resizes an image wider than 1200 pixels:</p>
-<pre><code class="language-jsonc">{
-  &quot;media&quot;: {
-    &quot;image&quot;: {
-      &quot;auto_resize&quot;: false,
-      &quot;max_width&quot;: 1200,
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;media&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;image&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;auto_resize&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;max_width&quot;</span><span class="tok-punct">: </span><span class="tok-number">1200</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>These settings apply both to supported images attached to prompts and to images
 returned by the built-in <code>read</code> tool.</p>
-<h2 id="processing"><a class="anchor" href="#processing" aria-hidden="true">#</a>Processing</h2>
+<h2 id="processing"><a class="anchor" href="#processing" aria-hidden="true" tabindex="-1">#</a>Processing</h2>
 <p>The <code>read</code> tool recognizes PNG, JPEG, GIF, and WebP by their contents and reads
 up to 20 MiB of source image data. It checks width, height, and Base64 length
 against the configured image limits.</p>
 <p>With <code>auto_resize: true</code>, Stackon preserves the aspect ratio and scales down
 to the dimension limits. It then tries progressively smaller PNG and JPEG
 encodings until the Base64 limit is met, so the output media type can change.</p>
-<pre><code class="language-text">Input:  4000 × 2000 WebP
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Input:  4000 × 2000 WebP
 Limits: 2000 × 2000
 Output: 2000 × 1000 PNG or JPEG
-</code></pre>
+</code></pre></figure>
 <p>If no encoding fits, processing fails. With <code>auto_resize: false</code>, an image that
 exceeds any limit fails without modification; an image that cannot be decoded
 also fails.</p>
-<pre><code class="language-text">Input:  2400 × 1600 JPEG
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Input:  2400 × 1600 JPEG
 Limit:  max_width = 2000, auto_resize = false
 Result: Image processing fails
-</code></pre>
+</code></pre></figure>
 <p>If the image resizer is unavailable, Stackon passes the original image through
 unchanged. Image settings are therefore processing limits, not an upload or
 security boundary.</p>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -352,5 +371,6 @@ and provider limits.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

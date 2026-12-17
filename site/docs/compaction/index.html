@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Compaction</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,65 +106,85 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#start">Start</a></li>
+        <li><a href="#manual">Manual</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li class="sub"><a href="#buffer">Buffer</a></li>
+        <li class="sub"><a href="#window">Window</a></li>
+        <li><a href="#model">Model</a></li>
+        <li><a href="#background-compaction">Background compaction</a></li>
+        <li><a href="#providers">Providers</a></li>
+        <li><a href="#summaries">Summaries</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#migration">Migration</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Compaction</h1>
         <p class="docs-lede">Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit.</p>
 <p>Compaction makes room in a long session by replacing older conversation with a
 summary, so the session can keep going past the model&#39;s context limit.</p>
-<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true">#</a>How it works</h2>
+<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>How it works</h2>
 <p>When a session approaches the model&#39;s context limit, Stackon summarizes the
 entire current conversation. It also keeps the most recent conversation, about
 15,000 tokens by default, beside the summary so exact recent details remain
 available.</p>
-<pre><code class="language-text">before   [ system prompt ][ older conversation ............ ][ recent 15k ][ pending work ]
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">before   [ system prompt ][ older conversation ............ ][ recent 15k ][ pending work ]
 request  [ system prompt ][ older conversation ............ ][ recent 15k ][ summary instructions ]
 after    [ system prompt ][ summary of older + recent ][ recent 15k ][ pending work ]
-</code></pre>
+</code></pre></figure>
 <p>Sending the full conversation lets the summary request reuse the normal request&#39;s
 prompt cache when the provider supports it. Later compactions update the existing
 summary using the conversation since that checkpoint.</p>
-<h2 id="start"><a class="anchor" href="#start" aria-hidden="true">#</a>Start</h2>
+<h2 id="start"><a class="anchor" href="#start" aria-hidden="true" tabindex="-1">#</a>Start</h2>
 <p>Automatic compaction is on by default:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;compaction&quot;: {
-    &quot;auto&quot;: true,
-    &quot;keep&quot;: { &quot;tokens&quot;: 15000 },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;auto&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;keep&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;tokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">15000 </span><span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Compaction is lossy. Increase <code>keep.tokens</code> when exact recent details matter,
 or request compaction yourself before the automatic one.</p>
-<h2 id="manual"><a class="anchor" href="#manual" aria-hidden="true">#</a>Manual</h2>
+<h2 id="manual"><a class="anchor" href="#manual" aria-hidden="true" tabindex="-1">#</a>Manual</h2>
 <p>Request compaction at any time, even for a short history:</p>
-<pre><code class="language-sh">stackon api post /api/session/ses_example/compact --data &#39;{}&#39;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>api post /api/session/ses_example/compact <span class="tok-flag">--data </span><span class="tok-string">'{}'</span>
+</code></pre></figure>
 <p>The <code>api</code> command discovers and authenticates with the background service. Its
 response confirms the request was accepted; it does not wait for the summary.
 Follow <code>session.compaction.*</code> events to learn when it finishes. See the
@@ -186,19 +211,19 @@ Follow <code>session.compaction.*</code> events to learn when it finishes. See t
 </tbody></table>
 </div><p>Pass an <code>id</code> to make an exact retry idempotent. Reusing that ID for a different
 request returns a conflict.</p>
-<pre><code class="language-sh">stackon api post /api/session/ses_example/compact --data &#39;{&quot;id&quot;:&quot;msg_compact_once&quot;}&#39;
-</code></pre>
-<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true">#</a>Settings</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>api post /api/session/ses_example/compact <span class="tok-flag">--data </span><span class="tok-string">'{&quot;id&quot;:&quot;msg_compact_once&quot;}'</span>
+</code></pre></figure>
+<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true" tabindex="-1">#</a>Settings</h2>
 <p>Add <code>compaction</code> to any <a href="/docs/config">Stackon configuration file</a>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;compaction&quot;: {
-    &quot;auto&quot;: false,
-    &quot;keep&quot;: { &quot;tokens&quot;: 24000 },
-    &quot;buffer&quot;: &quot;20%&quot;,
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;auto&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;keep&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;tokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">24000 </span><span class="tok-punct">},</span>
+    <span class="tok-key">&quot;buffer&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;20%&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -229,7 +254,7 @@ request returns a conflict.</p>
 </tr>
 </tbody></table>
 </div><p><code>keep.tokens</code> accepts a non-negative integer.</p>
-<h3 id="buffer"><a class="anchor" href="#buffer" aria-hidden="true">#</a>Buffer</h3>
+<h3 id="buffer"><a class="anchor" href="#buffer" aria-hidden="true" tabindex="-1">#</a>Buffer</h3>
 <p><code>buffer</code> is a percentage of each model&#39;s window, so one setting fits every model:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -253,42 +278,42 @@ request returns a conflict.</p>
 <li>A token count such as <code>20000</code> also works. The same count is a large share of a small window and a small share of a large one.</li>
 <li>A token count at least as large as the model&#39;s window is ignored and the default applies.</li>
 </ul>
-<h3 id="window"><a class="anchor" href="#window" aria-hidden="true">#</a>Window</h3>
+<h3 id="window"><a class="anchor" href="#window" aria-hidden="true" tabindex="-1">#</a>Window</h3>
 <p>The window is the model&#39;s input limit (<code>limit.input</code>), capped at its context limit (<code>limit.context</code>). A model with
 only one of the two uses that one. A model with neither has no automatic compaction; Stackon compacts once when the
 provider rejects a request as too long.</p>
 <p>Limit overrides in config replace one field at a time. When the catalog sets both limits, raising only
 <code>limit.context</code> leaves the window at the catalog&#39;s input limit, so set <code>limit.input</code> as well:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: {
-          &quot;limit&quot;: { &quot;context&quot;: 1050000, &quot;input&quot;: 1000000 },
-        },
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="model"><a class="anchor" href="#model" aria-hidden="true">#</a>Model</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;limit&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;context&quot;</span><span class="tok-punct">: </span><span class="tok-number">1050000</span><span class="tok-punct">, </span><span class="tok-key">&quot;input&quot;</span><span class="tok-punct">: </span><span class="tok-number">1000000 </span><span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="model"><a class="anchor" href="#model" aria-hidden="true" tabindex="-1">#</a>Model</h2>
 <p>By default Stackon writes the summary itself, using the session&#39;s model. Set
 <code>agents.compaction.model</code> to use another model for summaries:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;agents&quot;: {
-    &quot;compaction&quot;: { &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot; },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic/claude-sonnet-5-5&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>If that model cannot be resolved, Stackon falls back to the session&#39;s model.</p>
-<h2 id="background-compaction"><a class="anchor" href="#background-compaction" aria-hidden="true">#</a>Background compaction</h2>
+<h2 id="background-compaction"><a class="anchor" href="#background-compaction" aria-hidden="true" tabindex="-1">#</a>Background compaction</h2>
 <p>Stackon writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
 Automatic compaction then doesn&#39;t pause the session to write one:</p>
-<pre><code class="language-text">60k tokens before the threshold   summary of the conversation so far starts in the background
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">60k tokens before the threshold   summary of the conversation so far starts in the background
                                   the session keeps going; the summary is held, not applied
 threshold                         the held summary is swapped in; everything since it is kept as is
-</code></pre>
+</code></pre></figure>
 <p>On small context windows, the summary starts at most halfway between the first response after the last compaction
 and the threshold.</p>
 <div class="table-scroll"><table>
@@ -320,37 +345,37 @@ and the threshold.</p>
 </tr>
 </tbody></table>
 </div><p>Turn it off to write the summary only when compaction is due:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;compaction&quot;: {
-    &quot;background&quot;: false,
-  },
-}
-</code></pre>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;background&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
 <p>Some providers can compact the conversation on their side instead. Enable it per
 provider or model with <code>settings.compaction</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;native&quot; } },
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: { &quot;settings&quot;: { &quot;compaction&quot;: { &quot;type&quot;: &quot;summary&quot; } } },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;native&quot; </span><span class="tok-punct">} },</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;summary&quot; </span><span class="tok-punct">} } },</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A model setting overrides the provider setting. <code>native</code> uses the provider&#39;s
 compaction; <code>summary</code> uses Stackon&#39;s own.</p>
 <p>With native compaction, Stackon sends the conversation to the provider&#39;s
 compaction endpoint. The provider returns an opaque, encrypted item that stands
 in for the older conversation. Your recent messages and attachments, up to
 <code>keep.tokens</code>, are kept alongside it:</p>
-<pre><code class="language-text">before   [ older conversation ........................ ][ recent user messages ]
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">before   [ older conversation ........................ ][ recent user messages ]
 after    [ encrypted checkpoint + recent user messages ]
-</code></pre>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -375,22 +400,22 @@ after    [ encrypted checkpoint + recent user messages ]
 <td>If the provider rejects a compaction as too long, Stackon retries it with a smaller request. It does not switch to a summary.</td>
 </tr>
 </tbody></table>
-</div><h2 id="summaries"><a class="anchor" href="#summaries" aria-hidden="true">#</a>Summaries</h2>
+</div><h2 id="summaries"><a class="anchor" href="#summaries" aria-hidden="true" tabindex="-1">#</a>Summaries</h2>
 <p>The summary is structured so another agent could pick the work up from it:</p>
-<pre><code class="language-md">## Objective
+<figure class="code"><figcaption class="code-head"><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">## </span><span class="tok-heading">Objective</span>
 Finish the authentication migration.
 
-## Next Move
-- Update the callback handler.
-- Verify the login flow.
-</code></pre>
+<span class="tok-punct">## </span><span class="tok-heading">Next Move</span>
+<span class="tok-punct">- </span>Update the callback handler.
+<span class="tok-punct">- </span>Verify the login flow.
+</code></pre></figure>
 <p>It covers the objective and requirements, decisions, completed and active work,
 blockers and next moves, and relevant files. In the recent conversation kept
 beside it, long tool output is shortened and attachment data is replaced by a
 short description.</p>
 <p>After compaction, the current versions of your instruction files become the
 session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -420,17 +445,17 @@ session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
 </tr>
 </tbody></table>
 </div><p>For example, compaction cannot help here:</p>
-<pre><code class="language-text">128k context = 120k fixed instructions and tools + 8k conversation
-</code></pre>
-<h2 id="migration"><a class="anchor" href="#migration" aria-hidden="true">#</a>Migration</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">128k context = 120k fixed instructions and tools + 8k conversation
+</code></pre></figure>
+<h2 id="migration"><a class="anchor" href="#migration" aria-hidden="true" tabindex="-1">#</a>Migration</h2>
 <p>V1 used tail-turn and pruning behavior. V2 uses summaries and
 <code>compaction.keep.tokens</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;compaction&quot;: {
-    &quot;keep&quot;: { &quot;tokens&quot;: 15000 }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;compaction&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;keep&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;tokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">15000 </span><span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The settings and behavior on this page apply to V2.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/snapshots"><span>Previous</span>Snapshots</a><a class="next" href="/docs/formatters"><span>Next</span>Formatters</a></footer>
@@ -461,5 +486,6 @@ session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

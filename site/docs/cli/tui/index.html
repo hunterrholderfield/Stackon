@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">TUI</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui" aria-current="page">TUI</a></li>
@@ -101,87 +106,104 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#projects-and-directories">Projects and directories</a></li>
+        <li><a href="#context">Context</a></li>
+        <li><a href="#shell">Shell</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#side-questions">Side questions</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#editor">Editor</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>TUI</h1>
         <p class="docs-lede">Start a session and use the everyday workflows in the terminal interface.</p>
 <p>Run Stackon from your project, type a request, and press <strong>Enter</strong>.</p>
-<pre><code class="language-bash">cd ~/code/my-project
-stackon
-</code></pre>
-<pre><code class="language-text">Explain how authentication works in this project
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">cd </span>~/code/my-project
+<span class="tok-function">stackon</span>
+</code></pre></figure>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Explain how authentication works in this project
+</code></pre></figure>
 <p>Press <strong>Shift+Enter</strong>, <strong>Ctrl+Enter</strong>, <strong>Alt+Enter</strong>, or <strong>Ctrl+J</strong> for a new line. While Stackon is working, <strong>Enter</strong> steers the active session; press <strong>Ctrl+X</strong>, then <strong>Enter</strong> to queue the prompt for later.</p>
-<h2 id="projects-and-directories"><a class="anchor" href="#projects-and-directories" aria-hidden="true">#</a>Projects and directories</h2>
+<h2 id="projects-and-directories"><a class="anchor" href="#projects-and-directories" aria-hidden="true" tabindex="-1">#</a>Projects and directories</h2>
 <p>The directory you start Stackon in is where it searches files and runs shell commands. Directories in the same Git
 repository, including its worktrees, belong to one project. A directory without version control is its own project.</p>
 <p>Pass a directory to start in another project:</p>
-<pre><code class="language-bash">opencode ~/code/another-project
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">opencode </span>~/code/another-project
+</code></pre></figure>
 <p>Press <strong>Ctrl+O</strong> to open recent sessions and projects. Press <strong>Right</strong> on a project to list its worktrees, and
 <strong>Ctrl+N</strong> there to create a new one.</p>
-<h2 id="context"><a class="anchor" href="#context" aria-hidden="true">#</a>Context</h2>
+<h2 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h2>
 <p>Type <code>@</code> to search for a file, then select it to attach that file to the prompt. Keep typing after <code>@</code> to narrow the results.</p>
-<pre><code class="language-text">Review @src/auth.ts for error handling problems
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Review @src/auth.ts for error handling problems
+</code></pre></figure>
 <p>You can include a line or range after the path.</p>
-<pre><code class="language-text">Explain @src/auth.ts#20-45
-</code></pre>
-<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true">#</a>Shell</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Explain @src/auth.ts#20-45
+</code></pre></figure>
+<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h2>
 <p>Type <code>!</code> at the start of an empty prompt to enter shell mode. Enter a command and press <strong>Enter</strong>; press <strong>Esc</strong> to leave shell mode without running one.</p>
-<pre><code class="language-text">!git status
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">!git status
+</code></pre></figure>
 <p>Shell commands run in the session&#39;s working directory and their output stays in the session.</p>
-<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true">#</a>Commands</h2>
+<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h2>
 <p>Type <code>/</code> to list slash commands. Continue typing to filter the list, then press <strong>Enter</strong> to run the selected command.</p>
-<pre><code class="language-text">/models
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/models
+</code></pre></figure>
 <p>Common commands include <code>/new</code>, <code>/sessions</code>, <code>/models</code>, <code>/agents</code>, <code>/undo</code>, <code>/redo</code>, and <code>/editor</code>. Press <strong>Ctrl+P</strong> to open the command palette for every action available in the current view.</p>
 <p>After an update, Stackon shows what&#39;s new in the release once on the home screen. Run <code>/highlights</code> to see it again, or set <code>&quot;highlights&quot;: false</code> in <a href="/docs/cli/config#alerts"><code>cli.json</code></a> to stop it from opening automatically.</p>
-<h2 id="side-questions"><a class="anchor" href="#side-questions" aria-hidden="true">#</a>Side questions</h2>
+<h2 id="side-questions"><a class="anchor" href="#side-questions" aria-hidden="true" tabindex="-1">#</a>Side questions</h2>
 <p>Run <code>/btw &lt;question&gt;</code> to ask a quick question about the conversation so far. The answer uses the session&#39;s context and current model but is not added to the conversation, so it does not affect later prompts. A <code>/btw</code> indicator shows in the prompt footer while it runs, and the answer opens in a dialog; press <strong>C</strong> to copy it.</p>
-<pre><code class="language-text">/btw why did the test in step 2 fail?
-</code></pre>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>Models</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/btw why did the test in step 2 fail?
+</code></pre></figure>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>Models</h2>
 <p>Press <strong>Ctrl+X</strong>, then <strong>M</strong> to choose a model, or run <code>/models</code>. Press <strong>F2</strong> to cycle through recently used models.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>A</strong> to choose an agent, or run <code>/agents</code>. Press <strong>Shift+Tab</strong> to cycle agents.</p>
-<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
 <p>Each session is a separate conversation with its own history and directory. Run <code>/new</code> or press <strong>Ctrl+X</strong>, then <strong>N</strong> to start one for a separate task; earlier sessions stay available. New sessions start in the directory you launched Stackon in, or in the current session&#39;s directory with <a href="/docs/cli/config#sessions"><code>session.new_location</code></a> set to <code>inherit</code>.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>L</strong> or run <code>/sessions</code> to return to an existing session. In that list, <strong>Ctrl+A</strong> switches between sessions in the current directory and sessions in all projects. <strong>Ctrl+O</strong> opens recent sessions and projects together.</p>
 <p>Tabs are enabled by default. Use <strong>Ctrl+Tab</strong> and <strong>Ctrl+Shift+Tab</strong> to move between them, <strong>Ctrl+X</strong> then <strong>W</strong> to close one, and <strong>Ctrl+Shift+T</strong> to reopen the last closed tab.</p>
-<h2 id="history"><a class="anchor" href="#history" aria-hidden="true">#</a>History</h2>
+<h2 id="history"><a class="anchor" href="#history" aria-hidden="true" tabindex="-1">#</a>History</h2>
 <p>Press <strong>Ctrl+X</strong>, then <strong>U</strong>, or run <code>/undo</code>, to revert the latest user message and the work that followed it. The reverted prompt returns to the composer so you can edit it.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>R</strong>, or run <code>/redo</code>, to restore the reverted work. Sending a new prompt instead accepts the revert and continues from that point.</p>
-<h2 id="editor"><a class="anchor" href="#editor" aria-hidden="true">#</a>Editor</h2>
+<h2 id="editor"><a class="anchor" href="#editor" aria-hidden="true" tabindex="-1">#</a>Editor</h2>
 <p>Set <code>VISUAL</code> or <code>EDITOR</code>, then press <strong>Ctrl+X</strong>, then <strong>E</strong>, or run <code>/editor</code>, to edit the current prompt in that editor. Save and exit to return the text to the composer, then press <strong>Enter</strong> to send it.</p>
-<pre><code class="language-bash">export EDITOR=&quot;nvim&quot;
-stackon
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">EDITOR</span><span class="tok-punct">=</span><span class="tok-string">&quot;nvim&quot;</span>
+<span class="tok-function">stackon</span>
+</code></pre></figure>
 <p>The leader key is <strong>Ctrl+X</strong> by default. See <a href="/docs/cli/keybinds">Keybinds</a> to change these shortcuts.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli"><span>Previous</span>Intro</a><a class="next" href="/docs/cli/config"><span>Next</span>Settings</a></footer>
@@ -212,5 +234,6 @@ stackon
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

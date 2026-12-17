@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">CLI commands</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,358 +106,384 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#run">run</a></li>
+        <li class="sub"><a href="#ci">CI</a></li>
+        <li><a href="#mini">mini</a></li>
+        <li><a href="#session">session</a></li>
+        <li><a href="#auth">auth</a></li>
+        <li><a href="#models">models</a></li>
+        <li><a href="#mcp">mcp</a></li>
+        <li><a href="#plugin">plugin</a></li>
+        <li><a href="#stats">stats</a></li>
+        <li><a href="#serve">serve</a></li>
+        <li><a href="#pair">pair</a></li>
+        <li><a href="#service">service</a></li>
+        <li><a href="#reload">reload</a></li>
+        <li><a href="#api">api</a></li>
+        <li><a href="#acp">acp</a></li>
+        <li><a href="#debug">debug</a></li>
+        <li><a href="#upgrade">upgrade</a></li>
+        <li><a href="#uninstall">uninstall</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>CLI commands</h1>
         <p class="docs-lede">Reference for the stackon command line.</p>
 <p>Every command accepts <code>--help</code> for its full flag list, for example <code>stackon run --help</code>. Some server-backed commands accept <code>--standalone</code> to run a private server or <code>--server &lt;url&gt;</code> to target a specific one; check the command&#39;s help for its supported flags.</p>
-<h2 id="run"><a class="anchor" href="#run" aria-hidden="true">#</a>run</h2>
+<h2 id="run"><a class="anchor" href="#run" aria-hidden="true" tabindex="-1">#</a>run</h2>
 <p>Sends a message and prints the reply without opening the interactive interface.</p>
-<pre><code class="language-bash">$ stackon run &quot;Explain this repository&quot;
-</code></pre>
-<h3 id="ci"><a class="anchor" href="#ci" aria-hidden="true">#</a>CI</h3>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-string">&quot;Explain this repository&quot;</span>
+</code></pre></figure>
+<h3 id="ci"><a class="anchor" href="#ci" aria-hidden="true" tabindex="-1">#</a>CI</h3>
 <p>In CI, pass a provider API key as a secret and use standalone mode so the private server receives it. For example, this GitHub Actions job reviews the checked-out repository:</p>
-<pre><code class="language-yaml">name: OpenCode review
-on: [pull_request]
+<figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">name</span><span class="tok-punct">: </span>OpenCode review
+<span class="tok-literal">on</span><span class="tok-punct">: [</span><span class="tok-string">pull_request</span><span class="tok-punct">]</span>
 
-jobs:
-  review:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: curl -fsSL https://stackon.ai/install | bash
-      - run: stackon run --standalone --model anthropic/claude-sonnet-5-5 &quot;Review this repository for correctness and summarize any issues.&quot;
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-</code></pre>
+<span class="tok-key">jobs</span><span class="tok-punct">:</span>
+  <span class="tok-key">review</span><span class="tok-punct">:</span>
+    <span class="tok-key">runs-on</span><span class="tok-punct">: </span>ubuntu-latest
+    <span class="tok-key">steps</span><span class="tok-punct">:</span>
+      <span class="tok-punct">- </span><span class="tok-key">uses</span><span class="tok-punct">: </span>actions/checkout@v4
+      <span class="tok-punct">- </span><span class="tok-key">run</span><span class="tok-punct">: </span>curl -fsSL https://stackon.ai/install | bash
+      <span class="tok-punct">- </span><span class="tok-key">run</span><span class="tok-punct">: </span>stackon run --standalone --model anthropic/claude-sonnet-5-5 &quot;Review this repository for correctness and summarize any issues.&quot;
+        <span class="tok-key">env</span><span class="tok-punct">:</span>
+          <span class="tok-key">ANTHROPIC_API_KEY</span><span class="tok-punct">: </span>${{ secrets.ANTHROPIC_API_KEY }}
+</code></pre></figure>
 <p>Choose a model.</p>
-<pre><code class="language-bash">$ stackon run --model anthropic/claude-sonnet-5-5 &quot;Refactor parseToken&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--model </span>anthropic/claude-sonnet-5-5 <span class="tok-string">&quot;Refactor parseToken&quot;</span>
+</code></pre></figure>
 <p>Continue the last session.</p>
-<pre><code class="language-bash">$ stackon run --continue &quot;Now handle the expired case&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--continue </span><span class="tok-string">&quot;Now handle the expired case&quot;</span>
+</code></pre></figure>
 <p>Emit newline-delimited JSON for scripts.</p>
-<pre><code class="language-bash">$ stackon run --format json &quot;List the TODO comments&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--format </span>json <span class="tok-string">&quot;List the TODO comments&quot;</span>
+</code></pre></figure>
 <p>Attach files to the message.</p>
-<pre><code class="language-bash">$ stackon run --file src/server.ts --file src/client.ts &quot;Review these for bugs&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--file </span>src/server.ts <span class="tok-flag">--file </span>src/client.ts <span class="tok-string">&quot;Review these for bugs&quot;</span>
+</code></pre></figure>
 <p>Run with a specific agent.</p>
-<pre><code class="language-bash">$ stackon run --agent build &quot;Fix the failing test&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--agent </span>build <span class="tok-string">&quot;Fix the failing test&quot;</span>
+</code></pre></figure>
 <p>Continue a specific session.</p>
-<pre><code class="language-bash">$ stackon run --session ses_4f2a1c &quot;Check edge cases&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--session </span>ses_4f2a1c <span class="tok-string">&quot;Check edge cases&quot;</span>
+</code></pre></figure>
 <p>Auto-approve permissions that are not explicitly denied.</p>
-<pre><code class="language-bash">$ stackon run --auto &quot;Fix the failing test&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--auto </span><span class="tok-string">&quot;Fix the failing test&quot;</span>
+</code></pre></figure>
 <p>Create the session archived so scripted or CI runs stay out of session lists and the inbox. The session still exists: <code>stackon session list</code> includes it, and you can open it by ID.</p>
-<pre><code class="language-bash">$ stackon run --archived &quot;Review this diff&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--archived </span><span class="tok-string">&quot;Review this diff&quot;</span>
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon run --help
-</code></pre>
-<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>mini</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>mini</h2>
 <p>Starts the minimal interactive interface instead of the full-screen TUI.</p>
-<pre><code class="language-bash">$ stackon mini
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini
+</code></pre></figure>
 <p>Continue the last session.</p>
-<pre><code class="language-bash">$ stackon mini --continue
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--continue</span>
+</code></pre></figure>
 <p>Start with a model and an initial prompt.</p>
-<pre><code class="language-bash">$ stackon mini --model anthropic/claude-sonnet-5-5 --prompt &quot;Summarize this repository&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--model </span>anthropic/claude-sonnet-5-5 <span class="tok-flag">--prompt </span><span class="tok-string">&quot;Summarize this repository&quot;</span>
+</code></pre></figure>
 <p>Continue a specific session.</p>
-<pre><code class="language-bash">$ stackon mini --session ses_4f2a1c
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--session </span>ses_4f2a1c
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon mini --help
-</code></pre>
-<h2 id="session"><a class="anchor" href="#session" aria-hidden="true">#</a>session</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="session"><a class="anchor" href="#session" aria-hidden="true" tabindex="-1">#</a>session</h2>
 <p>Manages sessions.</p>
-<pre><code class="language-bash">$ stackon session list
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session list
+</code></pre></figure>
 <p>Limit the list and print JSON.</p>
-<pre><code class="language-bash">$ stackon session list --max-count 20 --format json
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session list <span class="tok-flag">--max-count </span><span class="tok-number">20 </span><span class="tok-flag">--format </span>json
+</code></pre></figure>
 <p>Delete a session and its child sessions.</p>
-<pre><code class="language-bash">$ stackon session delete ses_9c1b08
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session delete ses_9c1b08
+</code></pre></figure>
 <p>Export session data as JSON.</p>
-<pre><code class="language-bash">$ stackon session export ses_4f2a1c
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session export ses_4f2a1c
+</code></pre></figure>
 <p>Redact sensitive transcript and file data when exporting.</p>
-<pre><code class="language-bash">$ stackon session export ses_4f2a1c --sanitize
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session export ses_4f2a1c <span class="tok-flag">--sanitize</span>
+</code></pre></figure>
 <p>Import session data from a JSON file or URL.</p>
-<pre><code class="language-bash">$ stackon session import session.json
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session import session.json
+</code></pre></figure>
 <p>Import into a specific directory.</p>
-<pre><code class="language-bash">$ stackon session import session.json --directory ~/code/project
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session import session.json <span class="tok-flag">--directory </span>~/code/project
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon session --help
-</code></pre>
-<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true">#</a>auth</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true" tabindex="-1">#</a>auth</h2>
 <p>Manages AI providers and credentials.</p>
-<pre><code class="language-bash">$ stackon auth list
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth list
+</code></pre></figure>
 <p>List them as JSON.</p>
-<pre><code class="language-bash">$ stackon auth list --format json
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth list <span class="tok-flag">--format </span>json
+</code></pre></figure>
 <p>Log in to a provider.</p>
-<pre><code class="language-bash">$ stackon auth login anthropic
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth login anthropic
+</code></pre></figure>
 <p>Log in with a specific authentication method.</p>
-<pre><code class="language-bash">$ stackon auth login anthropic --method key
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth login anthropic <span class="tok-flag">--method </span>key
+</code></pre></figure>
 <p>Log out of a saved account.</p>
-<pre><code class="language-bash">$ stackon auth logout anthropic work
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth logout anthropic work
+</code></pre></figure>
 <p>Switch the active account for an integration.</p>
-<pre><code class="language-bash">$ stackon auth switch anthropic work
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth switch anthropic work
+</code></pre></figure>
 <p>Export saved credentials and import them on another machine. The file contains secrets.</p>
-<pre><code class="language-bash">$ stackon auth export anthropic &gt; credentials.json
-$ stackon auth import credentials.json
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth export anthropic <span class="tok-punct">&gt; </span>credentials.json
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth import credentials.json
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon auth --help
-</code></pre>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>models</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>models</h2>
 <p>Lists every available model.</p>
-<pre><code class="language-bash">$ stackon models
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon models --help
-</code></pre>
-<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true">#</a>mcp</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true" tabindex="-1">#</a>mcp</h2>
 <p>Manages MCP (Model Context Protocol) servers.</p>
-<pre><code class="language-bash">$ stackon mcp list
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp list
+</code></pre></figure>
 <p>Add a remote server.</p>
-<pre><code class="language-bash">$ stackon mcp add context7 --url https://mcp.context7.com/mcp
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp
+</code></pre></figure>
 <p>Add a local server to the global config.</p>
-<pre><code class="language-bash">$ stackon mcp add everything --global -- npx -y @modelcontextprotocol/server-everything
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp add everything <span class="tok-flag">--global -- </span>npx <span class="tok-flag">-y </span>@modelcontextprotocol/server-everything
+</code></pre></figure>
 <p>Add a local server with an environment variable.</p>
-<pre><code class="language-bash">$ stackon mcp add everything --env LOG_LEVEL=debug -- npx -y @modelcontextprotocol/server-everything
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp add everything <span class="tok-flag">--env </span>LOG_LEVEL=debug <span class="tok-flag">-- </span>npx <span class="tok-flag">-y </span>@modelcontextprotocol/server-everything
+</code></pre></figure>
 <p>Add a remote server with a header.</p>
-<pre><code class="language-bash">$ stackon mcp add context7 --url https://mcp.context7.com/mcp --header CONTEXT7_API_KEY=secret
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp <span class="tok-flag">--header </span>CONTEXT7_API_KEY=secret
+</code></pre></figure>
 <p>Authenticate with an OAuth-capable remote server.</p>
-<pre><code class="language-bash">$ stackon mcp auth sentry
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp auth sentry
+</code></pre></figure>
 <p>Remove stored OAuth credentials for a server.</p>
-<pre><code class="language-bash">$ stackon mcp logout sentry
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp logout sentry
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon mcp --help
-</code></pre>
-<h2 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true">#</a>plugin</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>plugin</h2>
 <p>Manages plugins.</p>
-<pre><code class="language-bash">$ stackon plugin list
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin list
+</code></pre></figure>
 <p>Include built-in server plugins.</p>
-<pre><code class="language-bash">$ stackon plugin list --builtin
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin list <span class="tok-flag">--builtin</span>
+</code></pre></figure>
 <p>Install a plugin and add it to the global configuration.</p>
-<pre><code class="language-bash">$ stackon plugin add @example/opencode-tui
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin add @example/opencode-tui
+</code></pre></figure>
 <p>Check package plugins for updates.</p>
-<pre><code class="language-bash">$ stackon plugin check
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin check
+</code></pre></figure>
 <p>Update package plugins.</p>
-<pre><code class="language-bash">$ stackon plugin update
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin update
+</code></pre></figure>
 <p>Remove a plugin from global configuration.</p>
-<pre><code class="language-bash">$ stackon plugin remove @example/opencode-tui
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin remove @example/opencode-tui
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon plugin --help
-</code></pre>
-<h2 id="stats"><a class="anchor" href="#stats" aria-hidden="true">#</a>stats</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="stats"><a class="anchor" href="#stats" aria-hidden="true" tabindex="-1">#</a>stats</h2>
 <p>Shows shareable usage statistics.</p>
-<pre><code class="language-bash">$ stackon stats
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats
+</code></pre></figure>
 <p>Show the last 7 days.</p>
-<pre><code class="language-bash">$ stackon stats --days 7
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--days </span><span class="tok-number">7</span>
+</code></pre></figure>
 <p>Show model usage.</p>
-<pre><code class="language-bash">$ stackon stats --models
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--models</span>
+</code></pre></figure>
 <p>Show cost and token details.</p>
-<pre><code class="language-bash">$ stackon stats --cost
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--cost</span>
+</code></pre></figure>
 <p>Print JSON instead of a report.</p>
-<pre><code class="language-bash">$ stackon stats --json
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--json</span>
+</code></pre></figure>
 <p>Show only the current project.</p>
-<pre><code class="language-bash">$ stackon stats --project .
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--project </span>.
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon stats --help
-</code></pre>
-<h2 id="serve"><a class="anchor" href="#serve" aria-hidden="true">#</a>serve</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="serve"><a class="anchor" href="#serve" aria-hidden="true" tabindex="-1">#</a>serve</h2>
 <p>Starts the API and web server. See <a href="/docs/cli/web">Web</a>.</p>
-<pre><code class="language-bash">$ stackon serve
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve
+</code></pre></figure>
 <p>Bind to all interfaces on a fixed port.</p>
-<pre><code class="language-bash">$ stackon serve --hostname 0.0.0.0 --port 4096
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--hostname </span><span class="tok-number">0.0.0.0 </span><span class="tok-flag">--port </span><span class="tok-number">4096</span>
+</code></pre></figure>
 <p>Allow a browser client from another origin.</p>
-<pre><code class="language-bash">$ stackon serve --cors https://app.example.com
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--cors </span>https://app.example.com
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon serve --help
-</code></pre>
-<h2 id="pair"><a class="anchor" href="#pair" aria-hidden="true">#</a>pair</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="pair"><a class="anchor" href="#pair" aria-hidden="true" tabindex="-1">#</a>pair</h2>
 <p>Prints one-time links, plus a QR code of the first one, that sign a browser or
 app in to the server. Links expire after 5 minutes and work once.</p>
-<pre><code class="language-bash">$ stackon pair
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
+</code></pre></figure>
 <p>Use an external URL in the links.</p>
-<pre><code class="language-bash">$ stackon pair --url https://dev.example.com
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--url </span>https://dev.example.com
+</code></pre></figure>
 <p>Pair from anywhere through an OpenTunnel remote address. This exposes the
 server to the internet, so the first time it enables remote access it explains
 this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote access</a>.</p>
-<pre><code class="language-bash">$ stackon pair --remote
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote</span>
+</code></pre></figure>
 <p>Accept without a prompt, for example in a script without a terminal.</p>
-<pre><code class="language-bash">$ stackon pair --remote --yes
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote --yes</span>
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon pair --help
-</code></pre>
-<h2 id="service"><a class="anchor" href="#service" aria-hidden="true">#</a>service</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="service"><a class="anchor" href="#service" aria-hidden="true" tabindex="-1">#</a>service</h2>
 <p>Manages the background server. See <a href="/docs/cli/web">Web</a>.</p>
-<pre><code class="language-bash">$ stackon service start
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
+</code></pre></figure>
 <p>Restart it.</p>
-<pre><code class="language-bash">$ stackon service restart
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service restart
+</code></pre></figure>
 <p>Show its status.</p>
-<pre><code class="language-bash">$ stackon service status
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service status
+</code></pre></figure>
 <p>Stop it.</p>
-<pre><code class="language-bash">$ stackon service stop
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service stop
+</code></pre></figure>
 <p>Read a setting.</p>
-<pre><code class="language-bash">$ stackon service get hostname
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service get hostname
+</code></pre></figure>
 <p>Set a setting.</p>
-<pre><code class="language-bash">$ stackon service set hostname 0.0.0.0
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set hostname <span class="tok-number">0.0.0.0</span>
+</code></pre></figure>
 <p>Allow an extra CORS origin.</p>
-<pre><code class="language-bash">$ stackon service set cors https://app.example.com
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set cors https://app.example.com
+</code></pre></figure>
 <p>Pass an environment variable to the server process.</p>
-<pre><code class="language-bash">$ stackon service set env OPENCODE_LOG_LEVEL DEBUG
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set env OPENCODE_LOG_LEVEL DEBUG
+</code></pre></figure>
 <p>Reset a setting to its default.</p>
-<pre><code class="language-bash">$ stackon service unset hostname
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service unset hostname
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon service --help
-</code></pre>
-<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true">#</a>reload</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true" tabindex="-1">#</a>reload</h2>
 <p>Reloads configuration without restarting the server. Running sessions continue with fresh services at the next step boundary.</p>
-<pre><code class="language-bash">$ stackon reload
-</code></pre>
-<h2 id="api"><a class="anchor" href="#api" aria-hidden="true">#</a>api</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>reload
+</code></pre></figure>
+<h2 id="api"><a class="anchor" href="#api" aria-hidden="true" tabindex="-1">#</a>api</h2>
 <p>Makes a request to the running server.</p>
-<pre><code class="language-bash">$ stackon api GET /api/session
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api GET /api/session
+</code></pre></figure>
 <p>Call an operation ID with a query parameter.</p>
-<pre><code class="language-bash">$ stackon api session.list --param limit=10
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api session.list <span class="tok-flag">--param </span>limit=<span class="tok-number">10</span>
+</code></pre></figure>
 <p>Send a JSON body.</p>
-<pre><code class="language-bash">$ stackon api session.create --data &#39;{&quot;title&quot;: &quot;New session&quot;}&#39;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api session.create <span class="tok-flag">--data </span><span class="tok-string">'{&quot;title&quot;: &quot;New session&quot;}'</span>
+</code></pre></figure>
 <p>Add a request header.</p>
-<pre><code class="language-bash">$ stackon api GET /api/session -H &quot;accept: application/json&quot;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api GET /api/session <span class="tok-flag">-H </span><span class="tok-string">&quot;accept: application/json&quot;</span>
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon api --help
-</code></pre>
-<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true">#</a>acp</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true" tabindex="-1">#</a>acp</h2>
 <p>Starts an Agent Client Protocol server over stdin and stdout for editor integrations. It runs until the client closes the connection.</p>
-<pre><code class="language-bash">$ stackon acp
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon acp --help
-</code></pre>
-<h2 id="debug"><a class="anchor" href="#debug" aria-hidden="true">#</a>debug</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="debug"><a class="anchor" href="#debug" aria-hidden="true" tabindex="-1">#</a>debug</h2>
 <p>Provides debugging and troubleshooting tools.</p>
-<pre><code class="language-bash">$ stackon debug agents
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug agents
+</code></pre></figure>
 <p>List configuration sources.</p>
-<pre><code class="language-bash">$ stackon debug config
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug config
+</code></pre></figure>
 <p>Write a heap snapshot of the running background server and print its path.</p>
-<pre><code class="language-bash">$ stackon debug heap-dump
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug heap-dump
+</code></pre></figure>
 <p>Write the snapshot into a directory of your choice.</p>
-<pre><code class="language-bash">$ stackon debug heap-dump --directory ./snapshots
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug heap-dump <span class="tok-flag">--directory </span>./snapshots
+</code></pre></figure>
 <p>Show global paths.</p>
-<pre><code class="language-bash">$ stackon debug paths
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug paths
+</code></pre></figure>
 <p>Print a single path.</p>
-<pre><code class="language-bash">$ stackon debug paths db
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug paths db
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon debug --help
-</code></pre>
-<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true">#</a>upgrade</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true" tabindex="-1">#</a>upgrade</h2>
 <p>Upgrades Stackon to the latest or a specific version. Alias: <code>update</code>.</p>
-<pre><code class="language-bash">$ stackon upgrade
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade
+</code></pre></figure>
 <p>Upgrade to a specific version with a specific package manager.</p>
-<pre><code class="language-bash">$ stackon upgrade 2.0.21 --method bun
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade <span class="tok-number">2.0.21 </span><span class="tok-flag">--method </span>bun
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon upgrade --help
-</code></pre>
-<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true">#</a>uninstall</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade <span class="tok-flag">--help</span>
+</code></pre></figure>
+<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true" tabindex="-1">#</a>uninstall</h2>
 <p>Stops background services, removes the global cache, and uninstalls Stackon. Session data, configuration, and
 state are not removed.</p>
-<pre><code class="language-bash">$ stackon uninstall
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>uninstall
+</code></pre></figure>
 <p>Preview what would be removed.</p>
-<pre><code class="language-bash">$ stackon uninstall --dry-run
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>uninstall <span class="tok-flag">--dry-run</span>
+</code></pre></figure>
 <p>View all subcommands and flags.</p>
-<pre><code class="language-bash">$ stackon uninstall --help
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>uninstall <span class="tok-flag">--help</span>
+</code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/providers"><span>Previous</span>Providers</a><a class="next" href="/docs/cli/acp"><span>Next</span>ACP</a></footer>
         <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
@@ -482,5 +513,6 @@ state are not removed.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

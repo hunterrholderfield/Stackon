@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Warming</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming" aria-current="page">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,61 +106,78 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#automatic-interval">Automatic interval</a></li>
+        <li><a href="#per-provider-and-model">Per provider and model</a></li>
+        <li><a href="#durations">Durations</a></li>
+        <li><a href="#timing">Timing</a></li>
+        <li><a href="#requests">Requests</a></li>
+        <li><a href="#failures">Failures</a></li>
+        <li><a href="#costs">Costs</a></li>
+        <li><a href="#disabling">Disabling</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Warming</h1>
         <p class="docs-lede">Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts.</p>
 <p>Session warming sends periodic model requests to preserve provider-side prompt
 caches or other short-lived state while you pause between prompts. It is
 disabled by default.</p>
 <p>Enable warming in any <a href="/docs/config">Stackon configuration file</a>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;warming&quot;: true,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>With this configuration, Stackon warms a recently active session just before
 its prompt cache expires: at 90% of the model&#39;s
 <a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a>, or every four minutes when the model
 has none. It continues until 30 minutes have passed since the latest
 non-warming request.</p>
-<h2 id="options"><a class="anchor" href="#options" aria-hidden="true">#</a>Options</h2>
+<h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
 <p>Use the object form to change the warming prompt, idle interval, or active
 window:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;warming&quot;: {
-    &quot;prompt&quot;: &quot;Do not perform any work. Reply with exactly: OK&quot;,
-    &quot;interval&quot;: &quot;5 minutes&quot;,
-    &quot;duration&quot;: &quot;1 hour&quot;,
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;prompt&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Do not perform any work. Reply with exactly: OK&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;interval&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;5 minutes&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;duration&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;1 hour&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -182,115 +204,115 @@ window:</p>
 </tbody></table>
 </div><p>Omitted object fields keep their defaults. For example, this changes only the
 interval:</p>
-<pre><code class="language-jsonc">{
-  &quot;warming&quot;: {
-    &quot;interval&quot;: &quot;2 minutes&quot;,
-  },
-}
-</code></pre>
-<h2 id="automatic-interval"><a class="anchor" href="#automatic-interval" aria-hidden="true">#</a>Automatic interval</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;interval&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;2 minutes&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="automatic-interval"><a class="anchor" href="#automatic-interval" aria-hidden="true" tabindex="-1">#</a>Automatic interval</h2>
 <p>By default, <code>interval</code> is <code>&quot;auto&quot;</code>, which warms just before each model&#39;s
 prompt cache expires. Stackon uses 90% of the model&#39;s
 <a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a> setting, so a <code>&quot;5m&quot;</code> cache is warmed
 every 4.5 minutes. Models without a <code>cache.ttl</code> are warmed every four minutes.</p>
-<pre><code class="language-jsonc">{
-  &quot;warming&quot;: { &quot;duration&quot;: &quot;2 hours&quot; },
-  &quot;providers&quot;: {
-    &quot;anthropic&quot;: { &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;1h&quot; } } },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;duration&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;2 hours&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;anthropic&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cache&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;ttl&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;1h&quot; </span><span class="tok-punct">} } },</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A cache that lasts longer than <code>duration</code>, such as <code>&quot;1h&quot;</code> with the 30-minute
 default, is not warmed, since it outlives the warming window anyway. Stackon
 logs this once per session. Raise <code>duration</code> to warm it.</p>
-<h2 id="per-provider-and-model"><a class="anchor" href="#per-provider-and-model" aria-hidden="true">#</a>Per provider and model</h2>
+<h2 id="per-provider-and-model"><a class="anchor" href="#per-provider-and-model" aria-hidden="true" tabindex="-1">#</a>Per provider and model</h2>
 <p>Set <code>settings.cache.warming</code> on a provider or model to warm only its sessions,
 or to give them their own timing. It takes the same values as the top-level
 <code>warming</code>, except <code>prompt</code>, and overrides it. A model setting overrides the
 provider setting.</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;anthropic&quot;: {
-      &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;5m&quot;, &quot;warming&quot;: true } },
-      &quot;models&quot;: {
-        &quot;claude-haiku-5-5&quot;: { &quot;settings&quot;: { &quot;cache&quot;: { &quot;warming&quot;: false } } },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;anthropic&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cache&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;ttl&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;5m&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true </span><span class="tok-punct">} },</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;claude-haiku-5-5&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cache&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false </span><span class="tok-punct">} } },</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Here Anthropic sessions are warmed every 4.5 minutes, except on Claude Haiku
 5.5, and other providers aren&#39;t warmed. Fields left out of the object form come
 from the top-level <code>warming</code>, then the defaults. An invalid setting logs a
 warning and falls back to the top-level <code>warming</code>.</p>
-<h2 id="durations"><a class="anchor" href="#durations" aria-hidden="true">#</a>Durations</h2>
+<h2 id="durations"><a class="anchor" href="#durations" aria-hidden="true" tabindex="-1">#</a>Durations</h2>
 <p><code>interval</code> and <code>duration</code> accept duration strings. Both must resolve to finite
 values greater than zero, and <code>interval</code> must be shorter than <code>duration</code>;
 otherwise Stackon skips warming and logs a warning.</p>
-<pre><code class="language-jsonc">{
-  &quot;warming&quot;: {
-    &quot;interval&quot;: &quot;30 seconds&quot;,
-    &quot;duration&quot;: &quot;1 hour&quot;,
-  },
-}
-</code></pre>
-<h2 id="timing"><a class="anchor" href="#timing" aria-hidden="true">#</a>Timing</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;interval&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;30 seconds&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;duration&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;1 hour&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="timing"><a class="anchor" href="#timing" aria-hidden="true" tabindex="-1">#</a>Timing</h2>
 <p>Warming starts after a non-warming model request in a top-level session.
 Subagent sessions are not warmed. Each interval counts from when the latest
 request or warming request was sent, not from when its response finished,
 because a provider&#39;s cache lifetime starts when the request reaches it. A
 warming request does not extend the active window.</p>
-<pre><code class="language-text">00:00  normal model request sent
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">00:00  normal model request sent
 00:01  response finishes
 00:04  warming request
 00:08  warming request
 00:30  warming stops
-</code></pre>
+</code></pre></figure>
 <p>Any new non-warming model activity, including a compaction, resets both timers.
 An explicit interval as long as or longer than the duration is rejected with a
 warning, and an <code>&quot;auto&quot;</code> interval that long skips warming because the cache
 outlives the window.</p>
-<pre><code class="language-text">00:00  normal model request
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">00:00  normal model request
 00:20  normal model request; window restarts
 00:24  warming request
 00:50  warming stops
-</code></pre>
+</code></pre></figure>
 <p>Stackon never sends a warming request while a model request, including a
 compaction, is running. If one is still running when the interval comes due,
 warming waits for it to finish and then sends right away, as long as the cache
 from that request hasn&#39;t expired. If it has, warming stops until the next
 normal request.</p>
-<pre><code class="language-text">00:00  normal model request sent
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">00:00  normal model request sent
 00:04  interval due; request still running
 00:04:30  response finishes; warming request
 00:08:30  warming request
-</code></pre>
-<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true">#</a>Requests</h2>
+</code></pre></figure>
+<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true" tabindex="-1">#</a>Requests</h2>
 <p>A warming request uses the session&#39;s current model, agent, instructions, and
 conversation context. Stackon appends the configured prompt transiently,
 makes one model call, and discards the response.</p>
-<pre><code class="language-text">[current session context]
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">[current session context]
 [transient user message: keep-alive prompt]
 → one model response, discarded
-</code></pre>
+</code></pre></figure>
 <p>The request does not admit input, add messages to history, or mutate durable
 session state. Stackon does not dispatch local tool calls or continue a tool
 loop; the default prompt also tells the model not to use tools.</p>
-<h2 id="failures"><a class="anchor" href="#failures" aria-hidden="true">#</a>Failures</h2>
+<h2 id="failures"><a class="anchor" href="#failures" aria-hidden="true" tabindex="-1">#</a>Failures</h2>
 <p>Warming failures are logged without failing or changing the session. Stackon
 waits until the next interval before trying again, while the original active
 window continues to count down.</p>
-<pre><code class="language-text">00:04  warming request fails; session is unchanged
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">00:04  warming request fails; session is unchanged
 00:08  next warming attempt
-</code></pre>
+</code></pre></figure>
 <p>A warming request that misses the cache, reading less from it than it writes,
 stops warming for that session until its next non-warming request. Providers
 that don&#39;t report cache usage never count as a miss.</p>
-<pre><code class="language-text">00:04  warming request misses the cache; warming stops
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">00:04  warming request misses the cache; warming stops
 00:10  normal model request; warming resumes
 00:14  warming request
-</code></pre>
-<h2 id="costs"><a class="anchor" href="#costs" aria-hidden="true">#</a>Costs</h2>
+</code></pre></figure>
+<h2 id="costs"><a class="anchor" href="#costs" aria-hidden="true" tabindex="-1">#</a>Costs</h2>
 <p>Warming requests are real provider requests. They can consume tokens, incur
 costs, count against rate limits, and fail like other model requests.</p>
 <ul>
@@ -301,13 +323,13 @@ costs, count against rate limits, and fail like other model requests.</p>
 <p>For example, on a model without a <code>cache.ttl</code> the defaults allow up to seven
 warming attempts during one uninterrupted 30-minute window: at minutes 4, 8,
 12, 16, 20, 24, and 28.</p>
-<h2 id="disabling"><a class="anchor" href="#disabling" aria-hidden="true">#</a>Disabling</h2>
+<h2 id="disabling"><a class="anchor" href="#disabling" aria-hidden="true" tabindex="-1">#</a>Disabling</h2>
 <p>Set <code>warming</code> to <code>false</code> to disable it explicitly. Omitting the field also
 leaves warming disabled.</p>
-<pre><code class="language-jsonc">{
-  &quot;warming&quot;: false,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;warming&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/instructions"><span>Previous</span>Instructions</a><a class="next" href="/docs/cli"><span>Next</span>Intro</a></footer>
         <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
@@ -337,5 +359,6 @@ leaves warming disabled.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

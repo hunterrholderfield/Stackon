@@ -1,0 +1,255 @@
+/* stackon.ai/docs only. Loaded after styles.css by the pages tools/build-docs.mjs writes, so rules here override
+   the docs rules in styles.css. Behaviour is in docs.js. */
+
+/* ---------------------------------------------------------------- palette
+   Code tokens (tools/build-docs.mjs emits <span class="tok-…">) and callout labels. Every colour is at least
+   WCAG AA (4.5:1) against --code-bg, or against the page background for callouts. Light first, like styles.css. */
+body.docs {
+  --code-bg: #f4f4f5; --code-fg: #18181b; --code-muted: #62626b; --code-line: rgba(10, 10, 10, 0.1);
+  --tok-comment: #62626b; --tok-punct: #52525b; --tok-key: #075f96; --tok-string: #a53f17; --tok-number: #765600;
+  --tok-literal: #ad1f5c; --tok-keyword: #6537c2; --tok-function: #19693a; --tok-type: #0b6660;
+  --tok-flag: #075f96; --tok-variable: #765600; --tok-inserted: #19693a; --tok-deleted: #b3261e;
+  --note: #075f96; --tip: #19693a; --warning: #a53f17;
+  --tint: color-mix(in srgb, var(--fg) 5%, transparent);
+}
+:root[data-theme="dark"] body.docs {
+  --code-bg: #111111; --code-fg: #e4e4e7; --code-muted: #8f8f99; --code-line: rgba(255, 255, 255, 0.08);
+  --tok-comment: #8f8f99; --tok-punct: #a1a1aa; --tok-key: #7dd3fc; --tok-string: #f0a27f; --tok-number: #e5c07b;
+  --tok-literal: #f497b0; --tok-keyword: #c4a7f5; --tok-function: #8ed6a0; --tok-type: #6fd8c8;
+  --tok-flag: #7dd3fc; --tok-variable: #e5c07b; --tok-inserted: #8ed6a0; --tok-deleted: #f58a8a;
+  --note: #7dd3fc; --tip: #8ed6a0; --warning: #f0a27f;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] body.docs {
+    --code-bg: #111111; --code-fg: #e4e4e7; --code-muted: #8f8f99; --code-line: rgba(255, 255, 255, 0.08);
+    --tok-comment: #8f8f99; --tok-punct: #a1a1aa; --tok-key: #7dd3fc; --tok-string: #f0a27f; --tok-number: #e5c07b;
+    --tok-literal: #f497b0; --tok-keyword: #c4a7f5; --tok-function: #8ed6a0; --tok-type: #6fd8c8;
+    --tok-flag: #7dd3fc; --tok-variable: #e5c07b; --tok-inserted: #8ed6a0; --tok-deleted: #f58a8a;
+    --note: #7dd3fc; --tip: #8ed6a0; --warning: #f0a27f;
+  }
+}
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+.tok-punct { color: var(--tok-punct); }
+.tok-key { color: var(--tok-key); }
+.tok-string { color: var(--tok-string); }
+.tok-number { color: var(--tok-number); }
+.tok-literal { color: var(--tok-literal); }
+.tok-keyword { color: var(--tok-keyword); }
+.tok-function { color: var(--tok-function); }
+.tok-type { color: var(--tok-type); }
+.tok-flag { color: var(--tok-flag); }
+.tok-variable { color: var(--tok-variable); }
+.tok-inserted { color: var(--tok-inserted); }
+.tok-deleted { color: var(--tok-deleted); }
+.tok-heading { color: var(--tok-keyword); font-weight: 600; }
+.tok-strong { font-weight: 600; }
+.tok-em { font-style: italic; }
+.tok-output { color: var(--tok-comment); }
+/* The "$ " of a terminal transcript is decoration: never selected, so never copied by hand either. */
+.tok-prompt { color: var(--tok-comment); user-select: none; -webkit-user-select: none; }
+
+/* ---------------------------------------------------------------- layout
+   Three columns from 1400px (menu, page, on this page), two from 1101px (on this page folds above the page), one
+   below that (the menu folds too). The menu and the contents list are <details>; where they sit in a column their
+   content shows whatever the open state, so they need no JavaScript. */
+.docs-layout {
+  grid-template-columns: 200px minmax(0, 720px) 184px; grid-template-areas: "menu body toc"; gap: 0 44px;
+}
+.docs-menu { grid-area: menu; }
+.docs-toc { grid-area: toc; }
+.docs-body { grid-area: body; }
+.docs-menu > summary, .docs-toc > summary {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line);
+  font: 13px var(--mono); cursor: pointer; list-style: none;
+}
+.docs-menu > summary::-webkit-details-marker, .docs-toc > summary::-webkit-details-marker { display: none; }
+.docs-menu > summary::after, .docs-toc > summary::after { content: "+"; margin-left: auto; color: var(--accent); font-size: 16px; line-height: 1; }
+.docs-menu[open] > summary::after, .docs-toc[open] > summary::after { content: "\2212"; }
+.docs-menu > summary:hover, .docs-toc > summary:hover { background: var(--tint); }
+.docs-menu-current { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.docs-menu-current::before { content: "/ "; }
+
+/* Sidebar */
+.docs-nav { position: static; max-height: none; overflow: visible; border: 0; padding: 0; font-size: 14px; }
+.docs-nav-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 26px 0 8px; }
+.docs-nav-section:first-of-type .docs-nav-title { margin-top: 0; }
+.docs-nav-subtitle { font-size: 13px; font-weight: 600; margin: 14px 0 4px; }
+.docs-nav a { padding: 4px 8px 4px 12px; line-height: 1.4; transition: color .15s; }
+.docs-nav a:hover { border-left-color: var(--muted); }
+.docs-nav a[aria-current="page"] {
+  color: var(--fg); font-weight: 500; background: var(--tint);
+  border-left: 2px solid var(--accent); padding-left: 11px;
+}
+.docs-filter { position: sticky; top: 0; z-index: 1; background: var(--bg); padding: 2px 2px 14px; }
+.docs-filter input {
+  width: 100%; font: 13px var(--mono); color: var(--fg); background: var(--tint);
+  border: 1px solid var(--line); border-radius: 0; padding: 8px 10px; appearance: none;
+}
+.docs-filter input::placeholder { color: var(--muted); opacity: 1; }
+.docs-filter input:focus-visible { outline-offset: 0; }
+.docs-filter-status { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+/* On this page */
+.docs-toc nav { font-size: 13.5px; }
+.docs-toc-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 10px; }
+.docs-toc ol { list-style: none; margin: 0; padding: 0; }
+.docs-toc a {
+  display: block; padding: 4px 8px 4px 12px; line-height: 1.4; text-decoration: none; color: var(--muted);
+  border-left: 1px solid var(--line); overflow-wrap: anywhere; transition: color .15s;
+}
+.docs-toc .sub a { padding-left: 24px; }
+.docs-toc a:hover { color: var(--fg); border-left-color: var(--muted); }
+.docs-toc a[aria-current] { color: var(--fg); border-left: 2px solid var(--accent); padding-left: 11px; }
+.docs-toc .sub a[aria-current] { padding-left: 23px; }
+
+@media (min-width: 1101px) {
+  .docs-menu { position: sticky; top: 84px; align-self: start; }
+  .docs-menu > summary { display: none; }
+  .docs-menu::details-content { content-visibility: visible; }
+  .docs-nav { max-height: calc(100vh - 100px); overflow-y: auto; padding-bottom: 32px; scrollbar-width: thin; }
+  /* Browsers without ::details-content cannot show a closed <details>: there the menu stays a disclosure. */
+  @supports not selector(::details-content) {
+    .docs-menu:not([open]) > summary { display: flex; }
+  }
+}
+@media (min-width: 1400px) {
+  .docs-toc { position: sticky; top: 84px; align-self: start; }
+  .docs-toc > summary { display: none; }
+  .docs-toc::details-content { content-visibility: visible; }
+  .docs-toc nav { max-height: calc(100vh - 100px); overflow-y: auto; padding-bottom: 32px; scrollbar-width: thin; }
+  @supports not selector(::details-content) {
+    .docs-toc:not([open]) > summary { display: flex; }
+  }
+}
+@media (max-width: 1399px) {
+  .docs-layout { grid-template-columns: 200px minmax(0, 720px); grid-template-areas: "menu toc" "menu body"; }
+  .docs-toc { margin-bottom: 28px; }
+  .docs-toc-title { display: none; }
+  .docs-toc nav { border: 1px solid var(--line); border-top: 0; padding: 12px 14px; max-height: 60vh; overflow-y: auto; }
+  .docs-toc a { padding-top: 6px; padding-bottom: 6px; }
+}
+@media (max-width: 1100px) {
+  .docs-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "menu" "toc" "body"; }
+  .docs-menu + .docs-toc { margin-top: -1px; }
+  .docs-menu:not(:has(+ .docs-toc)) { margin-bottom: 28px; }
+  .docs-nav { border: 1px solid var(--line); border-top: 0; padding: 0 14px 14px; max-height: 65vh; overflow-y: auto; }
+  .docs-nav-section:first-child { padding-top: 14px; }
+  .docs-nav a { padding-top: 7px; padding-bottom: 7px; }
+  .docs-filter { margin: 0 -14px; padding: 14px; }
+}
+
+/* ---------------------------------------------------------------- page */
+.docs-crumbs { margin: 0 0 14px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.docs-body .docs-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 8px; }
+.docs-body .docs-crumbs li { margin: 0; line-height: 1.5; }
+.docs-crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--accent); }
+.docs-body .docs-crumbs a { text-decoration: none; }
+.docs-body .docs-crumbs a:hover { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); }
+
+.docs-body h1 { font-size: clamp(31px, 7vw, 40px); margin-bottom: 14px; text-wrap: balance; }
+.docs-body > .docs-lede { font-size: 18px; line-height: 1.5; margin: 0 0 36px; max-width: 62ch; text-wrap: pretty; }
+.docs-body > .docs-source { margin: 28px 0 0; }
+/* A measure of about 75 characters for running text; code, tables and cards use the full column. */
+.docs-body > :is(p, ul, ol, blockquote) { max-width: 66ch; }
+.docs-body :is(p, li) { line-height: 1.65; }
+.docs-body > p { margin: 0 0 18px; }
+.docs-body :is(ul, ol) { padding-left: 22px; margin: 0 0 18px; }
+.docs-body li + li { margin-top: 6px; }
+.docs-body li > :is(ul, ol) { margin: 6px 0 0; }
+.docs-body li::marker { color: var(--muted); }
+.docs-body :is(h2, h3, h4) { text-wrap: balance; }
+.docs-body h2 { margin: 56px 0 14px; line-height: 1.2; }
+.docs-body h3 { margin: 36px 0 10px; line-height: 1.3; }
+.docs-body h4 { margin: 28px 0 8px; line-height: 1.35; }
+.docs-body hr { margin: 48px 0; }
+.docs-body hr + h2 { margin-top: 0; }
+.docs-body :is(h2, h3, h4) + :is(h3, h4) { margin-top: 20px; }
+.docs-body [id] { scroll-margin-top: 92px; }
+.docs-body .anchor { color: var(--accent); transition: opacity .15s; }
+.docs-body :is(h2, h3, h4, h5, h6):target .anchor { opacity: 1; }
+.docs-body a:hover { text-decoration-thickness: 2px; }
+
+/* Inline code: breaks only when it has to, and keeps its box on both lines when it does. */
+.docs-body :not(pre) > code {
+  font-size: 0.86em; padding: 2px 5px; background: var(--tint);
+  overflow-wrap: break-word; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+}
+.docs-body :is(h1, h2, h3, h4) code { font-size: 0.9em; }
+
+/* Code blocks */
+.docs-body .code { margin: 22px 0; min-width: 0; background: var(--code-bg); border: 1px solid var(--code-line); }
+.code-head {
+  display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 6px 0 16px;
+  border-bottom: 1px solid var(--code-line); font: 12px var(--mono); color: var(--code-muted);
+}
+.code-title { color: var(--code-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-lang::before { content: "["; }
+.code-lang::after { content: "]"; }
+.code-copy {
+  margin-left: auto; font: 12px var(--mono); color: var(--code-muted); background: none; cursor: pointer;
+  border: 1px solid transparent; border-radius: 0; padding: 5px 10px; min-height: 28px; white-space: nowrap;
+}
+.code-copy:hover { color: var(--code-fg); border-color: var(--code-line); }
+.code-copy[data-state="done"] { color: var(--tok-function); }
+.docs-body .code pre {
+  margin: 0; border: 0; background: none; color: var(--code-fg); padding: 14px 16px 16px;
+  font: 13.5px/1.7 var(--mono); tab-size: 2; overflow-x: auto; scrollbar-width: thin;
+  scrollbar-color: var(--code-muted) transparent; -webkit-text-size-adjust: 100%;
+}
+.docs-body pre:focus-visible, .docs-body .table-scroll:focus-visible { outline-offset: -2px; }
+.docs-body li > .code, .docs-body li > .table-scroll { margin: 12px 0; }
+
+/* Tables scroll inside their own box (styles.css turns that off below 700px for the Models page). */
+.docs-body .table-scroll { overflow-x: auto; margin: 22px 0; border: 1px solid var(--line); scrollbar-width: thin; }
+.docs-body table { font-size: 14.5px; line-height: 1.5; }
+.docs-body th, .docs-body td { border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+.docs-body th {
+  background: color-mix(in srgb, var(--fg) 6%, var(--bg)); color: var(--fg);
+  font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap;
+}
+.docs-body tbody tr:last-child td { border-bottom: 0; }
+.docs-body tbody tr:hover td { background: color-mix(in srgb, var(--fg) 3%, transparent); }
+.docs-body td:first-child code { white-space: nowrap; }
+
+/* Callouts: the label comes from the type, so each kind reads differently without relying on colour alone. */
+.docs-body .callout {
+  --kind: var(--note); margin: 24px 0; padding: 14px 18px 16px; font-size: 15.5px;
+  border: 1px solid var(--line); border-left: 3px solid var(--kind);
+  background: color-mix(in srgb, var(--kind) 7%, transparent);
+}
+.docs-body .callout::before {
+  content: "Note"; display: block; margin-bottom: 4px; color: var(--kind);
+  font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: 0.08em;
+}
+.docs-body .callout-tip { --kind: var(--tip); }
+.docs-body .callout-tip::before { content: "Tip"; }
+.docs-body .callout-warning, .docs-body .callout-caution, .docs-body .callout-danger { --kind: var(--warning); }
+.docs-body .callout-warning::before { content: "Warning"; }
+.docs-body .callout-caution::before { content: "Caution"; }
+.docs-body .callout-danger::before { content: "Danger"; }
+.docs-body .callout > :first-child { margin-top: 0; }
+.docs-body .callout > :last-child { margin-bottom: 0; }
+.docs-body .callout p { max-width: 66ch; }
+
+.docs-body blockquote { margin: 20px 0; }
+.doc-card { transition: border-color .15s; }
+.doc-card:focus-visible { border-color: var(--accent); }
+
+/* Previous / next */
+.docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
+.docs-pager a { gap: 4px; border: 1px solid var(--line); padding: 14px 16px; min-width: 0; transition: border-color .15s; }
+.docs-pager a:hover { border-color: var(--accent); }
+.docs-pager .next { grid-column: 2; margin-left: 0; }
+
+@media (max-width: 900px) {
+  .docs-body [id] { scroll-margin-top: 76px; }
+}
+@media (max-width: 560px) {
+  body.docs main { padding-right: 20px; }
+  .docs-body > .docs-lede { font-size: 17px; }
+  .docs-body h2 { font-size: 24px; margin-top: 48px; }
+  .docs-body .code pre { font-size: 13px; padding: 12px 14px 14px; }
+  .code-head { padding-left: 14px; }
+  .docs-body th, .docs-body td { padding: 9px 12px; }
+  .docs-body td { min-width: 9em; }
+}

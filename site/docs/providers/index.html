@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Providers</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,57 +106,91 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#go">Go</a></li>
+        <li><a href="#chatgpt">ChatGPT</a></li>
+        <li class="sub"><a href="#context-limits">Context limits</a></li>
+        <li><a href="#claude-agent">Claude Agent</a></li>
+        <li><a href="#google">Google</a></li>
+        <li><a href="#custom">Custom</a></li>
+        <li><a href="#endpoint">Endpoint</a></li>
+        <li><a href="#requests">Requests</a></li>
+        <li><a href="#timeouts">Timeouts</a></li>
+        <li><a href="#request-encoding">Request encoding</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#models">Models</a></li>
+        <li><a href="#azure">Azure</a></li>
+        <li class="sub"><a href="#deployments">Deployments</a></li>
+        <li><a href="#bedrock">Bedrock</a></li>
+        <li><a href="#vertex">Vertex</a></li>
+        <li><a href="#copilot">Copilot</a></li>
+        <li><a href="#kong-ai-gateway">Kong AI Gateway</a></li>
+        <li><a href="#ollama">Ollama</a></li>
+        <li><a href="#runtimes">Runtimes</a></li>
+        <li><a href="#portkey">Portkey</a></li>
+        <li><a href="#gateways">Gateways</a></li>
+        <li><a href="#litellm">LiteLLM</a></li>
+        <li><a href="#errors">Errors</a></li>
+        <li><a href="#websockets">WebSockets</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Providers</h1>
         <p class="docs-lede">Connect Stackon to model providers such as OpenCode Go, ChatGPT, a Google AI Ultra plan, Amazon Bedrock, Google Vertex, GitHub Copilot, and Ollama, or add a custom one.</p>
 <p>Stackon includes a provider and model catalog from <a href="https://models.dev" rel="noopener">models.dev</a>. For most providers, connect an
 account first, then select a model.</p>
-<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true">#</a>Setup</h2>
+<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true" tabindex="-1">#</a>Setup</h2>
 <p>Run <code>/connect</code>, choose a provider, and enter its credentials. Then run <code>/models</code> to select one of its models.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 /models
-</code></pre>
-<h2 id="go"><a class="anchor" href="#go" aria-hidden="true">#</a>Go</h2>
+</code></pre></figure>
+<h2 id="go"><a class="anchor" href="#go" aria-hidden="true" tabindex="-1">#</a>Go</h2>
 <p><a href="https://opencode.ai/docs/console/go" rel="noopener">OpenCode Go</a> is an optional subscription for coding models tested by the OpenCode team. Subscribe in the
 <a href="https://opencode.ai/console" rel="noopener">console</a>, then connect your <strong>OpenCode</strong> account.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 # Select OpenCode, then sign in with your OpenCode account.
 /models
-</code></pre>
+</code></pre></figure>
 <p>See the <a href="https://opencode.ai/docs/console/go" rel="noopener">Go guide</a> for usage limits, endpoints, and privacy details.</p>
-<h2 id="chatgpt"><a class="anchor" href="#chatgpt" aria-hidden="true">#</a>ChatGPT</h2>
+<h2 id="chatgpt"><a class="anchor" href="#chatgpt" aria-hidden="true" tabindex="-1">#</a>ChatGPT</h2>
 <p>Use a ChatGPT Plus or Pro plan instead of an OpenAI API key. Connect <strong>OpenAI</strong>, then choose <strong>Sign in with ChatGPT</strong>
 or one of the legacy <strong>Codex</strong> sign-in methods. Usage counts against your plan, so these models show no cost.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 /models
-</code></pre>
-<h3 id="context-limits"><a class="anchor" href="#context-limits" aria-hidden="true">#</a>Context limits</h3>
+</code></pre></figure>
+<h3 id="context-limits"><a class="anchor" href="#context-limits" aria-hidden="true" tabindex="-1">#</a>Context limits</h3>
 <p>By default, Stackon caps the context window for these sign-ins below each model&#39;s real limit. The caps match the
 defaults in Codex, so your plan usage is consumed at a similar rate as it would be in other OpenAI products.</p>
 <div class="table-scroll"><table>
@@ -172,23 +211,23 @@ defaults in Codex, so your plan usage is consumed at a similar rate as it would 
 </tbody></table>
 </div><p>To opt out, disable the cap plugin in your config. The <code>-</code> prefix turns off a built-in plugin; all other plugins stay
 enabled.</p>
-<pre><code class="language-jsonc">{
-  &quot;plugins&quot;: [&quot;-opencode.provider.openai-context-caps&quot;],
-}
-</code></pre>
-<h2 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true">#</a>Claude Agent</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;-opencode.provider.openai-context-caps&quot;</span><span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true" tabindex="-1">#</a>Claude Agent</h2>
 <p>Use your Claude plan or another Claude Code login. Claude Agent runs Claude Code on your machine, so install Claude Code
 2.1.248 or later and sign in first.</p>
-<pre><code class="language-bash">claude auth login
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">claude </span>auth login
+</code></pre></figure>
 <p>Then connect <strong>Claude Agent</strong> and choose a model. The model list comes from Claude Code. Effort levels are variants, such
 as <code>claude-agent/opus#high</code>.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 # Select Claude Agent.
 /models
-</code></pre>
+</code></pre></figure>
 <p>See <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> for details.</p>
-<h2 id="google"><a class="anchor" href="#google" aria-hidden="true">#</a>Google</h2>
+<h2 id="google"><a class="anchor" href="#google" aria-hidden="true" tabindex="-1">#</a>Google</h2>
 <p>Stackon supports Gemini models from Google with a Google AI Ultra plan or a Gemini API key. Run <code>/connect</code>, pick
 Google AI Ultra plan and choose Sign in with Google (AI Ultra), or pick Gemini API key and paste a key from
 <a href="https://aistudio.google.com/apikey" rel="noopener">Google AI Studio</a>.</p>
@@ -197,28 +236,28 @@ separate from your limits in other Google apps. These requests follow Google&#39
 <a href="https://ai.google.dev/gemini-api/terms#unpaid-services" rel="noopener">Unpaid Services Terms</a>: Google logs prompts, code, tool calls
 and responses to improve its models, including through human review. Use a Gemini API key if you need Google&#39;s paid
 data terms. <a href="https://ai.dev/connect" rel="noopener">Learn more</a> about using your plan in other apps.</p>
-<h2 id="custom"><a class="anchor" href="#custom" aria-hidden="true">#</a>Custom</h2>
+<h2 id="custom"><a class="anchor" href="#custom" aria-hidden="true" tabindex="-1">#</a>Custom</h2>
 <p>Add a provider when its API is not already in the catalog. This OpenAI-compatible example defines the credential,
 runtime package, endpoint, and first model together.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;acme&quot;: {
-      &quot;name&quot;: &quot;Acme&quot;,
-      &quot;env&quot;: [&quot;ACME_API_KEY&quot;],
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://llm.acme.example/v1&quot;,
-      },
-      &quot;models&quot;: {
-        &quot;qwen3-coder&quot;: {
-          &quot;name&quot;: &quot;Qwen 3 Coder&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;acme&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Acme&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;env&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;ACME_API_KEY&quot;</span><span class="tok-punct">],</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://llm.acme.example/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;qwen3-coder&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Qwen 3 Coder&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The <code>providers</code> object is keyed by the provider ID used in model references, such as <code>acme/qwen3-coder</code>.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -264,112 +303,112 @@ runtime package, endpoint, and first model together.</p>
 <td>Models to add or override, keyed by the Stackon model ID.</td>
 </tr>
 </tbody></table>
-</div><h2 id="endpoint"><a class="anchor" href="#endpoint" aria-hidden="true">#</a>Endpoint</h2>
+</div><h2 id="endpoint"><a class="anchor" href="#endpoint" aria-hidden="true" tabindex="-1">#</a>Endpoint</h2>
 <p>Override <code>settings.baseURL</code> to send a catalog provider through a proxy or compatible endpoint. Its existing package,
 models, and connection still apply.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;anthropic&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://llm-proxy.example.com/anthropic&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;anthropic&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://llm-proxy.example.com/anthropic&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>settings</code> is package-specific. A field only has an effect when the selected package supports it.</p>
-<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true">#</a>Requests</h2>
+<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true" tabindex="-1">#</a>Requests</h2>
 <p>Use <code>headers</code> for additional HTTP headers and <code>body</code> for JSON fields that should be merged into every request body.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;headers&quot;: {
-        &quot;X-Gateway-Tenant&quot;: &quot;engineering&quot;,
-      },
-      &quot;body&quot;: {
-        &quot;metadata&quot;: {
-          &quot;application&quot;: &quot;opencode&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;X-Gateway-Tenant&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;engineering&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;body&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;metadata&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;application&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Both fields can also be set on a model or variant when only part of a provider&#39;s traffic needs the override.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: {
-          &quot;headers&quot;: { &quot;X-Model-Tier&quot;: &quot;coding&quot; },
-          &quot;variants&quot;: [
-            {
-              &quot;id&quot;: &quot;batch&quot;,
-              &quot;body&quot;: { &quot;service_tier&quot;: &quot;flex&quot; },
-            },
-          ],
-        },
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true">#</a>Timeouts</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;X-Model-Tier&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;coding&quot; </span><span class="tok-punct">},</span>
+          <span class="tok-key">&quot;variants&quot;</span><span class="tok-punct">: [</span>
+            <span class="tok-punct">{</span>
+              <span class="tok-key">&quot;id&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;batch&quot;</span><span class="tok-punct">,</span>
+              <span class="tok-key">&quot;body&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;service_tier&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;flex&quot; </span><span class="tok-punct">},</span>
+            <span class="tok-punct">},</span>
+          <span class="tok-punct">],</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true" tabindex="-1">#</a>Timeouts</h2>
 <p>HTTP requests wait up to five minutes for response headers (ten minutes for Gemini and DeepSeek models) and up to
 fifteen minutes between streamed response chunks.
 Set the provider&#39;s <code>settings.headerTimeout</code> or <code>settings.chunkTimeout</code> to a number of milliseconds to change a limit,
 or to <code>false</code> to disable it. <code>settings.timeout</code> additionally bounds the whole request from send until the response
 completes; it has no default. These configuration settings apply provider-wide, not per model or variant. On a
 WebSocket transport, <code>chunkTimeout</code> bounds the gap between frames instead and defaults to thirty minutes.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;anthropic&quot;: {
-      &quot;settings&quot;: {
-        &quot;headerTimeout&quot;: 600000,
-        &quot;chunkTimeout&quot;: false,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;anthropic&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;headerTimeout&quot;</span><span class="tok-punct">: </span><span class="tok-number">600000</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;chunkTimeout&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A request that exceeds either limit fails with a transport error. Stackon retries a timed-out request up to three
 times before giving up.</p>
-<h2 id="request-encoding"><a class="anchor" href="#request-encoding" aria-hidden="true">#</a>Request encoding</h2>
+<h2 id="request-encoding"><a class="anchor" href="#request-encoding" aria-hidden="true" tabindex="-1">#</a>Request encoding</h2>
 <p><code>settings.encoding</code> compresses HTTP request bodies with <code>&quot;zstd&quot;</code> or <code>&quot;gzip&quot;</code>, or sends plain JSON with <code>&quot;none&quot;</code>. Set it
 on a provider, model, or variant; the most specific value wins. Only enable an encoding the endpoint decodes: most
 providers and gateways reject compressed bodies. OpenAI defaults to <code>&quot;zstd&quot;</code> when signed in with ChatGPT and no custom
 <code>baseURL</code> is configured; API keys send plain JSON. WebSocket messages are unaffected.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;settings&quot;: { &quot;encoding&quot;: &quot;none&quot; },
-    },
-  },
-}
-</code></pre>
-<h2 id="packages"><a class="anchor" href="#packages" aria-hidden="true">#</a>Packages</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;encoding&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;none&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="packages"><a class="anchor" href="#packages" aria-hidden="true" tabindex="-1">#</a>Packages</h2>
 <p>The <code>package</code> field selects the runtime that communicates with a provider. Use the compatible runtime for APIs that
 implement the OpenAI request format.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;acme&quot;: {
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://llm.acme.example/v1&quot;,
-      },
-      &quot;models&quot;: {
-        &quot;qwen3-coder&quot;: {},
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;acme&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://llm.acme.example/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;qwen3-coder&quot;</span><span class="tok-punct">: {},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Native package options include:</p>
 <ul>
 <li><code>@opencode/ai/providers/openai</code></li>
@@ -397,34 +436,34 @@ implement the OpenAI request format.</p>
 <li><code>@opencode/ai/providers/xai</code></li>
 </ul>
 <p>You can also use an npm package such as <code>@acme/opencode-provider</code> or an absolute <code>file://</code> URL for a local package.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;acme&quot;: {
-      &quot;package&quot;: &quot;@acme/opencode-provider&quot;,
-      &quot;models&quot;: { &quot;acme-coder&quot;: {} },
-    },
-  },
-}
-</code></pre>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true">#</a>Models</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;acme&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@acme/opencode-provider&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;acme-coder&quot;</span><span class="tok-punct">: {} },</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>Models</h2>
 <p>Add or override models in a provider&#39;s <code>models</code> map. The map key is the model ID used by Stackon; <code>modelID</code> changes the
 ID sent to the provider.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;openai/coding&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;coding&quot;: {
-          &quot;modelID&quot;: &quot;gpt-6.1-sol&quot;,
-          &quot;name&quot;: &quot;GPT-6.1 Sol Coding&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai/coding&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;coding&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;GPT-6.1 Sol Coding&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -498,42 +537,42 @@ ID sent to the provider.</p>
 </tr>
 </tbody></table>
 </div><p>See <a href="/docs/models">Models</a> for selection, defaults, capabilities, limits, costs, and variants.</p>
-<h2 id="azure"><a class="anchor" href="#azure" aria-hidden="true">#</a>Azure</h2>
+<h2 id="azure"><a class="anchor" href="#azure" aria-hidden="true" tabindex="-1">#</a>Azure</h2>
 <p>Azure&#39;s standard catalog endpoint needs a resource name in addition to its credential. Set <code>settings.resourceName</code>
 once, then connect an API key or use the Microsoft Entra ID session from the Azure CLI as described in
 <a href="/docs/cli/providers">Provider accounts</a>.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;azure&quot;: {
-      &quot;settings&quot;: {
-        &quot;resourceName&quot;: &quot;my-models&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;azure&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;resourceName&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;my-models&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Find the <strong>Resource name</strong> in the <a href="https://portal.azure.com/" rel="noopener">Azure portal</a> or
 <a href="https://ai.azure.com/" rel="noopener">Microsoft Foundry</a>. It is also the first part of endpoints such as
 <code>https://my-models.openai.azure.com/</code> and <code>https://my-models.services.ai.azure.com/</code>.</p>
-<pre><code class="language-bash">az cognitiveservices account list \
-  --query &quot;[].{name:name,resourceGroup:resourceGroup}&quot; \
-  --output table
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">az </span>cognitiveservices account list <span class="tok-literal">\</span>
+  <span class="tok-flag">--query </span><span class="tok-string">&quot;[].{name:name,resourceGroup:resourceGroup}&quot; </span><span class="tok-literal">\</span>
+  <span class="tok-flag">--output </span>table
+</code></pre></figure>
 <p>To use Entra ID, install the <a href="https://learn.microsoft.com/en-us/cli/azure/install-azure-cli" rel="noopener">Azure CLI</a>, sign in, then
 choose <strong>Microsoft Entra ID (Azure CLI)</strong> when connecting Azure.</p>
-<pre><code class="language-bash">az login
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">az </span>login
+</code></pre></figure>
 <p>Enter the resource name when connecting if it is not already supplied by configuration or the environment. A resource
 name saved with a connection takes precedence over configuration; connect again to change it.</p>
 <p>Azure CLI connections use the account selected in the Azure CLI. For a resource in another tenant or subscription,
 select both explicitly.</p>
-<pre><code class="language-bash">az login --tenant TENANT_ID
-az account set --subscription NAME_OR_ID
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">az </span>login <span class="tok-flag">--tenant </span>TENANT_ID
+<span class="tok-function">az </span>account set <span class="tok-flag">--subscription </span>NAME_OR_ID
+</code></pre></figure>
 <p>Instead of configuration, <code>AZURE_RESOURCE_NAME</code> supplies the resource name to the Stackon server. The legacy
 <code>AZURE_COGNITIVE_SERVICES_RESOURCE_NAME</code> variable also works.</p>
-<h3 id="deployments"><a class="anchor" href="#deployments" aria-hidden="true">#</a>Deployments</h3>
+<h3 id="deployments"><a class="anchor" href="#deployments" aria-hidden="true" tabindex="-1">#</a>Deployments</h3>
 <p>Azure serves a model only through a deployment, so Stackon lists the deployments of your resource and shows those
 instead of the whole Azure catalog. The list loads in the background after startup, after connecting, and after
 switching accounts. To pick up a deployment added later, restart Stackon or connect again.</p>
@@ -555,109 +594,109 @@ every page before publishing the list. A custom <code>settings.baseURL</code> ke
 <p>Configure a deployment explicitly when its model is not in the catalog, such as a fine-tuned model, or to map a model ID
 to a deployment yourself. Stackon logs a warning naming such deployments. Explicitly configured models are always
 kept.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;azure&quot;: {
-      &quot;models&quot;: {
-        &quot;gpt-6-luna&quot;: {
-          &quot;modelID&quot;: &quot;gpt-production&quot;,
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;azure&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6-luna&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;gpt-production&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Your identity needs one of these roles:</p>
 <ul>
 <li><strong>Cognitive Services OpenAI User</strong> for Azure OpenAI models.</li>
 <li><strong>Cognitive Services User</strong> for other Foundry models.</li>
 </ul>
 <p>If a request uses a token from the wrong tenant, sign in again with the required tenant.</p>
-<pre><code class="language-bash">az login --tenant TENANT_ID
-</code></pre>
-<h2 id="bedrock"><a class="anchor" href="#bedrock" aria-hidden="true">#</a>Bedrock</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">az </span>login <span class="tok-flag">--tenant </span>TENANT_ID
+</code></pre></figure>
+<h2 id="bedrock"><a class="anchor" href="#bedrock" aria-hidden="true" tabindex="-1">#</a>Bedrock</h2>
 <p>Amazon Bedrock uses the AWS default credential chain. A named AWS profile is the simplest durable setup; Stackon also
 recognizes access-key environments, web identity, and container credentials.</p>
-<pre><code class="language-bash">aws configure sso --profile work
-aws sso login --profile work
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">aws </span>configure sso <span class="tok-flag">--profile </span>work
+<span class="tok-function">aws </span>sso login <span class="tok-flag">--profile </span>work
+</code></pre></figure>
 <p>Select the profile and region in provider settings. A configured <code>profile</code>, <code>AWS_PROFILE</code>, <code>AWS_ACCESS_KEY_ID</code>, web
 identity token file, or container credential URI activates the provider; a region alone does not.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;amazon-bedrock&quot;: {
-      &quot;settings&quot;: {
-        &quot;profile&quot;: &quot;work&quot;,
-        &quot;region&quot;: &quot;us-west-2&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;amazon-bedrock&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;profile&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;work&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;region&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;us-west-2&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Without an explicit region, Stackon uses <code>AWS_REGION</code>, then <code>AWS_DEFAULT_REGION</code>, then <code>us-east-1</code>. For a private or
 VPC endpoint, set <code>baseURL</code> while keeping the same profile and region.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;amazon-bedrock&quot;: {
-      &quot;settings&quot;: {
-        &quot;profile&quot;: &quot;work&quot;,
-        &quot;region&quot;: &quot;us-west-2&quot;,
-        &quot;baseURL&quot;: &quot;https://bedrock-runtime.vpce.example.com&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;amazon-bedrock&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;profile&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;work&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;region&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;us-west-2&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://bedrock-runtime.vpce.example.com&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Bedrock API keys use <code>AWS_BEARER_TOKEN_BEDROCK</code>. Other AWS variables feed SigV4 and are not stored as OpenCode API-key
 accounts.</p>
-<h2 id="vertex"><a class="anchor" href="#vertex" aria-hidden="true">#</a>Vertex</h2>
+<h2 id="vertex"><a class="anchor" href="#vertex" aria-hidden="true" tabindex="-1">#</a>Vertex</h2>
 <p>Google Vertex uses Application Default Credentials (ADC) and needs a project before its models become available.
 Create local ADC, then set the project and location in provider settings.</p>
-<pre><code class="language-bash">gcloud auth application-default login
-</code></pre>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;google-vertex&quot;: {
-      &quot;settings&quot;: {
-        &quot;project&quot;: &quot;my-project&quot;,
-        &quot;location&quot;: &quot;us-central1&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">gcloud </span>auth application-default login
+</code></pre></figure>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;google-vertex&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;project&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;my-project&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;location&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;us-central1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon also resolves the project from <code>GOOGLE_VERTEX_PROJECT</code>, <code>GOOGLE_CLOUD_PROJECT</code>, <code>GCP_PROJECT</code>, or
 <code>GCLOUD_PROJECT</code>, in that order. It resolves the location from <code>GOOGLE_VERTEX_LOCATION</code>, <code>GOOGLE_CLOUD_LOCATION</code>, or
 <code>VERTEX_LOCATION</code>, and defaults to <code>us-central1</code>.</p>
-<pre><code class="language-bash">GOOGLE_CLOUD_PROJECT=my-project GOOGLE_VERTEX_LOCATION=europe-west4 stackon --standalone
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-variable">GOOGLE_VERTEX_LOCATION</span><span class="tok-punct">=</span><span class="tok-string">europe-west4 </span><span class="tok-function">stackon </span><span class="tok-flag">--standalone</span>
+</code></pre></figure>
 <p>Service accounts work through the same ADC path. Point <code>GOOGLE_APPLICATION_CREDENTIALS</code> at the service-account JSON
 file and still provide a project through settings or one of the project variables above.</p>
-<pre><code class="language-bash">GOOGLE_APPLICATION_CREDENTIALS=/secure/vertex.json \
-GOOGLE_CLOUD_PROJECT=my-project \
-stackon --standalone
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">GOOGLE_APPLICATION_CREDENTIALS</span><span class="tok-punct">=</span><span class="tok-string">/secure/vertex.json </span><span class="tok-function">\</span>
+GOOGLE_CLOUD_PROJECT=my-project <span class="tok-literal">\</span>
+stackon <span class="tok-flag">--standalone</span>
+</code></pre></figure>
 <p>Use the single <code>google-vertex</code> provider ID for Gemini, Anthropic, and OpenAI-compatible Vertex catalog models. The old
 <code>google-vertex-anthropic</code> provider ID is unavailable in V2.</p>
-<h2 id="copilot"><a class="anchor" href="#copilot" aria-hidden="true">#</a>Copilot</h2>
+<h2 id="copilot"><a class="anchor" href="#copilot" aria-hidden="true" tabindex="-1">#</a>Copilot</h2>
 <p>GitHub Copilot supports device OAuth rather than manual API-key entry. Connect <strong>GitHub Copilot</strong>, choose GitHub.com or
 GitHub Enterprise, finish the device flow, then open <code>/models</code>.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 # Select GitHub Copilot, then Login with GitHub Copilot.
 /models
-</code></pre>
+</code></pre></figure>
 <p>For GitHub Enterprise, enter the deployment URL or domain when prompted. Stackon uses a Copilot API endpoint returned
 by GitHub when available; otherwise it derives the endpoint from the enterprise domain.</p>
-<pre><code class="language-text">company.ghe.com
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">company.ghe.com
+</code></pre></figure>
 <p>The connected account needs Copilot Chat access. If GitHub reports no entitlement, sign up for Copilot Free or ask the
 organization to assign a Copilot seat, then connect again. Stackon fetches the account&#39;s current model list after login
 and whenever the active Copilot account changes.</p>
-<h2 id="kong-ai-gateway"><a class="anchor" href="#kong-ai-gateway" aria-hidden="true">#</a>Kong AI Gateway</h2>
+<h2 id="kong-ai-gateway"><a class="anchor" href="#kong-ai-gateway" aria-hidden="true" tabindex="-1">#</a>Kong AI Gateway</h2>
 <p>Point Stackon at a Kong route that runs the <a href="https://developer.konghq.com/plugins/ai-proxy/" rel="noopener">AI Proxy</a> or AI Proxy
 Advanced plugin in its default OpenAI format. Use the route&#39;s URL as Kong serves it, without <code>/chat/completions</code>. Run
 <code>/connect</code>, select Kong AI Gateway, and enter the route URL and your key; the URL is skipped when config or
@@ -669,87 +708,87 @@ guides set up for clients that need one, Stackon adds those models and refreshes
 the model IDs under <code>models</code>. A route that pins one model in AI Proxy takes only that ID. Models that
 models.dev knows, such as <code>gpt-5.2</code> or <code>openai/gpt-5.2</code>, get its limits, tool and image support and reasoning efforts;
 configured values win.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;kong&quot;: {
-      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://kong.example.com/openai&quot; },
-      &quot;models&quot;: {
-        &quot;gpt-5.2&quot;: {},
-        &quot;coder&quot;: { &quot;modelID&quot;: &quot;house-coder&quot;, &quot;limit&quot;: { &quot;context&quot;: 128000, &quot;output&quot;: 16000 } },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;kong&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://kong.example.com/openai&quot; </span><span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-5.2&quot;</span><span class="tok-punct">: {},</span>
+        <span class="tok-key">&quot;coder&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;house-coder&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;limit&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;context&quot;</span><span class="tok-punct">: </span><span class="tok-number">128000</span><span class="tok-punct">, </span><span class="tok-key">&quot;output&quot;</span><span class="tok-punct">: </span><span class="tok-number">16000 </span><span class="tok-punct">} },</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Coding agents send large requests. Raise the AI Proxy plugin&#39;s <code>max_request_body_size</code> on the route, which defaults to
 8 KB in Kong 3.9; a request over it fails with &quot;request body doesn&#39;t contain valid prompts&quot;.</p>
 <p>Discovery authenticates like chat requests. For a route behind Kong&#39;s OpenID Connect plugin, set the provider&#39;s
 <code>identity</code> to one of your <a href="https://opencode.ai/docs/enterprise#company-sign-in" rel="noopener">identities</a>: <code>/connect</code> then offers only its sign-in, and discovery and chat
 send its token. A token in <code>headers</code> works too, for example <code>&quot;Authorization&quot;: &quot;Bearer {env:KONG_TOKEN}&quot;</code>. For Kong
 Konnect&#39;s AI Gateway with company sign-in, see <a href="https://opencode.ai/docs/enterprise#kong-ai-gateway" rel="noopener">AI gateways</a>.</p>
-<h2 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true">#</a>Ollama</h2>
+<h2 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true" tabindex="-1">#</a>Ollama</h2>
 <p>Start Ollama and pull a model. Stackon probes <code>http://127.0.0.1:11434</code>, discovers completion models, and adds them to
 <code>/models</code> without an account connection.</p>
-<pre><code class="language-bash">ollama serve
-ollama pull qwen3:8b
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">ollama </span>serve
+<span class="tok-function">ollama </span>pull qwen3:8b
+</code></pre></figure>
 <p>Point Stackon at a remote or proxied Ollama server with <code>settings.baseURL</code>. Include <code>/v1</code>; Stackon derives the native
 <code>/api/tags</code> and <code>/api/show</code> discovery paths from it. <code>apiKey</code> is optional and is sent as a bearer token to discovery and
 model requests.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;ollama&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://ollama.example.com/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:OLLAMA_API_KEY}&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;ollama&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://ollama.example.com/v1&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:OLLAMA_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Discovery refreshes periodically and keeps the last successful inventory during a temporary outage. Embedding-only
 models do not appear because Stackon only adds models whose Ollama metadata includes the <code>completion</code> capability.</p>
-<h2 id="runtimes"><a class="anchor" href="#runtimes" aria-hidden="true">#</a>Runtimes</h2>
+<h2 id="runtimes"><a class="anchor" href="#runtimes" aria-hidden="true" tabindex="-1">#</a>Runtimes</h2>
 <p>LM Studio and vLLM also have built-in local discovery. Their default endpoints are
 <code>http://127.0.0.1:1234/v1</code> and <code>http://127.0.0.1:8000/v1</code>.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;lmstudio&quot;: {
-      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;http://gpu-host:1234/v1&quot; },
-    },
-    &quot;vllm&quot;: {
-      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;http://gpu-host:8000/v1&quot; },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;lmstudio&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://gpu-host:1234/v1&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+    <span class="tok-key">&quot;vllm&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://gpu-host:8000/v1&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>LM Studio discovers language models from <code>/api/v1/models</code>. vLLM checks <code>/health</code> before reading <code>/v1/models</code>; its
 discovery cannot infer tool support, so discovered vLLM models start with tools disabled. For another OpenAI-compatible
 runtime, use the <a href="#custom">custom provider</a> recipe and list its models explicitly.</p>
-<h2 id="portkey"><a class="anchor" href="#portkey" aria-hidden="true">#</a>Portkey</h2>
-<div class="callout callout-warning"><p>Portkey support is experimental and may change in any release. It&#39;s on in development builds; in releases, turn it on
+<h2 id="portkey"><a class="anchor" href="#portkey" aria-hidden="true" tabindex="-1">#</a>Portkey</h2>
+<div class="callout callout-warning" role="note"><p>Portkey support is experimental and may change in any release. It&#39;s on in development builds; in releases, turn it on
 with <code>&quot;experimental&quot;: { &quot;portkey&quot;: true }</code> or <code>OPENCODE_FLAGS=portkey</code>.</p>
 </div><p>Run <code>/connect</code>, select Portkey, and enter a Portkey API key. Stackon lists the models in that workspace&#39;s
 <a href="https://portkey.ai/docs/product/model-catalog" rel="noopener">Model Catalog</a> by their full ID, such as <code>portkey/@openai-prod/gpt-4o</code>.
 Leave the gateway URL empty for Portkey Cloud, or enter your self-hosted or hybrid gateway&#39;s URL, with or without <code>/v1</code>.
 You can also provide <code>PORTKEY_API_KEY</code> and <code>PORTKEY_BASE_URL</code> to the Stackon server, or set them in config:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;experimental&quot;: { &quot;portkey&quot;: true },
-  &quot;providers&quot;: {
-    &quot;portkey&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://portkey-gateway.example.com/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:PORTKEY_API_KEY}&quot;,
-      },
-      &quot;headers&quot;: { &quot;x-portkey-config&quot;: &quot;pc-team-defaults&quot; },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;experimental&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;portkey&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true </span><span class="tok-punct">},</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;portkey&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://portkey-gateway.example.com/v1&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:PORTKEY_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;x-portkey-config&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;pc-team-defaults&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon sends the key in <code>x-portkey-api-key</code> and as a bearer token. Discovery reads <code>/v1/models</code> with the same headers as
 chat requests, so a key or JWT set in <code>headers</code> works without <code>/connect</code>. With a config or <code>x-portkey-provider</code> header,
 Portkey <a href="https://portkey.ai/docs/api-reference/inference-api/models/models" rel="noopener">lists</a> that provider&#39;s own models instead;
@@ -759,74 +798,74 @@ add <code>&quot;x-portkey-fetch-integrated-models&quot;: &quot;true&quot;</code>
 (see <a href="https://opencode.ai/docs/enterprise#company-sign-in" rel="noopener">company sign-in</a>), name it as the provider&#39;s <code>identity</code>, and put its token in Portkey&#39;s header, as below.
 Without the header, the token goes as the bearer token, which Portkey reads too. Discovery and chat send the same token,
 <code>/connect</code> offers only <strong>Sign in with</strong> that identity, and while it is signed out the discovered models are hidden.</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;portkey&quot;: { &quot;identity&quot;: &quot;acme&quot;, &quot;headers&quot;: { &quot;x-portkey-api-key&quot;: &quot;{identity:acme}&quot; } },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;portkey&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;identity&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;acme&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;x-portkey-api-key&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{identity:acme}&quot; </span><span class="tok-punct">} },</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Portkey&#39;s list has no limits, capabilities or prices, so Stackon takes them from the same model on models.dev, and leaves
 out the embedding, image and audio models it knows of. A model models.dev doesn&#39;t know keeps tool calling on, takes text
 only, and uses the default limits. Claude models get Anthropic prompt-cache breakpoints. The list refreshes every 10
 minutes and when the key or config changes, and the last list stays during an outage. Override a model under <code>models</code>;
 your values win and the rest comes from discovery.</p>
-<h2 id="gateways"><a class="anchor" href="#gateways" aria-hidden="true">#</a>Gateways</h2>
+<h2 id="gateways"><a class="anchor" href="#gateways" aria-hidden="true" tabindex="-1">#</a>Gateways</h2>
 <p>OpenRouter uses its native runtime and catalog. Provide <code>OPENROUTER_API_KEY</code> to the Stackon server or connect an
 OpenRouter account, then refer to models with the full OpenRouter model ID after the provider prefix.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;openrouter/anthropic/claude-sonnet-5.5&quot;,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openrouter/anthropic/claude-sonnet-5.5&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Keep the native OpenRouter package when overriding its endpoint or routing through an OpenRouter-compatible gateway.
 This preserves OpenRouter request and reasoning behavior.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openrouter&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://openrouter-gateway.example.com/api/v1&quot;,
-      },
-      &quot;headers&quot;: {
-        &quot;X-Gateway-Tenant&quot;: &quot;engineering&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openrouter&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://openrouter-gateway.example.com/api/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;X-Gateway-Tenant&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;engineering&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>For a gateway that exposes an OpenAI-compatible API but has its own model inventory, define a custom provider instead.
 The configuration key becomes the provider prefix and each <code>models</code> key becomes a selectable model ID.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;company/coder&quot;,
-  &quot;providers&quot;: {
-    &quot;company&quot;: {
-      &quot;env&quot;: [&quot;COMPANY_GATEWAY_KEY&quot;],
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://gateway.example.com/v1&quot;,
-      },
-      &quot;models&quot;: {
-        &quot;coder&quot;: { &quot;modelID&quot;: &quot;upstream/coder-v2&quot; },
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="litellm"><a class="anchor" href="#litellm" aria-hidden="true">#</a>LiteLLM</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;company/coder&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;company&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;env&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;COMPANY_GATEWAY_KEY&quot;</span><span class="tok-punct">],</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://gateway.example.com/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;coder&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;upstream/coder-v2&quot; </span><span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="litellm"><a class="anchor" href="#litellm" aria-hidden="true" tabindex="-1">#</a>LiteLLM</h2>
 <p>For a team, put the proxy&#39;s URL in the <a href="/docs/config#locations">system config</a> on every machine. Add
 <a href="/docs/policies#providers">policies</a> if LiteLLM should be the only provider:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;litellm&quot;: { &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://ai.company.example&quot; } },
-  },
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;litellm&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">/Library/Application Support/opencode/opencode.json</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;litellm&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://ai.company.example&quot; </span><span class="tok-punct">} },</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;litellm&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Each developer then runs <code>/connect</code>, selects LiteLLM, and picks <strong>Sign in with LiteLLM</strong>. The browser opens the proxy&#39;s
 sign-in page: your identity provider when LiteLLM has SSO set up, otherwise LiteLLM&#39;s username and password. After
 signing in, they pick a team and approve. Stackon lists the models that user and team can use, and renews the
@@ -843,18 +882,18 @@ provide <code>LITELLM_API_KEY</code> (or <code>LITELLM_PROXY_API_KEY</code>) and
 Stackon server, or set them in config. The URL works with or without <code>/v1</code>. Discovery authenticates like chat
 requests do: with the sign-in or a saved key, the provider&#39;s <code>env</code> variables or <code>settings.apiKey</code>, plus any <code>headers</code>
 set on the provider.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;litellm&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://litellm.example.com&quot;,
-        &quot;apiKey&quot;: &quot;{env:LITELLM_API_KEY}&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;litellm&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://litellm.example.com&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:LITELLM_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon reads the proxy&#39;s <code>/v1/model/info</code> and adds its chat models with their context and output limits, tool calling,
 image and PDF input, reasoning efforts, and prices. Embedding, image, audio and other non-chat models are left out. Tools
 and images stay off for a model unless LiteLLM reports them. Claude models get Anthropic prompt-cache breakpoints. When a
@@ -863,18 +902,18 @@ falls back to <code>/v1/models</code>, which gives limits but no capabilities. W
 input. The list refreshes every 10 minutes and when the key or config changes, and the last list stays during an outage.</p>
 <p>Override a discovered model under <code>models</code>; your values win and the rest comes from LiteLLM. LiteLLM reports no type
 for some image models, so disable one that shows up as a chat model:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;litellm&quot;: {
-      &quot;models&quot;: {
-        &quot;qwen-coder&quot;: { &quot;capabilities&quot;: { &quot;tools&quot;: true }, &quot;limit&quot;: { &quot;context&quot;: 32768 } },
-        &quot;dall-e&quot;: { &quot;disabled&quot;: true },
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="errors"><a class="anchor" href="#errors" aria-hidden="true">#</a>Errors</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;litellm&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;qwen-coder&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;capabilities&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;tools&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true </span><span class="tok-punct">}, </span><span class="tok-key">&quot;limit&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;context&quot;</span><span class="tok-punct">: </span><span class="tok-number">32768 </span><span class="tok-punct">} },</span>
+        <span class="tok-key">&quot;dall-e&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;disabled&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true </span><span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="errors"><a class="anchor" href="#errors" aria-hidden="true" tabindex="-1">#</a>Errors</h2>
 <p>Provider and model errors usually identify the failed stage. Check the server process environment and the exact model
 ID before changing packages.</p>
 <div class="table-scroll"><table>
@@ -935,19 +974,19 @@ ID before changing packages.</p>
 </tbody></table>
 </div><p>V2 rejects the retired provider IDs with a direct replacement. Use <code>azure/&lt;model&gt;</code> instead of
 <code>azure-cognitive-services/&lt;model&gt;</code>, and <code>google-vertex/&lt;model&gt;</code> instead of <code>google-vertex-anthropic/&lt;model&gt;</code>.</p>
-<h2 id="websockets"><a class="anchor" href="#websockets" aria-hidden="true">#</a>WebSockets</h2>
+<h2 id="websockets"><a class="anchor" href="#websockets" aria-hidden="true" tabindex="-1">#</a>WebSockets</h2>
 <p>OpenAI, xAI, and supported Azure Responses models can keep one WebSocket connection open per session. Consecutive steps
 reuse the unchanged request prefix and only send content added since the previous response, reducing uploads in long
 sessions.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;settings&quot;: { &quot;transport&quot;: &quot;http&quot; },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;transport&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>WebSocket behavior follows these rules:</p>
 <ul>
 <li>Built-in providers opt supported routes in according to their own policy.</li>
@@ -988,5 +1027,6 @@ connection.</li>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

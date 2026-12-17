@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">CLI theme</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,52 +106,72 @@
           <li><a href="/docs/cli/theme" aria-current="page">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#choose-a-theme">Choose a theme</a></li>
+        <li><a href="#system-colors">System colors</a></li>
+        <li><a href="#mode">Mode</a></li>
+        <li><a href="#adding-a-theme">Adding a theme</a></li>
+        <li><a href="#using-themes-in-plugins">Using themes in plugins</a></li>
+        <li><a href="#creating-a-theme">Creating a theme</a></li>
+        <li class="sub"><a href="#structure">Structure</a></li>
+        <li class="sub"><a href="#colors-and-references">Colors and references</a></li>
+        <li class="sub"><a href="#hues">Hues</a></li>
+        <li class="sub"><a href="#semantic-tokens">Semantic tokens</a></li>
+        <li class="sub"><a href="#actions-and-states">Actions and states</a></li>
+        <li class="sub"><a href="#dialog-surface">Dialog surface</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>CLI theme</h1>
         <p class="docs-lede">Choose a built-in theme for the Stackon terminal interface, use your terminal's own colors, or add a theme of your own.</p>
 <p>Stackon comes with many built-in themes for light and dark modes. Choose one in settings, or mix your own colors.</p>
-<h2 id="choose-a-theme"><a class="anchor" href="#choose-a-theme" aria-hidden="true">#</a>Choose a theme</h2>
+<h2 id="choose-a-theme"><a class="anchor" href="#choose-a-theme" aria-hidden="true" tabindex="-1">#</a>Choose a theme</h2>
 <p>Press <code>Ctrl+P</code>, select <strong>Open settings</strong>, then open <strong>Theme</strong>. The default theme is <code>stackon</code>. The previous default is still available as <code>opencode-classic</code>.</p>
 <p>You can also set the theme and mode in your global <a href="/docs/cli/config">CLI settings</a>:</p>
-<pre><code class="language-json">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/v2/cli.json&quot;,
-  &quot;theme&quot;: {
-    &quot;name&quot;: &quot;tokyonight&quot;,
-    &quot;mode&quot;: &quot;dark&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/v2/cli.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;theme&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tokyonight&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;mode&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;dark&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Run <code>/themes</code> to change themes without opening settings.</p>
-<h2 id="system-colors"><a class="anchor" href="#system-colors" aria-hidden="true">#</a>System colors</h2>
+<h2 id="system-colors"><a class="anchor" href="#system-colors" aria-hidden="true" tabindex="-1">#</a>System colors</h2>
 <p>When Stackon can read your terminal palette, the theme picker includes the <code>system</code> theme. It derives colors from your terminal&#39;s foreground, background, and ANSI palette.</p>
 <p>The theme name <code>system</code> selects terminal-derived colors. The mode <code>system</code> follows the terminal&#39;s light or dark appearance.</p>
-<h2 id="mode"><a class="anchor" href="#mode" aria-hidden="true">#</a>Mode</h2>
+<h2 id="mode"><a class="anchor" href="#mode" aria-hidden="true" tabindex="-1">#</a>Mode</h2>
 <p>Use <code>system</code> to follow your terminal&#39;s appearance, or lock the theme to light or dark mode:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -169,24 +194,24 @@
 </tr>
 </tbody></table>
 </div><p>This maps to the <code>mode</code> field inside <code>theme</code> in your CLI config. If a custom theme provides only one mode, Stackon uses that mode when the other is requested.</p>
-<h2 id="adding-a-theme"><a class="anchor" href="#adding-a-theme" aria-hidden="true">#</a>Adding a theme</h2>
+<h2 id="adding-a-theme"><a class="anchor" href="#adding-a-theme" aria-hidden="true" tabindex="-1">#</a>Adding a theme</h2>
 <p>To add a theme you downloaded or received from someone else, copy its JSON file into the global themes directory:</p>
-<pre><code class="language-bash">cp theme.json ~/.config/opencode/themes/
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">cp </span>theme.json ~/.config/opencode/themes/
+</code></pre></figure>
 <p>You can also put the theme in a project&#39;s <code>.opencode/themes</code> directory to make it available only in that project.</p>
 <p>The filename becomes the theme name. For example, <code>my-theme.json</code> appears as <code>my-theme</code>. Restart Stackon after adding the file, then run <code>/themes</code> to select it.</p>
 <p>Stackon reads <code>.json</code> files only. A theme closer to the current directory replaces a global or parent theme with the same name.</p>
-<h2 id="using-themes-in-plugins"><a class="anchor" href="#using-themes-in-plugins" aria-hidden="true">#</a>Using themes in plugins</h2>
+<h2 id="using-themes-in-plugins"><a class="anchor" href="#using-themes-in-plugins" aria-hidden="true" tabindex="-1">#</a>Using themes in plugins</h2>
 <p><a href="/docs/build/plugins/cli">TUI plugins</a> read resolved colors through <code>context.theme</code> and the active mode through <code>context.themeMode</code>. Use semantic tokens so your plugin follows the selected theme:</p>
-<pre><code class="language-tsx">import { usePlugin } from &quot;@opencode/plugin/tui&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside a TUI plugin component</span><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>usePlugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/tui&quot;</span>
 
-function Status() {
-  const context = usePlugin()
-  return &lt;text fg={context.theme.text.base}&gt;Ready&lt;/text&gt;
-}
-</code></pre>
+<span class="tok-keyword">function </span><span class="tok-function">Status</span><span class="tok-punct">() {</span>
+  <span class="tok-keyword">const </span>context <span class="tok-punct">= </span><span class="tok-function">usePlugin</span><span class="tok-punct">()</span>
+  <span class="tok-keyword">return </span><span class="tok-punct">&lt;</span><span class="tok-keyword">text </span><span class="tok-key">fg</span><span class="tok-punct">={</span>context<span class="tok-punct">.</span>theme<span class="tok-punct">.</span>text<span class="tok-punct">.</span>base<span class="tok-punct">}&gt;</span>Ready<span class="tok-punct">&lt;/</span><span class="tok-keyword">text</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The public TUI plugin API does not register themes. Add custom theme definitions with JSON files in the directories above.</p>
-<h2 id="creating-a-theme"><a class="anchor" href="#creating-a-theme" aria-hidden="true">#</a>Creating a theme</h2>
+<h2 id="creating-a-theme"><a class="anchor" href="#creating-a-theme" aria-hidden="true" tabindex="-1">#</a>Creating a theme</h2>
 <p>Use our <a href="https://opencode.ai/theme/" rel="noopener">theme tool</a> to create or edit themes. This tool makes it easy to understand the structure, change it, and define custom colors. The explanation below is for reference.</p>
 <p>A theme separates shared semantic tokens from mode-specific palettes:</p>
 <div class="table-scroll"><table>
@@ -207,41 +232,41 @@ function Status() {
 </tbody></table>
 </div><p>Every theme provides a complete <code>base</code> and defines at least one of <code>light</code> or <code>dark</code>. Modes inherit from the file&#39;s <code>base</code>; they do not inherit from the built-in Stackon theme or from each other.</p>
 <p>The examples below show only the sections relevant to each concept. Use the theme editor to generate a complete file before customizing it.</p>
-<h3 id="structure"><a class="anchor" href="#structure" aria-hidden="true">#</a>Structure</h3>
+<h3 id="structure"><a class="anchor" href="#structure" aria-hidden="true" tabindex="-1">#</a>Structure</h3>
 <p>Put colors used by both modes in <code>base</code>, then override them inside <code>light</code> or <code>dark</code> when needed:</p>
-<pre><code class="language-json">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/theme.json&quot;,
-  &quot;base&quot;: {
-    &quot;text&quot;: {
-      &quot;base&quot;: &quot;$hue.neutral.200&quot;,
-      &quot;muted&quot;: &quot;$hue.neutral.400&quot;
-    }
-  },
-  &quot;light&quot;: {
-    &quot;hue&quot;: {}
-  },
-  &quot;dark&quot;: {
-    &quot;hue&quot;: {},
-    &quot;text&quot;: {
-      &quot;muted&quot;: &quot;$hue.neutral.300&quot;
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">theme.json (excerpt)</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/theme.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.200&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;muted&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.400&quot;</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;light&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;hue&quot;</span><span class="tok-punct">: {}</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;dark&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;hue&quot;</span><span class="tok-punct">: {},</span>
+    <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;muted&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.300&quot;</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The complete <code>base</code> supplies every semantic token. Each mode supplies every required hue and may override any part of the base token tree.</p>
-<h3 id="colors-and-references"><a class="anchor" href="#colors-and-references" aria-hidden="true">#</a>Colors and references</h3>
+<h3 id="colors-and-references"><a class="anchor" href="#colors-and-references" aria-hidden="true" tabindex="-1">#</a>Colors and references</h3>
 <p>A color can be a hex value, <code>&quot;transparent&quot;</code>, or a reference to another theme color:</p>
-<pre><code class="language-json">{
-  &quot;text&quot;: {
-    &quot;base&quot;: &quot;#eeeeee&quot;,
-    &quot;muted&quot;: &quot;$hue.neutral.400&quot;
-  },
-  &quot;border&quot;: {
-    &quot;base&quot;: &quot;$text.muted&quot;
-  }
-}
-</code></pre>
-<h3 id="hues"><a class="anchor" href="#hues" aria-hidden="true">#</a>Hues</h3>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#eeeeee&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;muted&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.400&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;border&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$text.muted&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h3 id="hues"><a class="anchor" href="#hues" aria-hidden="true" tabindex="-1">#</a>Hues</h3>
 <p>Hues are nine-step color scales. Every mode defines the eight base hues and three aliases:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -264,30 +289,30 @@ function Status() {
 </tr>
 </tbody></table>
 </div><p>Define all nine steps for a base hue, or alias one hue to another:</p>
-<pre><code class="language-json">{
-  &quot;hue&quot;: {
-    &quot;purple&quot;: {
-      &quot;100&quot;: &quot;#b38ff4&quot;,
-      &quot;200&quot;: &quot;#9d7cd8&quot;,
-      &quot;300&quot;: &quot;#8869bd&quot;,
-      &quot;400&quot;: &quot;#7357a2&quot;,
-      &quot;500&quot;: &quot;#5f4688&quot;,
-      &quot;600&quot;: &quot;#4b356f&quot;,
-      &quot;700&quot;: &quot;#392557&quot;,
-      &quot;800&quot;: &quot;#271640&quot;,
-      &quot;900&quot;: &quot;#17072b&quot;
-    },
-    &quot;accent&quot;: &quot;$hue.purple&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside light or dark</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;hue&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;purple&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;100&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#b38ff4&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;200&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#9d7cd8&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;300&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#8869bd&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;400&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#7357a2&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;500&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#5f4688&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;600&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#4b356f&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;700&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#392557&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;800&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#271640&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;900&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;#17072b&quot;</span>
+    <span class="tok-punct">},</span>
+    <span class="tok-key">&quot;accent&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.purple&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Hue steps follow the mode&#39;s contrast direction. Light themes run from dark at <code>100</code> to light at <code>900</code>; dark themes run from light at <code>100</code> to dark at <code>900</code>.</p>
 <p>The <code>categorical</code> array in <code>base</code> sets the ordered hues used to distinguish agents and other repeated items:</p>
-<pre><code class="language-json">{
-  &quot;categorical&quot;: [&quot;accent&quot;, &quot;purple&quot;, &quot;green&quot;, &quot;blue&quot;]
-}
-</code></pre>
-<h3 id="semantic-tokens"><a class="anchor" href="#semantic-tokens" aria-hidden="true">#</a>Semantic tokens</h3>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside base</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;categorical&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;accent&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;purple&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;green&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;blue&quot;</span><span class="tok-punct">]</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h3 id="semantic-tokens"><a class="anchor" href="#semantic-tokens" aria-hidden="true" tabindex="-1">#</a>Semantic tokens</h3>
 <p>Semantic tokens assign colors to UI roles. Components use these roles instead of selecting colors directly.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -322,54 +347,54 @@ function Status() {
 </tr>
 </tbody></table>
 </div><p>For example, <code>text.muted</code> controls secondary text while <code>background.raised</code> defines progressively elevated surfaces:</p>
-<pre><code class="language-json">{
-  &quot;text&quot;: {
-    &quot;base&quot;: &quot;$hue.neutral.200&quot;,
-    &quot;muted&quot;: &quot;$hue.neutral.400&quot;
-  },
-  &quot;background&quot;: {
-    &quot;base&quot;: &quot;$hue.neutral.800&quot;,
-    &quot;raised&quot;: {
-      &quot;base&quot;: &quot;$hue.neutral.700&quot;,
-      &quot;high&quot;: &quot;$hue.neutral.600&quot;,
-      &quot;max&quot;: &quot;$hue.neutral.500&quot;
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside base</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.200&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;muted&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.400&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;background&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.800&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;raised&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.700&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;high&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.600&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;max&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.500&quot;</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>text.selection</code> and <code>background.selection</code> color text you select with the mouse or keyboard. They default to the focused primary action, <code>text.action.primary.$focused</code> on <code>background.action.primary.$focused</code>.</p>
 <p>Syntax keys are <code>comment</code>, <code>keyword</code>, <code>function</code>, <code>variable</code>, <code>string</code>, <code>number</code>, <code>type</code>, <code>operator</code>, and <code>punctuation</code>.</p>
 <p>Markdown keys are <code>text</code>, <code>heading</code>, <code>link</code>, <code>linkText</code>, <code>code</code>, <code>blockQuote</code>, <code>emphasis</code>, <code>strong</code>, <code>horizontalRule</code>, <code>listItem</code>, <code>listEnumeration</code>, <code>image</code>, <code>imageText</code>, and <code>codeBlock</code>.</p>
-<h3 id="actions-and-states"><a class="anchor" href="#actions-and-states" aria-hidden="true">#</a>Actions and states</h3>
+<h3 id="actions-and-states"><a class="anchor" href="#actions-and-states" aria-hidden="true" tabindex="-1">#</a>Actions and states</h3>
 <p>Actions have <code>primary</code>, <code>secondary</code>, and <code>destructive</code> variants. Actions and form fields use <code>base</code> plus optional interaction states:</p>
-<pre><code class="language-json">{
-  &quot;text&quot;: {
-    &quot;action&quot;: {
-      &quot;primary&quot;: {
-        &quot;base&quot;: &quot;$hue.interactive.400&quot;,
-        &quot;$hovered&quot;: &quot;$hue.interactive.300&quot;,
-        &quot;$disabled&quot;: &quot;$hue.neutral.600&quot;
-      }
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;primary&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.interactive.400&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;$hovered&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.interactive.300&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;$disabled&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$hue.neutral.600&quot;</span>
+      <span class="tok-punct">}</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The state keys are <code>$hovered</code>, <code>$focused</code>, <code>$pressed</code>, <code>$selected</code>, and <code>$disabled</code>. An unspecified state uses that action or form field&#39;s <code>base</code> color.</p>
-<h3 id="dialog-surface"><a class="anchor" href="#dialog-surface" aria-hidden="true">#</a>Dialog surface</h3>
+<h3 id="dialog-surface"><a class="anchor" href="#dialog-surface" aria-hidden="true" tabindex="-1">#</a>Dialog surface</h3>
 <p>Panels, dialogs, menus, and toasts select their depth from <code>background.raised</code>. Dialogs may additionally override semantic tokens with <code>@dialog</code>:</p>
-<pre><code class="language-json">{
-  &quot;@dialog&quot;: {
-    &quot;background&quot;: {
-      &quot;base&quot;: &quot;$background.raised.base&quot;,
-      &quot;action&quot;: {
-        &quot;primary&quot;: {
-          &quot;$hovered&quot;: &quot;$background.raised.high&quot;
-        }
-      }
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;@dialog&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;background&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$background.raised.base&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;primary&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;$hovered&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$background.raised.high&quot;</span>
+        <span class="tok-punct">}</span>
+      <span class="tok-punct">}</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The TUI resolves references again after applying <code>@dialog</code>, so tokens that reference <code>$background.base</code> follow the dialog background. A contextual action <code>base</code> becomes the fallback for its unspecified states; explicit state overrides still win.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/acp"><span>Previous</span>ACP</a><a class="next" href="/docs/cli/plugins"><span>Next</span>Plugins</a></footer>
@@ -400,5 +425,6 @@ function Status() {
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

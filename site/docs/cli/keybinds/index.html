@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Keybinds</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,93 +106,114 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds" aria-current="page">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#application">Application</a></li>
+        <li><a href="#mini">Mini</a></li>
+        <li><a href="#diff-viewer">Diff viewer</a></li>
+        <li><a href="#appearance-and-navigation">Appearance and navigation</a></li>
+        <li><a href="#sessions">Sessions</a></li>
+        <li><a href="#models-and-agents">Models and agents</a></li>
+        <li><a href="#session-navigation">Session navigation</a></li>
+        <li><a href="#prompt-commands">Prompt commands</a></li>
+        <li><a href="#input-editing">Input editing</a></li>
+        <li><a href="#composer">Composer</a></li>
+        <li><a href="#dialogs-and-autocomplete">Dialogs and autocomplete</a></li>
+        <li><a href="#terminal-and-plugins">Terminal and plugins</a></li>
+        <li><a href="#which-key">Which-Key</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>Keybinds</h1>
         <p class="docs-lede">Customize Stackon CLI keybinds in cli.json, and look up each command's ID and default binding.</p>
 <p>Customize bindings in <code>cli.json</code>:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;leader&quot;: &quot;ctrl+space&quot;,
-    &quot;command.palette.show&quot;: &quot;ctrl+k&quot;,
-    &quot;app.exit&quot;: [&quot;ctrl+c&quot;, &quot;ctrl+d&quot;],
-    &quot;app.debug&quot;: false
-  },
-  &quot;leader&quot;: {
-    &quot;timeout&quot;: 1500
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+space&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;command.palette.show&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+k&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;app.exit&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;ctrl+c&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;ctrl+d&quot;</span><span class="tok-punct">],</span>
+    <span class="tok-key">&quot;app.debug&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;timeout&quot;</span><span class="tok-punct">: </span><span class="tok-number">1500</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use a string for one key:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;command.palette.show&quot;: &quot;ctrl+k&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;command.palette.show&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+k&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Separate alternatives with commas:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;app.exit&quot;: &quot;ctrl+c,ctrl+d&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;app.exit&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+c,ctrl+d&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Disable a binding with <code>&quot;none&quot;</code> or <code>false</code>:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;app.debug&quot;: &quot;none&quot;,
-    &quot;help.show&quot;: false
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;app.debug&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;none&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;help.show&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use an object for event behavior:</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;prompt.paste&quot;: {
-      &quot;key&quot;: &quot;ctrl+v&quot;,
-      &quot;preventDefault&quot;: false
-    }
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;prompt.paste&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;key&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+v&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;preventDefault&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+    <span class="tok-punct">}</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>leader</code> defaults to <code>ctrl+x</code>. <code>&lt;leader&gt;</code> in another binding refers to that key.</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;leader&quot;: &quot;ctrl+space&quot;,
-    &quot;model.list&quot;: &quot;&lt;leader&gt;m&quot;
-  },
-  &quot;leader&quot;: {
-    &quot;timeout&quot;: 2000
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+space&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;model.list&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;&lt;leader&gt;m&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;leader&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;timeout&quot;</span><span class="tok-punct">: </span><span class="tok-number">2000</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Unknown command IDs are ignored.</p>
-<h2 id="application"><a class="anchor" href="#application" aria-hidden="true">#</a>Application</h2>
+<h2 id="application"><a class="anchor" href="#application" aria-hidden="true" tabindex="-1">#</a>Application</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -277,14 +303,14 @@
 <td>Reload configuration</td>
 </tr>
 </tbody></table>
-</div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>Mini</h2>
+</div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>Mini</h2>
 <p>The <code>app.clear</code> command works only in <a href="/docs/cli"><code>stackon mini</code></a>. Press <code>ctrl+l</code> to clear the visible screen and draw the prompt again. The terminal keeps the scrollback.</p>
-<pre><code class="language-json">{
-  &quot;keybinds&quot;: {
-    &quot;app.clear&quot;: &quot;ctrl+l&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;app.clear&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ctrl+l&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -299,7 +325,7 @@
 <td>Clear the screen</td>
 </tr>
 </tbody></table>
-</div><h2 id="diff-viewer"><a class="anchor" href="#diff-viewer" aria-hidden="true">#</a>Diff viewer</h2>
+</div><h2 id="diff-viewer"><a class="anchor" href="#diff-viewer" aria-hidden="true" tabindex="-1">#</a>Diff viewer</h2>
 <p>Press <code>d</code> (<code>diff.switch_source</code>) to choose <strong>All</strong>, <strong>Committed</strong>, <strong>Uncommitted</strong>, or <strong>Last turn</strong> (inside a session), or select <strong>Base</strong> to change the comparison branch. Choices are remembered until the TUI exits. Set the initial scope with <a href="/docs/cli/config#diffs"><code>diffs.source</code> in <code>cli.json</code></a>.</p>
 <p>Scrolling, paging, and start/end shortcuts always control the diff. There is no keyboard focus switch: click files to open them, click folders to expand or collapse them, and use the mouse wheel to scroll the file tree.</p>
 <p>Use <code>n</code> / <code>p</code> or <code>alt+down</code> / <code>alt+up</code> (Option on macOS) to move between files. Inside the diff viewer, the Alt shortcuts navigate files rather than session tabs.</p>
@@ -421,7 +447,7 @@
 </tr>
 </tbody></table>
 </div><p>The retired <code>diff.toggle</code>, <code>diff.expand</code>, <code>diff.expand_all</code>, <code>diff.collapse</code>, and <code>diff.switch_focus</code> configuration entries are still accepted, but no longer register shortcuts.</p>
-<h2 id="appearance-and-navigation"><a class="anchor" href="#appearance-and-navigation" aria-hidden="true">#</a>Appearance and navigation</h2>
+<h2 id="appearance-and-navigation"><a class="anchor" href="#appearance-and-navigation" aria-hidden="true" tabindex="-1">#</a>Appearance and navigation</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -496,7 +522,7 @@
 <td>View debug info</td>
 </tr>
 </tbody></table>
-</div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h2>
+</div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -776,7 +802,7 @@
 <td>Switch to session tab 10</td>
 </tr>
 </tbody></table>
-</div><h2 id="models-and-agents"><a class="anchor" href="#models-and-agents" aria-hidden="true">#</a>Models and agents</h2>
+</div><h2 id="models-and-agents"><a class="anchor" href="#models-and-agents" aria-hidden="true" tabindex="-1">#</a>Models and agents</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -871,7 +897,7 @@
 <td>List model variants</td>
 </tr>
 </tbody></table>
-</div><h2 id="session-navigation"><a class="anchor" href="#session-navigation" aria-hidden="true">#</a>Session navigation</h2>
+</div><h2 id="session-navigation"><a class="anchor" href="#session-navigation" aria-hidden="true" tabindex="-1">#</a>Session navigation</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -966,7 +992,7 @@
 <td>Toggle thinking blocks visibility</td>
 </tr>
 </tbody></table>
-</div><h2 id="prompt-commands"><a class="anchor" href="#prompt-commands" aria-hidden="true">#</a>Prompt commands</h2>
+</div><h2 id="prompt-commands"><a class="anchor" href="#prompt-commands" aria-hidden="true" tabindex="-1">#</a>Prompt commands</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1016,7 +1042,7 @@
 <td>List stashed prompts</td>
 </tr>
 </tbody></table>
-</div><h2 id="input-editing"><a class="anchor" href="#input-editing" aria-hidden="true">#</a>Input editing</h2>
+</div><h2 id="input-editing"><a class="anchor" href="#input-editing" aria-hidden="true" tabindex="-1">#</a>Input editing</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1226,7 +1252,7 @@
 <td>Next history item</td>
 </tr>
 </tbody></table>
-</div><h2 id="composer"><a class="anchor" href="#composer" aria-hidden="true">#</a>Composer</h2>
+</div><h2 id="composer"><a class="anchor" href="#composer" aria-hidden="true" tabindex="-1">#</a>Composer</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1294,7 +1320,7 @@
 </div><p>Select a running command in the <strong>Shell</strong> tab and press <strong>Enter</strong>, or click it, to view captured stdout and stderr.
 Use <strong>↑/↓</strong>, <strong>Page Up/Down</strong>, or <strong>Home</strong> to scroll, <strong>End</strong> to follow new output, and <strong>Esc</strong> to return without stopping the command.
 The viewer shows recent output and stays open after exit; output redirected to a file is not included.</p>
-<h2 id="dialogs-and-autocomplete"><a class="anchor" href="#dialogs-and-autocomplete" aria-hidden="true">#</a>Dialogs and autocomplete</h2>
+<h2 id="dialogs-and-autocomplete"><a class="anchor" href="#dialogs-and-autocomplete" aria-hidden="true" tabindex="-1">#</a>Dialogs and autocomplete</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1439,7 +1465,7 @@ The viewer shows recent output and stays open after exit; output redirected to a
 <td>Check for plugin updates</td>
 </tr>
 </tbody></table>
-</div><h2 id="terminal-and-plugins"><a class="anchor" href="#terminal-and-plugins" aria-hidden="true">#</a>Terminal and plugins</h2>
+</div><h2 id="terminal-and-plugins"><a class="anchor" href="#terminal-and-plugins" aria-hidden="true" tabindex="-1">#</a>Terminal and plugins</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1464,7 +1490,7 @@ The viewer shows recent output and stays open after exit; output redirected to a
 <td>Open plugin manager dialog</td>
 </tr>
 </tbody></table>
-</div><h2 id="which-key"><a class="anchor" href="#which-key" aria-hidden="true">#</a>Which-Key</h2>
+</div><h2 id="which-key"><a class="anchor" href="#which-key" aria-hidden="true" tabindex="-1">#</a>Which-Key</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -1558,5 +1584,6 @@ The viewer shows recent output and stays open after exit; output redirected to a
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Web</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,56 +106,70 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#access">Access</a></li>
+        <li class="sub"><a href="#over-ssh">Over SSH</a></li>
+        <li class="sub"><a href="#remote-access">Remote access</a></li>
+        <li><a href="#configure">Configure</a></li>
+        <li><a href="#standalone">Standalone</a></li>
+        <li class="sub"><a href="#authentication">Authentication</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>Web</h1>
         <p class="docs-lede">Run Stackon in the browser.</p>
 <p>Stackon ships with a web UI that is served from the same server that powers the
 TUI. It&#39;s available by default and password-protected.</p>
-<h2 id="access"><a class="anchor" href="#access" aria-hidden="true">#</a>Access</h2>
-<pre><code class="language-bash">$ stackon pair
+<h2 id="access"><a class="anchor" href="#access" aria-hidden="true" tabindex="-1">#</a>Access</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
 
-  Open a link to connect. Links work once and expire in 5 minutes.
+<span class="tok-output">  Open a link to connect. Links work once and expire in 5 minutes.</span>
 
-  http://127.0.0.1:49374/auth/connect/...
+<span class="tok-output">  http://127.0.0.1:49374/auth/connect/...</span>
 
-  █▀▀▀▀▀█ ...
-</code></pre>
+<span class="tok-output">  █▀▀▀▀▀█ ...</span>
+</code></pre></figure>
 <p>Opening a link in a browser signs it in with a session cookie and loads the web
 UI. Scanning the QR code from the Stackon app, or pasting the link into its
 server address field, connects the app the same way. Paired sessions stay signed
 in until you change the server password, which signs every session out (browser
 cookies expire after 400 days).</p>
-<h3 id="over-ssh"><a class="anchor" href="#over-ssh" aria-hidden="true">#</a>Over SSH</h3>
+<h3 id="over-ssh"><a class="anchor" href="#over-ssh" aria-hidden="true" tabindex="-1">#</a>Over SSH</h3>
 <p>When the server listens only on localhost, forward its port from your machine
 and open the printed link locally:</p>
-<pre><code class="language-bash">$ ssh -L 49374:127.0.0.1:49374 my-server
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">ssh </span><span class="tok-flag">-L </span>49374:127.0.0.1:49374 my-server
+</code></pre></figure>
 <p>By default the server listens only on localhost. Its port depends on the
 platform:</p>
 <div class="table-scroll"><table>
@@ -172,23 +191,23 @@ platform:</p>
 </div><p>Windows reserves ports from 49152 up, and WSL mirrored networking reserves
 another block below that. Print the current address with
 <code>stackon service status</code>:</p>
-<pre><code class="language-bash">$ stackon service status
-http://127.0.0.1:49374
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service status
+<span class="tok-output">http://127.0.0.1:49374</span>
+</code></pre></figure>
 <p>You can change this config with the <code>stackon service</code> command.</p>
-<h3 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true">#</a>Remote access</h3>
+<h3 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true" tabindex="-1">#</a>Remote access</h3>
 <p>To connect from anywhere, pair through an <a href="https://github.com/anomalyco/opentunnel" rel="noopener">OpenTunnel</a>
 remote address:</p>
-<pre><code class="language-bash">$ stackon pair --remote
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote</span>
+</code></pre></figure>
 <p>The first time it turns remote access on, it asks before going ahead:</p>
-<pre><code class="language-text">▲  This will expose your OpenCode server to the internet.
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">▲  This will expose your OpenCode server to the internet.
 │  Traffic is end-to-end encrypted, and access requires your server password.
 │  To pair locally instead, run `stackon pair` without the --remote flag.
 │
 ◆  Expose your server to the internet?
 │  ● Yes / ○ No
-</code></pre>
+</code></pre></figure>
 <p>Without an interactive terminal, the command fails unless you pass <code>--yes</code> to
 accept. Once accepted, later runs skip the prompt, even after remote access has
 been turned off with <code>stackon service set remote false</code>.</p>
@@ -196,43 +215,43 @@ been turned off with <code>stackon service set remote false</code>.</p>
 OpenTunnel server instead, set <code>OPENTUNNEL_API</code> to its URL. <code>pair --remote</code>
 creates the tunnel from your shell and the background server connects it, so
 both need the variable:</p>
-<pre><code class="language-bash">$ stackon service set env OPENTUNNEL_API https://tunnel.example.com
-$ OPENTUNNEL_API=https://tunnel.example.com stackon pair --remote
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set env OPENTUNNEL_API https://tunnel.example.com
+<span class="tok-prompt">$ </span><span class="tok-variable">OPENTUNNEL_API</span><span class="tok-punct">=</span><span class="tok-string">https://tunnel.example.com </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote</span>
+</code></pre></figure>
 <p>A device keeps one tunnel, on the relay that created it. To move to another
 relay, first delete that tunnel with the
 <a href="https://github.com/anomalyco/opentunnel" rel="noopener">OpenTunnel CLI</a>, with <code>OPENTUNNEL_API</code>
 pointing at the old relay (unset for <code>opentunnel.xyz</code>), then turn remote access
 on again as above:</p>
-<pre><code class="language-bash">$ opentunnel delete --yes
-</code></pre>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">opentunnel </span>delete <span class="tok-flag">--yes</span>
+</code></pre></figure>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
 <p>Set any option with <code>stackon service set</code>:</p>
-<pre><code class="language-bash"># Listen on every network interface
-$ stackon service set hostname 0.0.0.0
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-output"># Listen on every network interface</span>
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set hostname <span class="tok-number">0.0.0.0</span>
 
-# Use a fixed port instead of the channel default
-$ stackon service set port 49374
+<span class="tok-output"># Use a fixed port instead of the channel default</span>
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set port <span class="tok-number">49374</span>
 
-# Replace the generated password
-$ stackon service set password &quot;a-long-secret&quot;
+<span class="tok-output"># Replace the generated password</span>
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set password <span class="tok-string">&quot;a-long-secret&quot;</span>
 
-# Allow a web client served from another origin
-$ stackon service set cors https://app.example.com,https://other.example.com
+<span class="tok-output"># Allow a web client served from another origin</span>
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set cors https://app.example.com,https://other.example.com
 
-# Pass an environment variable to the server process
-$ stackon service set env OPENCODE_LOG_LEVEL DEBUG
-</code></pre>
+<span class="tok-output"># Pass an environment variable to the server process</span>
+<span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set env OPENCODE_LOG_LEVEL DEBUG
+</code></pre></figure>
 <p>Changing a setting stops the background server. Start it again to apply the new config:</p>
-<pre><code class="language-bash">$ stackon service start
-</code></pre>
-<h2 id="standalone"><a class="anchor" href="#standalone" aria-hidden="true">#</a>Standalone</h2>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
+</code></pre></figure>
+<h2 id="standalone"><a class="anchor" href="#standalone" aria-hidden="true" tabindex="-1">#</a>Standalone</h2>
 <p><code>stackon serve</code> runs the same server in the foreground instead of through the
 shared background service.</p>
-<pre><code class="language-bash">$ stackon serve --hostname 0.0.0.0 --port 4096
-server listening on http://0.0.0.0:4096
-server password &lt;password&gt;
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--hostname </span><span class="tok-number">0.0.0.0 </span><span class="tok-flag">--port </span><span class="tok-number">4096</span>
+<span class="tok-output">server listening on http://0.0.0.0:4096</span>
+<span class="tok-output">server password &lt;password&gt;</span>
+</code></pre></figure>
 <p>Use it when you want to:</p>
 <ul>
 <li>Run Stackon on a shared, always-on, or remote host, then connect clients with
@@ -243,18 +262,18 @@ a foreground process.</li>
 <li>Keep a dedicated server instead of the shared background service.</li>
 </ul>
 <p>Connect a client to it with <code>--server</code>:</p>
-<pre><code class="language-bash">$ stackon --server http://127.0.0.1:4096
-</code></pre>
-<h3 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true">#</a>Authentication</h3>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span><span class="tok-flag">--server </span>http://127.0.0.1:4096
+</code></pre></figure>
+<h3 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true" tabindex="-1">#</a>Authentication</h3>
 <p>Set <code>OPENCODE_PASSWORD</code> to use a fixed password instead of a generated one. The
 same variable gives the password to <code>stackon --server</code>.</p>
-<pre><code class="language-bash">$ OPENCODE_PASSWORD=&quot;a-long-secret&quot; stackon serve --port 4096
-$ OPENCODE_PASSWORD=&quot;a-long-secret&quot; stackon --server http://127.0.0.1:4096
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">OPENCODE_PASSWORD</span><span class="tok-punct">=</span><span class="tok-string">&quot;a-long-secret&quot; </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--port </span><span class="tok-number">4096</span>
+<span class="tok-prompt">$ </span><span class="tok-variable">OPENCODE_PASSWORD</span><span class="tok-punct">=</span><span class="tok-string">&quot;a-long-secret&quot; </span><span class="tok-function">stackon </span><span class="tok-flag">--server </span>http://127.0.0.1:4096
+</code></pre></figure>
 <p>Other HTTP clients use Basic auth. The username is always <code>opencode</code>, and only
 the password can be changed.</p>
-<pre><code class="language-bash">$ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
-</code></pre>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">curl </span><span class="tok-flag">-u </span>opencode:a-long-secret http://127.0.0.1:4096/api/info
+</code></pre></figure>
 <p><code>stackon service set password</code> only applies to the managed background service. <code>stackon serve</code> reads
 <code>OPENCODE_PASSWORD</code> and otherwise generates a new password on every start.</p>
 
@@ -286,5 +305,6 @@ the password can be changed.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

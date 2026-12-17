@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Intro</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs" aria-current="page">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,66 +106,80 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#cli">CLI</a></li>
+        <li><a href="#desktop">Desktop</a></li>
+        <li><a href="#web">Web</a></li>
+        <li><a href="#system-requirements">System requirements</a></li>
+        <li><a href="#connect">Connect</a></li>
+        <li><a href="#configure">Configure</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li>Docs</li></ol></nav>
         <h1>Intro</h1>
         <p class="docs-lede">Install Stackon, the open coding agent, as a CLI or desktop app, then connect a model provider.</p>
 <p>Stackon is an open source coding agent. It&#39;s available as a terminal interface, a desktop app, and a web interface,
 all backed by the same local server. Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode" rel="noopener">OpenCode</a>.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>CLI</h2>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
 <p>Install the latest release on macOS, Linux, or Windows (from Git Bash or WSL):</p>
-<pre><code class="language-bash">curl -fsSL https://stackon.ai/install | bash
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">curl </span><span class="tok-flag">-fsSL </span>https://stackon.ai/install <span class="tok-punct">| </span><span class="tok-function">bash</span>
+</code></pre></figure>
 <p>The installer puts <code>stackon</code> in <code>~/.stackon/bin</code> and adds it to your <code>PATH</code>. You can also download an archive for
 your platform from the <a href="https://github.com/hunterrholderfield/Stackon/releases/latest" rel="noopener">latest release</a>, or see
 <a href="/download">Download</a>.</p>
 <p>Then run it in a project:</p>
-<pre><code class="language-bash">cd your-project
-stackon
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">cd </span>your-project
+<span class="tok-function">stackon</span>
+</code></pre></figure>
 <p><code>stackon upgrade</code> updates an installed copy to the newest release.</p>
-<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true">#</a>Desktop</h2>
+<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true" tabindex="-1">#</a>Desktop</h2>
 <p>Desktop installers for macOS, Windows and Linux are on the <a href="/download">Download</a> page.</p>
-<h2 id="web"><a class="anchor" href="#web" aria-hidden="true">#</a>Web</h2>
+<h2 id="web"><a class="anchor" href="#web" aria-hidden="true" tabindex="-1">#</a>Web</h2>
 <p>Open the Stackon web interface from a browser with the <code>stackon pair</code> command. See <a href="/docs/cli/web">Web</a>.</p>
-<h2 id="system-requirements"><a class="anchor" href="#system-requirements" aria-hidden="true">#</a>System requirements</h2>
+<h2 id="system-requirements"><a class="anchor" href="#system-requirements" aria-hidden="true" tabindex="-1">#</a>System requirements</h2>
 <p>Stackon runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.</p>
 <p>On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
 or newer. Intel Macs also need AVX (Sandy Bridge or newer). Stackon does not run on older CPUs, such as Intel Core 2 or
 AMD Athlon II and Phenom II.</p>
 <p>The <code>baseline</code> downloads are for x64 CPUs without AVX2. The install script chooses them automatically.</p>
 <hr>
-<h2 id="connect"><a class="anchor" href="#connect" aria-hidden="true">#</a>Connect</h2>
+<h2 id="connect"><a class="anchor" href="#connect" aria-hidden="true" tabindex="-1">#</a>Connect</h2>
 <p>Stackon has built-in support for many LLM providers. Connect them <a href="/docs/cli/providers">in the TUI</a> with <code>/connect</code>,
 or see <a href="/docs/providers">Providers</a> to configure custom ones.</p>
 <p>Stackon itself is free: you pay your model provider directly. With no provider connected, OpenCode Zen&#39;s free models
 work without an account. Zen is a separate service run by the OpenCode team.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
 <p>Stackon reads the same configuration files as OpenCode (<code>opencode.json</code>, <code>.opencode/</code>), so existing OpenCode
 setups work unchanged. See <a href="/docs/config">Config</a>.</p>
 
@@ -192,5 +211,6 @@ setups work unchanged. See <a href="/docs/config">Config</a>.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

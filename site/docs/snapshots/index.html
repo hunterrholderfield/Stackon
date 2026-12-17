@@ -29,6 +29,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
   <a class="skip" href="#content">Skip to content</a>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Snapshots</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,49 +106,64 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#capture">Capture</a></li>
+        <li><a href="#scope">Scope</a></li>
+        <li><a href="#restore">Restore</a></li>
+        <li><a href="#storage">Storage</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#safety">Safety</a></li>
+      </ol></nav>
+    </details>
       <article class="docs-body">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Snapshots</h1>
         <p class="docs-lede">Undo and redo recent conversation and file changes with /undo and /redo, and see which files snapshots capture.</p>
 <p>Snapshots let you undo recent conversation and file changes together. Use them to revise recent work, but keep Git commits
 or backups for anything important.</p>
-<h2 id="workflow"><a class="anchor" href="#workflow" aria-hidden="true">#</a>Workflow</h2>
+<h2 id="workflow"><a class="anchor" href="#workflow" aria-hidden="true" tabindex="-1">#</a>Workflow</h2>
 <p>Run <code>/undo</code> after a response you want to revise. Stackon stages the rollback, restores the affected files, and puts the
 removed prompt back in the composer so you can edit it.</p>
-<pre><code class="language-text">/undo
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/undo
 
 # Edit the restored prompt, then submit it again.
 Add validation without changing the public API.
-</code></pre>
+</code></pre></figure>
 <p>Submitting the edited prompt commits the staged rollback. Before submitting, run <code>/redo</code> to cancel it and restore the
 conversation and files you had before <code>/undo</code>.</p>
-<pre><code class="language-text">/redo
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/redo
+</code></pre></figure>
 <p>The terminal also provides default shortcuts:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -165,16 +185,16 @@ conversation and files you had before <code>/undo</code>.</p>
 </tr>
 </tbody></table>
 </div><p>You can also select an earlier message and choose <strong>Revert</strong> to stage a rollback to that point.</p>
-<h2 id="capture"><a class="anchor" href="#capture" aria-hidden="true">#</a>Capture</h2>
+<h2 id="capture"><a class="anchor" href="#capture" aria-hidden="true" tabindex="-1">#</a>Capture</h2>
 <p>For each model step, Stackon attempts a snapshot immediately before the model call and another when the step reaches a
 recorded success or failure. The assistant message records which paths changed between those snapshots.</p>
-<pre><code class="language-text">before model step ── snapshot A
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">before model step ── snapshot A
 model edits src/api.ts
 step finishes ────── snapshot B ── changed: src/api.ts
-</code></pre>
+</code></pre></figure>
 <p>Capture is best effort. If either snapshot is unavailable, the conversation continues, but that step may not have file
 changes available to restore.</p>
-<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true">#</a>Scope</h2>
+<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true" tabindex="-1">#</a>Scope</h2>
 <p>Snapshots cover the session&#39;s active directory inside a Git worktree. For example, a session opened in <code>packages/app</code>
 captures eligible files below <code>packages/app</code>, not changes elsewhere in the repository.</p>
 <div class="table-scroll"><table>
@@ -218,7 +238,7 @@ captures eligible files below <code>packages/app</code>, not changes elsewhere i
 </tbody></table>
 </div><p>Filesystem snapshots require a Git repository. Outside one, <code>/undo</code> can still roll back conversation history, but it
 cannot restore files.</p>
-<h2 id="restore"><a class="anchor" href="#restore" aria-hidden="true">#</a>Restore</h2>
+<h2 id="restore"><a class="anchor" href="#restore" aria-hidden="true" tabindex="-1">#</a>Restore</h2>
 <p>A rollback restores only paths attributed to assistant steps after the selected conversation boundary. Each path returns
 to its state before the first reverted step; a file created by those steps is removed if it did not exist then.</p>
 <div class="table-scroll"><table>
@@ -247,28 +267,28 @@ to its state before the first reverted step; a file created by those steps is re
 </tbody></table>
 </div><p>Paths not attributed to those steps are left alone. Current edits to an affected path can be overwritten, so review the
 restored summary and <code>git diff</code> before continuing.</p>
-<pre><code class="language-sh">git diff --stat
-git diff
-</code></pre>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true">#</a>Storage</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">git </span>diff <span class="tok-flag">--stat</span>
+<span class="tok-function">git </span>diff
+</code></pre></figure>
+<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
 <p>Stackon stores snapshots locally in a separate internal Git object database under its data directory. Snapshot capture
 does not create commits, move branches, or intentionally change your repository&#39;s index.</p>
-<pre><code class="language-sh"># Your repository remains an ordinary dirty worktree after capture.
-git status --short
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-comment"># Your repository remains an ordinary dirty worktree after capture.</span>
+<span class="tok-function">git </span>status <span class="tok-flag">--short</span>
+</code></pre></figure>
 <p>Snapshot objects can contain the complete contents of tracked and eligible untracked files. Treat the Stackon data
 directory as sensitive local data.</p>
-<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true">#</a>Settings</h2>
+<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true" tabindex="-1">#</a>Settings</h2>
 <p>Snapshots are enabled by default. Set <code>snapshots</code> to <code>false</code> in your <a href="/docs/config#snapshots">configuration</a> to stop future
 filesystem capture.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;snapshots&quot;: false,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;snapshots&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Disabling snapshots does not delete snapshots already stored. Conversation rollback remains available, but without a
 captured filesystem state it cannot restore related file changes.</p>
-<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true">#</a>Safety</h2>
+<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true" tabindex="-1">#</a>Safety</h2>
 <p>Snapshots are a convenience, not a transaction or backup:</p>
 <ul>
 <li>Shell commands can change services, processes, network resources, databases, Git state, ignored output, or files outside
@@ -310,5 +330,6 @@ snapshot storage. It is not secure erasure.</li>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>
