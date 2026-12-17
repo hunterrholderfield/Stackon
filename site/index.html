@@ -106,11 +106,11 @@
           <button aria-pressed="false" data-location="remote">Remote</button>
         </div>
       </div>
-      <p class="demo-intro local-only">Follow a login fix across four views of the same project. Select a picture to preview it.</p>
+      <p class="demo-intro local-only">Hover or tap to see Stackon in action, from planning a fix to running tests and querying the server.</p>
       <p class="demo-intro remote-only">Keep your code on another machine. Preview each connection or open its setup guide.</p>
       <div class="views">
         <article class="card">
-          <button class="card-art art-desktop" aria-label="Preview Desktop: fix the login test by trimming the email" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
+          <button class="card-art art-desktop" aria-label="Preview Desktop: choose Plan and compose a login test prompt" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
             <span class="mock-window still">
               <span class="mock-word">Stack<span class="on">on</span></span>
               <span class="mock-input">
@@ -119,12 +119,10 @@
               </span>
               <span class="mock-meta"><span>▣ my-app</span><span class="local-only">⌂ Local</span><span class="remote-only">↗ devbox</span><span>⑂ main</span></span>
             </span>
-            <span class="scene">
-              <span class="request">Fix the failing login test.</span>
-              <span>auth.ts <small>+1 −1</small></span>
-              <span class="minus">− login(email)</span>
-              <span class="plus">+ login(email.trim())</span>
-              <span class="result">✓ Login test passed</span>
+            <span class="recording">
+              <video src="assets/desktop.webm" muted playsinline preload="none" aria-hidden="true"></video>
+              <span>Switch to Plan mode</span>
+              <small>Plan a fix for the login test</small>
             </span>
             <span class="scene remote-scene">
               <span class="window-title">Add SSH server</span>
@@ -157,18 +155,16 @@
         </article>
 
         <article class="card">
-          <button class="card-art art-term" aria-label="Preview Terminal: run the test suite after the login fix" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
+          <button class="card-art art-term" aria-label="Preview Terminal: run bun test in shell mode, two login tests pass" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
             <span class="term mono still">
               <span class="term-cursor"><span class="remote-only">dev@devbox:~/my-app </span>▌</span>
               <span><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</span>
               <span class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></span>
             </span>
-            <span class="scene">
-              <span class="type">› Run all tests</span>
-              <span class="accent">$ bun test</span>
-              <span>✓ auth.test.ts</span>
-              <span>✓ session.test.ts</span>
-              <span class="result">12 passed · 0 failed</span>
+            <span class="recording">
+              <video src="assets/terminal.webm" muted playsinline preload="none" aria-hidden="true"></video>
+              <span>Run tests in shell mode</span>
+              <small>bun test · 2 passed</small>
             </span>
             <span class="scene remote-scene">
               <span class="type">$ ssh dev@devbox</span>
@@ -230,7 +226,7 @@
         </article>
 
         <article class="card">
-          <button class="card-art art-sdk" aria-label="Preview API: queue a prompt to summarize the login fix" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
+          <button class="card-art art-sdk" aria-label="Preview API: query the Stackon version with PowerShell" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
             <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
   baseUrl
 })
@@ -239,12 +235,10 @@
   sessionID,
   text: <span class="s">"Summarize"</span>
 })</span>
-            <span class="scene">
-              <span class="accent">api.session.prompt(…)</span>
-              <span>“Summarize the login fix”</span>
-              <span class="wire"></span>
-              <span>HTTP 200 OK</span>
-              <span class="result">✓ Prompt queued</span>
+            <span class="recording">
+              <video src="assets/api.webm" muted playsinline preload="none" aria-hidden="true"></video>
+              <span>Read the server version</span>
+              <small>GET /api/info · PowerShell</small>
             </span>
             <span class="scene remote-scene">
               <span class="route">:4096 <i></i> devbox</span>

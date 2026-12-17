@@ -58,6 +58,7 @@ document.querySelectorAll('[data-menu="dl"]').forEach((b) =>
 // Hover or focus to preview; click, tap or press Space to keep a scene open.
 const previews = document.querySelectorAll(".card-art");
 function resetPreview(button) {
+  button.querySelector("video")?.pause();
   button.classList.remove("active");
   button.setAttribute("aria-pressed", "false");
 }
@@ -68,6 +69,12 @@ previews.forEach((button) => {
       if (other !== button) resetPreview(other);
     });
     button.classList.add("active");
+    const clip = button.querySelector("video");
+    if (!clip || button.closest(".remote") || !clip.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (clip.currentTime > 0) clip.currentTime = 0;
+    clip.play().catch(() => {
+      if (clip.error) clip.style.display = "none";
+    });
   };
   const leave = () => {
     if (button.getAttribute("aria-pressed") !== "true") close();

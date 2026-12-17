@@ -117,7 +117,7 @@ main { margin-left: var(--side); padding: 64px 48px 0 46px; max-width: 1240px; }
 .card-art::before { content: "0" counter(view); left: 16px; }
 .card-art::after { content: "▶"; right: 16px; color: var(--accent); }
 .card-art.active { border-color: var(--accent); }
-.card-art.active::before { content: "my-app / login"; color: var(--accent); }
+.card-art.active::before { content: "0" counter(view) " / Local"; color: var(--accent); }
 .card-art.active::after { content: "●"; }
 .card-art[aria-pressed="true"]::after { content: "×"; font-size: 19px; top: 9px; }
 @media (min-width: 1291px) {
@@ -131,8 +131,14 @@ main { margin-left: var(--side); padding: 64px 48px 0 46px; max-width: 1240px; }
 .card-art > .still { transition: opacity .2s, transform .35s; }
 .card-art.active .still { opacity: 0; transform: perspective(500px) rotateY(-8deg) scale(1.12); }
 .scene { position: absolute; inset: 0 7%; display: none; align-content: center; gap: 8px; font: clamp(12px, 4.8cqw, 15px)/1.55 var(--mono); }
-.products:not(.remote) .active .scene:not(.remote-scene), .remote .active .remote-scene {
+.products:not(.remote) .active .recording, .remote .active .remote-scene {
   display: grid; animation: approach .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.recording { display: none; position: absolute; inset: 35px 0 14px; align-content: center; gap: 5px; text-align: center; font-size: 14px; }
+.recording small { font: 11px var(--mono); color: #f0a27f; }
+.recording video { display: block; width: 100%; max-height: min(72cqw, 190px); margin-bottom: 5px; }
+@media (prefers-reduced-motion: reduce) {
+  .recording video { display: none; }
 }
 @keyframes approach { from { opacity: 0; transform: perspective(480px) rotateY(15deg) rotateX(-8deg) scale(.8); } }
 .remote .card-art::before { content: "0" counter(view) "  /  devbox"; color: #f0a27f; white-space: pre; }
@@ -187,11 +193,6 @@ body:has(.products dialog[open]) { overflow: hidden; }
 .scene > :nth-child(4) { animation-delay: 1.9s; }
 .scene > :nth-child(5) { animation-delay: 2.7s; }
 @keyframes reveal { from { opacity: 0; transform: translateY(7px); } }
-.scene .request { font-family: var(--sans); padding: 10px; background: #292929; border-radius: 7px; margin-bottom: 6px; }
-.scene small { float: right; color: #bbb; }
-.scene .plus, .scene .minus { padding: 4px; }
-.scene .plus { background: #143324; color: #9aeab5; }
-.scene .minus { background: #361c20; color: #ffacac; }
 .scene .result { color: var(--accent); margin-top: 8px; }
 .scene .type { width: max-content; animation: typing .72s steps(15) both; }
 @keyframes typing { from { clip-path: inset(0 100% 0 0); } }
