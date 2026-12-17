@@ -134,11 +134,14 @@ main { margin-left: var(--side); padding: 64px 48px 0 46px; max-width: 1240px; }
 .products:not(.remote) .active .recording, .remote .active .remote-scene {
   display: grid; animation: approach .65s cubic-bezier(.2,.8,.2,1) both;
 }
-.recording { display: none; position: absolute; inset: 35px 0 14px; align-content: center; gap: 5px; text-align: center; font-size: 14px; }
-.recording small { font: 11px var(--mono); color: #f0a27f; }
-.recording video { display: block; width: 100%; max-height: min(72cqw, 190px); margin-bottom: 5px; }
+.recording { display: none; position: absolute; inset: 0; background: #0d0d0d; }
+.recording video { display: block; width: 100%; height: 100%; object-fit: contain; }
+/* While a recording plays it has the whole card: no corner labels over the picture. */
+.products:not(.remote) .card-art.active:has(.recording)::before, .products:not(.remote) .card-art.active:has(.recording)::after { content: none; }
 @media (prefers-reduced-motion: reduce) {
-  .recording video { display: none; }
+  /* No autoplay: the still picture stays. */
+  .products:not(.remote) .active .recording { display: none; }
+  .products:not(.remote) .card-art.active:has(.recording) .still { opacity: 1; transform: none; }
 }
 @keyframes approach { from { opacity: 0; transform: perspective(480px) rotateY(15deg) rotateX(-8deg) scale(.8); } }
 .remote .card-art::before { content: "0" counter(view) "  /  devbox"; color: #f0a27f; white-space: pre; }

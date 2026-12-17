@@ -106,11 +106,11 @@
           <button aria-pressed="false" data-location="remote">Remote</button>
         </div>
       </div>
-      <p class="demo-intro local-only">Hover or tap to see Stackon in action, from planning a fix to running tests and querying the server.</p>
+      <p class="demo-intro local-only">Hover or tap to watch Stackon work on a reported login issue: plan the fix, make it, and drive it over HTTP.</p>
       <p class="demo-intro remote-only">Keep your code on another machine. Preview each connection or open its setup guide.</p>
       <div class="views">
         <article class="card">
-          <button class="card-art art-desktop" aria-label="Preview Desktop: choose Plan and compose a login test prompt" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
+          <button class="card-art art-desktop" aria-label="Preview Desktop: plan a fix for a reported login issue" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
             <span class="mock-window still">
               <span class="mock-word">Stack<span class="on">on</span></span>
               <span class="mock-input">
@@ -121,8 +121,6 @@
             </span>
             <span class="recording">
               <video src="assets/desktop.webm" muted playsinline preload="none" aria-hidden="true"></video>
-              <span>Switch to Plan mode</span>
-              <small>Plan a fix for the login test</small>
             </span>
             <span class="scene remote-scene">
               <span class="window-title">Add SSH server</span>
@@ -155,7 +153,7 @@
         </article>
 
         <article class="card">
-          <button class="card-art art-term" aria-label="Preview Terminal: run bun test in shell mode, two login tests pass" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
+          <button class="card-art art-term" aria-label="Preview Terminal: fix the login issue from the terminal UI" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
             <span class="term mono still">
               <span class="term-cursor"><span class="remote-only">dev@devbox:~/my-app </span>▌</span>
               <span><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</span>
@@ -163,8 +161,6 @@
             </span>
             <span class="recording">
               <video src="assets/terminal.webm" muted playsinline preload="none" aria-hidden="true"></video>
-              <span>Run tests in shell mode</span>
-              <small>bun test · 2 passed</small>
             </span>
             <span class="scene remote-scene">
               <span class="type">$ ssh dev@devbox</span>
@@ -226,7 +222,7 @@
         </article>
 
         <article class="card">
-          <button class="card-art art-sdk" aria-label="Preview API: query the Stackon version with PowerShell" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
+          <button class="card-art art-sdk" aria-label="Preview API: create a session and send it a prompt over HTTP" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
             <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
   baseUrl
 })
@@ -237,8 +233,6 @@
 })</span>
             <span class="recording">
               <video src="assets/api.webm" muted playsinline preload="none" aria-hidden="true"></video>
-              <span>Read the server version</span>
-              <small>GET /api/info · PowerShell</small>
             </span>
             <span class="scene remote-scene">
               <span class="route">:4096 <i></i> devbox</span>
