@@ -57,17 +57,15 @@ document.querySelectorAll('[data-menu="dl"]').forEach((b) =>
 
 // Hover or focus to preview; click, tap or press Space to keep a scene open.
 const previews = document.querySelectorAll(".card-art");
+function resetPreview(button) {
+  button.classList.remove("active");
+  button.setAttribute("aria-pressed", "false");
+}
 previews.forEach((button) => {
-  const close = () => {
-    button.classList.remove("active");
-    button.setAttribute("aria-pressed", "false");
-  };
+  const close = () => resetPreview(button);
   const preview = () => {
     previews.forEach((other) => {
-      if (other !== button) {
-        other.classList.remove("active");
-        other.setAttribute("aria-pressed", "false");
-      }
+      if (other !== button) resetPreview(other);
     });
     button.classList.add("active");
   };
@@ -91,6 +89,46 @@ previews.forEach((button) => {
     if (event.key === "Escape") close();
   });
 });
+
+const locations = document.querySelector(".location-switch");
+if (locations) {
+  const products = locations.closest(".products");
+  locations.hidden = false;
+  locations.querySelectorAll("button").forEach((choice) => {
+    choice.addEventListener("click", () => {
+      if (choice.getAttribute("aria-pressed") === "true") return;
+      const remote = choice.dataset.location === "remote";
+      products.classList.toggle("remote", remote);
+      locations.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      choice.setAttribute("aria-pressed", "true");
+      previews.forEach((button) => {
+        resetPreview(button);
+        button.dataset.localLabel ??= button.getAttribute("aria-label");
+        button.setAttribute("aria-label", remote ? button.dataset.remoteLabel : button.dataset.localLabel);
+      });
+    });
+  });
+  products.querySelectorAll("[aria-haspopup=dialog]").forEach((button) => {
+    const dialog = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", () => dialog.showModal());
+    dialog.querySelectorAll("pre").forEach((line) => {
+      const copy = document.createElement("button");
+      copy.textContent = "Copy";
+      copy.setAttribute("aria-label", `Copy ${line.textContent}`);
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(line.textContent);
+          copy.textContent = "Copied";
+          setTimeout(() => (copy.textContent = "Copy"), 1800);
+        } catch {
+          window.getSelection().selectAllChildren(line);
+          copy.textContent = "Selected";
+        }
+      });
+      line.after(copy);
+    });
+  });
+}
 
 // Mobile menu
 const menuBtn = document.querySelector(".menu-toggle");

@@ -90,19 +90,28 @@ main { margin-left: var(--side); padding: 64px 48px 0 46px; max-width: 1240px; }
 .blueprint:is(:hover,:focus-visible) .signal { stroke-dasharray: 8 5; animation: flow 1.6s linear 2; }
 @keyframes flow { to { stroke-dashoffset: -91; } }
 .products { margin-top: 64px; }
+.view-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.location-switch:not([hidden]) { display: flex; border: 1px solid var(--line); padding: 3px; }
+.location-switch button {
+  background: none; cursor: pointer; border: none; padding: 9px 15px; font: 13px var(--mono); color: var(--muted);
+}
+.location-switch button:hover { color: var(--fg); }
+.location-switch button[aria-pressed="true"] { background: var(--btn); color: var(--btn-fg); }
+.location-switch [data-location="remote"]::before { content: "↗ "; }
+.products:not(.remote) .remote-only, .products.remote .local-only { display: none; }
 #products-h { scroll-margin-top: 82px; font: 500 clamp(25px, 2.4vw, 34px)/1.15 var(--display); letter-spacing: -.025em; margin: 0; }
 .demo-intro { margin: 10px 0 24px; color: var(--muted); font-size: 15px; }
 .views { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: view; }
 .card { display: flex; flex-direction: column; align-items: flex-start; counter-increment: view; min-width: 0; }
 .card > p { flex: 1; }
-.card h3 { font-size: 17px; font-weight: 500; margin: 20px 0 6px; }
+.card > h3 { font-size: 17px; font-weight: 500; margin: 20px 0 6px; }
 .card h3 a { text-decoration: none; }
-.card p { color: var(--muted); font-size: 15px; margin: 0 0 16px; min-height: 46px; }
+.card > p { color: var(--muted); font-size: 15px; margin: 0 0 16px; min-height: 46px; }
 .card-art {
   display: grid; place-items: center; aspect-ratio: 4 / 5; background: var(--card); color: var(--card-fg);
   width: 100%; min-height: 280px; max-height: 360px; font: inherit; cursor: pointer; padding: 0;
   border: 1px solid #292929; position: relative; text-align: left; container-type: inline-size;
-  transition: border-color .25s;
+  transition: border-color .25s; overflow: hidden;
 }
 .card-art::before, .card-art::after { position: absolute; top: 15px; font: 12px var(--mono); color: #aaa; }
 .card-art::before { content: "0" counter(view); left: 16px; }
@@ -120,9 +129,58 @@ main { margin-left: var(--side); padding: 64px 48px 0 46px; max-width: 1240px; }
   .views:has(.active) .card::after { background: var(--accent); }
 }
 .card-art > .still { transition: opacity .2s, transform .35s; }
-.card-art.active .still { opacity: 0; transform: scale(.92); }
+.card-art.active .still { opacity: 0; transform: perspective(500px) rotateY(-8deg) scale(1.12); }
 .scene { position: absolute; inset: 0 7%; display: none; align-content: center; gap: 8px; font: clamp(12px, 4.8cqw, 15px)/1.55 var(--mono); }
-.active .scene { display: grid; }
+.products:not(.remote) .active .scene:not(.remote-scene), .remote .active .remote-scene {
+  display: grid; animation: approach .65s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes approach { from { opacity: 0; transform: perspective(480px) rotateY(15deg) rotateX(-8deg) scale(.8); } }
+.remote .card-art::before { content: "0" counter(view) "  /  devbox"; color: #f0a27f; white-space: pre; }
+.remote .card-art.active::before { content: "devbox / my-app"; }
+.remote .active .layers { display: none; }
+.remote .card-art {
+  background: radial-gradient(ellipse at 100% 0, #e07a4f17, transparent 68%), var(--card);
+}
+.remote .term-cursor { font-size: .88em; }
+.remote-scene .window-title { border-bottom: 1px solid #424242; padding-bottom: 8px; font: 600 15px var(--sans); }
+.remote-scene .field, .remote-scene .tui-input { padding: 8px 10px; background: #262626; border-left: 2px solid var(--accent); }
+.remote-scene .type { display: block; }
+.remote-scene .field .type { animation-delay: .95s; }
+.remote-scene .tui-input small, .remote-scene .field small { float: none; display: block; color: #ccc; }
+.remote-scene .mini-action { color: #111; background: #eee; padding: 4px 9px; justify-self: end; font: 600 12px var(--sans); }
+.remote-scene .progress { color: #ccc; font-size: 12px; }
+.remote-scene .progress::after {
+  content: ""; display: block; height: 2px; margin-top: 5px; background: var(--accent);
+  transform-origin: left; animation: transmit .75s ease-out 1.9s both;
+}
+.art-term .progress::after { animation-delay: .8s; }
+.remote-scene .route { display: flex; gap: 10px; align-items: center; }
+.route i { flex: 1; height: 1px; background: #87482f; position: relative; }
+.route i::before {
+  content: ""; position: absolute; top: -2px; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: travel .75s ease-in-out 3 alternate both;
+}
+.art-web .route i::before { animation-delay: 1.4s; }
+@keyframes travel { from { left: 0; } to { left: calc(100% - 5px); } }
+.products dialog {
+  background: var(--bg); color: var(--fg); width: min(540px, 92vw); max-height: 88dvh;
+  border: 1px solid var(--line); padding: clamp(18px, 4vw, 32px); font-size: 15px;
+}
+.products dialog::backdrop { background: #000b; }
+.products dialog h3 { margin: 0 36px 16px 0; font: 500 25px/1.2 var(--display); }
+.products dialog button { background: none; border: 0; color: var(--fg); cursor: pointer; }
+.products dialog form button { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px; font-size: 24px; }
+.products dialog ol { padding-left: 22px; }
+.products dialog li { margin-bottom: 16px; }
+.products dialog li::marker { font-family: var(--mono); color: var(--muted); }
+.products dialog pre {
+  white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.55 var(--mono); padding: 12px 12px 0;
+  margin: 8px 0 0; background: var(--line);
+}
+.products dialog pre + button { display: block; width: 100%; text-align: right; background: var(--line); font: 12px var(--mono); padding: 10px 12px; }
+.products dialog button:hover { text-decoration: underline; }
+.products dialog a:not(.btn) { text-decoration-color: var(--accent); text-underline-offset: 3px; }
+body:has(.products dialog[open]) { overflow: hidden; }
 .scene > span { animation: reveal .35s both; }
 .scene > :nth-child(2) { animation-delay: .75s; }
 .scene > :nth-child(3) { animation-delay: 1.35s; }

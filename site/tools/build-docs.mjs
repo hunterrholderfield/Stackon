@@ -108,7 +108,8 @@ const NOTICE_LINE = /trademark|Anomaly/i
 const command = (text) =>
   text
     .replace(/(?<![\w@/.-])opencode(?=[ \t]+(?:[a-z][\w-]*|--?\w|\[|<))/g, "stackon")
-    .replace(/(^|\$ |`)opencode(?=$|`| --| \[|\s*\n)/gm, "$1stackon")
+    // The server's HTTP Basic username is a protocol constant, not the executable.
+    .replace(/(?<!username is always )(^|\$ |`)opencode(?=$|`| --| \[|\s*\n)/gm, "$1stackon")
 const prose = (text) =>
   command(
     text

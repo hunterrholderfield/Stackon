@@ -99,18 +99,25 @@
     </section>
 
     <section class="products" aria-labelledby="products-h">
-      <h2 id="products-h">One session. Every way you work.</h2>
-      <p class="demo-intro">Follow a login fix across four views of the same project. Select a picture to preview it.</p>
+      <div class="view-heading">
+        <h2 id="products-h">One session. Every way you work.</h2>
+        <div class="location-switch" role="group" aria-label="Where your project runs" hidden>
+          <button aria-pressed="true" data-location="local">Local</button>
+          <button aria-pressed="false" data-location="remote">Remote</button>
+        </div>
+      </div>
+      <p class="demo-intro local-only">Follow a login fix across four views of the same project. Select a picture to preview it.</p>
+      <p class="demo-intro remote-only">Keep your code on another machine. Preview each connection or open its setup guide.</p>
       <div class="views">
         <article class="card">
-          <button class="card-art art-desktop" aria-label="Preview Desktop: fix the login test by trimming the email" aria-pressed="false">
+          <button class="card-art art-desktop" aria-label="Preview Desktop: fix the login test by trimming the email" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
             <span class="mock-window still">
               <span class="mock-word">Stack<span class="on">on</span></span>
               <span class="mock-input">
                 <span>Ask anything · / for commands · @ for files</span>
                 <span class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></span>
               </span>
-              <span class="mock-meta"><span>▣ my-app</span><span>⌂ Local</span><span>⑂ main</span></span>
+              <span class="mock-meta"><span>▣ my-app</span><span class="local-only">⌂ Local</span><span class="remote-only">↗ devbox</span><span>⑂ main</span></span>
             </span>
             <span class="scene">
               <span class="request">Fix the failing login test.</span>
@@ -119,19 +126,40 @@
               <span class="plus">+ login(email.trim())</span>
               <span class="result">✓ Login test passed</span>
             </span>
+            <span class="scene remote-scene">
+              <span class="window-title">Add SSH server</span>
+              <span class="field"><small>Host or SSH command</small><span class="type">ssh dev@devbox</span></span>
+              <span class="mini-action">Add server →</span>
+              <span class="progress">Installing Stackon</span>
+              <span class="result">✓ Open project on devbox</span>
+            </span>
           </button>
           <h3 class="mono"><a href="/download">Desktop</a></h3>
-          <p>Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
-          <div class="split">
+          <p class="local-only">Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
+          <div class="split local-only">
             <a class="btn" href="/download" data-os-label>Download</a>
             <button class="btn btn-icon" aria-label="More desktop downloads" data-menu="dl">▾</button>
           </div>
+          <p class="remote-only">Add an SSH host. Desktop installs Stackon there and opens the remote project in your local window.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="ssh-guide">Set up Desktop →</button>
+          <dialog id="ssh-guide" aria-labelledby="ssh-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="ssh-title">Desktop over SSH</h3>
+            <p>Use a Linux or macOS host with <code>tar</code> and SSH access. Your computer needs the OpenSSH client.</p>
+            <ol>
+              <li>Open the command palette in Stackon Desktop and choose <strong>Add SSH server</strong>.</li>
+              <li>Enter your SSH command, for example <code>ssh dev@devbox</code>. Choose <strong>Add server</strong>.</li>
+              <li>Verify the host fingerprint and sign in if prompted. Desktop installs or reuses a compatible Stackon service on the host.</li>
+              <li>Choose your project folder on the remote machine.</li>
+            </ol>
+            <a class="btn" href="/download#desktop-h">Download Desktop</a>
+          </dialog>
         </article>
 
         <article class="card">
-          <button class="card-art art-term" aria-label="Preview Terminal: run the test suite after the login fix" aria-pressed="false">
+          <button class="card-art art-term" aria-label="Preview Terminal: run the test suite after the login fix" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
             <span class="term mono still">
-              <span class="term-cursor">▌</span>
+              <span class="term-cursor"><span class="remote-only">dev@devbox:~/my-app </span>▌</span>
               <span><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</span>
               <span class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></span>
             </span>
@@ -142,23 +170,67 @@
               <span>✓ session.test.ts</span>
               <span class="result">12 passed · 0 failed</span>
             </span>
+            <span class="scene remote-scene">
+              <span class="type">$ ssh dev@devbox</span>
+              <span class="progress">Installing Stackon</span>
+              <span class="accent">devbox ~/my-app</span>
+              <span class="type">$ stackon</span>
+              <span class="tui-input">› Ask anything ▌<small>Build · my-app</small></span>
+            </span>
           </button>
           <h3 class="mono"><a href="/docs/cli">Terminal</a></h3>
-          <p>A fast TUI that works in any shell, any editor and over SSH on any server.</p>
-          <a class="btn" href="/download">Install</a>
+          <p class="local-only">A fast terminal UI (TUI) for your shell or editor.</p>
+          <a class="btn local-only" href="/download#cli-h">Install</a>
+          <p class="remote-only">SSH into a machine and run the TUI right there. No desktop app or extra listening port required.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="tui-guide">Install remotely →</button>
+          <dialog id="tui-guide" aria-labelledby="tui-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="tui-title">Install the TUI over SSH</h3>
+            <ol>
+              <li>Connect to your Linux or macOS host. Replace <code>dev@devbox</code> with your SSH destination.
+                <pre>ssh dev@devbox</pre></li>
+              <li>Run the installer in that remote shell.
+                <pre>curl -fsSL https://stackon.ai/install | bash</pre></li>
+              <li>Go to your project and launch the TUI. Replace <code>~/my-app</code> with your folder.
+                <pre>cd ~/my-app &amp;&amp; ~/.stackon/bin/stackon</pre></li>
+            </ol>
+            <p>Prefer a local TUI connected to a remote service? Use <a href="/docs/cli/web#standalone">stackon --server</a> over an SSH tunnel.</p>
+          </dialog>
         </article>
 
         <article class="card">
-          <button class="card-art art-web" aria-label="Preview Web: a paired browser connects to your Stackon server and project" aria-pressed="false">
+          <button class="card-art art-web" aria-label="Preview Web: a paired browser connects to your Stackon server and project" data-remote-label="Preview Web: pair a browser with a remote Stackon service through OpenTunnel" aria-pressed="false">
             <span class="layers" aria-hidden="true"><i>my-app · auth.ts</i><i>Stackon server</i><i>Login fix</i><i>Paired browser</i></span>
+            <span class="scene remote-scene">
+              <span class="type">$ stackon pair --remote</span>
+              <span>Enable remote access? <b>Yes</b></span>
+              <span class="route">devbox <i></i> OpenTunnel</span>
+              <span class="window-title">Browser · my-app</span>
+              <span class="result">✓ Paired · Login fix</span>
+            </span>
           </button>
           <h3 class="mono"><a href="/docs/cli/web">Web</a></h3>
-          <p>Run <code>stackon pair</code> and open the one-time link in your browser to continue the session.</p>
-          <a class="btn" href="/docs/cli/web">Read docs</a>
+          <p class="local-only">Run <code>stackon pair</code> and open the one-time link in your browser to continue the session.</p>
+          <a class="btn local-only" href="/docs/cli/web">Read docs</a>
+          <p class="remote-only">Pair your browser through OpenTunnel to reach Stackon when you’re away from your network.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="web-guide">Pair a browser →</button>
+          <dialog id="web-guide" aria-labelledby="web-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="web-title">Pair a remote browser</h3>
+            <ol>
+              <li>On the computer with your project, <a href="/download#cli-h">install Stackon</a> and run:
+                <pre>stackon pair --remote</pre></li>
+              <li>Confirm remote access when prompted. This makes your password-protected server reachable over the internet through OpenTunnel.</li>
+              <li>Open the private one-time link in the browser you want to pair within five minutes.</li>
+            </ol>
+            <p>To turn remote access off on the host:</p>
+            <pre>stackon service set remote false</pre>
+            <a href="/docs/cli/web#remote-access">Remote access documentation →</a>
+          </dialog>
         </article>
 
         <article class="card">
-          <button class="card-art art-sdk" aria-label="Preview API: queue a prompt to summarize the login fix" aria-pressed="false">
+          <button class="card-art art-sdk" aria-label="Preview API: queue a prompt to summarize the login fix" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
             <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
   baseUrl
 })
@@ -174,10 +246,32 @@
               <span>HTTP 200 OK</span>
               <span class="result">✓ Prompt queued</span>
             </span>
+            <span class="scene remote-scene">
+              <span class="route">:4096 <i></i> devbox</span>
+              <span class="accent">GET /api/info</span>
+              <span>Authorization: Basic •••</span>
+              <span class="wire"></span>
+              <span class="result">200 OK · Connected</span>
+            </span>
           </button>
           <h3 class="mono"><a href="/docs/build/client">API</a></h3>
-          <p>Run <code>stackon serve</code> and drive it over HTTP from your own scripts, CI pipelines and tools.</p>
-          <a class="btn" href="/docs/build/client">JavaScript client</a>
+          <p class="local-only">Run <code>stackon serve</code> and drive it over HTTP from your own scripts, CI pipelines and tools.</p>
+          <a class="btn local-only" href="/docs/build/client">JavaScript client</a>
+          <p class="remote-only">Run the API on your server and reach it from a local script through an SSH tunnel.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="api-guide">Connect the API →</button>
+          <dialog id="api-guide" aria-labelledby="api-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="api-title">Connect through SSH</h3>
+            <ol>
+              <li>On the remote computer, <a href="/download#cli-h">install Stackon</a>. From the project folder, start the server and leave it running.
+                <pre>stackon serve --hostname 127.0.0.1 --port 4096</pre></li>
+              <li>In a local terminal, replace <code>dev@devbox</code> with your SSH destination. Keep this tunnel open.
+                <pre>ssh -N -L 4096:127.0.0.1:4096 dev@devbox</pre></li>
+              <li>In a second local terminal, request server information. Enter the server password when prompted.
+                <pre>curl -u opencode http://127.0.0.1:4096/api/info</pre></li>
+            </ol>
+            <a href="/docs/cli/web#authentication">Server authentication →</a>
+          </dialog>
         </article>
       </div>
     </section>

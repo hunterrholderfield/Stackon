@@ -251,7 +251,7 @@ same variable gives the password to <code>stackon --server</code>.</p>
 <pre><code class="language-bash">$ OPENCODE_PASSWORD=&quot;a-long-secret&quot; stackon serve --port 4096
 $ OPENCODE_PASSWORD=&quot;a-long-secret&quot; stackon --server http://127.0.0.1:4096
 </code></pre>
-<p>Other HTTP clients use Basic auth. The username is always <code>stackon</code>, and only
+<p>Other HTTP clients use Basic auth. The username is always <code>opencode</code>, and only
 the password can be changed.</p>
 <pre><code class="language-bash">$ curl -u opencode:a-long-secret http://127.0.0.1:4096/api/info
 </code></pre>
