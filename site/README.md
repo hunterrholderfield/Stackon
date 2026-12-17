@@ -34,6 +34,9 @@ after editing those parts of `index.html`. Commit the output.
 - The generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
   hand and points to it. The home page's structured data (JSON-LD) sits after the footer, so it stays on the home page
   only.
+- Docs pages also load `docs.css` and `docs.js` (code colours, Copy buttons, "On this page", the sidebar filter). The
+  generator colours code at build time with Shiki, borrowed from the repo's `node_modules`; code blocks are dark in
+  every theme.
 - `bun tools/build-docs.mjs` writes `docs/` from upstream OpenCode's English docs (`services/site/src/docs`), rebranded
   for Stackon. Re-run it after merging upstream. Pages about OpenCode's hosted products (Console, Enterprise), the V1
   migration and the embedded SDK are left out, and links to them go to opencode.ai. The intro page is written in the

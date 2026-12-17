@@ -5,10 +5,11 @@
    Code tokens (tools/build-docs.mjs emits <span class="tok-…">) and callout labels. Every colour is at least
    WCAG AA (4.5:1) against --code-bg, or against the page background for callouts. Light first, like styles.css. */
 body.docs {
-  --code-bg: #f4f4f5; --code-fg: #18181b; --code-muted: #62626b; --code-line: rgba(10, 10, 10, 0.1);
-  --tok-comment: #62626b; --tok-punct: #52525b; --tok-key: #075f96; --tok-string: #a53f17; --tok-number: #765600;
-  --tok-literal: #ad1f5c; --tok-keyword: #6537c2; --tok-function: #19693a; --tok-type: #0b6660;
-  --tok-flag: #075f96; --tok-variable: #765600; --tok-inserted: #19693a; --tok-deleted: #b3261e;
+  /* Code blocks are dark in every theme (owner, 2026-12-16), so the code palette is the same in all three. */
+  --code-bg: #111111; --code-fg: #e4e4e7; --code-muted: #8f8f99; --code-line: rgba(255, 255, 255, 0.08);
+  --tok-comment: #8f8f99; --tok-punct: #a1a1aa; --tok-key: #7dd3fc; --tok-string: #f0a27f; --tok-number: #e5c07b;
+  --tok-literal: #f497b0; --tok-keyword: #c4a7f5; --tok-function: #8ed6a0; --tok-type: #6fd8c8;
+  --tok-flag: #7dd3fc; --tok-variable: #e5c07b; --tok-inserted: #8ed6a0; --tok-deleted: #f58a8a;
   --note: #075f96; --tip: #19693a; --warning: #a53f17;
   --tint: color-mix(in srgb, var(--fg) 5%, transparent);
 }
