@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -145,7 +145,7 @@
         <li><a href="#disable">Disable</a></li>
       </ol></nav>
     </details>
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Web search</h1>
         <p class="docs-lede">Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches.</p>
@@ -190,7 +190,7 @@
 </tr>
 </tbody></table>
 </div><p>Connect an account from the TUI with <code>/connect</code>, or set the provider&#39;s environment variable before starting Stackon.</p>
-<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">TAVILY_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">your-key </span><span class="tok-function">opencode</span>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">TAVILY_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">your-key </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <h3 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true" tabindex="-1">#</a>Claude Agent</h3>
 <p>When <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> is connected, it also offers a search provider with the ID <code>claude-agent</code>. It runs Claude Code&#39;s WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.</p>

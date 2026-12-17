@@ -117,9 +117,11 @@ const IDENTIFIER_LINE = /\b(?:import|export)\b[^\n]*\bOpenCode\b|(?<!such )\bas 
 const NOTICE_LINE = /trademark|Anomaly/i
 const command = (text) =>
   text
-    .replace(/(?<![\w@/.-])opencode(?=[ \t]+(?:[a-z][\w-]*|--?\w|\[|<))/g, "stackon")
+    // Followed by a subcommand, a flag, a placeholder or a path (`opencode ~/code/my-project`).
+    .replace(/(?<![\w@/.-])opencode(?=[ \t]+(?:[a-z][\w-]*|--?\w|\[|<|~\/|\.{1,2}\/|\/[\w.-]+\/))/g, "stackon")
     // The server's HTTP Basic username is a protocol constant, not the executable.
-    .replace(/(?<!username is always )(^|\$ |`)opencode(?=$|`| --| \[|\s*\n)/gm, "$1stackon")
+    // Alone on a line, after a prompt, or after an environment assignment (`TAVILY_API_KEY=your-key opencode`).
+    .replace(/(?<!username is always )(^|\$ |`|\b[A-Z][A-Z0-9_]*=\S+ )opencode(?=$|`| --| \[|\s*\n)/gm, "$1stackon")
 const prose = (text) =>
   command(
     text
@@ -453,10 +455,14 @@ for (const [i, item] of pages.entries()) {
       title: `${page.fields.title} · Docs`,
       description: page.fields.description,
       bodyClass: "docs",
+      head: '<link rel="stylesheet" href="/docs.css" />',
+      scripts: '<script src="/docs.js" defer></script>',
+      // "Skip to content" goes past the 43-link sidebar, straight to the article.
+      skipTo: "article",
       main: `    <div class="docs-layout">
     ${sidebar(item.slug, page.fields.title)}
     ${onThisPage(rendered.toc)}
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         ${crumbs(item.slug)}
         <h1>${escapeHtml(page.fields.title)}</h1>
         ${page.fields.description ? `<p class="docs-lede">${escapeHtml(page.fields.description)}</p>` : ""}
@@ -466,16 +472,6 @@ ${rendered.html}
       </article>
     </div>`,
     })
-    // The shared shell has no slot for per-section assets, so the docs stylesheet and script are added afterwards.
-    const file = path.join(site, route, "index.html")
-    const html = fs.readFileSync(file, "utf8")
-    if (!html.includes("</head>") || !html.includes('<script src="/main.js" defer></script>')) throw new Error("page shell changed")
-    fs.writeFileSync(
-      file,
-      html
-        .replace("</head>", '  <link rel="stylesheet" href="/docs.css" />\n</head>')
-        .replace('<script src="/main.js" defer></script>', '<script src="/main.js" defer></script>\n  <script src="/docs.js" defer></script>'),
-    )
   } catch (error) {
     errors.push(`${item.slug}: ${error.message}`)
   }

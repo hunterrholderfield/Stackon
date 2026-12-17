@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -144,7 +144,7 @@
         <li><a href="#uninstall">Uninstall</a></li>
       </ol></nav>
     </details>
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>CLI</li></ol></nav>
         <h1>CLI intro</h1>
         <p class="docs-lede">Start the Stackon terminal interface, run prompts from scripts and CI, and manage the shared background service.</p>
@@ -152,7 +152,7 @@
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>Pass a directory to work in a different project:</p>
-<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">opencode </span>~/code/my-project
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>~/code/my-project
 </code></pre></figure>
 <p>Suggested terminals:</p>
 <ul>

@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -145,7 +145,7 @@
         <li><a href="#storage">Storage</a></li>
       </ol></nav>
     </details>
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>CLI providers</h1>
         <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
@@ -233,7 +233,7 @@ select that method in <code>/connect</code> or <code>auth login azure</code>.</l
 in <code>/connect</code> or run <code>auth login claude-agent</code>.</li>
 </ul>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">gcloud </span>auth application-default login
-<span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-function">opencode</span>
+<span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>See <a href="/docs/providers">Providers</a> for provider-specific and server-side setup.</p>
 <h2 id="accounts"><a class="anchor" href="#accounts" aria-hidden="true" tabindex="-1">#</a>Accounts</h2>

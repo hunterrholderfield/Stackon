@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -148,7 +148,7 @@
         <li><a href="#editor">Editor</a></li>
       </ol></nav>
     </details>
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>TUI</h1>
         <p class="docs-lede">Start a session and use the everyday workflows in the terminal interface.</p>
@@ -163,7 +163,7 @@
 <p>The directory you start Stackon in is where it searches files and runs shell commands. Directories in the same Git
 repository, including its worktrees, belong to one project. A directory without version control is its own project.</p>
 <p>Pass a directory to start in another project:</p>
-<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">opencode </span>~/code/another-project
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>~/code/another-project
 </code></pre></figure>
 <p>Press <strong>Ctrl+O</strong> to open recent sessions and projects. Press <strong>Right</strong> on a project to list its worktrees, and
 <strong>Ctrl+N</strong> there to create a new one.</p>

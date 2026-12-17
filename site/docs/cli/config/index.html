@@ -32,7 +32,7 @@
   <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -153,7 +153,7 @@
         <li><a href="#debug-and-experimental">Debug and experimental</a></li>
       </ol></nav>
     </details>
-      <article class="docs-body">
+      <article class="docs-body" id="article" tabindex="-1">
         <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>Settings</h1>
         <p class="docs-lede">Configure every Stackon CLI and TUI setting.</p>
@@ -188,7 +188,7 @@ from the saved preferences in <code>kv.json</code> in the state directory.</li>
 </ul>
 <h2 id="inline-config"><a class="anchor" href="#inline-config" aria-hidden="true" tabindex="-1">#</a>Inline config</h2>
 <p>Set <code>OPENCODE_CLI_CONFIG_CONTENT</code> to apply CLI settings from inline JSON:</p>
-<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-variable">OPENCODE_CLI_CONFIG_CONTENT</span><span class="tok-punct">=</span><span class="tok-string">'{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}' </span><span class="tok-function">opencode</span>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-variable">OPENCODE_CLI_CONFIG_CONTENT</span><span class="tok-punct">=</span><span class="tok-string">'{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}' </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>Stackon merges the inline settings over the global <code>cli.json</code>. Nested objects are merged, while arrays and scalar
 values from the environment replace global values. Inline settings remain authoritative while the variable is set.</p>
