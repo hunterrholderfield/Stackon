@@ -144,12 +144,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li>Docs</li></ol></nav>
-        <h1>Intro</h1>
-        <p class="docs-lede">Install Stackon, start a session in your project, and choose a model.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li>Docs</li></ol></nav>
+          <p class="docs-edition">The Stackon field manual</p>
+          <h1 tabindex="-1">Make yourself at home.</h1>
+          <p class="docs-lede">Install Stackon, start a session in your project, and choose a model.</p>
+        </header>
+        <nav class="docs-entry" aria-label="Choose your Stackon interface">
+          <a href="#desktop"><span class="docs-entry-number" aria-hidden="true">01</span><strong>Desktop</strong><span>A dedicated app for your workspace.</span></a>
+          <a href="#cli"><span class="docs-entry-number" aria-hidden="true">02</span><strong>Terminal</strong><span>Start a session from your command line.</span></a>
+          <a href="#web"><span class="docs-entry-number" aria-hidden="true">03</span><strong>Web</strong><span>Open your workspace in a browser.</span></a>
+        </nav>
 <p>Stackon is an open source coding agent that runs on your computer. The terminal, desktop app, and web interface
 share a local server, so you can switch between them and pick up the same session.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
+<h2 id="cli" tabindex="-1"><a class="anchor" href="#cli" aria-label="Permalink to CLI">#</a>CLI</h2>
 <p>Install the latest release on macOS, Linux, or Windows (from Git Bash or WSL):</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">curl </span><span class="tok-flag">-fsSL </span>https://stackon.ai/install <span class="tok-punct">| </span><span class="tok-function">bash</span>
 </code></pre></figure>
@@ -161,22 +169,22 @@ your platform from the <a href="https://github.com/hunterrholderfield/Stackon/re
 <span class="tok-function">stackon</span>
 </code></pre></figure>
 <p><code>stackon upgrade</code> updates an installed copy to the newest release.</p>
-<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true" tabindex="-1">#</a>Desktop</h2>
+<h2 id="desktop" tabindex="-1"><a class="anchor" href="#desktop" aria-label="Permalink to Desktop">#</a>Desktop</h2>
 <p>Desktop installers for macOS, Windows and Linux are on the <a href="/download">Download</a> page.</p>
-<h2 id="web"><a class="anchor" href="#web" aria-hidden="true" tabindex="-1">#</a>Web</h2>
+<h2 id="web" tabindex="-1"><a class="anchor" href="#web" aria-label="Permalink to Web">#</a>Web</h2>
 <p>Open the Stackon web interface from a browser with the <code>stackon pair</code> command. See <a href="/docs/cli/web">Web</a>.</p>
-<h2 id="system-requirements"><a class="anchor" href="#system-requirements" aria-hidden="true" tabindex="-1">#</a>System requirements</h2>
+<h2 id="system-requirements" tabindex="-1"><a class="anchor" href="#system-requirements" aria-label="Permalink to System requirements">#</a>System requirements</h2>
 <p>Stackon runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.</p>
 <p>On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
 or newer. Intel Macs also need AVX (Sandy Bridge or newer). Stackon does not run on older CPUs, such as Intel Core 2 or
 AMD Athlon II and Phenom II.</p>
 <p>The <code>baseline</code> downloads are for x64 CPUs without AVX2. The install script chooses them automatically.</p>
 <hr>
-<h2 id="connect"><a class="anchor" href="#connect" aria-hidden="true" tabindex="-1">#</a>Connect</h2>
+<h2 id="connect" tabindex="-1"><a class="anchor" href="#connect" aria-label="Permalink to Connect">#</a>Connect</h2>
 <p>You can start without an account or API key using a free model from OpenCode Zen, a third-party provider.</p>
 <p>To use your own provider, run <code>/connect</code> <a href="/docs/cli/providers">in the terminal</a>, then <code>/models</code> to choose a model.
 You pay the provider directly for paid models. See <a href="/docs/providers">Providers</a> for custom setups.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <p>Stackon reads existing OpenCode configuration files. You can keep your <code>opencode.json</code> file and <code>.opencode/</code>
 directory. See <a href="/docs/config">Config</a> for file locations and precedence.</p>
 

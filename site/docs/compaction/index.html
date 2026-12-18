@@ -150,12 +150,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Compaction</h1>
-        <p class="docs-lede">Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Compaction</h1>
+          <p class="docs-lede">Compaction summarizes older conversation, automatically or on request, so a Stackon session can keep going past the model's context limit.</p>
+        </header>
+
 <p>Compaction makes room in a long session by replacing older conversation with a
 summary, so the session can keep going past the model&#39;s context limit.</p>
-<h2 id="how-it-works"><a class="anchor" href="#how-it-works" aria-hidden="true" tabindex="-1">#</a>How it works</h2>
+<h2 id="how-it-works" tabindex="-1"><a class="anchor" href="#how-it-works" aria-label="Permalink to How it works">#</a>How it works</h2>
 <p>When a session approaches the model&#39;s context limit, Stackon summarizes the
 entire current conversation. It also keeps the most recent conversation, about
 15,000 tokens by default, beside the summary so exact recent details remain
@@ -167,7 +171,7 @@ after    [ system prompt ][ summary of older + recent ][ recent 15k ][ pending w
 <p>Sending the full conversation lets the summary request reuse the normal request&#39;s
 prompt cache when the provider supports it. Later compactions update the existing
 summary using the conversation since that checkpoint.</p>
-<h2 id="start"><a class="anchor" href="#start" aria-hidden="true" tabindex="-1">#</a>Start</h2>
+<h2 id="start" tabindex="-1"><a class="anchor" href="#start" aria-label="Permalink to Start">#</a>Start</h2>
 <p>Automatic compaction is on by default:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -179,7 +183,7 @@ summary using the conversation since that checkpoint.</p>
 </code></pre></figure>
 <p>Compaction is lossy. Increase <code>keep.tokens</code> when exact recent details matter,
 or request compaction yourself before the automatic one.</p>
-<h2 id="manual"><a class="anchor" href="#manual" aria-hidden="true" tabindex="-1">#</a>Manual</h2>
+<h2 id="manual" tabindex="-1"><a class="anchor" href="#manual" aria-label="Permalink to Manual">#</a>Manual</h2>
 <p>Request compaction at any time, even for a short history:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>api post /api/session/ses_example/compact <span class="tok-flag">--data </span><span class="tok-string">'{}'</span>
 </code></pre></figure>
@@ -211,7 +215,7 @@ Follow <code>session.compaction.*</code> events to learn when it finishes. See t
 request returns a conflict.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>api post /api/session/ses_example/compact <span class="tok-flag">--data </span><span class="tok-string">'{&quot;id&quot;:&quot;msg_compact_once&quot;}'</span>
 </code></pre></figure>
-<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true" tabindex="-1">#</a>Settings</h2>
+<h2 id="settings" tabindex="-1"><a class="anchor" href="#settings" aria-label="Permalink to Settings">#</a>Settings</h2>
 <p>Add <code>compaction</code> to any <a href="/docs/config">Stackon configuration file</a>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -252,7 +256,7 @@ request returns a conflict.</p>
 </tr>
 </tbody></table>
 </div><p><code>keep.tokens</code> accepts a non-negative integer.</p>
-<h3 id="buffer"><a class="anchor" href="#buffer" aria-hidden="true" tabindex="-1">#</a>Buffer</h3>
+<h3 id="buffer" tabindex="-1"><a class="anchor" href="#buffer" aria-label="Permalink to Buffer">#</a>Buffer</h3>
 <p><code>buffer</code> is a percentage of each model&#39;s window, so one setting fits every model:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -276,7 +280,7 @@ request returns a conflict.</p>
 <li>A token count such as <code>20000</code> also works. The same count is a large share of a small window and a small share of a large one.</li>
 <li>A token count at least as large as the model&#39;s window is ignored and the default applies.</li>
 </ul>
-<h3 id="window"><a class="anchor" href="#window" aria-hidden="true" tabindex="-1">#</a>Window</h3>
+<h3 id="window" tabindex="-1"><a class="anchor" href="#window" aria-label="Permalink to Window">#</a>Window</h3>
 <p>The window is the model&#39;s input limit (<code>limit.input</code>), capped at its context limit (<code>limit.context</code>). A model with
 only one of the two uses that one. A model with neither has no automatic compaction; Stackon compacts once when the
 provider rejects a request as too long.</p>
@@ -294,7 +298,7 @@ provider rejects a request as too long.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="model"><a class="anchor" href="#model" aria-hidden="true" tabindex="-1">#</a>Model</h2>
+<h2 id="model" tabindex="-1"><a class="anchor" href="#model" aria-label="Permalink to Model">#</a>Model</h2>
 <p>By default Stackon writes the summary itself, using the session&#39;s model. Set
 <code>agents.compaction.model</code> to use another model for summaries:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -305,7 +309,7 @@ provider rejects a request as too long.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>If that model cannot be resolved, Stackon falls back to the session&#39;s model.</p>
-<h2 id="background-compaction"><a class="anchor" href="#background-compaction" aria-hidden="true" tabindex="-1">#</a>Background compaction</h2>
+<h2 id="background-compaction" tabindex="-1"><a class="anchor" href="#background-compaction" aria-label="Permalink to Background compaction">#</a>Background compaction</h2>
 <p>Stackon writes the summary ahead of time, while the session keeps going, and swaps it in when compaction is due.
 Automatic compaction then doesn&#39;t pause the session to write one:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">60k tokens before the threshold   summary of the conversation so far starts in the background
@@ -350,7 +354,7 @@ and the threshold.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
+<h2 id="providers" tabindex="-1"><a class="anchor" href="#providers" aria-label="Permalink to Providers">#</a>Providers</h2>
 <p>Some providers can compact the conversation on their side instead. Enable it per
 provider or model with <code>settings.compaction</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -398,7 +402,7 @@ after    [ encrypted checkpoint + recent user messages ]
 <td>If the provider rejects a compaction as too long, Stackon retries it with a smaller request. It does not switch to a summary.</td>
 </tr>
 </tbody></table>
-</div><h2 id="summaries"><a class="anchor" href="#summaries" aria-hidden="true" tabindex="-1">#</a>Summaries</h2>
+</div><h2 id="summaries" tabindex="-1"><a class="anchor" href="#summaries" aria-label="Permalink to Summaries">#</a>Summaries</h2>
 <p>The summary is structured so another agent could pick the work up from it:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">## </span><span class="tok-heading">Objective</span>
 Finish the authentication migration.
@@ -413,7 +417,7 @@ beside it, long tool output is shortened and attachment data is replaced by a
 short description.</p>
 <p>After compaction, the current versions of your instruction files become the
 session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
+<h2 id="limits" tabindex="-1"><a class="anchor" href="#limits" aria-label="Permalink to Limits">#</a>Limits</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -445,7 +449,7 @@ session&#39;s baseline; see <a href="/docs/instructions">Instructions</a>.</p>
 </div><p>For example, compaction cannot help here:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">128k context = 120k fixed instructions and tools + 8k conversation
 </code></pre></figure>
-<h2 id="migration"><a class="anchor" href="#migration" aria-hidden="true" tabindex="-1">#</a>Migration</h2>
+<h2 id="migration" tabindex="-1"><a class="anchor" href="#migration" aria-label="Permalink to Migration">#</a>Migration</h2>
 <p>V1 used tail-turn and pruning behavior. V2 uses summaries and
 <code>compaction.keep.tokens</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>

@@ -151,16 +151,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Policies</h1>
-        <p class="docs-lede">Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Policies</h1>
+          <p class="docs-lede">Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration.</p>
+        </header>
+
 <p>Policies decide whether Stackon may perform an action on a named resource. They are
 authored under <code>policies</code> and can also be delivered by a connected
 <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace.</p>
 <p>Policies are separate from <a href="/docs/permissions">permissions</a>. Permissions are per-agent tool
 rules that can <code>allow</code>, <code>deny</code>, or <code>ask</code>. Policies are binary, never prompt, and only
 ever tighten what permissions and providers would otherwise allow.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <p>Deny one provider everywhere by adding a statement to <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -177,7 +181,7 @@ merges into <code>policies</code>:</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="statements"><a class="anchor" href="#statements" aria-hidden="true" tabindex="-1">#</a>Statements</h2>
+<h2 id="statements" tabindex="-1"><a class="anchor" href="#statements" aria-label="Permalink to Statements">#</a>Statements</h2>
 <p>Each statement has three fields:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -205,7 +209,7 @@ merges into <code>policies</code>:</p>
 </tbody></table>
 </div><p>Statements that fail validation are dropped with a warning in the server log and
 the rest of the list still applies. Check the log after editing a <code>deny</code>.</p>
-<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true" tabindex="-1">#</a>Matching</h2>
+<h2 id="matching" tabindex="-1"><a class="anchor" href="#matching" aria-label="Permalink to Matching">#</a>Matching</h2>
 <p>Resources use the same whole-value wildcards as permissions: <code>*</code> matches zero or
 more characters and <code>?</code> matches one.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -214,7 +218,7 @@ more characters and <code>?</code> matches one.</p>
 </code></pre></figure>
 <p>This denies <code>company-us</code> and <code>company-eu</code>. A pattern ending in <code> *</code> also matches the
 value without arguments, so <code>shell:git push *</code> covers <code>git push</code> on its own.</p>
-<h2 id="order"><a class="anchor" href="#order" aria-hidden="true" tabindex="-1">#</a>Order</h2>
+<h2 id="order" tabindex="-1"><a class="anchor" href="#order" aria-label="Permalink to Order">#</a>Order</h2>
 <p>When several statements match, the last one wins. There is no specificity rule, so
 put broad statements first and exceptions after them. If nothing matches, the
 action is allowed.</p>
@@ -226,7 +230,7 @@ action is allowed.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Only Anthropic remains available.</p>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
+<h2 id="providers" tabindex="-1"><a class="anchor" href="#providers" aria-label="Permalink to Providers">#</a>Providers</h2>
 <p><code>provider.use</code> controls whether a provider is usable at all. The resource is the
 provider ID: <code>anthropic</code>, <code>openai</code>, <code>opencode</code>, or a custom ID from
 <a href="/docs/providers"><code>providers</code></a>.</p>
@@ -249,7 +253,7 @@ data, environment variables, saved accounts, built-in plugins, or configuration.
 <p>Use <code>provider.use</code> instead of the V1 <code>enabled_providers</code> and <code>disabled_providers</code>
 lists. V1 files still load; see
 <a href="https://opencode.ai/docs/migrate-v1#supported-fields-without-direct-native-equivalents" rel="noopener">Migrate from V1</a>.</p>
-<h2 id="tools"><a class="anchor" href="#tools" aria-hidden="true" tabindex="-1">#</a>Tools</h2>
+<h2 id="tools" tabindex="-1"><a class="anchor" href="#tools" aria-label="Permalink to Tools">#</a>Tools</h2>
 <p><code>tool.use</code> statements hard-deny a <a href="/docs/permissions">permission</a> check. The resource is
 <code>&lt;action&gt;:&lt;value&gt;</code>, matched against every resource the tool checks.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -305,7 +309,7 @@ broader <code>deny</code>, after which the agent&#39;s own rules decide.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p><code>git status</code> falls back to the agent&#39;s <code>shell</code> rule; every other command is blocked.</p>
-<h2 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true" tabindex="-1">#</a>Integrations</h2>
+<h2 id="integrations" tabindex="-1"><a class="anchor" href="#integrations" aria-label="Permalink to Integrations">#</a>Integrations</h2>
 <p>An integration is anything you connect in <code>/connect</code>: the OpenCode Console
 (<code>opencode</code>), a provider such as <code>anthropic</code>, a web search service such as <code>exa</code>,
 or a well-known config origin such as <code>https://ai.acme.com</code>. Signing in to an MCP
@@ -337,7 +341,7 @@ Console accounts, other organizations, environment API keys, and providers from
 web search work, and changing them in the Console needs no new MDM profile.</p>
 <p>Only managed policies can withhold the MCP servers and config an integration
 delivers; its own policies keep applying either way.</p>
-<h2 id="mcp-servers-skills-and-plugins"><a class="anchor" href="#mcp-servers-skills-and-plugins" aria-hidden="true" tabindex="-1">#</a>MCP servers, skills, and plugins</h2>
+<h2 id="mcp-servers-skills-and-plugins" tabindex="-1"><a class="anchor" href="#mcp-servers-skills-and-plugins" aria-label="Permalink to MCP servers, skills, and plugins">#</a>MCP servers, skills, and plugins</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -374,7 +378,7 @@ matches the plugin as written in config.</p>
 </code></pre></figure>
 <p>A denied MCP server or skill is removed, and a denied plugin is not loaded, however
 it was configured.</p>
-<h3 id="upgrading-from-integrationuse"><a class="anchor" href="#upgrading-from-integrationuse" aria-hidden="true" tabindex="-1">#</a>Upgrading from <code>integration.use</code></h3>
+<h3 id="upgrading-from-integrationuse" tabindex="-1"><a class="anchor" href="#upgrading-from-integrationuse" aria-label="Permalink to Upgrading from integration.use">#</a>Upgrading from <code>integration.use</code></h3>
 <p>Before OpenCode 2.2.3, <code>integration.use</code> covered MCP servers, skills, and plugins
 through an <code>mcp:</code>, <code>skill:</code>, or <code>plugin:</code> prefix. Prefixed statements still load and
 are converted to <code>mcp.use</code>, <code>skill.use</code>, or <code>plugin.use</code>.</p>
@@ -398,7 +402,7 @@ the old meaning, replace it with:</p>
 <p>OpenCode clients older than 2.2.3 ignore <code>integration.connect</code>, <code>integration.use</code> (in its new
 meaning), <code>mcp.use</code>, <code>skill.use</code>, and <code>plugin.use</code>, so require 2.2.3 or newer
 wherever you rely on them.</p>
-<h2 id="web-search"><a class="anchor" href="#web-search" aria-hidden="true" tabindex="-1">#</a>Web search</h2>
+<h2 id="web-search" tabindex="-1"><a class="anchor" href="#web-search" aria-label="Permalink to Web search">#</a>Web search</h2>
 <p><code>websearch.use</code> controls the web search providers the <code>websearch</code> tool can use. The
 resource is the provider ID: <code>opencode</code> for OpenCode Web Search from the Console, a
 built-in provider such as <code>exa</code>, <code>firecrawl</code>, <code>parallel</code>, <code>tavily</code>, or <code>tinyfish</code>, or
@@ -413,7 +417,7 @@ the ID of a provider a plugin adds.</p>
 <p>Denied providers are removed even when they work without an API key, such as Exa and
 TinyFish. When every provider is denied, the <code>websearch</code> tool is no longer offered.
 Clients older than 2.2.6 ignore <code>websearch.use</code>.</p>
-<h2 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true" tabindex="-1">#</a>Remote access</h2>
+<h2 id="remote-access" tabindex="-1"><a class="anchor" href="#remote-access" aria-label="Permalink to Remote access">#</a>Remote access</h2>
 <p><code>experimental.server.pair</code> with resource <code>*</code> and <code>deny</code> turns off remote access to the
 background service. Stackon refuses pairing links, devices that already paired, and
 connections from other machines, and doesn&#39;t start the <code>stackon pair --remote</code> tunnel.
@@ -427,7 +431,7 @@ the tunnel from starting. A Console workspace policy loads asynchronously after 
 so once loaded it refuses pairing, paired sessions, and non-loopback connections without
 preventing the tunnel from starting. Run <code>stackon service restart</code> after changing managed
 configuration to stop a running tunnel and close open connections.</p>
-<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true" tabindex="-1">#</a>Precedence</h2>
+<h2 id="precedence" tabindex="-1"><a class="anchor" href="#precedence" aria-label="Permalink to Precedence">#</a>Precedence</h2>
 <p>Ordinary settings let the nearest configuration win. Policies reverse that: statements
 from broader configuration are evaluated later, so they override narrower ones. Managed
 configuration and the connected Console always outrank user and project files.</p>
@@ -473,7 +477,7 @@ configuration and the connected Console always outrank user and project files.</
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p><code>openai</code> stays denied. Within one file, statements keep their written order.</p>
-<h2 id="console"><a class="anchor" href="#console" aria-hidden="true" tabindex="-1">#</a>Console</h2>
+<h2 id="console" tabindex="-1"><a class="anchor" href="#console" aria-label="Permalink to Console">#</a>Console</h2>
 <p>A workspace on the <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> compiles its Providers and Tools
 policies into regular <code>policies</code> statements in the workspace configuration. Stackon
 merges that configuration like a configuration file that ranks right below managed

@@ -144,9 +144,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Formatters</h1>
-        <p class="docs-lede">Format files after Stackon edits them, with built-in formatters such as Prettier, Biome, gofmt, and Ruff, or your own commands.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Formatters</h1>
+          <p class="docs-lede">Format files after Stackon edits them, with built-in formatters such as Prettier, Biome, gofmt, and Ruff, or your own commands.</p>
+        </header>
+
 <p>Stackon can format files after its <code>write</code>, <code>edit</code>, or <code>patch</code> tools change
 them. Formatters are disabled by default, so enable them in your configuration:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -154,7 +158,7 @@ them. Formatters are disabled by default, so enable them in your configuration:<
   <span class="tok-key">&quot;formatter&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="enable"><a class="anchor" href="#enable" aria-hidden="true" tabindex="-1">#</a>Enable</h2>
+<h2 id="enable" tabindex="-1"><a class="anchor" href="#enable" aria-label="Permalink to Enable">#</a>Enable</h2>
 <p>Set <code>formatter</code> to <code>true</code> to enable every built-in formatter. Stackon runs a
 built-in only when its executable and any project-specific requirements are
 available.</p>
@@ -171,7 +175,7 @@ resets them to the built-ins.</p>
   <span class="tok-key">&quot;formatter&quot;</span><span class="tok-punct">: {},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="built-ins"><a class="anchor" href="#built-ins" aria-hidden="true" tabindex="-1">#</a>Built-ins</h2>
+<h2 id="built-ins" tabindex="-1"><a class="anchor" href="#built-ins" aria-label="Permalink to Built-ins">#</a>Built-ins</h2>
 <p>Stackon includes these formatter definitions. Most require the named command
 to be available; definitions with extra detection rules list them below.</p>
 <div class="table-scroll"><table>
@@ -319,7 +323,7 @@ Prettier dependency for matching files:</p>
   <span class="tok-key">&quot;formatter&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="customize"><a class="anchor" href="#customize" aria-hidden="true" tabindex="-1">#</a>Customize</h2>
+<h2 id="customize" tabindex="-1"><a class="anchor" href="#customize" aria-label="Permalink to Customize">#</a>Customize</h2>
 <p>Add a named entry to change a built-in or define a custom formatter. A custom
 formatter needs both <code>command</code> and <code>extensions</code> to run.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -377,7 +381,7 @@ entry without a command or extensions cannot run.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h2>
+<h2 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h2>
 <p><code>command</code> is an argument array, not a shell command string. Stackon replaces
 <code>$FILE</code> with the file&#39;s absolute path and runs the command from the active
 project directory.</p>
@@ -390,7 +394,7 @@ project directory.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true" tabindex="-1">#</a>Matching</h2>
+<h2 id="matching" tabindex="-1"><a class="anchor" href="#matching" aria-label="Permalink to Matching">#</a>Matching</h2>
 <p>Stackon compares the file&#39;s final extension with <code>extensions</code>. Matching is
 case-sensitive, and compound entries such as <code>.part.md</code> do not match
 <code>notes.part.md</code> because its final extension is <code>.md</code>.</p>
@@ -420,7 +424,7 @@ Stackon logs the failure and tries the next match.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="disable"><a class="anchor" href="#disable" aria-hidden="true" tabindex="-1">#</a>Disable</h2>
+<h2 id="disable" tabindex="-1"><a class="anchor" href="#disable" aria-label="Permalink to Disable">#</a>Disable</h2>
 <p>Formatting is disabled when no config file sets <code>formatter</code>. To disable
 formatting that a lower-priority file enabled, set it to <code>false</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>

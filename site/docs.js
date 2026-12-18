@@ -1,4 +1,4 @@
-// stackon.ai/docs only: Copy buttons, the sidebar filter, and the current section in "On this page".
+// stackon.ai/docs only: full-text search, Copy buttons, and the current section in "On this page".
 // Every part is an enhancement. Without this file the pages are complete: the code is highlighted at build time,
 // and the menu and contents list are plain <details>. Styles are in docs.css.
 (() => {
@@ -7,7 +7,7 @@
   const article = document.querySelector(".docs-body");
   if (!menu || !article) return;
 
-  // Announces results (copied, filter counts) to screen readers.
+  // Announces copy results to screen readers. Search has a status inside its modal.
   const status = document.createElement("p");
   status.className = "sr-only";
   status.setAttribute("role", "status");
@@ -34,49 +34,200 @@
   revealCurrent();
   menu.addEventListener("toggle", revealCurrent);
 
-  // ---- Sidebar filter: narrows the page list by title (or by section and group name).
-  const filter = document.createElement("div");
-  filter.className = "docs-filter";
-  filter.innerHTML =
-    '<label class="sr-only" for="docs-filter">Filter docs</label>' +
-    '<input id="docs-filter" type="search" placeholder="Filter docs…" autocomplete="off" spellcheck="false" />' +
-    '<p class="docs-filter-status" hidden></p>';
-  nav.prepend(filter);
-  const input = filter.querySelector("input");
-  const empty = filter.querySelector(".docs-filter-status");
-  const entries = [...nav.querySelectorAll("li")].map((item) => {
-    const group = item.closest(".docs-nav-group");
-    const section = item.closest(".docs-nav-section");
-    const label = (selector, scope) => scope.querySelector(selector)?.textContent ?? "";
-    return {
-      item,
-      text: [label(".docs-nav-title", section), label(".docs-nav-subtitle", group), item.textContent].join(" ").toLowerCase(),
-    };
-  });
-  const applyFilter = () => {
-    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-    entries.forEach((entry) => (entry.item.hidden = !words.every((word) => entry.text.includes(word))));
-    nav.querySelectorAll(".docs-nav-group, .docs-nav-section").forEach((box) => (box.hidden = !box.querySelector("li:not([hidden])")));
-    const count = entries.filter((entry) => !entry.item.hidden).length;
-    empty.hidden = count > 0;
-    empty.textContent = count ? "" : `No pages match “${input.value.trim()}”.`;
-    status.textContent = words.length ? (count === 1 ? "1 page" : `${count} pages`) : "";
-  };
-  input.addEventListener("input", applyFilter);
-  input.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && input.value) {
-      input.value = "";
-      applyFilter();
+  // ---- Search index is built from every article, including code, and fetched only when search opens.
+  const search = document.createElement("div");
+  search.className = "docs-search";
+  search.innerHTML = '<button type="button" class="docs-search-open" aria-haspopup="dialog" aria-keyshortcuts="Alt+/" title="Search Docs (Alt+/)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>Search Docs</span></button>';
+  nav.prepend(search);
+  const trigger = search.querySelector("button");
+  const dialog = document.createElement("dialog");
+  dialog.className = "docs-search-dialog";
+  dialog.setAttribute("aria-labelledby", "docs-search-title");
+  dialog.innerHTML = `
+    <div class="docs-search-heading"><h2 id="docs-search-title">Search Docs</h2><button type="button" class="docs-search-close" aria-label="Close search">Close <kbd>Esc</kbd></button></div>
+    <div class="docs-search-query"><label class="sr-only" for="docs-search-input">Search all documentation</label><input id="docs-search-input" type="search" placeholder="Search all documentation…" autocomplete="off" spellcheck="false" autofocus aria-controls="docs-search-results" /></div>
+    <div class="docs-search-toolbar"><p class="docs-search-status" role="status" aria-atomic="true"></p><label>Sort <select aria-label="Sort search results"><option value="relevance">Relevance</option><option value="title">Page title A–Z</option></select></label></div>
+    <div class="docs-search-scroll"><p class="docs-search-message">Search page titles, sections, and code. Try “API key” or “permissions”.</p><button type="button" class="docs-search-retry" hidden>Retry search</button><ol id="docs-search-results"></ol></div>`;
+  document.body.append(dialog);
+  const input = dialog.querySelector("input");
+  const sort = dialog.querySelector("select");
+  const results = dialog.querySelector("ol");
+  const message = dialog.querySelector(".docs-search-message");
+  const searchStatus = dialog.querySelector(".docs-search-status");
+  const retry = dialog.querySelector(".docs-search-retry");
+  let index;
+  let loading;
+  let searchTimer;
+
+  // Only DOM text nodes are used for indexed content or queries, including match highlighting.
+  const highlight = (element, text, words) => {
+    const pattern = new RegExp(words.map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|"), "gi");
+    let end = 0;
+    for (const match of text.matchAll(pattern)) {
+      element.append(text.slice(end, match.index));
+      const mark = document.createElement("mark");
+      mark.textContent = match[0];
+      element.append(mark);
+      end = match.index + match[0].length;
     }
-    if (event.key === "Enter") nav.querySelector("li:not([hidden]) a")?.click();
+    element.append(text.slice(end));
+  };
+  const renderResults = () => {
+    clearTimeout(searchTimer);
+    const query = input.value.trim().toLowerCase();
+    const words = [...new Set(query.split(/\s+/).filter(Boolean))];
+    results.replaceChildren();
+    dialog.querySelector(".docs-search-scroll").scrollTop = 0;
+    if (!index) return;
+    retry.hidden = true;
+    message.hidden = false;
+    if (!words.length) {
+      searchStatus.textContent = `${new Set(index.map((entry) => entry.url.split("#")[0])).size} pages indexed`;
+      message.textContent = "Search page titles, sections, and code. Try “API key” or “permissions”.";
+      return;
+    }
+    // Whole words outrank fragments ("key" should not put "Portkey" first), and a page named like the query leads.
+    const whole = (text) => new RegExp(`(?<![a-z0-9])${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z0-9])`);
+    const phrase = whole(words.join(" "));
+    const wordTests = words.map(whole);
+    const matches = index.flatMap((entry) => {
+      if (!words.every((word) => entry.search.includes(word))) return [];
+      const score = (entry.titleLower === query ? (entry.heading ? 120 : 300) : 0) + (entry.heading === query ? 100 : 0) +
+        (phrase.test(entry.heading) ? 60 : 0) + (phrase.test(entry.titleLower) ? 40 : 0) + (phrase.test(entry.textLower) ? 40 : 0) +
+        wordTests.reduce((sum, test, at) => sum +
+          (test.test(entry.heading) ? 10 : 0) + (test.test(entry.titleLower) ? 5 : 0) +
+          (test.test(entry.textLower) ? 3 : 0), 0) +
+        // Sections that use the phrase repeatedly are more likely to be about it.
+        Math.min(entry.textLower.split(words.join(" ")).length - 1, 5) * 4;
+      return [{ entry, score }];
+    }).sort((a, b) =>
+      (sort.value === "relevance" ? b.score - a.score : 0) ||
+      a.entry.title.localeCompare(b.entry.title) || a.entry.order - b.entry.order);
+    const pages = new Set(matches.map(({ entry }) => entry.url.split("#")[0])).size;
+    searchStatus.textContent = `${matches.length} ${matches.length === 1 ? "result" : "results"} across ${pages} ${pages === 1 ? "page" : "pages"}`;
+    if (!matches.length) {
+      message.textContent = `No results for “${input.value.trim()}”. Try fewer words or a different term.`;
+      return;
+    }
+    message.hidden = true;
+    const fragment = document.createDocumentFragment();
+    for (const { entry } of matches) {
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.href = entry.url;
+      const title = document.createElement("span");
+      title.className = "docs-search-page";
+      highlight(title, entry.title, words);
+      const path = document.createElement("span");
+      path.className = "docs-search-path";
+      path.textContent = entry.url.split("#")[0].replace(/\/$/, "");
+      const heading = document.createElement("strong");
+      highlight(heading, entry.section || "Overview", words);
+      const excerpt = document.createElement("p");
+      const phrase = entry.textLower.indexOf(query);
+      const first = phrase >= 0 ? phrase : Math.min(...words.map((word) => entry.textLower.indexOf(word)).filter((at) => at >= 0));
+      const start = Number.isFinite(first) ? Math.max(0, entry.text.lastIndexOf(" ", Math.max(0, first - 70))) : 0;
+      const text = `${start ? "…" : ""}${entry.text.slice(start, start + 220).trim()}${entry.text.length > start + 220 ? "…" : ""}`;
+      highlight(excerpt, text, words);
+      link.append(title, heading, path, excerpt);
+      item.append(link);
+      fragment.append(item);
+    }
+    results.append(fragment);
+  };
+  const loadIndex = async () => {
+    if (index || loading) return;
+    retry.hidden = true;
+    message.hidden = false;
+    message.textContent = "Loading documentation index…";
+    searchStatus.textContent = "Loading…";
+    loading = true;
+    try {
+      const response = await fetch("/docs/search-index.json");
+      if (!response.ok) throw new Error("Search index unavailable");
+      const data = await response.json();
+      if (!Array.isArray(data) || !data.every((entry) =>
+        entry && ["title", "section", "url", "text"].every((key) => typeof entry[key] === "string") &&
+        entry.url.startsWith("/docs/"))) throw new Error("Invalid search index");
+      index = data.map((entry, order) => ({
+        ...entry, order, titleLower: entry.title.toLowerCase(), heading: entry.section.toLowerCase(), textLower: entry.text.toLowerCase(),
+        search: `${entry.title} ${entry.section} ${entry.text}`.toLowerCase(),
+      }));
+      renderResults();
+    } catch {
+      searchStatus.textContent = "Search unavailable";
+      message.textContent = "The documentation index could not be loaded. Retry, or close search and browse the docs menu.";
+      retry.hidden = false;
+    } finally {
+      loading = false;
+    }
+  };
+  const openSearch = () => {
+    if (!dialog.open) dialog.showModal();
+    input.focus();
+    if (index) renderResults();
+    else loadIndex();
+  };
+  trigger.addEventListener("click", openSearch);
+  retry.addEventListener("click", loadIndex);
+  dialog.querySelector(".docs-search-close").addEventListener("click", () => dialog.close());
+  // A press outside the panel (on the backdrop) closes search, like Close and Esc. Checked on mousedown so a text
+  // selection dragged out of the search box does not close it.
+  dialog.addEventListener("mousedown", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
-  // "/" jumps to the filter, as it does on most docs sites.
+  dialog.addEventListener("close", () => {
+    if (!menuColumn.matches) menu.open = true;
+    trigger.focus({ preventScroll: true });
+  });
+  input.addEventListener("input", () => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(renderResults, 100);
+  });
+  sort.addEventListener("change", renderResults);
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "Enter") {
+      renderResults();
+      const first = results.querySelector("a");
+      if (!first) return;
+      event.preventDefault();
+      if (event.key === "Enter") first.click();
+      else first.focus();
+    }
+  });
+  results.addEventListener("keydown", (event) => {
+    const links = [...results.querySelectorAll("a")];
+    const at = links.indexOf(event.target.closest("a"));
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      links[Math.min(at + 1, links.length - 1)]?.focus();
+    }
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      if (at <= 0) input.focus();
+      else links[at - 1].focus();
+    }
+  });
+  results.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    if (link.pathname.replace(/\/$/, "") !== location.pathname.replace(/\/$/, "")) return;
+    dialog.close();
+    // Defer focus until the dialog's close event restores its opener. Native links retain fragment history.
+    requestAnimationFrame(() => {
+      const target = document.getElementById(decodeURIComponent(link.hash.slice(1))) || article;
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    });
+  });
+  // Use a modifier so typing "/" does not interfere with screen-reader or speech commands.
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.code !== "Slash" || !event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
     if (event.target.closest?.("input, textarea, select, [contenteditable]")) return;
     event.preventDefault();
-    menu.open = true;
-    input.focus();
+    openSearch();
   });
 
   // ---- Copy buttons. A terminal transcript copies its commands only: no "$ " prompts, no output.
@@ -89,11 +240,15 @@
       .map((line) => line.slice(2))
       .join("\n");
   };
+  const sectionHeadings = [...article.querySelectorAll("h1, h2, h3, h4, h5, h6")];
   article.querySelectorAll("figure.code").forEach((figure) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "code-copy";
     button.textContent = "Copy";
+    const context = figure.querySelector(".code-title")?.textContent.trim() ||
+      sectionHeadings.findLast((heading) => heading.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING)?.textContent.replace(/^#/, "").trim();
+    button.setAttribute("aria-label", context ? `Copy code: ${context}` : "Copy code");
     let timer;
     const flash = (label) => {
       button.textContent = label;
@@ -160,7 +315,17 @@
     addEventListener("scroll", onFrame(markSection), { passive: true });
     // Where the list folds above the page, choosing a section closes it again.
     toc.addEventListener("click", (event) => {
-      if (event.target.closest("a") && !tocColumn.matches) toc.open = false;
+      if (tocColumn.matches || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const link = event.target.closest("a");
+      const heading = headings[links.indexOf(link)];
+      if (!heading) return;
+      toc.open = false;
+      if (!heading.hasAttribute("tabindex")) {
+        heading.tabIndex = -1;
+        heading.addEventListener("blur", () => heading.removeAttribute("tabindex"), { once: true });
+      }
+      // Move focus out of the collapsed list; the native link still scrolls and records fragment history.
+      heading.focus({ preventScroll: true });
     });
   }
   addEventListener("resize", onFrame(() => {

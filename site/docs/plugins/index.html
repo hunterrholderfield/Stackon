@@ -145,11 +145,15 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Plugins</h1>
-        <p class="docs-lede">Add npm packages or local plugin directories to Stackon in opencode.json, and enable or disable plugins by ID or wildcard.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Plugins</h1>
+          <p class="docs-lede">Add npm packages or local plugin directories to Stackon in opencode.json, and enable or disable plugins by ID or wildcard.</p>
+        </header>
+
 <p>Add published packages, versioned packages, scoped packages, or local plugin directories to <code>opencode.json(c)</code>.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
@@ -179,7 +183,7 @@ another.</p>
 ./opencode.jsonc
 ./.opencode/opencode.jsonc
 </code></pre></figure>
-<h2 id="discover"><a class="anchor" href="#discover" aria-hidden="true" tabindex="-1">#</a>Discover</h2>
+<h2 id="discover" tabindex="-1"><a class="anchor" href="#discover" aria-label="Permalink to Discover">#</a>Discover</h2>
 <p>Stackon also loads direct <code>.ts</code> and <code>.js</code> files and immediate plugin package directories from every discovered
 <code>.opencode/plugins/</code> directory.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/
@@ -197,7 +201,7 @@ directories explicitly or move it under <code>.opencode/</code>.</p>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;./plugins/local&quot;</span><span class="tok-punct">]</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="control"><a class="anchor" href="#control" aria-hidden="true" tabindex="-1">#</a>Control</h2>
+<h2 id="control" tabindex="-1"><a class="anchor" href="#control" aria-label="Permalink to Control">#</a>Control</h2>
 <p>Plugin entries are processed in order. Prefix an ID or wildcard with <code>-</code> to disable it, use <code>*</code> for every plugin, and
 use <code>.*</code> to match an ID prefix. A later ID re-enables a plugin.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -209,7 +213,7 @@ use <code>.*</code> to match an ID prefix. A later ID re-enables a plugin.</p>
 <a href="/docs/policies">policy</a> enforcement: <code>opencode.config.policy</code> and
 <code>opencode.provider.opencode</code>, the Console connection that delivers organization
 policy.</p>
-<h2 id="manage"><a class="anchor" href="#manage" aria-hidden="true" tabindex="-1">#</a>Manage</h2>
+<h2 id="manage" tabindex="-1"><a class="anchor" href="#manage" aria-label="Permalink to Manage">#</a>Manage</h2>
 <p>Install, list, check, update, or remove global package plugins with the CLI.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>plugin add opencode-acme-plugin@1.2.0
 <span class="tok-function">stackon </span>plugin list
@@ -239,7 +243,7 @@ Git credentials.</p>
 </code></pre></figure>
 <p>Branches, tags, complete commit hashes, and npm&#39;s <code>::path:</code> repository-subdirectory selectors are supported. Configure
 local paths directly; tarball and npm alias targets are not accepted by <code>plugin add</code>.</p>
-<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true" tabindex="-1">#</a>Reload</h2>
+<h2 id="reload" tabindex="-1"><a class="anchor" href="#reload" aria-label="Permalink to Reload">#</a>Reload</h2>
 <p>Changes under watched config directories reload automatically. Server startup loads cached package plugins immediately,
 installs missing packages in the background, and checks unpinned npm and Git plugins for updates. Exact npm versions and
 full Git commit hashes stay pinned. Changes to unwatched local dependencies
@@ -247,7 +251,7 @@ may still require restarting Stackon.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">touch </span>.opencode/plugins/concise/index.ts
 <span class="tok-function">stackon </span>service restart
 </code></pre></figure>
-<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true" tabindex="-1">#</a>Desktop</h2>
+<h2 id="desktop" tabindex="-1"><a class="anchor" href="#desktop" aria-label="Permalink to Desktop">#</a>Desktop</h2>
 <p>A plugin that exports <code>./gui-experimental</code> also adds panels, commands, or settings to Stackon Desktop. The app loads
 plugins from the server it runs, so configure the plugin in your global <code>opencode.json(c)</code> to use it in every window.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -257,7 +261,7 @@ plugins from the server it runs, so configure the plugin in your global <code>op
 <p><strong>Settings &gt; Extensions &gt; Plugins</strong> lists them when the app&#39;s own server is selected. A plugin&#39;s switch turns off only
 its desktop UI, and <strong>Reload</strong> loads it again after a failure. To turn off the whole plugin, add <code>-</code> and its ID to
 <code>plugins</code>, for example <code>&quot;-acme&quot;</code>.</p>
-<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true" tabindex="-1">#</a>Terminal</h2>
+<h2 id="terminal" tabindex="-1"><a class="anchor" href="#terminal" aria-label="Permalink to Terminal">#</a>Terminal</h2>
 <p>TUI-only plugins are configured separately and remain active when connected to a remote server.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;opencode-acme-cli&quot;</span><span class="tok-punct">]</span>

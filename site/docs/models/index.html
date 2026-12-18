@@ -156,16 +156,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Models</h1>
-        <p class="docs-lede">Choose a model per session or run, set a default, and configure variants, reasoning, prompt caching, and local models.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Models</h1>
+          <p class="docs-lede">Choose a model per session or run, set a default, and configure variants, reasoning, prompt caching, and local models.</p>
+        </header>
+
 <p>Choose a model for the current session with <code>/models</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/models
 </code></pre></figure>
 <p>Stackon lists models from <a href="https://models.dev" rel="noopener">models.dev</a>, provider integrations, and your configuration. The selector
 only shows enabled models whose provider is available in the current project. Connect providers in
 <a href="/docs/providers">Providers</a>.</p>
-<h2 id="select"><a class="anchor" href="#select" aria-hidden="true" tabindex="-1">#</a>Select</h2>
+<h2 id="select" tabindex="-1"><a class="anchor" href="#select" aria-label="Permalink to Select">#</a>Select</h2>
 <p>Pick an entry from <code>/models</code> instead of guessing its provider or model ID. The selection applies to the current session
 and does not change your configuration.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">anthropic/claude-sonnet-5-5
@@ -176,12 +180,12 @@ and does not change your configuration.</p>
 <li>Its provider must be available in the current project.</li>
 <li>Credentials and configuration from another project do not carry over automatically.</li>
 </ul>
-<h2 id="runs"><a class="anchor" href="#runs" aria-hidden="true" tabindex="-1">#</a>Runs</h2>
+<h2 id="runs" tabindex="-1"><a class="anchor" href="#runs" aria-label="Permalink to Runs">#</a>Runs</h2>
 <p>Use <code>--model</code> to choose a model for one command-line run without changing the configured default:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-flag">--model </span>anthropic/claude-sonnet-5-5 <span class="tok-string">&quot;Refactor parseToken&quot;</span>
 </code></pre></figure>
 <p>Agents and commands can also choose their own model. See <a href="/docs/agents">Agents</a> and <a href="/docs/commands">Commands</a>.</p>
-<h2 id="defaults"><a class="anchor" href="#defaults" aria-hidden="true" tabindex="-1">#</a>Defaults</h2>
+<h2 id="defaults" tabindex="-1"><a class="anchor" href="#defaults" aria-label="Permalink to Defaults">#</a>Defaults</h2>
 <p>Set <code>model</code> in <code>opencode.json</code> or <code>opencode.jsonc</code> to choose the default for new work:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -196,7 +200,7 @@ falls back to the newest available supported model.</p>
 <li>The root <code>model</code> currently retains only the default provider and model, not a variant.</li>
 </ul>
 <p>See <a href="/docs/config">Config</a> for configuration locations and precedence.</p>
-<h2 id="free-models"><a class="anchor" href="#free-models" aria-hidden="true" tabindex="-1">#</a>Free models</h2>
+<h2 id="free-models" tabindex="-1"><a class="anchor" href="#free-models" aria-label="Permalink to Free models">#</a>Free models</h2>
 <p>Set <code>OPENCODE_DISABLE_FREE_MODELS=1</code> (or <code>true</code>) on the server process to hide free models:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">OPENCODE_DISABLE_FREE_MODELS</span><span class="tok-punct">=</span><span class="tok-string">1 </span><span class="tok-function">stackon </span>serve
 </code></pre></figure>
@@ -207,7 +211,7 @@ falls back to the newest available supported model.</p>
 explicitly selecting one fails with <code>Model unavailable</code>. Signed out, the <code>opencode</code> provider is absent until you connect
 an OpenCode Console account or set <code>OPENCODE_API_KEY</code>, which restores its paid models.</p>
 <p>To block free models for everyone in an organization, use a policy instead. See <a href="https://opencode.ai/docs/enterprise#block-free-models" rel="noopener">Enterprise</a>.</p>
-<h2 id="variants"><a class="anchor" href="#variants" aria-hidden="true" tabindex="-1">#</a>Variants</h2>
+<h2 id="variants" tabindex="-1"><a class="anchor" href="#variants" aria-label="Permalink to Variants">#</a>Variants</h2>
 <p>Variants are named options for one model, often used for reasoning effort or token budgets. Add <code>#variant</code> when selecting
 one for a run, session, agent, or command:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-flag">--model </span>openai/gpt-6.1-sol#high <span class="tok-string">&quot;Review this migration plan&quot;</span>
@@ -290,7 +294,7 @@ available for every model, and an unknown variant produces a model-resolution er
 </tr>
 </tbody></table>
 </div><p>Variants listed in <code>variants</code> are applied on top of the ones built from <code>capabilities.reasoning</code>.</p>
-<h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
+<h2 id="options" tabindex="-1"><a class="anchor" href="#options" aria-label="Permalink to Options">#</a>Options</h2>
 <p>Provider and model entries can customize requests with <code>settings</code>, <code>headers</code>, and <code>body</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
@@ -342,7 +346,7 @@ available for every model, and an unknown variant produces a model-resolution er
 <li>Header names are matched case-insensitively.</li>
 <li>Options are provider-specific and may be ignored or rejected by another provider package.</li>
 </ul>
-<h2 id="aliases"><a class="anchor" href="#aliases" aria-hidden="true" tabindex="-1">#</a>Aliases</h2>
+<h2 id="aliases" tabindex="-1"><a class="anchor" href="#aliases" aria-label="Permalink to Aliases">#</a>Aliases</h2>
 <p>Use <code>modelID</code> to give an API model a friendlier catalog ID:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -392,7 +396,7 @@ explicit values replace the fallbacks. Automatic compaction uses <code>limit.inp
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="reasoning"><a class="anchor" href="#reasoning" aria-hidden="true" tabindex="-1">#</a>Reasoning</h2>
+<h2 id="reasoning" tabindex="-1"><a class="anchor" href="#reasoning" aria-label="Permalink to Reasoning">#</a>Reasoning</h2>
 <p>For an OpenAI-compatible model that streams reasoning in a custom assistant-message field, set
 <code>compatibility.reasoningField</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -412,7 +416,7 @@ explicit values replace the fallbacks. Automatic compaction uses <code>limit.inp
 <p>Stackon recognizes <code>reasoning</code>, <code>reasoning_content</code>, and <code>reasoning_text</code>, and also accepts another provider-specific
 string. It reads streamed reasoning from that field and restores the field when sending prior assistant messages back to
 the model. See <a href="#compatibility">Compatibility</a> for the related <code>requireReasoning</code> field.</p>
-<h2 id="prompt-caching"><a class="anchor" href="#prompt-caching" aria-hidden="true" tabindex="-1">#</a>Prompt caching</h2>
+<h2 id="prompt-caching" tabindex="-1"><a class="anchor" href="#prompt-caching" aria-label="Permalink to Prompt caching">#</a>Prompt caching</h2>
 <p>Stackon places prompt-cache breakpoints automatically on routes that are known to need them, such as Anthropic. When
 Claude models are served through an OpenAI-compatible proxy such as LiteLLM, Stackon cannot tell that they need
 Anthropic-style <code>cache_control</code> breakpoints. Set <code>compatibility.cacheFormat</code> on those Claude models:</p>
@@ -440,7 +444,7 @@ Anthropic-style <code>cache_control</code> breakpoints. Set <code>compatibility.
 for Alibaba Model Studio models, which accept the same markers but ignore them on tool definitions. Set
 <code>compatibility.cacheFormat</code> on the provider instead when every model it serves accepts the same format. See
 <a href="#compatibility">Compatibility</a> for the other fields.</p>
-<h3 id="cache-lifetime"><a class="anchor" href="#cache-lifetime" aria-hidden="true" tabindex="-1">#</a>Cache lifetime</h3>
+<h3 id="cache-lifetime" tabindex="-1"><a class="anchor" href="#cache-lifetime" aria-label="Permalink to Cache lifetime">#</a>Cache lifetime</h3>
 <p>Stackon doesn&#39;t send a cache lifetime by default, so each provider uses its own default, such as five minutes on
 Anthropic. Set <code>settings.cache.ttl</code> on a provider or model to request a different one. A model setting overrides the
 provider setting.</p>
@@ -480,7 +484,7 @@ given, so use a value the provider accepts:</p>
 </div><p>Providers that cache automatically without markers, such as Gemini, ignore it. A longer lifetime usually costs more to
 write: Anthropic charges 2× the input price for a one-hour cache write and 1.25× for a five-minute one.</p>
 <p><a href="/docs/warming">Warming</a> can use the lifetime to time its requests with <code>interval: &quot;auto&quot;</code>.</p>
-<h2 id="compatibility"><a class="anchor" href="#compatibility" aria-hidden="true" tabindex="-1">#</a>Compatibility</h2>
+<h2 id="compatibility" tabindex="-1"><a class="anchor" href="#compatibility" aria-label="Permalink to Compatibility">#</a>Compatibility</h2>
 <p><code>compatibility</code> describes request and response quirks of the API a model is served through, such as which field carries
 reasoning or whether the endpoint accepts <code>prompt_cache_key</code>. Each model is served through one API, and a field only
 takes effect when that API reads it. Other fields are ignored.</p>
@@ -591,14 +595,14 @@ model-only.</p>
 <td><code>assets</code> (images referenced from the state), <code>state</code> (inline in the state), or <code>root</code> (top-level <code>images</code>, <code>audio</code>, and <code>videos</code> lists). Unset uses the provider default.</td>
 </tr>
 </tbody></table>
-</div><h2 id="local"><a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a>Local</h2>
+</div><h2 id="local" tabindex="-1"><a class="anchor" href="#local" aria-label="Permalink to Local">#</a>Local</h2>
 <p>Stackon automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also
 configure any OpenAI-compatible server manually.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">ollama/gemma3:4b
 lmstudio/google/gemma-4-26b-a4b
 vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
 </code></pre></figure>
-<h3 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true" tabindex="-1">#</a>Ollama</h3>
+<h3 id="ollama" tabindex="-1"><a class="anchor" href="#ollama" aria-label="Permalink to Ollama">#</a>Ollama</h3>
 <p>With Ollama listening at <code>http://127.0.0.1:11434</code>, select a discovered model with the <code>ollama</code> provider ID:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -624,7 +628,7 @@ path prefix:</p>
 <li>Omit <code>apiKey</code> when the endpoint does not require bearer authentication.</li>
 <li>Disable discovery with <code>&quot;plugins&quot;: [&quot;-opencode.provider.ollama&quot;]</code>.</li>
 </ul>
-<h3 id="lm-studio"><a class="anchor" href="#lm-studio" aria-hidden="true" tabindex="-1">#</a>LM Studio</h3>
+<h3 id="lm-studio" tabindex="-1"><a class="anchor" href="#lm-studio" aria-label="Permalink to LM Studio">#</a>LM Studio</h3>
 <p>With an unauthenticated LM Studio server at <code>http://127.0.0.1:1234</code>, select a discovered model with the <code>lmstudio</code>
 provider ID:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -650,7 +654,7 @@ Embedding models are excluded.</p>
 <li>Omit <code>apiKey</code> when LM Studio authentication is disabled.</li>
 <li>Disable discovery with <code>&quot;plugins&quot;: [&quot;-opencode.provider.lmstudio&quot;]</code>.</li>
 </ul>
-<h3 id="vllm"><a class="anchor" href="#vllm" aria-hidden="true" tabindex="-1">#</a>vLLM</h3>
+<h3 id="vllm" tabindex="-1"><a class="anchor" href="#vllm" aria-label="Permalink to vLLM">#</a>vLLM</h3>
 <p>With vLLM listening at <code>http://127.0.0.1:8000</code>, select a discovered model with the <code>vllm</code> provider ID:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -679,7 +683,7 @@ such as <code>--enable-auto-tool-choice</code> and <code>--tool-call-parser</cod
 <li>Path-prefixed proxies are supported. For example, <code>https://example.com/vllm/v1</code> checks <code>/vllm/health</code> and discovers
 <code>/vllm/v1/models</code>.</li>
 </ul>
-<h3 id="compatible"><a class="anchor" href="#compatible" aria-hidden="true" tabindex="-1">#</a>Compatible</h3>
+<h3 id="compatible" tabindex="-1"><a class="anchor" href="#compatible" aria-label="Permalink to Compatible">#</a>Compatible</h3>
 <p>For another OpenAI-compatible server, define its provider package, endpoint, and at least one model:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -712,7 +716,7 @@ such as <code>--enable-auto-tool-choice</code> and <code>--tool-call-parser</cod
 <p>Use the server&#39;s real model name, limits, input and output types, and tool support. Stackon cannot detect whether the
 custom-model fallback values are accurate. If the endpoint requires a key, add <code>apiKey</code> to <code>settings</code> with an environment
 substitution such as <code>&quot;apiKey&quot;: &quot;{env:LOCAL_API_KEY}&quot;</code>; do not commit secrets.</p>
-<h2 id="references"><a class="anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h2>
+<h2 id="references" tabindex="-1"><a class="anchor" href="#references" aria-label="Permalink to References">#</a>References</h2>
 <p>Model selectors use <code>provider/model</code> with an optional <code>#variant</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">openai/gpt-6.1-sol
 openai/gpt-6.1-sol#high
@@ -752,7 +756,7 @@ or an expanded object:</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The expanded form is useful for generated or programmatic configuration.</p>
-<h2 id="caveats"><a class="anchor" href="#caveats" aria-hidden="true" tabindex="-1">#</a>Caveats</h2>
+<h2 id="caveats" tabindex="-1"><a class="anchor" href="#caveats" aria-label="Permalink to Caveats">#</a>Caveats</h2>
 <p>Keep these rules in mind when configuring models:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai/gpt-6.1-sol&quot;</span>

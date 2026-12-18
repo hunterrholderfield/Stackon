@@ -157,9 +157,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>ACP</h1>
-        <p class="docs-lede">Use Stackon with an Agent Client Protocol client.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">ACP</h1>
+          <p class="docs-lede">Use Stackon with an Agent Client Protocol client.</p>
+        </header>
+
 <p><code>stackon acp</code> runs Stackon as an <a href="https://agentclientprotocol.com" rel="noopener">Agent Client Protocol</a> agent, so you can use it
 from an ACP client such as Zed. This example adds Stackon to Zed:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/zed/settings.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -173,7 +177,7 @@ from an ACP client such as Zed. This example adds Stackon to Zed:</p>
 </code></pre></figure>
 <p>Other ACP clients use the same command and <code>acp</code> argument, but their configuration file and field names may differ. If
 a graphical client can&#39;t find <code>stackon</code>, set <code>command</code> to the absolute path that <code>which stackon</code> prints.</p>
-<h2 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true" tabindex="-1">#</a>Authentication</h2>
+<h2 id="authentication" tabindex="-1"><a class="anchor" href="#authentication" aria-label="Permalink to Authentication">#</a>Authentication</h2>
 <p>Stackon uses the provider credentials it already has. Sign in from a terminal before you start the ACP client:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login
 </code></pre></figure>
@@ -200,24 +204,24 @@ Exit status 0 means the login succeeded. The client then reconnects and sends <c
   <span class="tok-key">&quot;_meta&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;terminal-auth&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;command&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;args&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;auth&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;login&quot;</span><span class="tok-punct">], </span><span class="tok-key">&quot;label&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Stackon Login&quot; </span><span class="tok-punct">} }</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
+<h2 id="troubleshooting" tabindex="-1"><a class="anchor" href="#troubleshooting" aria-label="Permalink to Troubleshooting">#</a>Troubleshooting</h2>
 <p><code>stackon acp</code> waits for ACP messages on stdin, so it looks stuck when you run it directly in a terminal. Start it from
 an ACP client instead.</p>
 <p>If the client reports that the process exited or wrote invalid protocol output, add <code>--print-logs</code> before <code>acp</code> in the
 client&#39;s arguments. Stackon then writes its ACP and private server logs to stderr. Stdout carries only ACP messages.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span><span class="tok-flag">--print-logs </span>acp
 </code></pre></figure>
-<h2 id="protocol-reference"><a class="anchor" href="#protocol-reference" aria-hidden="true" tabindex="-1">#</a>Protocol reference</h2>
+<h2 id="protocol-reference" tabindex="-1"><a class="anchor" href="#protocol-reference" aria-label="Permalink to Protocol reference">#</a>Protocol reference</h2>
 <p>This section is for ACP client authors. It lists the parts of ACP that Stackon supports and the <code>_meta</code> keys that
 Stackon adds. Clients that don&#39;t recognize these keys can ignore them. The
 <a href="https://agentclientprotocol.com" rel="noopener">ACP documentation</a> defines the messages.</p>
-<h3 id="transport"><a class="anchor" href="#transport" aria-hidden="true" tabindex="-1">#</a>Transport</h3>
+<h3 id="transport" tabindex="-1"><a class="anchor" href="#transport" aria-label="Permalink to Transport">#</a>Transport</h3>
 <p>The client starts <code>stackon acp</code> as a child process. The two exchange newline-delimited JSON-RPC messages over stdin and
 stdout, using ACP protocol version 1.</p>
 <p><code>stackon acp</code> starts a private Stackon server for its own use. It doesn&#39;t connect to the shared background service,
 and it doesn&#39;t open a network port for ACP. One process can serve many ACP sessions. It exits when the client closes
 stdin.</p>
-<h3 id="capabilities"><a class="anchor" href="#capabilities" aria-hidden="true" tabindex="-1">#</a>Capabilities</h3>
+<h3 id="capabilities" tabindex="-1"><a class="anchor" href="#capabilities" aria-label="Permalink to Capabilities">#</a>Capabilities</h3>
 <p>Stackon&#39;s <code>initialize</code> response includes these agent capabilities:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;loadSession&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
@@ -258,7 +262,7 @@ stdin.</p>
 <td>The auth method includes the <a href="#authentication">login command</a>.</td>
 </tr>
 </tbody></table>
-</div><h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+</div><h3 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>The client sets the working directory when it creates a session. Stackon uses that directory&#39;s configuration,
 including its models, agents, commands, skills, instructions, plugins, and MCP servers.</p>
 <ul>
@@ -280,11 +284,11 @@ active.</li>
 <li>If a prompt fails, the error&#39;s <code>data</code> has the failure&#39;s <code>errorName</code>. It also has <code>status</code> and <code>retryAfterMs</code> when
 the provider sent them.</li>
 </ul>
-<h3 id="cancellation"><a class="anchor" href="#cancellation" aria-hidden="true" tabindex="-1">#</a>Cancellation</h3>
+<h3 id="cancellation" tabindex="-1"><a class="anchor" href="#cancellation" aria-label="Permalink to Cancellation">#</a>Cancellation</h3>
 <p><code>session/cancel</code> ends the active prompt with <code>stopReason: &quot;cancelled&quot;</code>. A <code>$/cancel_request</code> for the prompt request does
 the same. Stackon rejects pending permission requests. It reports tool calls that don&#39;t finish after a cancel as
 <code>failed</code>.</p>
-<h3 id="additional-directories"><a class="anchor" href="#additional-directories" aria-hidden="true" tabindex="-1">#</a>Additional directories</h3>
+<h3 id="additional-directories" tabindex="-1"><a class="anchor" href="#additional-directories" aria-label="Permalink to Additional directories">#</a>Additional directories</h3>
 <p>The client can pass <code>additionalDirectories</code> on <code>session/new</code>, <code>session/load</code>, <code>session/resume</code>, and <code>session/fork</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{ </span><span class="tok-key">&quot;cwd&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;/work/app&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;additionalDirectories&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;/work/shared&quot;</span><span class="tok-punct">], </span><span class="tok-key">&quot;mcpServers&quot;</span><span class="tok-punct">: [] }</span>
 </code></pre></figure>
@@ -297,7 +301,7 @@ the same. Stackon rejects pending permission requests. It reports tool calls tha
 sessions copy the grants when Stackon creates them.</li>
 </ul>
 <p><code>session/list</code> returns each session&#39;s stored list in <code>additionalDirectories</code>.</p>
-<h3 id="config-options"><a class="anchor" href="#config-options" aria-hidden="true" tabindex="-1">#</a>Config options</h3>
+<h3 id="config-options" tabindex="-1"><a class="anchor" href="#config-options" aria-label="Permalink to Config options">#</a>Config options</h3>
 <p>New sessions use the directory&#39;s default model and primary agent. The responses to <code>session/new</code>, <code>session/load</code>,
 <code>session/resume</code>, and <code>session/fork</code> include these config options:</p>
 <div class="table-scroll"><table>
@@ -330,7 +334,7 @@ sessions copy the grants when Stackon creates them.</li>
 </code></pre></figure>
 <p><code>session/set_mode</code> also sets the agent. Stackon sends <code>config_option_update</code> when the available models or agents
 change. It also sends one when another client changes the session&#39;s model or agent.</p>
-<h3 id="prompt-content"><a class="anchor" href="#prompt-content" aria-hidden="true" tabindex="-1">#</a>Prompt content</h3>
+<h3 id="prompt-content" tabindex="-1"><a class="anchor" href="#prompt-content" aria-label="Permalink to Prompt content">#</a>Prompt content</h3>
 <p>Prompts can contain text, images, embedded resources, and resource links. Stackon ignores audio blocks. It handles the
 other blocks like this:</p>
 <div class="table-scroll"><table>
@@ -385,7 +389,7 @@ other blocks like this:</p>
 This block is context for the model only:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{ </span><span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Open file: src/app.ts&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;annotations&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;audience&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;assistant&quot;</span><span class="tok-punct">] } }</span>
 </code></pre></figure>
-<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h3>
+<h3 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h3>
 <p>After <code>session/new</code>, <code>session/load</code>, <code>session/resume</code>, or <code>session/fork</code>, Stackon sends <code>available_commands_update</code>
 with the directory&#39;s commands, the built-in <code>compact</code> command, and the directory&#39;s skills. It sends another update
 when the commands or skills change.</p>
@@ -400,7 +404,7 @@ other text that starts with <code>/</code> as a normal prompt. <code>/compact</c
 whose ID matches a command isn&#39;t listed.</p>
 <p>If a command fails, the prompt fails with the command&#39;s own message, such as its usage, and <code>data.service</code> set to
 <code>command</code>.</p>
-<h3 id="mcp-servers"><a class="anchor" href="#mcp-servers" aria-hidden="true" tabindex="-1">#</a>MCP servers</h3>
+<h3 id="mcp-servers" tabindex="-1"><a class="anchor" href="#mcp-servers" aria-label="Permalink to MCP servers">#</a>MCP servers</h3>
 <p>The client can pass stdio and HTTP MCP servers on <code>session/new</code>, <code>session/load</code>, <code>session/resume</code>, and <code>session/fork</code>.
 Stackon adds them to the session&#39;s directory for the life of the <code>stackon acp</code> process, so other sessions in that
 directory can use them. If Stackon unloads an idle directory, it adds them again before the session&#39;s next prompt.
@@ -424,7 +428,7 @@ advertise MCP over SSE, and it doesn&#39;t support MCP over ACP.</p>
 </tbody></table>
 </div><figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{ </span><span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;docs&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;url&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://mcp.example.com&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: [] }</span>
 </code></pre></figure>
-<h3 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h3>
+<h3 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h3>
 <p>Permission requests offer three options:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">[</span>
   <span class="tok-punct">{ </span><span class="tok-key">&quot;optionId&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;once&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;kind&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow_once&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Allow once&quot; </span><span class="tok-punct">},</span>
@@ -433,7 +437,7 @@ advertise MCP over SSE, and it doesn&#39;t support MCP over ACP.</p>
 <span class="tok-punct">]</span>
 </code></pre></figure>
 <p>When a request changes files, Stackon includes <code>diff</code> content if it can build a preview of the change.</p>
-<h3 id="questions"><a class="anchor" href="#questions" aria-hidden="true" tabindex="-1">#</a>Questions</h3>
+<h3 id="questions" tabindex="-1"><a class="anchor" href="#questions" aria-label="Permalink to Questions">#</a>Questions</h3>
 <p>If the client advertises <code>elicitation.form</code>, Stackon asks questions with <code>elicitation/create</code> in form mode. The request
 includes <code>toolCallId</code> when Stackon sent that tool call as a <code>session/update</code> for this session.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -457,7 +461,7 @@ to the selected options.</li>
 <li>If the user declines or cancels the form, Stackon cancels the question.</li>
 </ul>
 <p>If Stackon can&#39;t show a question, it cancels the question and tells the model to continue without an answer.</p>
-<h3 id="compaction"><a class="anchor" href="#compaction" aria-hidden="true" tabindex="-1">#</a>Compaction</h3>
+<h3 id="compaction" tabindex="-1"><a class="anchor" href="#compaction" aria-label="Permalink to Compaction">#</a>Compaction</h3>
 <p>If the client advertises <code>session.compaction</code>, Stackon reports compaction with the <code>compaction_update</code> and
 <code>compaction_summary_chunk</code> updates from ACP&#39;s <a href="https://agentclientprotocol.com/rfds/session-compaction" rel="noopener">session compaction</a>
 RFD, which is in Preview. When the client loads a session, Stackon replays each completed or failed compaction as one
@@ -470,7 +474,7 @@ update.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Other clients receive the <a href="#compaction-marker">compaction marker</a> instead. So do child session compactions.</p>
-<h3 id="usage"><a class="anchor" href="#usage" aria-hidden="true" tabindex="-1">#</a>Usage</h3>
+<h3 id="usage" tabindex="-1"><a class="anchor" href="#usage" aria-label="Permalink to Usage">#</a>Usage</h3>
 <p>The prompt response includes <code>usage</code> from the <a href="https://agentclientprotocol.com/rfds/end-turn-token-usage" rel="noopener">end-turn usage</a>
 RFD, which is a draft. <code>usage</code> sums the prompt&#39;s model calls in this session. It doesn&#39;t include child sessions.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{ </span><span class="tok-key">&quot;stopReason&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;end_turn&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;usage&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;inputTokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">1200</span><span class="tok-punct">, </span><span class="tok-key">&quot;outputTokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">340</span><span class="tok-punct">, </span><span class="tok-key">&quot;totalTokens&quot;</span><span class="tok-punct">: </span><span class="tok-number">1540 </span><span class="tok-punct">}, </span><span class="tok-key">&quot;_meta&quot;</span><span class="tok-punct">: {} }</span>
@@ -480,7 +484,7 @@ RFD, which is a draft. <code>usage</code> sums the prompt&#39;s model calls in t
 Stackon knows the model&#39;s context size. <code>cost</code> is the total cost in USD of the session and its child sessions.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{ </span><span class="tok-key">&quot;sessionUpdate&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;usage_update&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;used&quot;</span><span class="tok-punct">: </span><span class="tok-number">1540</span><span class="tok-punct">, </span><span class="tok-key">&quot;size&quot;</span><span class="tok-punct">: </span><span class="tok-number">200000</span><span class="tok-punct">, </span><span class="tok-key">&quot;cost&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;amount&quot;</span><span class="tok-punct">: </span><span class="tok-number">0.012</span><span class="tok-punct">, </span><span class="tok-key">&quot;currency&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;USD&quot; </span><span class="tok-punct">} }</span>
 </code></pre></figure>
-<h3 id="child-sessions"><a class="anchor" href="#child-sessions" aria-hidden="true" tabindex="-1">#</a>Child sessions</h3>
+<h3 id="child-sessions" tabindex="-1"><a class="anchor" href="#child-sessions" aria-label="Permalink to Child sessions">#</a>Child sessions</h3>
 <p>While a prompt runs, Stackon sends updates from its child sessions as <code>session/update</code> notifications on the prompt&#39;s
 session. Each update carries <code>_meta[&quot;opencode/child-session&quot;]</code>. Stackon prefixes tool call IDs with
 <code>&lt;childSessionId&gt;:</code>. It prefixes tool call titles with the child session&#39;s title if the child session has one.</p>
@@ -524,7 +528,7 @@ session. Each update carries <code>_meta[&quot;opencode/child-session&quot;]</co
 </tbody></table>
 </div><p>Permission requests from a child session carry the same key on <code>toolCall._meta</code>. After the prompt ends, Stackon stops
 sending child session updates. Permission requests and questions from child sessions still reach the client.</p>
-<h3 id="retry-status"><a class="anchor" href="#retry-status" aria-hidden="true" tabindex="-1">#</a>Retry status</h3>
+<h3 id="retry-status" tabindex="-1"><a class="anchor" href="#retry-status" aria-label="Permalink to Retry status">#</a>Retry status</h3>
 <p>When a model call fails and Stackon schedules a retry, it sends <code>session_info_update</code> with <code>_meta[&quot;opencode/retry&quot;]</code>.
 When the retry starts, Stackon sends <code>&quot;opencode/retry&quot;: null</code>. Clear any retry status when the prompt response arrives.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -562,7 +566,7 @@ When the retry starts, Stackon sends <code>&quot;opencode/retry&quot;: null</cod
 <td>Has <code>type</code> and <code>message</code>. Also has <code>status</code> and <code>response.body</code> if the provider sent them.</td>
 </tr>
 </tbody></table>
-</div><h3 id="compaction-marker"><a class="anchor" href="#compaction-marker" aria-hidden="true" tabindex="-1">#</a>Compaction marker</h3>
+</div><h3 id="compaction-marker" tabindex="-1"><a class="anchor" href="#compaction-marker" aria-label="Permalink to Compaction marker">#</a>Compaction marker</h3>
 <p>If the client doesn&#39;t advertise <code>session.compaction</code>, Stackon reports compaction progress as <code>session_info_update</code> with
 <code>_meta[&quot;opencode/compaction&quot;]</code>. Stackon always uses the marker for child session compactions.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>

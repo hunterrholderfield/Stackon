@@ -147,9 +147,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Warming</h1>
-        <p class="docs-lede">Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Warming</h1>
+          <p class="docs-lede">Send periodic requests that keep a session's provider prompt cache from expiring while you pause between prompts.</p>
+        </header>
+
 <p>Session warming sends periodic model requests to preserve provider-side prompt
 caches or other short-lived state while you pause between prompts. It is
 disabled by default.</p>
@@ -164,7 +168,7 @@ its prompt cache expires: at 90% of the model&#39;s
 <a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a>, or every four minutes when the model
 has none. It continues until 30 minutes have passed since the latest
 non-warming request.</p>
-<h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
+<h2 id="options" tabindex="-1"><a class="anchor" href="#options" aria-label="Permalink to Options">#</a>Options</h2>
 <p>Use the object form to change the warming prompt, idle interval, or active
 window:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -208,7 +212,7 @@ interval:</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="automatic-interval"><a class="anchor" href="#automatic-interval" aria-hidden="true" tabindex="-1">#</a>Automatic interval</h2>
+<h2 id="automatic-interval" tabindex="-1"><a class="anchor" href="#automatic-interval" aria-label="Permalink to Automatic interval">#</a>Automatic interval</h2>
 <p>By default, <code>interval</code> is <code>&quot;auto&quot;</code>, which warms just before each model&#39;s
 prompt cache expires. Stackon uses 90% of the model&#39;s
 <a href="/docs/models#cache-lifetime"><code>cache.ttl</code></a> setting, so a <code>&quot;5m&quot;</code> cache is warmed
@@ -223,7 +227,7 @@ every 4.5 minutes. Models without a <code>cache.ttl</code> are warmed every four
 <p>A cache that lasts longer than <code>duration</code>, such as <code>&quot;1h&quot;</code> with the 30-minute
 default, is not warmed, since it outlives the warming window anyway. Stackon
 logs this once per session. Raise <code>duration</code> to warm it.</p>
-<h2 id="per-provider-and-model"><a class="anchor" href="#per-provider-and-model" aria-hidden="true" tabindex="-1">#</a>Per provider and model</h2>
+<h2 id="per-provider-and-model" tabindex="-1"><a class="anchor" href="#per-provider-and-model" aria-label="Permalink to Per provider and model">#</a>Per provider and model</h2>
 <p>Set <code>settings.cache.warming</code> on a provider or model to warm only its sessions,
 or to give them their own timing. It takes the same values as the top-level
 <code>warming</code>, except <code>prompt</code>, and overrides it. A model setting overrides the
@@ -243,7 +247,7 @@ provider setting.</p>
 5.5, and other providers aren&#39;t warmed. Fields left out of the object form come
 from the top-level <code>warming</code>, then the defaults. An invalid setting logs a
 warning and falls back to the top-level <code>warming</code>.</p>
-<h2 id="durations"><a class="anchor" href="#durations" aria-hidden="true" tabindex="-1">#</a>Durations</h2>
+<h2 id="durations" tabindex="-1"><a class="anchor" href="#durations" aria-label="Permalink to Durations">#</a>Durations</h2>
 <p><code>interval</code> and <code>duration</code> accept duration strings. Both must resolve to finite
 values greater than zero, and <code>interval</code> must be shorter than <code>duration</code>;
 otherwise Stackon skips warming and logs a warning.</p>
@@ -254,7 +258,7 @@ otherwise Stackon skips warming and logs a warning.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="timing"><a class="anchor" href="#timing" aria-hidden="true" tabindex="-1">#</a>Timing</h2>
+<h2 id="timing" tabindex="-1"><a class="anchor" href="#timing" aria-label="Permalink to Timing">#</a>Timing</h2>
 <p>Warming starts after a non-warming model request in a top-level session.
 Subagent sessions are not warmed. Each interval counts from when the latest
 request or warming request was sent, not from when its response finished,
@@ -285,7 +289,7 @@ normal request.</p>
 00:04:30  response finishes; warming request
 00:08:30  warming request
 </code></pre></figure>
-<h2 id="requests"><a class="anchor" href="#requests" aria-hidden="true" tabindex="-1">#</a>Requests</h2>
+<h2 id="requests" tabindex="-1"><a class="anchor" href="#requests" aria-label="Permalink to Requests">#</a>Requests</h2>
 <p>A warming request uses the session&#39;s current model, agent, instructions, and
 conversation context. Stackon appends the configured prompt transiently,
 makes one model call, and discards the response.</p>
@@ -296,7 +300,7 @@ makes one model call, and discards the response.</p>
 <p>The request does not admit input, add messages to history, or mutate durable
 session state. Stackon does not dispatch local tool calls or continue a tool
 loop; the default prompt also tells the model not to use tools.</p>
-<h2 id="failures"><a class="anchor" href="#failures" aria-hidden="true" tabindex="-1">#</a>Failures</h2>
+<h2 id="failures" tabindex="-1"><a class="anchor" href="#failures" aria-label="Permalink to Failures">#</a>Failures</h2>
 <p>Warming failures are logged without failing or changing the session. Stackon
 waits until the next interval before trying again, while the original active
 window continues to count down.</p>
@@ -310,7 +314,7 @@ that don&#39;t report cache usage never count as a miss.</p>
 00:10  normal model request; warming resumes
 00:14  warming request
 </code></pre></figure>
-<h2 id="costs"><a class="anchor" href="#costs" aria-hidden="true" tabindex="-1">#</a>Costs</h2>
+<h2 id="costs" tabindex="-1"><a class="anchor" href="#costs" aria-label="Permalink to Costs">#</a>Costs</h2>
 <p>Warming requests are real provider requests. They can consume tokens, incur
 costs, count against rate limits, and fail like other model requests.</p>
 <ul>
@@ -321,7 +325,7 @@ costs, count against rate limits, and fail like other model requests.</p>
 <p>For example, on a model without a <code>cache.ttl</code> the defaults allow up to seven
 warming attempts during one uninterrupted 30-minute window: at minutes 4, 8,
 12, 16, 20, 24, and 28.</p>
-<h2 id="disabling"><a class="anchor" href="#disabling" aria-hidden="true" tabindex="-1">#</a>Disabling</h2>
+<h2 id="disabling" tabindex="-1"><a class="anchor" href="#disabling" aria-label="Permalink to Disabling">#</a>Disabling</h2>
 <p>Set <code>warming</code> to <code>false</code> to disable it explicitly. Omitting the field also
 leaves warming disabled.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>

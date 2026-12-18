@@ -152,13 +152,17 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>Settings</h1>
-        <p class="docs-lede">Configure every Stackon CLI and TUI setting.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">Settings</h1>
+          <p class="docs-lede">Configure every Stackon CLI and TUI setting.</p>
+        </header>
+
 <p>CLI settings control the terminal clients only. They are separate from the server and project settings in
 <code>opencode.json(c)</code>.</p>
 <p>Press <code>Ctrl+P</code>, then select <strong>Open settings</strong> to change common settings from the TUI.</p>
-<h2 id="configuration-file"><a class="anchor" href="#configuration-file" aria-hidden="true" tabindex="-1">#</a>Configuration file</h2>
+<h2 id="configuration-file" tabindex="-1"><a class="anchor" href="#configuration-file" aria-label="Permalink to Configuration file">#</a>Configuration file</h2>
 <p>Stackon stores CLI settings in one global file:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/cli.json
 </code></pre></figure>
@@ -172,7 +176,7 @@
 </code></pre></figure>
 <p>Stackon adds <code>$schema</code> when it creates or migrates this file. Valid edits reload while the TUI is running.</p>
 <p>Unknown settings are ignored. Keep <code>$schema</code> so your editor flags invalid values.</p>
-<h3 id="legacy-tuijson"><a class="anchor" href="#legacy-tuijson" aria-hidden="true" tabindex="-1">#</a>Legacy <code>tui.json</code></h3>
+<h3 id="legacy-tuijson" tabindex="-1"><a class="anchor" href="#legacy-tuijson" aria-label="Permalink to Legacy tui.json">#</a>Legacy <code>tui.json</code></h3>
 <p>V1 kept terminal client settings in <code>tui.json</code>. V2 reads it once, as a migration source, and never layers it under
 <code>cli.json</code>:</p>
 <ul>
@@ -183,13 +187,13 @@ from the saved preferences in <code>kv.json</code> in the state directory.</li>
 <li>The legacy files are never changed or deleted.</li>
 <li>Only the global <code>tui.json</code> is read. Project-local <code>tui.json</code> files and <code>tui.jsonc</code> are not migrated.</li>
 </ul>
-<h2 id="inline-config"><a class="anchor" href="#inline-config" aria-hidden="true" tabindex="-1">#</a>Inline config</h2>
+<h2 id="inline-config" tabindex="-1"><a class="anchor" href="#inline-config" aria-label="Permalink to Inline config">#</a>Inline config</h2>
 <p>Set <code>OPENCODE_CLI_CONFIG_CONTENT</code> to apply CLI settings from inline JSON:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-variable">OPENCODE_CLI_CONFIG_CONTENT</span><span class="tok-punct">=</span><span class="tok-string">'{&quot;tabs&quot;:{&quot;mode&quot;:&quot;off&quot;}}' </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>Stackon merges the inline settings over the global <code>cli.json</code>. Nested objects are merged, while arrays and scalar
 values from the environment replace global values. Inline settings remain authoritative while the variable is set.</p>
-<h2 id="appearance"><a class="anchor" href="#appearance" aria-hidden="true" tabindex="-1">#</a>Appearance</h2>
+<h2 id="appearance" tabindex="-1"><a class="anchor" href="#appearance" aria-label="Permalink to Appearance">#</a>Appearance</h2>
 <p>Choose a theme, control interface motion, and override the terminal cursor:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;theme&quot;</span><span class="tok-punct">: {</span>
@@ -238,7 +242,7 @@ values from the environment replace global values. Inline settings remain author
 </tr>
 </tbody></table>
 </div></div><p>See <a href="/docs/cli/theme">Theme</a> for selecting and creating themes.</p>
-<h2 id="input"><a class="anchor" href="#input" aria-hidden="true" tabindex="-1">#</a>Input</h2>
+<h2 id="input" tabindex="-1"><a class="anchor" href="#input" aria-label="Permalink to Input">#</a>Input</h2>
 <p>Configure mouse capture, scrolling, editor context, pastes, and prompt image previews:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;mouse&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
@@ -298,7 +302,7 @@ values from the environment replace global values. Inline settings remain author
 <td>Shows the agent and command shortcut hints under the prompt input.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
+</div></div><h2 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h2>
 <p>Configure how full-screen TUI sessions are presented and where new sessions start:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;session&quot;</span><span class="tok-punct">: {</span>
@@ -374,7 +378,7 @@ values from the environment replace global values. Inline settings remain author
 <td>Prompts for permission requests or accepts every request automatically.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="tabs"><a class="anchor" href="#tabs" aria-hidden="true" tabindex="-1">#</a>Tabs</h2>
+</div></div><h2 id="tabs" tabindex="-1"><a class="anchor" href="#tabs" aria-label="Permalink to Tabs">#</a>Tabs</h2>
 <p>Configure the persistent session tab strip:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;tabs&quot;</span><span class="tok-punct">: {</span>
@@ -417,7 +421,7 @@ values from the environment replace global values. Inline settings remain author
 </tbody></table>
 </div></div><p>Number indicators retain status colors and background animations. Ctrl+number shortcuts switch tabs in either indicator
 mode.</p>
-<h2 id="diffs"><a class="anchor" href="#diffs" aria-hidden="true" tabindex="-1">#</a>Diffs</h2>
+<h2 id="diffs" tabindex="-1"><a class="anchor" href="#diffs" aria-label="Permalink to Diffs">#</a>Diffs</h2>
 <p>Configure the initial diff scope and presentation:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;diffs&quot;</span><span class="tok-punct">: {</span>
@@ -468,7 +472,7 @@ unstaged, and untracked changes. <code>turn</code> shows <strong>Last turn</stro
 refreshes when the session finishes a turn and falls back to <code>branch</code> when <code>/diff</code> is not opened from a session.</p>
 <p>In <code>/diff</code>, press <code>d</code> to change the scope or choose a comparison branch from <strong>Base</strong>. These in-view choices last until
 the TUI exits and do not change <code>cli.json</code>.</p>
-<h2 id="alerts"><a class="anchor" href="#alerts" aria-hidden="true" tabindex="-1">#</a>Alerts</h2>
+<h2 id="alerts" tabindex="-1"><a class="anchor" href="#alerts" aria-label="Permalink to Alerts">#</a>Alerts</h2>
 <p>Enable system notifications and attention sounds independently:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;attention&quot;</span><span class="tok-punct">: {</span>
@@ -523,7 +527,7 @@ again, or turn the dialog off:</p>
   <span class="tok-key">&quot;highlights&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="terminal"><a class="anchor" href="#terminal" aria-hidden="true" tabindex="-1">#</a>Terminal</h2>
+<h2 id="terminal" tabindex="-1"><a class="anchor" href="#terminal" aria-label="Permalink to Terminal">#</a>Terminal</h2>
 <p>Configure terminal integration:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;terminal&quot;</span><span class="tok-punct">: {</span>
@@ -551,7 +555,7 @@ again, or turn the dialog off:</p>
 <td>Copies manually or immediately after selection. The platform default is <code>manual</code> on Windows and <code>select</code> elsewhere.</td>
 </tr>
 </tbody></table>
-</div></div><h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>Mini</h2>
+</div></div><h2 id="mini" tabindex="-1"><a class="anchor" href="#mini" aria-label="Permalink to Mini">#</a>Mini</h2>
 <p>The <code>mini</code> group controls <a href="/docs/cli#mini"><code>stackon mini</code></a>, the minimal interactive interface:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;mini&quot;</span><span class="tok-punct">: {</span>
@@ -634,7 +638,7 @@ square-toggle     grow-shrink       quadrant-orbit   crosshatch
 density-wave      seed
 </code></pre></figure>
 <p>Command-line <code>mini</code> replay flags override these settings for that invocation.</p>
-<h2 id="keybinds"><a class="anchor" href="#keybinds" aria-hidden="true" tabindex="-1">#</a>Keybinds</h2>
+<h2 id="keybinds" tabindex="-1"><a class="anchor" href="#keybinds" aria-label="Permalink to Keybinds">#</a>Keybinds</h2>
 <p>Override a command binding and the leader-key timeout:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;keybinds&quot;</span><span class="tok-punct">: {</span>
@@ -699,7 +703,7 @@ density-wave      seed
 </tbody></table>
 </div></div><p>A binding value can be a string, an array of alternatives, or an object. Use <code>&quot;none&quot;</code> or <code>false</code> to disable a binding.
 See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every command ID, and every default binding.</p>
-<h2 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true" tabindex="-1">#</a>Plugins</h2>
+<h2 id="plugins" tabindex="-1"><a class="anchor" href="#plugins" aria-label="Permalink to Plugins">#</a>Plugins</h2>
 <p>Load terminal-only plugins in order:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
@@ -738,7 +742,7 @@ See <a href="/docs/cli/keybinds">Keybinds</a> for accepted key syntax, every com
 </tr>
 </tbody></table>
 </div></div><p>See <a href="/docs/cli/plugins">Plugins</a> for package forms, local discovery, wildcards, and disable directives.</p>
-<h2 id="debug-and-experimental"><a class="anchor" href="#debug-and-experimental" aria-hidden="true" tabindex="-1">#</a>Debug and experimental</h2>
+<h2 id="debug-and-experimental" tabindex="-1"><a class="anchor" href="#debug-and-experimental" aria-label="Permalink to Debug and experimental">#</a>Debug and experimental</h2>
 <p>Enable diagnostics or opt in to a currently available experiment:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;debug&quot;</span><span class="tok-punct">: {</span>

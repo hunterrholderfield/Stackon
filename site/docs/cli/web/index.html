@@ -144,12 +144,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>Web</h1>
-        <p class="docs-lede">Run Stackon in the browser.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">Web</h1>
+          <p class="docs-lede">Run Stackon in the browser.</p>
+        </header>
+
 <p>Stackon ships with a web UI that is served from the same server that powers the
 TUI. It&#39;s available by default and password-protected.</p>
-<h2 id="access"><a class="anchor" href="#access" aria-hidden="true" tabindex="-1">#</a>Access</h2>
+<h2 id="access" tabindex="-1"><a class="anchor" href="#access" aria-label="Permalink to Access">#</a>Access</h2>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
 
 <span class="tok-output">  Open a link to connect. Links work once and expire in 5 minutes.</span>
@@ -163,7 +167,7 @@ UI. Scanning the QR code from the Stackon app, or pasting the link into its
 server address field, connects the app the same way. Paired sessions stay signed
 in until you change the server password, which signs every session out (browser
 cookies expire after 400 days).</p>
-<h3 id="over-ssh"><a class="anchor" href="#over-ssh" aria-hidden="true" tabindex="-1">#</a>Over SSH</h3>
+<h3 id="over-ssh" tabindex="-1"><a class="anchor" href="#over-ssh" aria-label="Permalink to Over SSH">#</a>Over SSH</h3>
 <p>When the server listens only on localhost, forward its port from your machine
 and open the printed link locally:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">ssh </span><span class="tok-flag">-L </span>49374:127.0.0.1:49374 my-server
@@ -193,7 +197,7 @@ another block below that. Print the current address with
 <span class="tok-output">http://127.0.0.1:49374</span>
 </code></pre></figure>
 <p>You can change this config with the <code>stackon service</code> command.</p>
-<h3 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true" tabindex="-1">#</a>Remote access</h3>
+<h3 id="remote-access" tabindex="-1"><a class="anchor" href="#remote-access" aria-label="Permalink to Remote access">#</a>Remote access</h3>
 <p>To connect from anywhere, pair through an <a href="https://github.com/anomalyco/opentunnel" rel="noopener">OpenTunnel</a>
 remote address:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote</span>
@@ -223,7 +227,7 @@ pointing at the old relay (unset for <code>opentunnel.xyz</code>), then turn rem
 on again as above:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">opentunnel </span>delete <span class="tok-flag">--yes</span>
 </code></pre></figure>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <p>Set any option with <code>stackon service set</code>:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-output"># Listen on every network interface</span>
 <span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set hostname <span class="tok-number">0.0.0.0</span>
@@ -243,7 +247,7 @@ on again as above:</p>
 <p>Changing a setting stops the background server. Start it again to apply the new config:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
 </code></pre></figure>
-<h2 id="standalone"><a class="anchor" href="#standalone" aria-hidden="true" tabindex="-1">#</a>Standalone</h2>
+<h2 id="standalone" tabindex="-1"><a class="anchor" href="#standalone" aria-label="Permalink to Standalone">#</a>Standalone</h2>
 <p><code>stackon serve</code> runs the same server in the foreground instead of through the
 shared background service.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--hostname </span><span class="tok-number">0.0.0.0 </span><span class="tok-flag">--port </span><span class="tok-number">4096</span>
@@ -262,7 +266,7 @@ a foreground process.</li>
 <p>Connect a client to it with <code>--server</code>:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span><span class="tok-flag">--server </span>http://127.0.0.1:4096
 </code></pre></figure>
-<h3 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true" tabindex="-1">#</a>Authentication</h3>
+<h3 id="authentication" tabindex="-1"><a class="anchor" href="#authentication" aria-label="Permalink to Authentication">#</a>Authentication</h3>
 <p>Set <code>OPENCODE_PASSWORD</code> to use a fixed password instead of a generated one. The
 same variable gives the password to <code>stackon --server</code>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">OPENCODE_PASSWORD</span><span class="tok-punct">=</span><span class="tok-string">&quot;a-long-secret&quot; </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--port </span><span class="tok-number">4096</span>

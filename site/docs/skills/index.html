@@ -149,9 +149,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Skills</h1>
-        <p class="docs-lede">Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Skills</h1>
+          <p class="docs-lede">Write SKILL.md files that give Stackon agents reusable instructions for a task, loaded only when the task needs them.</p>
+        </header>
+
 <p>Create a skill to give an agent reusable instructions for a specific task. Put a <code>SKILL.md</code> file in <code>.opencode/skills/&lt;skill-id&gt;</code> and describe when to use it in <code>description</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/skills/git-release/SKILL.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-markdown"><span class="tok-punct">---</span>
 <span class="tok-key">name</span><span class="tok-punct">: </span>Git Release
@@ -166,7 +170,7 @@
 <span class="tok-punct">4. </span>Run <span class="tok-punct">`</span><span class="tok-string">scripts/changelog.ts</span><span class="tok-punct">`</span> only after the user approves the version.
 </code></pre></figure>
 <p>Stackon advertises this skill when it is relevant. The agent can then load its instructions with the <code>skill</code> tool instead of adding every skill to every prompt.</p>
-<h2 id="create"><a class="anchor" href="#create" aria-hidden="true" tabindex="-1">#</a>Create</h2>
+<h2 id="create" tabindex="-1"><a class="anchor" href="#create" aria-label="Permalink to Create">#</a>Create</h2>
 <p>Keep related scripts, references, and templates beside <code>SKILL.md</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/skills/
 └── git-release/
@@ -177,7 +181,7 @@
         └── release-policy.md
 </code></pre></figure>
 <p>Paths written inside the skill are relative to the directory containing <code>SKILL.md</code>. The directory form is recommended because it gives supporting files a private base directory.</p>
-<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true" tabindex="-1">#</a>Discovery</h2>
+<h2 id="discovery" tabindex="-1"><a class="anchor" href="#discovery" aria-label="Permalink to Discovery">#</a>Discovery</h2>
 <p>Stackon automatically searches these locations:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -217,7 +221,7 @@
 <li>Hidden files and directories and <code>node_modules</code> are skipped.</li>
 <li>Search stops six directories below the source root.</li>
 </ul>
-<h2 id="sources"><a class="anchor" href="#sources" aria-hidden="true" tabindex="-1">#</a>Sources</h2>
+<h2 id="sources" tabindex="-1"><a class="anchor" href="#sources" aria-label="Permalink to Sources">#</a>Sources</h2>
 <p>Add more local directories or HTTP catalogs with the <code>skills</code> array in any <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -255,7 +259,7 @@
 </tbody></table>
 </div><p>Every discovered config file contributes its entries. <code>skills</code> arrays are combined rather than replaced.</p>
 <p>A connected <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> workspace can also share skills.</p>
-<h2 id="catalogs"><a class="anchor" href="#catalogs" aria-hidden="true" tabindex="-1">#</a>Catalogs</h2>
+<h2 id="catalogs" tabindex="-1"><a class="anchor" href="#catalogs" aria-label="Permalink to Catalogs">#</a>Catalogs</h2>
 <p>An HTTP catalog is a base URL with an <code>index.json</code> file:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">index.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;skills&quot;</span><span class="tok-punct">: [</span>
@@ -289,7 +293,7 @@
 </tr>
 </tbody></table>
 </div><p>Each downloaded skill directory becomes a source root named after the entry, so both <code>git-release.md</code> and <code>SKILL.md</code> have the ID <code>git-release</code>.</p>
-<h2 id="frontmatter"><a class="anchor" href="#frontmatter" aria-hidden="true" tabindex="-1">#</a>Frontmatter</h2>
+<h2 id="frontmatter" tabindex="-1"><a class="anchor" href="#frontmatter" aria-label="Permalink to Frontmatter">#</a>Frontmatter</h2>
 <p>Use frontmatter to name the skill and control where it appears:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">SKILL.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-markdown"><span class="tok-punct">---</span>
 <span class="tok-key">name</span><span class="tok-punct">: </span>Git Release
@@ -326,7 +330,7 @@ Prepare the changelog, version bump, tag, and release notes.
 </tbody></table>
 </div><p>All frontmatter is optional at runtime. Add a clear <code>description</code> when the model should discover the skill; skills without one are not advertised.</p>
 <p><code>opencode/autoinvoke: false</code> only hides the skill from the model&#39;s available list. The skill remains registered and can still be loaded explicitly by ID. When both <code>disable-model-invocation</code> and <code>opencode/autoinvoke</code> are set, <code>opencode/autoinvoke</code> wins. V2 accepts portability fields such as <code>license</code> and <code>compatibility</code> but does not interpret them.</p>
-<h2 id="ids"><a class="anchor" href="#ids" aria-hidden="true" tabindex="-1">#</a>IDs</h2>
+<h2 id="ids" tabindex="-1"><a class="anchor" href="#ids" aria-label="Permalink to IDs">#</a>IDs</h2>
 <p>The file path determines the skill ID. The frontmatter <code>name</code> is only a display label.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -352,7 +356,7 @@ Prepare the changelog, version bump, tag, and release notes.
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">^[a-z0-9]+(-[a-z0-9]+)*$
 </code></pre></figure>
 <p>V2 currently does not enforce this pattern, the 1–64 character recommendation, a match between <code>name</code> and the directory, or a maximum description length.</p>
-<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true" tabindex="-1">#</a>Precedence</h2>
+<h2 id="precedence" tabindex="-1"><a class="anchor" href="#precedence" aria-label="Permalink to Precedence">#</a>Precedence</h2>
 <p>Skills are selected by ID. If two sources define <code>git-release</code>, the source registered later supplies the skill that Stackon loads:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/skills/git-release/SKILL.md  ← lower precedence
 .opencode/skills/git-release/SKILL.md           ← loaded
@@ -367,7 +371,7 @@ Prepare the changelog, version bump, tag, and release notes.
 <li>Explicit <code>skills</code> config entries, in config priority and array order</li>
 </ol>
 <p>Avoid duplicate IDs unless you intend to override an earlier skill.</p>
-<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true" tabindex="-1">#</a>Loading</h2>
+<h2 id="loading" tabindex="-1"><a class="anchor" href="#loading" aria-label="Permalink to Loading">#</a>Loading</h2>
 <p>At each model step, Stackon lists permitted skills that have a description and do not set <code>opencode/autoinvoke</code> to <code>false</code>. The list includes only the ID, name, and description, not the full Markdown body.</p>
 <p>The model loads a skill by calling the <code>skill</code> tool with its exact ID:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">skill tool input</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -383,7 +387,7 @@ Prepare the changelog, version bump, tag, and release notes.
 </ol>
 <p>To load a skill yourself, mention it in your prompt as <code>@skill-id</code>.</p>
 <p>Supporting file contents are not loaded automatically. The agent reads them when the skill directs it to do so. The file sample is available for directory-based <code>SKILL.md</code> skills; flat Markdown skills do not receive a neighboring file list.</p>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
+<h2 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h2>
 <p>Use the <code>skill</code> action and the skill ID as the resource. Rules run in order, and the last matching rule wins:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
@@ -414,7 +418,7 @@ Prepare the changelog, version bump, tag, and release notes.
 </tr>
 </tbody></table>
 </div><p>Place the same rules under <code>agents.&lt;id&gt;.permissions</code> to apply them only to one agent.</p>
-<h2 id="mcp-skills"><a class="anchor" href="#mcp-skills" aria-hidden="true" tabindex="-1">#</a>MCP skills</h2>
+<h2 id="mcp-skills" tabindex="-1"><a class="anchor" href="#mcp-skills" aria-label="Permalink to MCP skills">#</a>MCP skills</h2>
 <p>Connected <a href="/docs/mcp-servers">MCP servers</a> that offer skills through the <code>io.modelcontextprotocol/skills</code> extension add them as <code>&lt;server&gt;:&lt;skill&gt;</code>, such as <code>team:deploy</code>. They are advertised and loaded like any other skill, with no prompt. Nothing is read from the server until a skill or one of its files is used, and every file is checked against the size and digest the server listed.</p>
 <p>To ask before each new version of an MCP skill loads, add this rule after any broader <code>skill</code> allow:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -428,7 +432,7 @@ Prepare the changelog, version bump, tag, and release notes.
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p><code>*:*</code> matches every <code>&lt;server&gt;:&lt;skill&gt;</code> ID; use <code>team:*</code> to block one server&#39;s skills. A denied skill is removed for every agent, and user or project config can&#39;t allow it back.</p>
-<h2 id="troubleshooting"><a class="anchor" href="#troubleshooting" aria-hidden="true" tabindex="-1">#</a>Troubleshooting</h2>
+<h2 id="troubleshooting" tabindex="-1"><a class="anchor" href="#troubleshooting" aria-label="Permalink to Troubleshooting">#</a>Troubleshooting</h2>
 <p>For example, this skill&#39;s ID is <code>release</code>, not its frontmatter name <code>Git Release</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/skills/release/SKILL.md
                       └─ ID: release

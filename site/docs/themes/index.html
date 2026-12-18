@@ -147,9 +147,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Themes</h1>
-        <p class="docs-lede">Create custom Stackon terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Themes</h1>
+          <p class="docs-lede">Create custom Stackon terminal themes as JSON files, with light and dark modes, hues, state colors, and tokens.</p>
+        </header>
+
 <p>Choose a theme from the terminal UI by pressing <code>Ctrl+P</code>, selecting <strong>Open settings</strong>, and opening <strong>Theme</strong>. You can also
 set it directly in your global CLI config:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -161,7 +165,7 @@ set it directly in your global CLI config:</p>
 </code></pre></figure>
 <p>Themes belong to the terminal client. Put theme selection in <code>cli.json</code>, not <code>opencode.json</code>. See
 <a href="/docs/cli/config">CLI settings</a> for the config location and other terminal settings.</p>
-<h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true" tabindex="-1">#</a>Modes</h2>
+<h2 id="modes" tabindex="-1"><a class="anchor" href="#modes" aria-label="Permalink to Modes">#</a>Modes</h2>
 <p>Use <code>system</code> to follow your terminal&#39;s appearance, or lock the theme to one mode:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;theme&quot;</span><span class="tok-punct">: {</span>
@@ -191,7 +195,7 @@ set it directly in your global CLI config:</p>
 </tr>
 </tbody></table>
 </div><p>If a custom theme provides only one mode, Stackon uses that mode when the other is requested.</p>
-<h2 id="built-ins"><a class="anchor" href="#built-ins" aria-hidden="true" tabindex="-1">#</a>Built-ins</h2>
+<h2 id="built-ins" tabindex="-1"><a class="anchor" href="#built-ins" aria-label="Permalink to Built-ins">#</a>Built-ins</h2>
 <p>Select a built-in theme by its name:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;theme&quot;</span><span class="tok-punct">: {</span>
@@ -208,7 +212,7 @@ set it directly in your global CLI config:</p>
 <li><code>solarized</code>, <code>stackon</code>, <code>synthwave84</code>, <code>tokyonight</code>, <code>vercel</code>, <code>vesper</code>, <code>zenburn</code></li>
 </ul>
 <p>The <code>system</code> theme is available when Stackon can read your terminal palette.</p>
-<h2 id="files"><a class="anchor" href="#files" aria-hidden="true" tabindex="-1">#</a>Files</h2>
+<h2 id="files" tabindex="-1"><a class="anchor" href="#files" aria-label="Permalink to Files">#</a>Files</h2>
 <p>To create a global theme named <code>ocean</code>, use the theme tool to generate a complete file in the global theme directory.
 Its relevant structure looks like this:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/themes/ocean.json (excerpt)</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -244,7 +248,7 @@ theme name.</p>
 </tbody></table>
 </div><p>Stackon reads <code>.json</code> files only. A theme closer to the current directory replaces a global or parent theme with the
 same name.</p>
-<h2 id="format"><a class="anchor" href="#format" aria-hidden="true" tabindex="-1">#</a>Format</h2>
+<h2 id="format" tabindex="-1"><a class="anchor" href="#format" aria-label="Permalink to Format">#</a>Format</h2>
 <p>Every V2 theme declares one complete <code>base</code> token tree and at least one <code>light</code> or <code>dark</code> hue palette.
 Modes inherit only from that file&#39;s base; they do not inherit from the built-in Stackon theme or from each other. Use
 the theme tool to generate a complete base before customizing it.</p>
@@ -264,7 +268,7 @@ the theme tool to generate a complete base before customizing it.</p>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="colors"><a class="anchor" href="#colors" aria-hidden="true" tabindex="-1">#</a>Colors</h2>
+<h2 id="colors" tabindex="-1"><a class="anchor" href="#colors" aria-label="Permalink to Colors">#</a>Colors</h2>
 <p>Use a hex color, <code>transparent</code>, or a reference to another theme color:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">themes/ocean.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: {</span>
@@ -280,7 +284,7 @@ the theme tool to generate a complete base before customizing it.</p>
 </code></pre></figure>
 <p>Hex values may use 3, 4, 6, or 8 digits. References begin with <code>$</code>; hue references use the form
 <code>$hue.&lt;name&gt;.&lt;step&gt;</code>.</p>
-<h2 id="hues"><a class="anchor" href="#hues" aria-hidden="true" tabindex="-1">#</a>Hues</h2>
+<h2 id="hues" tabindex="-1"><a class="anchor" href="#hues" aria-label="Permalink to Hues">#</a>Hues</h2>
 <p>Override a hue alias to change a family of related colors at once:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">themes/ocean.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: {</span>
@@ -318,7 +322,7 @@ the theme tool to generate a complete base before customizing it.</p>
 themes run from light at <code>100</code> to dark at <code>900</code>.</p>
 <p><code>categorical</code> sets the ordered hues used to distinguish agents and other repeated items. It must contain at least one
 base hue or alias.</p>
-<h2 id="states"><a class="anchor" href="#states" aria-hidden="true" tabindex="-1">#</a>States</h2>
+<h2 id="states" tabindex="-1"><a class="anchor" href="#states" aria-label="Permalink to States">#</a>States</h2>
 <p>Use state keys to change interactive colors. Unspecified states use the nearest base value:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">themes/ocean.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;base&quot;</span><span class="tok-punct">: {</span>
@@ -351,7 +355,7 @@ base hue or alias.</p>
 </tr>
 </tbody></table>
 </div><p>Form fields use the same state keys directly under <code>text.formfield</code> or <code>background.formfield</code>.</p>
-<h2 id="tokens"><a class="anchor" href="#tokens" aria-hidden="true" tabindex="-1">#</a>Tokens</h2>
+<h2 id="tokens" tabindex="-1"><a class="anchor" href="#tokens" aria-label="Permalink to Tokens">#</a>Tokens</h2>
 <p>The complete <code>base</code> contains every token group. A mode may override any part of it after providing its complete hue
 palette:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">themes/ocean.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -411,7 +415,7 @@ palette:</p>
 </div><p>Syntax keys are <code>comment</code>, <code>keyword</code>, <code>function</code>, <code>variable</code>, <code>string</code>, <code>number</code>, <code>type</code>, <code>operator</code>, and
 <code>punctuation</code>. Markdown keys are <code>text</code>, <code>heading</code>, <code>link</code>, <code>linkText</code>, <code>code</code>, <code>blockQuote</code>, <code>emphasis</code>, <code>strong</code>,
 <code>horizontalRule</code>, <code>listItem</code>, <code>listEnumeration</code>, <code>image</code>, <code>imageText</code>, and <code>codeBlock</code>.</p>
-<h2 id="raised-surfaces"><a class="anchor" href="#raised-surfaces" aria-hidden="true" tabindex="-1">#</a>Raised surfaces</h2>
+<h2 id="raised-surfaces" tabindex="-1"><a class="anchor" href="#raised-surfaces" aria-label="Permalink to Raised surfaces">#</a>Raised surfaces</h2>
 <p>Panels, dialogs, menus, and toasts select their depth from <code>background.raised</code>. Dialogs additionally support a
 contextual <code>@dialog</code> surface. The TUI re-resolves the palette after applying <code>@dialog</code>, so tokens that reference
 <code>$background.base</code> follow the dialog background:</p>

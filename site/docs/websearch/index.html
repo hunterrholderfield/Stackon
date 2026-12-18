@@ -144,14 +144,18 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Web search</h1>
-        <p class="docs-lede">Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Web search</h1>
+          <p class="docs-lede">Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches.</p>
+        </header>
+
 <p>Ask Stackon for current information and it can search the web, read the results, and include source links in its response.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Find the latest Bun release and summarize the changes.
 </code></pre></figure>
 <p>The first search asks you to allow web search and select a provider. Stackon remembers your choice for later sessions.</p>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
+<h2 id="providers" tabindex="-1"><a class="anchor" href="#providers" aria-label="Permalink to Providers">#</a>Providers</h2>
 <p>Stackon includes five search providers:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -190,7 +194,7 @@
 </div><p>Connect an account from the TUI with <code>/connect</code>, or set the provider&#39;s environment variable before starting Stackon.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">TAVILY_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">your-key </span><span class="tok-function">stackon</span>
 </code></pre></figure>
-<h3 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true" tabindex="-1">#</a>Claude Agent</h3>
+<h3 id="claude-agent" tabindex="-1"><a class="anchor" href="#claude-agent" aria-label="Permalink to Claude Agent">#</a>Claude Agent</h3>
 <p>When <a href="/docs/providers#claude-agent">Claude Agent</a> is connected, it also offers a search provider with the ID <code>claude-agent</code>. It runs Claude Code&#39;s WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.</p>
 <p>Claude Agent is never picked automatically. Select it in <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -201,7 +205,7 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>WebSearch returns page contents encrypted, so a Claude model has to run each search. Haiku runs it, and its short summary of the results comes first, followed by the links. Searches use the Claude Agent provider&#39;s connection settings and the account your chats used last.</p>
-<h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true" tabindex="-1">#</a>Selection</h2>
+<h2 id="selection" tabindex="-1"><a class="anchor" href="#selection" aria-label="Permalink to Selection">#</a>Selection</h2>
 <p>Set a provider in <code>opencode.jsonc</code> to skip the selection prompt.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -218,14 +222,14 @@
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
+<h2 id="limits" tabindex="-1"><a class="anchor" href="#limits" aria-label="Permalink to Limits">#</a>Limits</h2>
 <p>With random selection, a search that hits a rate limit, a used-up quota or plan limit, or an error reported by the provider&#39;s search service is retried with another available provider. A rate-limited provider waits for its <code>Retry-After</code> period, or 60 seconds when the response does not include one. A provider with a used-up quota or a reported error waits 15 minutes. The session keeps using the new provider. If every provider fails, the search reports the last provider&#39;s error. A provider you chose directly never fails over.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">A provider returns HTTP 429
 → that provider enters cooldown
 → Stackon retries with another provider
 </code></pre></figure>
 <p>If every provider is cooling down, the search fails immediately. Moving a session or restarting its server clears its remembered provider; cooldowns are shared by sessions in the same workspace.</p>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
+<h2 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h2>
 <p>Web searches use the <code>websearch</code> permission action and the search query as the resource. Ask before searches that are not explicitly allowed.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -239,7 +243,7 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>See <a href="/docs/permissions">Permissions</a> for rule order and matching.</p>
-<h2 id="disable"><a class="anchor" href="#disable" aria-hidden="true" tabindex="-1">#</a>Disable</h2>
+<h2 id="disable" tabindex="-1"><a class="anchor" href="#disable" aria-label="Permalink to Disable">#</a>Disable</h2>
 <p>Set <code>websearch</code> to <code>false</code> to remove the web search tool from model requests.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>

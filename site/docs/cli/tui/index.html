@@ -147,9 +147,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>TUI</h1>
-        <p class="docs-lede">Start a session and use the everyday workflows in the terminal interface.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">TUI</h1>
+          <p class="docs-lede">Start a session and use the everyday workflows in the terminal interface.</p>
+        </header>
+
 <p>Run Stackon from your project, type a request, and press <strong>Enter</strong>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">cd </span>~/code/my-project
 <span class="tok-function">stackon</span>
@@ -157,7 +161,7 @@
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Explain how authentication works in this project
 </code></pre></figure>
 <p>Press <strong>Shift+Enter</strong>, <strong>Ctrl+Enter</strong>, <strong>Alt+Enter</strong>, or <strong>Ctrl+J</strong> for a new line. While Stackon is working, <strong>Enter</strong> steers the active session; press <strong>Ctrl+X</strong>, then <strong>Enter</strong> to queue the prompt for later.</p>
-<h2 id="projects-and-directories"><a class="anchor" href="#projects-and-directories" aria-hidden="true" tabindex="-1">#</a>Projects and directories</h2>
+<h2 id="projects-and-directories" tabindex="-1"><a class="anchor" href="#projects-and-directories" aria-label="Permalink to Projects and directories">#</a>Projects and directories</h2>
 <p>The directory you start Stackon in is where it searches files and runs shell commands. Directories in the same Git
 repository, including its worktrees, belong to one project. A directory without version control is its own project.</p>
 <p>Pass a directory to start in another project:</p>
@@ -165,39 +169,39 @@ repository, including its worktrees, belong to one project. A directory without 
 </code></pre></figure>
 <p>Press <strong>Ctrl+O</strong> to open recent sessions and projects. Press <strong>Right</strong> on a project to list its worktrees, and
 <strong>Ctrl+N</strong> there to create a new one.</p>
-<h2 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h2>
+<h2 id="context" tabindex="-1"><a class="anchor" href="#context" aria-label="Permalink to Context">#</a>Context</h2>
 <p>Type <code>@</code> to search for a file, then select it to attach that file to the prompt. Keep typing after <code>@</code> to narrow the results.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Review @src/auth.ts for error handling problems
 </code></pre></figure>
 <p>You can include a line or range after the path.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Explain @src/auth.ts#20-45
 </code></pre></figure>
-<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h2>
+<h2 id="shell" tabindex="-1"><a class="anchor" href="#shell" aria-label="Permalink to Shell">#</a>Shell</h2>
 <p>Type <code>!</code> at the start of an empty prompt to enter shell mode. Enter a command and press <strong>Enter</strong>; press <strong>Esc</strong> to leave shell mode without running one.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">!git status
 </code></pre></figure>
 <p>Shell commands run in the session&#39;s working directory and their output stays in the session.</p>
-<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h2>
+<h2 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h2>
 <p>Type <code>/</code> to list slash commands. Continue typing to filter the list, then press <strong>Enter</strong> to run the selected command.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/models
 </code></pre></figure>
 <p>Common commands include <code>/new</code>, <code>/sessions</code>, <code>/models</code>, <code>/agents</code>, <code>/undo</code>, <code>/redo</code>, and <code>/editor</code>. Press <strong>Ctrl+P</strong> to open the command palette for every action available in the current view.</p>
 <p>After an update, Stackon shows what&#39;s new in the release once on the home screen. Run <code>/highlights</code> to see it again, or set <code>&quot;highlights&quot;: false</code> in <a href="/docs/cli/config#alerts"><code>cli.json</code></a> to stop it from opening automatically.</p>
-<h2 id="side-questions"><a class="anchor" href="#side-questions" aria-hidden="true" tabindex="-1">#</a>Side questions</h2>
+<h2 id="side-questions" tabindex="-1"><a class="anchor" href="#side-questions" aria-label="Permalink to Side questions">#</a>Side questions</h2>
 <p>Run <code>/btw &lt;question&gt;</code> to ask a quick question about the conversation so far. The answer uses the session&#39;s context and current model but is not added to the conversation, so it does not affect later prompts. A <code>/btw</code> indicator shows in the prompt footer while it runs, and the answer opens in a dialog; press <strong>C</strong> to copy it.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/btw why did the test in step 2 fail?
 </code></pre></figure>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>Models</h2>
+<h2 id="models" tabindex="-1"><a class="anchor" href="#models" aria-label="Permalink to Models">#</a>Models</h2>
 <p>Press <strong>Ctrl+X</strong>, then <strong>M</strong> to choose a model, or run <code>/models</code>. Press <strong>F2</strong> to cycle through recently used models.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>A</strong> to choose an agent, or run <code>/agents</code>. Press <strong>Shift+Tab</strong> to cycle agents.</p>
-<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
+<h2 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h2>
 <p>Each session is a separate conversation with its own history and directory. Run <code>/new</code> or press <strong>Ctrl+X</strong>, then <strong>N</strong> to start one for a separate task; earlier sessions stay available. New sessions start in the directory you launched Stackon in, or in the current session&#39;s directory with <a href="/docs/cli/config#sessions"><code>session.new_location</code></a> set to <code>inherit</code>.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>L</strong> or run <code>/sessions</code> to return to an existing session. In that list, <strong>Ctrl+A</strong> switches between sessions in the current directory and sessions in all projects. <strong>Ctrl+O</strong> opens recent sessions and projects together.</p>
 <p>Tabs are enabled by default. Use <strong>Ctrl+Tab</strong> and <strong>Ctrl+Shift+Tab</strong> to move between them, <strong>Ctrl+X</strong> then <strong>W</strong> to close one, and <strong>Ctrl+Shift+T</strong> to reopen the last closed tab.</p>
-<h2 id="history"><a class="anchor" href="#history" aria-hidden="true" tabindex="-1">#</a>History</h2>
+<h2 id="history" tabindex="-1"><a class="anchor" href="#history" aria-label="Permalink to History">#</a>History</h2>
 <p>Press <strong>Ctrl+X</strong>, then <strong>U</strong>, or run <code>/undo</code>, to revert the latest user message and the work that followed it. The reverted prompt returns to the composer so you can edit it.</p>
 <p>Press <strong>Ctrl+X</strong>, then <strong>R</strong>, or run <code>/redo</code>, to restore the reverted work. Sending a new prompt instead accepts the revert and continues from that point.</p>
-<h2 id="editor"><a class="anchor" href="#editor" aria-hidden="true" tabindex="-1">#</a>Editor</h2>
+<h2 id="editor" tabindex="-1"><a class="anchor" href="#editor" aria-label="Permalink to Editor">#</a>Editor</h2>
 <p>Set <code>VISUAL</code> or <code>EDITOR</code>, then press <strong>Ctrl+X</strong>, then <strong>E</strong>, or run <code>/editor</code>, to edit the current prompt in that editor. Save and exit to return the text to the composer, then press <strong>Enter</strong> to send it.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">EDITOR</span><span class="tok-punct">=</span><span class="tok-string">&quot;nvim&quot;</span>
 <span class="tok-function">stackon</span>

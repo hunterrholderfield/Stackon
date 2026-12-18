@@ -144,10 +144,14 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Attachments</h1>
-        <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
-<h2 id="attach"><a class="anchor" href="#attach" aria-hidden="true" tabindex="-1">#</a>Attach</h2>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Attachments</h1>
+          <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
+        </header>
+
+<h2 id="attach" tabindex="-1"><a class="anchor" href="#attach" aria-label="Permalink to Attach">#</a>Attach</h2>
 <p>Attach a local file, then ask Stackon to use it in your prompt. In the desktop
 or web client, choose <strong>Attach file</strong>, paste a file, or drag it into the prompt.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Summarize the attached README.md and list the required setup steps.
@@ -157,7 +161,7 @@ apply lower client-side limits.</p>
 <div class="callout callout-warning" role="note"><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
 provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the
 request.</p>
-</div><h2 id="syntax"><a class="anchor" href="#syntax" aria-hidden="true" tabindex="-1">#</a>Syntax</h2>
+</div><h2 id="syntax" tabindex="-1"><a class="anchor" href="#syntax" aria-label="Permalink to Syntax">#</a>Syntax</h2>
 <p>V2 prompt and command inputs describe an attachment with a <code>uri</code> and optional
 <code>name</code> and <code>description</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -179,7 +183,7 @@ lines.</p>
 </code></pre></figure>
 <p>HTTP and HTTPS attachment URLs are not supported. See the generated
 <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for programmatic prompt submission.</p>
-<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>Formats</h2>
+<h2 id="formats" tabindex="-1"><a class="anchor" href="#formats" aria-label="Permalink to Formats">#</a>Formats</h2>
 <p>Current V2 sessions make these attachment types visible to the model:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -220,7 +224,7 @@ PNG before attaching it.</p>
 URLs, unreadable paths, paths other than files or directories, and decoded
 attachments over 20 MiB. Media type is detected from the bytes, so changing a
 filename or <code>data:</code> URL media type does not make an unsupported binary visible.</p>
-<h2 id="images"><a class="anchor" href="#images" aria-hidden="true" tabindex="-1">#</a>Images</h2>
+<h2 id="images" tabindex="-1"><a class="anchor" href="#images" aria-label="Permalink to Images">#</a>Images</h2>
 <p>Configure image normalization in <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -276,7 +280,7 @@ filename or <code>data:</code> URL media type does not make an unsupported binar
 </code></pre></figure>
 <p>These settings apply both to supported images attached to prompts and to images
 returned by the built-in <code>read</code> tool.</p>
-<h2 id="processing"><a class="anchor" href="#processing" aria-hidden="true" tabindex="-1">#</a>Processing</h2>
+<h2 id="processing" tabindex="-1"><a class="anchor" href="#processing" aria-label="Permalink to Processing">#</a>Processing</h2>
 <p>The <code>read</code> tool recognizes PNG, JPEG, GIF, and WebP by their contents and reads
 up to 20 MiB of source image data. It checks width, height, and Base64 length
 against the configured image limits.</p>
@@ -297,7 +301,7 @@ Result: Image processing fails
 <p>If the image resizer is unavailable, Stackon passes the original image through
 unchanged. Image settings are therefore processing limits, not an upload or
 security boundary.</p>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
+<h2 id="limits" tabindex="-1"><a class="anchor" href="#limits" aria-label="Permalink to Limits">#</a>Limits</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>

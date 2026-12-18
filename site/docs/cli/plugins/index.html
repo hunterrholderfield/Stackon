@@ -134,9 +134,13 @@
     </details>
     
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI plugins</h1>
-        <p class="docs-lede">Load TUI plugins from your Stackon config in the CLI, and add CLI-only plugins and their options in cli.json.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI plugins</h1>
+          <p class="docs-lede">Load TUI plugins from your Stackon config in the CLI, and add CLI-only plugins and their options in cli.json.</p>
+        </header>
+
 <p>Plugins configured in <code>opencode.json(c)</code> that expose a TUI component are loaded automatically by the CLI. To learn how
 to build plugins, see <a href="/docs/build/plugins">Building plugins</a>. You do not need to add the same package to <code>cli.json</code>. The CLI
 gets the active plugin list from the connected Stackon server, so this also works when the server is remote.</p>

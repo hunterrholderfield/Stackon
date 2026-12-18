@@ -157,9 +157,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Agents</h1>
-        <p class="docs-lede">Define reusable agents in Markdown or config, each with its own system prompt, model, permissions, and mode.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Agents</h1>
+          <p class="docs-lede">Define reusable agents in Markdown or config, each with its own system prompt, model, permissions, and mode.</p>
+        </header>
+
 <p>Create a Markdown file to add a reusable agent. This example adds a read-only reviewer that the main agent can launch for code reviews:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/agents/reviewer.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
 <span class="tok-key">description</span><span class="tok-punct">: </span>Reviews changes for correctness and regressions
@@ -180,7 +184,7 @@ Review the current changes. List findings in severity order with file and line r
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Use the reviewer subagent to review my current changes.
 </code></pre></figure>
 <p>An agent combines a system prompt, model preference, permissions, and display details into a named assistant profile.</p>
-<h2 id="locations"><a class="anchor" href="#locations" aria-hidden="true" tabindex="-1">#</a>Locations</h2>
+<h2 id="locations" tabindex="-1"><a class="anchor" href="#locations" aria-label="Permalink to Locations">#</a>Locations</h2>
 <p>Save Markdown agents globally for all projects or inside a project:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/agents/&lt;name&gt;.md
 .opencode/agents/&lt;name&gt;.md
@@ -189,8 +193,8 @@ Review the current changes. List findings in severity order with file and line r
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">.opencode/agents/team/reviewer.md  →  team/reviewer
 </code></pre></figure>
 <p>To set the agent ID explicitly instead of deriving it from the file path, add a string <code>name</code> field to the Markdown frontmatter. Any <code>agents.&lt;id&gt;</code> entry in <code>opencode.jsonc</code> must match that same ID to merge with the file, or omit <code>name</code> to keep the path-derived ID.</p>
-<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>Formats</h2>
-<h3 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true" tabindex="-1">#</a>Markdown</h3>
+<h2 id="formats" tabindex="-1"><a class="anchor" href="#formats" aria-label="Permalink to Formats">#</a>Formats</h2>
+<h3 id="markdown" tabindex="-1"><a class="anchor" href="#markdown" aria-label="Permalink to Markdown">#</a>Markdown</h3>
 <p>Frontmatter accepts the same fields as an <code>agents</code> configuration entry, plus an optional <code>name</code> string that overrides the path-derived agent ID. The Markdown body becomes the agent&#39;s <code>system</code> prompt:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/agents/explainer.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
 <span class="tok-key">description</span><span class="tok-punct">: </span>Explains code without changing it
@@ -200,7 +204,7 @@ Review the current changes. List findings in severity order with file and line r
 Explain the relevant code with short examples. Do not edit files.
 </code></pre></figure>
 <p>V1 frontmatter fields are deprecated. See <a href="https://opencode.ai/docs/migrate-v1#agent-files" rel="noopener">Agent files</a> for how files that still use them are read.</p>
-<h3 id="jsonc"><a class="anchor" href="#jsonc" aria-hidden="true" tabindex="-1">#</a>JSONC</h3>
+<h3 id="jsonc" tabindex="-1"><a class="anchor" href="#jsonc" aria-label="Permalink to JSONC">#</a>JSONC</h3>
 <p>Define agents under <code>agents</code> in any <a href="/docs/config">Stackon configuration file</a>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -216,7 +220,7 @@ Explain the relevant code with short examples. Do not edit files.
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true" tabindex="-1">#</a>Selection</h2>
+<h2 id="selection" tabindex="-1"><a class="anchor" href="#selection" aria-label="Permalink to Selection">#</a>Selection</h2>
 <p>Set the primary agent used when a session has not selected one:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -227,7 +231,7 @@ Explain the relevant code with short examples. Do not edit files.
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The selected default must exist, be visible, and support primary use. Otherwise Stackon uses <code>build</code>, then the first visible primary-capable agent. Changing this setting does not replace the agent stored on an existing session.</p>
-<h2 id="modes"><a class="anchor" href="#modes" aria-hidden="true" tabindex="-1">#</a>Modes</h2>
+<h2 id="modes" tabindex="-1"><a class="anchor" href="#modes" aria-label="Permalink to Modes">#</a>Modes</h2>
 <p>Set <code>mode</code> according to where the agent should run:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>
@@ -270,7 +274,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="built-ins"><a class="anchor" href="#built-ins" aria-hidden="true" tabindex="-1">#</a>Built-ins</h2>
+<h2 id="built-ins" tabindex="-1"><a class="anchor" href="#built-ins" aria-label="Permalink to Built-ins">#</a>Built-ins</h2>
 <p>Stackon includes these visible agents:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -313,7 +317,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Hidden <code>compaction</code>, <code>title</code>, and <code>summary</code> agents perform maintenance and cannot be selected directly. V2 has no built-in <code>scout</code> agent.</p>
-<h2 id="merging"><a class="anchor" href="#merging" aria-hidden="true" tabindex="-1">#</a>Merging</h2>
+<h2 id="merging" tabindex="-1"><a class="anchor" href="#merging" aria-label="Permalink to Merging">#</a>Merging</h2>
 <p>Agent definitions merge in configuration order. Later scalar values replace earlier values, request maps merge by key, and permission rules append:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
@@ -329,16 +333,16 @@ which agents it may launch; the child uses its own configured permissions.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Global <code>permissions</code> apply before agent-specific rules, so later agent rules can refine them.</p>
-<h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
-<h3 id="description"><a class="anchor" href="#description" aria-hidden="true" tabindex="-1">#</a>Description</h3>
+<h2 id="options" tabindex="-1"><a class="anchor" href="#options" aria-label="Permalink to Options">#</a>Options</h2>
+<h3 id="description" tabindex="-1"><a class="anchor" href="#description" aria-label="Permalink to Description">#</a>Description</h3>
 <p><code>description</code> explains the agent&#39;s purpose. Add it to subagents because Stackon shows it to the model choosing which agent to launch:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">description</span><span class="tok-punct">: </span>Reviews database migrations for safety
 </code></pre></figure>
-<h3 id="mode"><a class="anchor" href="#mode" aria-hidden="true" tabindex="-1">#</a>Mode</h3>
+<h3 id="mode" tabindex="-1"><a class="anchor" href="#mode" aria-label="Permalink to Mode">#</a>Mode</h3>
 <p><code>mode</code> accepts <code>primary</code>, <code>subagent</code>, or <code>all</code>. When omitted on a new custom agent, it defaults to <code>primary</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">mode</span><span class="tok-punct">: </span>all
 </code></pre></figure>
-<h3 id="model"><a class="anchor" href="#model" aria-hidden="true" tabindex="-1">#</a>Model</h3>
+<h3 id="model" tabindex="-1"><a class="anchor" href="#model" aria-label="Permalink to Model">#</a>Model</h3>
 <p><code>model</code> uses <code>provider/model</code> with an optional <code>#variant</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">model</span><span class="tok-punct">: </span>anthropic/claude-sonnet-5-5#high
 </code></pre></figure>
@@ -359,7 +363,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
 <li>A subagent uses its configured model, or inherits the parent session&#39;s model when none is configured.</li>
 <li>A session stores its selected model separately. Selecting a primary agent by ID does not change that model.</li>
 </ul>
-<h3 id="system"><a class="anchor" href="#system" aria-hidden="true" tabindex="-1">#</a>System</h3>
+<h3 id="system" tabindex="-1"><a class="anchor" href="#system" aria-label="Permalink to System">#</a>System</h3>
 <p><code>system</code> sets the agent&#39;s system prompt. A non-empty value replaces the provider&#39;s base prompt for that agent:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>
@@ -368,7 +372,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Project instructions, skills, references, and other instruction sources are still added. In a Markdown agent, put this text in the document body instead of a <code>system</code> frontmatter field.</p>
-<h3 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h3>
+<h3 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h3>
 <p><code>permissions</code> is an ordered list of matching rules:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>
@@ -438,21 +442,21 @@ which agents it may launch; the child uses its own configured permissions.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;read&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;~/notes/**&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Shell resources remain raw command text and do not expand those values.</p>
-<h3 id="steps"><a class="anchor" href="#steps" aria-hidden="true" tabindex="-1">#</a>Steps</h3>
+<h3 id="steps" tabindex="-1"><a class="anchor" href="#steps" aria-label="Permalink to Steps">#</a>Steps</h3>
 <p><code>steps</code> sets a positive maximum number of model steps:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">steps</span><span class="tok-punct">: </span><span class="tok-number">8</span>
 </code></pre></figure>
 <p>On the final step, Stackon removes tools and asks the model to summarize in text. New user input resets the allowance.</p>
-<h3 id="hidden"><a class="anchor" href="#hidden" aria-hidden="true" tabindex="-1">#</a>Hidden</h3>
+<h3 id="hidden" tabindex="-1"><a class="anchor" href="#hidden" aria-label="Permalink to Hidden">#</a>Hidden</h3>
 <p><code>hidden</code> removes an agent from normal listings, interactive discovery, and the subagent catalog:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">hidden</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
 </code></pre></figure>
 <p>This controls visibility, not security. Use permissions to restrict behavior.</p>
-<h3 id="color"><a class="anchor" href="#color" aria-hidden="true" tabindex="-1">#</a>Color</h3>
+<h3 id="color" tabindex="-1"><a class="anchor" href="#color" aria-label="Permalink to Color">#</a>Color</h3>
 <p><code>color</code> sets the agent&#39;s UI color using a six-digit hex value:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">color</span><span class="tok-punct">: </span><span class="tok-string">&quot;#ff6b6b&quot;</span>
 </code></pre></figure>
-<h3 id="disabled"><a class="anchor" href="#disabled" aria-hidden="true" tabindex="-1">#</a>Disabled</h3>
+<h3 id="disabled" tabindex="-1"><a class="anchor" href="#disabled" aria-label="Permalink to Disabled">#</a>Disabled</h3>
 <p><code>disabled</code> removes a built-in or custom agent at that point in configuration loading:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>
@@ -460,7 +464,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="request"><a class="anchor" href="#request" aria-hidden="true" tabindex="-1">#</a>Request</h3>
+<h3 id="request" tabindex="-1"><a class="anchor" href="#request" aria-label="Permalink to Request">#</a>Request</h3>
 <p><code>request</code> accepts per-agent header and JSON body overlays:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;agents&quot;</span><span class="tok-punct">: {</span>

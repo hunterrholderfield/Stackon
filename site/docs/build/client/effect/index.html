@@ -143,14 +143,18 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
-        <h1>Effect client</h1>
-        <p class="docs-lede">Call the Stackon HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
+
+          <h1 tabindex="-1">Effect client</h1>
+          <p class="docs-lede">Call the Stackon HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams.</p>
+        </header>
+
 <p><code>@opencode/client/effect</code> is the Effect-native client for the Stackon HTTP API. It returns typed Effects and Streams
 and decodes responses into Stackon schema values.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">bun </span>add @opencode/client effect@4.0.1
 </code></pre></figure>
-<h2 id="create-a-client"><a class="anchor" href="#create-a-client" aria-hidden="true" tabindex="-1">#</a>Create a client</h2>
+<h2 id="create-a-client" tabindex="-1"><a class="anchor" href="#create-a-client" aria-label="Permalink to Create a client">#</a>Create a client</h2>
 <p>Create a client with the server URL, then call methods grouped by API resource.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>AbsolutePath<span class="tok-punct">, </span>Location<span class="tok-punct">, </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -170,7 +174,7 @@ and decodes responses into Stackon schema values.</p>
 
 <span class="tok-keyword">const </span>session <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">)))</span>
 </code></pre></figure>
-<h2 id="headers-and-requests"><a class="anchor" href="#headers-and-requests" aria-hidden="true" tabindex="-1">#</a>Headers and requests</h2>
+<h2 id="headers-and-requests" tabindex="-1"><a class="anchor" href="#headers-and-requests" aria-label="Permalink to Headers and requests">#</a>Headers and requests</h2>
 <p>Configure default headers on the supplied <code>HttpClient</code>. Native operations use
 normal Effect interruption for cancellation. RPC methods additionally accept
 per-call location, header, and signal options.</p>
@@ -188,7 +192,7 @@ per-call location, header, and signal options.</p>
 
 <span class="tok-keyword">const </span>sessions <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h2 id="stream-events"><a class="anchor" href="#stream-events" aria-hidden="true" tabindex="-1">#</a>Stream events</h2>
+<h2 id="stream-events" tabindex="-1"><a class="anchor" href="#stream-events" aria-label="Permalink to Stream events">#</a>Stream events</h2>
 <p>Streaming operations such as <code>event.subscribe()</code> and <code>experimental.session.log()</code> return Effect Streams.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect<span class="tok-punct">, </span>Stream <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
@@ -201,7 +205,7 @@ a Stream does not connect; consuming it does. Stopping one consumer leaves other
 running, and the last consumer leaving closes the source. Source EOF or failure
 ends current subscriptions without automatic retry or replay. Late native consumers
 receive the current connection marker before live events.</p>
-<h2 id="plugin-rpc"><a class="anchor" href="#plugin-rpc" aria-hidden="true" tabindex="-1">#</a>Plugin RPC</h2>
+<h2 id="plugin-rpc" tabindex="-1"><a class="anchor" href="#plugin-rpc" aria-label="Permalink to Plugin RPC">#</a>Plugin RPC</h2>
 <p>Use the same shared contract as Promise clients and server plugins:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;opencode-acme-plugin/rpc&quot;</span>
 
@@ -227,7 +231,7 @@ RPC&#39;s events from all locations, each with required <code>location</code> an
 prefixed type such as <code>rpc.acme.updated</code>. This differs from server-plugin handles,
 which are fixed to their own location. See <a href="/docs/build/plugins/effect/rpc">Effect plugin RPC</a> for
 definitions, schemas, registration, and live subscription semantics.</p>
-<h2 id="local-background-service"><a class="anchor" href="#local-background-service" aria-hidden="true" tabindex="-1">#</a>Local background service</h2>
+<h2 id="local-background-service" tabindex="-1"><a class="anchor" href="#local-background-service" aria-label="Permalink to Local background service">#</a>Local background service</h2>
 <p>The Node-only <code>@opencode/client/effect/service</code> entrypoint discovers, starts, authenticates, and stops the local
 background service as Effects.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">bun </span>add @effect/platform-node@4.0.1

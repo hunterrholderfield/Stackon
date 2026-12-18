@@ -148,12 +148,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
-        <h1>Effect plugin RPC</h1>
-        <p class="docs-lede">Expose an Effect plugin's methods and events as typed Effects and Streams.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
+
+          <h1 tabindex="-1">Effect plugin RPC</h1>
+          <p class="docs-lede">Expose an Effect plugin's methods and events as typed Effects and Streams.</p>
+        </header>
+
 <p>Effect plugins can expose methods and events that return typed Effects and
 Streams.</p>
-<h2 id="define"><a class="anchor" href="#define" aria-hidden="true" tabindex="-1">#</a>Define</h2>
+<h2 id="define" tabindex="-1"><a class="anchor" href="#define" aria-label="Permalink to Define">#</a>Define</h2>
 <p>Use <code>Rpc.define</code> with Effect Schema to define the RPC.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/rpc.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Rpc <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/rpc&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Schema <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -176,12 +180,12 @@ Streams.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="validation"><a class="anchor" href="#validation" aria-hidden="true" tabindex="-1">#</a>Validation</h3>
+<h3 id="validation" tabindex="-1"><a class="anchor" href="#validation" aria-label="Permalink to Validation">#</a>Validation</h3>
 <p>Effect Schema validates values and infers their TypeScript types.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">input<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">})</span>
 </code></pre></figure>
 <p>JSON Schema and Standard Schema are also supported.</p>
-<h3 id="input-and-output"><a class="anchor" href="#input-and-output" aria-hidden="true" tabindex="-1">#</a>Input and output</h3>
+<h3 id="input-and-output" tabindex="-1"><a class="anchor" href="#input-and-output" aria-label="Permalink to Input and output">#</a>Input and output</h3>
 <p>Use <code>input</code> for the method argument and <code>output</code> for its return value. Both
 are required. When a method takes or returns nothing, use <code>Schema.Struct({})</code>,
 call it with <code>{}</code> and return <code>{}</code>.</p>
@@ -190,13 +194,13 @@ call it with <code>{}</code> and return <code>{}</code>.</p>
   output<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="errors"><a class="anchor" href="#errors" aria-hidden="true" tabindex="-1">#</a>Errors</h3>
+<h3 id="errors" tabindex="-1"><a class="anchor" href="#errors" aria-label="Permalink to Errors">#</a>Errors</h3>
 <p>Add expected failures to <code>errors</code>. Each key becomes the error&#39;s <code>type</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">errors<span class="tok-punct">: {</span>
   not_found<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<h3 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h3>
 <p>Add events to the top-level <code>events</code> map. Event data must be an object. The map
 is required; use <code>events: {}</code> when the RPC has no events.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">events<span class="tok-punct">: {</span>
@@ -205,7 +209,7 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="implement"><a class="anchor" href="#implement" aria-hidden="true" tabindex="-1">#</a>Implement</h2>
+<h2 id="implement" tabindex="-1"><a class="anchor" href="#implement" aria-label="Permalink to Implement">#</a>Implement</h2>
 <p>Register the implementation from the plugin Effect:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/effect&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -235,9 +239,9 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
 </code></pre></figure>
 <p>The error map becomes the error type of each method Effect. Use
 <code>context.error(...)</code> to create a declared error.</p>
-<h2 id="call"><a class="anchor" href="#call" aria-hidden="true" tabindex="-1">#</a>Call</h2>
+<h2 id="call" tabindex="-1"><a class="anchor" href="#call" aria-label="Permalink to Call">#</a>Call</h2>
 <p>Once the RPC is registered, it can be called over HTTP or from another plugin.</p>
-<h3 id="http"><a class="anchor" href="#http" aria-hidden="true" tabindex="-1">#</a>HTTP</h3>
+<h3 id="http" tabindex="-1"><a class="anchor" href="#http" aria-label="Permalink to HTTP">#</a>HTTP</h3>
 <p>Create the Effect client, then create the RPC subclient:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -252,7 +256,7 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
 
 <span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">)))</span>
 </code></pre></figure>
-<h3 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>Plugin</h3>
+<h3 id="plugin" tabindex="-1"><a class="anchor" href="#plugin" aria-label="Permalink to Plugin">#</a>Plugin</h3>
 <p>Another Effect plugin can create a local subclient from its context:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
@@ -263,7 +267,7 @@ effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><spa
     <span class="tok-keyword">yield* </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span>result<span class="tok-punct">.</span>text<span class="tok-punct">)</span>
   <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">)</span>
 </code></pre></figure>
-<h3 id="subscribe"><a class="anchor" href="#subscribe" aria-hidden="true" tabindex="-1">#</a>Subscribe</h3>
+<h3 id="subscribe" tabindex="-1"><a class="anchor" href="#subscribe" aria-label="Permalink to Subscribe">#</a>Subscribe</h3>
 <p>RPC events are Streams. Subscribe by event name and run the Stream in a scoped
 fiber:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect<span class="tok-punct">, </span>Stream <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>

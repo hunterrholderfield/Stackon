@@ -160,9 +160,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
-        <h1>Building TUI plugins</h1>
-        <p class="docs-lede">Build the TUI part of a Stackon plugin for the terminal UI using @opencode/plugin/tui.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
+
+          <h1 tabindex="-1">Building TUI plugins</h1>
+          <p class="docs-lede">Build the TUI part of a Stackon plugin for the terminal UI using @opencode/plugin/tui.</p>
+        </header>
+
 <p>TUI plugins extend the terminal UI with commands, routes, slots, Markdown renderers, notifications, and local state. A
 TUI plugin is the <code>./tui</code> part of a <a href="/docs/build/plugins">plugin package</a>, usually beside a <a href="/docs/build/plugins/server">server
 part</a>.</p>
@@ -177,7 +181,7 @@ part</a>.</p>
 </code></pre></figure>
 <p>Import <code>@opencode/plugin/tui</code> directly. Stackon resolves this import at runtime, so local TUI plugins do not need an
 absolute path to a Stackon checkout.</p>
-<h2 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h2>
+<h2 id="context" tabindex="-1"><a class="anchor" href="#context" aria-label="Permalink to Context">#</a>Context</h2>
 <p><code>setup</code> receives configuration, app metadata, the current location, the Stackon client, cached data, theme tokens, the
 OpenTUI renderer, and the UI APIs documented below.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-function">setup</span><span class="tok-punct">(</span>context<span class="tok-punct">) {</span>
@@ -196,14 +200,14 @@ OpenTUI renderer, and the UI APIs documented below.</p>
   <span class="tok-keyword">return </span><span class="tok-punct">() </span><span class="tok-keyword">=&gt; </span><span class="tok-function">stop</span><span class="tok-punct">()</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="client"><a class="anchor" href="#client" aria-hidden="true" tabindex="-1">#</a>Client</h2>
+<h2 id="client" tabindex="-1"><a class="anchor" href="#client" aria-label="Permalink to Client">#</a>Client</h2>
 <p><code>context.client</code> is the generated Stackon client and can call the connected server, including a remote server.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>response <span class="tok-punct">= </span><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>client<span class="tok-punct">.</span>plugin<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">({</span>
   <span class="tok-key">location</span><span class="tok-punct">: </span>context<span class="tok-punct">.</span>location <span class="tok-punct">?? </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>location<span class="tok-punct">.</span><span class="tok-function">default</span><span class="tok-punct">(),</span>
 <span class="tok-punct">})</span>
 <span class="tok-keyword">const </span>plugins <span class="tok-punct">= </span>response<span class="tok-punct">.</span>data
 </code></pre></figure>
-<h2 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h2>
+<h2 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h2>
 <p>Use <code>data.on</code> for one typed event or <code>data.listen</code> for every server event; both return an unsubscribe function.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>stopPermission <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span><span class="tok-function">on</span><span class="tok-punct">(</span><span class="tok-string">&quot;permission.asked&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
   context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>toast<span class="tok-punct">.</span><span class="tok-function">show</span><span class="tok-punct">({ </span><span class="tok-key">message</span><span class="tok-punct">: </span><span class="tok-string">`Permission </span><span class="tok-punct">${</span><span class="tok-string">event</span><span class="tok-punct">.</span><span class="tok-string">data</span><span class="tok-punct">.</span><span class="tok-string">id</span><span class="tok-punct">}</span><span class="tok-string">` </span><span class="tok-punct">})</span>
@@ -215,7 +219,7 @@ OpenTUI renderer, and the UI APIs documented below.</p>
   <span class="tok-function">stopAll</span><span class="tok-punct">()</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h2>
+<h2 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h2>
 <p>Session data exposes list, lookup, hierarchy, cost, status, synchronization, and invalidation.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>sessions <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>session <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">(</span>sessionID<span class="tok-punct">)</span>
@@ -253,7 +257,7 @@ context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>sessi
   context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>session<span class="tok-punct">.</span>form<span class="tok-punct">.</span><span class="tok-function">invalidate</span><span class="tok-punct">(</span>sessionID<span class="tok-punct">, </span>location<span class="tok-punct">)</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="projects-and-shells"><a class="anchor" href="#projects-and-shells" aria-hidden="true" tabindex="-1">#</a>Projects and shells</h2>
+<h2 id="projects-and-shells" tabindex="-1"><a class="anchor" href="#projects-and-shells" aria-label="Permalink to Projects and shells">#</a>Projects and shells</h2>
 <p>Projects and saved permissions support list, lookup, sync, and invalidate operations.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>project<span class="tok-punct">.</span><span class="tok-function">sync</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>projects <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>project<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
@@ -270,7 +274,7 @@ context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>proje
 <span class="tok-keyword">const </span>shell <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>shell<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">(</span>shellID<span class="tok-punct">)</span>
 context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>shell<span class="tok-punct">.</span><span class="tok-function">invalidate</span><span class="tok-punct">(</span>context<span class="tok-punct">.</span>location<span class="tok-punct">)</span>
 </code></pre></figure>
-<h2 id="location-data"><a class="anchor" href="#location-data" aria-hidden="true" tabindex="-1">#</a>Location data</h2>
+<h2 id="location-data" tabindex="-1"><a class="anchor" href="#location-data" aria-label="Permalink to Location data">#</a>Location data</h2>
 <p>Location state exposes the default location and refresh controls.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>location <span class="tok-punct">= </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>location<span class="tok-punct">.</span><span class="tok-function">default</span><span class="tok-punct">()</span>
 <span class="tok-keyword">await </span>context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>location<span class="tok-punct">.</span><span class="tok-function">sync</span><span class="tok-punct">(</span>location<span class="tok-punct">)</span>
@@ -309,7 +313,7 @@ context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>locat
 
 context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>location<span class="tok-punct">.</span>model<span class="tok-punct">.</span><span class="tok-function">invalidate</span><span class="tok-punct">(</span>location<span class="tok-punct">)</span>
 </code></pre></figure>
-<h2 id="attention"><a class="anchor" href="#attention" aria-hidden="true" tabindex="-1">#</a>Attention</h2>
+<h2 id="attention" tabindex="-1"><a class="anchor" href="#attention" aria-label="Permalink to Attention">#</a>Attention</h2>
 <p>Attention requests can show a system notification, play a configured sound, or do both based on terminal focus.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>attention<span class="tok-punct">.</span><span class="tok-function">notify</span><span class="tok-punct">({</span>
   <span class="tok-key">title</span><span class="tok-punct">: </span><span class="tok-string">&quot;Stackon&quot;</span><span class="tok-punct">,</span>
@@ -319,7 +323,7 @@ context<span class="tok-punct">.</span>data<span class="tok-punct">.</span>locat
 <span class="tok-punct">})</span>
 console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>result<span class="tok-punct">.</span>ok<span class="tok-punct">, </span>result<span class="tok-punct">.</span>notification<span class="tok-punct">, </span>result<span class="tok-punct">.</span>sound<span class="tok-punct">, </span>result<span class="tok-punct">.</span>skipped<span class="tok-punct">)</span>
 </code></pre></figure>
-<h2 id="theme-and-renderer"><a class="anchor" href="#theme-and-renderer" aria-hidden="true" tabindex="-1">#</a>Theme and renderer</h2>
+<h2 id="theme-and-renderer" tabindex="-1"><a class="anchor" href="#theme-and-renderer" aria-label="Permalink to Theme and renderer">#</a>Theme and renderer</h2>
 <p>Use semantic theme tokens with OpenTUI elements and pass <code>context.renderer</code> to renderer-specific helpers.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">const </span><span class="tok-function">Status </span><span class="tok-punct">= () </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">&lt;</span><span class="tok-keyword">text </span><span class="tok-key">fg</span><span class="tok-punct">={</span>context<span class="tok-punct">.</span>theme<span class="tok-punct">.</span>text<span class="tok-punct">.</span>base<span class="tok-punct">}&gt;</span>Ready<span class="tok-punct">&lt;/</span><span class="tok-keyword">text</span><span class="tok-punct">&gt;</span>
 <span class="tok-keyword">const </span>renderer <span class="tok-punct">= </span>context<span class="tok-punct">.</span>renderer
@@ -335,7 +339,7 @@ context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span><span c
 <p>To read the layout style of a renderable, call the method with the Yoga Node getter&#39;s name, such as
 <code>box.getPadding(Yoga.Edge.Bottom)</code> or <code>box.getMaxWidth()</code>. Host renderables are not part of the plugin API. Their
 structure and styles can change in any release.</p>
-<h3 id="plugins-built-for-opentui-05"><a class="anchor" href="#plugins-built-for-opentui-05" aria-hidden="true" tabindex="-1">#</a>Plugins built for OpenTUI 0.5</h3>
+<h3 id="plugins-built-for-opentui-05" tabindex="-1"><a class="anchor" href="#plugins-built-for-opentui-05" aria-label="Permalink to Plugins built for OpenTUI 0.5">#</a>Plugins built for OpenTUI 0.5</h3>
 <p>Stackon runs plugins with its own OpenTUI. Since OpenTUI 0.6:</p>
 <ul>
 <li><code>SyntaxStyle.create()</code>, <code>SyntaxStyle.fromStyles()</code>, <code>SyntaxStyle.fromTheme()</code>, <code>TextBuffer.create()</code>, and
@@ -353,7 +357,7 @@ style that a getter reports as unset (<code>Unit.Undefined</code>), assign <code
 later.</li>
 </ul>
 <p>The <a href="https://opentui.com/docs/releases/0.6.0" rel="noopener">OpenTUI 0.6.0 release notes</a> list every change.</p>
-<h2 id="solid-components"><a class="anchor" href="#solid-components" aria-hidden="true" tabindex="-1">#</a>Solid components</h2>
+<h2 id="solid-components" tabindex="-1"><a class="anchor" href="#solid-components" aria-label="Permalink to Solid components">#</a>Solid components</h2>
 <p>Use <code>usePlugin</code> to access the current context inside JSX rendered by a route, dialog, or slot.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>usePlugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/tui&quot;</span>
 
@@ -362,7 +366,7 @@ later.</li>
   <span class="tok-keyword">return </span><span class="tok-punct">&lt;</span><span class="tok-keyword">text </span><span class="tok-key">fg</span><span class="tok-punct">={</span>context<span class="tok-punct">.</span>theme<span class="tok-punct">.</span>text<span class="tok-punct">.</span>base<span class="tok-punct">}&gt;{</span>context<span class="tok-punct">.</span>app<span class="tok-punct">.</span>version<span class="tok-punct">}&lt;/</span><span class="tok-keyword">text</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true" tabindex="-1">#</a>Markdown</h2>
+<h2 id="markdown" tabindex="-1"><a class="anchor" href="#markdown" aria-label="Permalink to Markdown">#</a>Markdown</h2>
 <p>Register a fenced-code renderer by language; the returned function unregisters it.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>unregister <span class="tok-punct">= </span>context<span class="tok-punct">.</span>markdown<span class="tok-punct">.</span><span class="tok-function">registerCodeBlockRenderer</span><span class="tok-punct">(</span><span class="tok-string">&quot;acme&quot;</span><span class="tok-punct">, (</span>_token<span class="tok-punct">, </span>render<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>render<span class="tok-punct">.</span><span class="tok-function">defaultRender</span><span class="tok-punct">())</span>
 <span class="tok-keyword">return </span>unregister
@@ -370,7 +374,7 @@ later.</li>
 <p>Register an inline math renderer to draw <code>$…$</code> and <code>\(…\)</code> in rendered Markdown. It gets the TeX without its delimiters and returns one row of text, or <code>undefined</code> to show the TeX as typed. With one registered, <code>$$…$$</code> and <code>\[…\]</code> reach the <code>math</code> code-block renderer. The last plugin to register wins.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">context<span class="tok-punct">.</span>markdown<span class="tok-punct">.</span><span class="tok-function">registerInlineMathRenderer</span><span class="tok-punct">((</span>tex<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">(</span>tex <span class="tok-punct">=== </span><span class="tok-string">&quot;</span><span class="tok-literal">\\</span><span class="tok-string">pi&quot; </span><span class="tok-punct">? </span><span class="tok-string">&quot;π&quot; </span><span class="tok-punct">: </span><span class="tok-literal">undefined</span><span class="tok-punct">))</span>
 </code></pre></figure>
-<h2 id="commands-and-keymaps"><a class="anchor" href="#commands-and-keymaps" aria-hidden="true" tabindex="-1">#</a>Commands and keymaps</h2>
+<h2 id="commands-and-keymaps" tabindex="-1"><a class="anchor" href="#commands-and-keymaps" aria-label="Permalink to Commands and keymaps">#</a>Commands and keymaps</h2>
 <p>Register palette, slash, and keyboard commands in a reactive keymap layer.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">context<span class="tok-punct">.</span>keymap<span class="tok-punct">.</span><span class="tok-function">layer</span><span class="tok-punct">(() </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">({</span>
   <span class="tok-key">mode</span><span class="tok-punct">: </span><span class="tok-string">&quot;global&quot;</span><span class="tok-punct">,</span>
@@ -421,7 +425,7 @@ later.</li>
 <span class="tok-keyword">const </span>popMode <span class="tok-punct">= </span>context<span class="tok-punct">.</span>keymap<span class="tok-punct">.</span>mode<span class="tok-punct">.</span><span class="tok-function">push</span><span class="tok-punct">(</span><span class="tok-string">&quot;acme-search&quot;</span><span class="tok-punct">)</span>
 <span class="tok-function">popMode</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Durable storage persists JSON across restarts and synchronizes across TUI instances.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span><span class="tok-punct">[</span>settings<span class="tok-punct">, </span>updateSettings<span class="tok-punct">] = </span>context<span class="tok-punct">.</span>storage<span class="tok-punct">.</span><span class="tok-function">store</span><span class="tok-punct">(</span><span class="tok-string">&quot;settings&quot;</span><span class="tok-punct">, {</span>
   <span class="tok-key">initial</span><span class="tok-punct">: { </span><span class="tok-key">compact</span><span class="tok-punct">: </span><span class="tok-literal">false </span><span class="tok-punct">},</span>
@@ -438,7 +442,7 @@ later.</li>
   draft<span class="tok-punct">.</span>count<span class="tok-punct">++</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="dialogs-and-toasts"><a class="anchor" href="#dialogs-and-toasts" aria-hidden="true" tabindex="-1">#</a>Dialogs and toasts</h2>
+<h2 id="dialogs-and-toasts" tabindex="-1"><a class="anchor" href="#dialogs-and-toasts" aria-label="Permalink to Dialogs and toasts">#</a>Dialogs and toasts</h2>
 <p>Use promise-based dialogs for alerts, confirmations, text input, and selection.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>dialog<span class="tok-punct">.</span><span class="tok-function">alert</span><span class="tok-punct">({ </span><span class="tok-key">title</span><span class="tok-punct">: </span><span class="tok-string">&quot;Acme&quot;</span><span class="tok-punct">, </span><span class="tok-key">message</span><span class="tok-punct">: </span><span class="tok-string">&quot;Ready&quot; </span><span class="tok-punct">})</span>
 <span class="tok-keyword">const </span>confirmed <span class="tok-punct">= </span><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>dialog<span class="tok-punct">.</span><span class="tok-function">confirm</span><span class="tok-punct">({</span>
@@ -456,7 +460,7 @@ later.</li>
   <span class="tok-punct">],</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="select-search"><a class="anchor" href="#select-search" aria-hidden="true" tabindex="-1">#</a>Select search</h3>
+<h3 id="select-search" tabindex="-1"><a class="anchor" href="#select-search" aria-label="Permalink to Select search">#</a>Select search</h3>
 <p>Pass <code>search</code> to own matching and result order. It runs for every query, including the empty one, and receives only enabled options. Results are listed in the returned order, with each category shown inline.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>project <span class="tok-punct">= </span><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>dialog<span class="tok-punct">.</span><span class="tok-function">select</span><span class="tok-punct">({</span>
   <span class="tok-key">title</span><span class="tok-punct">: </span><span class="tok-string">&quot;Projects&quot;</span><span class="tok-punct">,</span>
@@ -470,7 +474,7 @@ later.</li>
       <span class="tok-punct">.</span><span class="tok-function">toSorted</span><span class="tok-punct">((</span>left<span class="tok-punct">, </span>right<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>right<span class="tok-punct">.</span>title<span class="tok-punct">.</span><span class="tok-function">localeCompare</span><span class="tok-punct">(</span>left<span class="tok-punct">.</span>title<span class="tok-punct">)),</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="select-actions"><a class="anchor" href="#select-actions" aria-hidden="true" tabindex="-1">#</a>Select actions</h3>
+<h3 id="select-actions" tabindex="-1"><a class="anchor" href="#select-actions" aria-label="Permalink to Select actions">#</a>Select actions</h3>
 <p>Actions appear in the footer and run from their keyboard binding, a click, or Tab focus followed by Enter. By default they receive the selected value and are unavailable without a selection. Use <code>selection: &quot;none&quot;</code> for actions that need no selection.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>dialog<span class="tok-punct">.</span><span class="tok-function">select</span><span class="tok-punct">({</span>
   <span class="tok-key">title</span><span class="tok-punct">: </span><span class="tok-string">&quot;Projects&quot;</span><span class="tok-punct">,</span>
@@ -508,7 +512,7 @@ context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>dialog<
   <span class="tok-key">duration</span><span class="tok-punct">: </span><span class="tok-number">3000</span><span class="tok-punct">,</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="routes-and-tabs"><a class="anchor" href="#routes-and-tabs" aria-hidden="true" tabindex="-1">#</a>Routes and tabs</h2>
+<h2 id="routes-and-tabs" tabindex="-1"><a class="anchor" href="#routes-and-tabs" aria-label="Permalink to Routes and tabs">#</a>Routes and tabs</h2>
 <p>Register a JSX route, inspect the current route, and navigate to home, a session, or the plugin page.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">const </span>unregister <span class="tok-punct">= </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>router<span class="tok-punct">.</span><span class="tok-function">register</span><span class="tok-punct">({</span>
   <span class="tok-key">name</span><span class="tok-punct">: </span><span class="tok-string">&quot;dashboard&quot;</span><span class="tok-punct">,</span>
@@ -531,7 +535,7 @@ context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>router<
   context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>tabs<span class="tok-punct">.</span><span class="tok-function">close</span><span class="tok-punct">()</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="model"><a class="anchor" href="#model" aria-hidden="true" tabindex="-1">#</a>Model</h2>
+<h2 id="model" tabindex="-1"><a class="anchor" href="#model" aria-label="Permalink to Model">#</a>Model</h2>
 <p>Read the prompt&#39;s selected model and change its variant. <code>current()</code> and <code>variant.list()</code> are reactive when read in a
 Solid computation. A <code>variant</code> of <code>undefined</code> is the model default.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>selected <span class="tok-punct">= </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>model<span class="tok-punct">.</span><span class="tok-function">current</span><span class="tok-punct">()</span>
@@ -557,7 +561,7 @@ replace the built-in variant cycle, for example to skip the model default:</p>
   <span class="tok-punct">],</span>
 <span class="tok-punct">}))</span>
 </code></pre></figure>
-<h2 id="slots"><a class="anchor" href="#slots" aria-hidden="true" tabindex="-1">#</a>Slots</h2>
+<h2 id="slots" tabindex="-1"><a class="anchor" href="#slots" aria-label="Permalink to Slots">#</a>Slots</h2>
 <p>Slots insert or replace JSX at <code>app</code>, <code>home.footer</code>, <code>home.footer.status</code>, <code>prompt.footer</code>, <code>prompt.footer.status</code>,
 <code>prompt.footer.file</code>, <code>session.composer.top</code>, <code>sidebar.content</code>, or <code>sidebar.footer</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">return </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span><span class="tok-function">slot</span><span class="tok-punct">({</span>
@@ -576,7 +580,7 @@ context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span><span c
 after Stackon&#39;s health indicators and before the version.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx">context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span><span class="tok-function">slot</span><span class="tok-punct">({ </span><span class="tok-key">append</span><span class="tok-punct">: </span><span class="tok-string">&quot;home.footer.status&quot;</span><span class="tok-punct">, </span><span class="tok-function">render</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">&lt;</span><span class="tok-keyword">text</span><span class="tok-punct">&gt;</span>SYNCED<span class="tok-punct">&lt;/</span><span class="tok-keyword">text</span><span class="tok-punct">&gt; })</span>
 </code></pre></figure>
-<h3 id="session-panels"><a class="anchor" href="#session-panels" aria-hidden="true" tabindex="-1">#</a>Session panels</h3>
+<h3 id="session-panels" tabindex="-1"><a class="anchor" href="#session-panels" aria-label="Permalink to Session panels">#</a>Session panels</h3>
 <p>Register a contribution to <code>session.panel</code>, then open the panel from a command. The host owns sizing, focus, and
 full-screen presentation; the plugin owns its contents. The selected name is passed to every contribution as
 <code>panel.name</code>, and each contribution decides whether to render.</p>
@@ -645,11 +649,11 @@ plugin&#39;s panel.</p>
 <span class="tok-keyword">const </span>current <span class="tok-punct">= </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>panel<span class="tok-punct">.</span><span class="tok-function">current</span><span class="tok-punct">()</span>
 context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>panel<span class="tok-punct">.</span><span class="tok-function">close</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h2 id="formatting"><a class="anchor" href="#formatting" aria-hidden="true" tabindex="-1">#</a>Formatting</h2>
+<h2 id="formatting" tabindex="-1"><a class="anchor" href="#formatting" aria-label="Permalink to Formatting">#</a>Formatting</h2>
 <p>Format filesystem paths for display, including home-directory abbreviation.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>displayPath <span class="tok-punct">= </span>context<span class="tok-punct">.</span>ui<span class="tok-punct">.</span>format<span class="tok-punct">.</span><span class="tok-function">path</span><span class="tok-punct">(</span>context<span class="tok-punct">.</span>location<span class="tok-punct">?.</span>directory <span class="tok-punct">?? </span><span class="tok-string">&quot;/home/me/project&quot;</span><span class="tok-punct">)</span>
 </code></pre></figure>
-<h2 id="publish-and-load"><a class="anchor" href="#publish-and-load" aria-hidden="true" tabindex="-1">#</a>Publish and load</h2>
+<h2 id="publish-and-load" tabindex="-1"><a class="anchor" href="#publish-and-load" aria-label="Permalink to Publish and load">#</a>Publish and load</h2>
 <p>Expose the TUI plugin through <code>./tui</code>; add OpenTUI peers when the plugin renders JSX.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">package.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode-acme-plugin&quot;</span><span class="tok-punct">,</span>

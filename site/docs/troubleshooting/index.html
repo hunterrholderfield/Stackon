@@ -149,14 +149,18 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li></ol></nav>
-        <h1>Troubleshooting</h1>
-        <p class="docs-lede">Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li></ol></nav>
+
+          <h1 tabindex="-1">Troubleshooting</h1>
+          <p class="docs-lede">Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles.</p>
+        </header>
+
 <div class="callout callout-tip" role="note"><p>You can ask Stackon to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
 the steps below, inspect its service and logs, and help identify the issue.</p>
 </div><p>Stackon uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
 state. Start by determining whether an issue is in a client, the shared server, or a specific project.</p>
-<h2 id="check-the-background-service"><a class="anchor" href="#check-the-background-service" aria-hidden="true" tabindex="-1">#</a>Check the background service</h2>
+<h2 id="check-the-background-service" tabindex="-1"><a class="anchor" href="#check-the-background-service" aria-label="Permalink to Check the background service">#</a>Check the background service</h2>
 <p>Show the current server information:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service status
 </code></pre></figure>
@@ -172,7 +176,7 @@ state. Start by determining whether an issue is in a client, the shared server, 
 </code></pre></figure>
 <div class="callout callout-note" role="note"><p>Stackon normally discovers or starts the shared background service automatically. The service commands are only
 needed when diagnosing its lifecycle.</p>
-</div><h2 id="allow-a-browser-origin"><a class="anchor" href="#allow-a-browser-origin" aria-hidden="true" tabindex="-1">#</a>Allow a browser origin</h2>
+</div><h2 id="allow-a-browser-origin" tabindex="-1"><a class="anchor" href="#allow-a-browser-origin" aria-label="Permalink to Allow a browser origin">#</a>Allow a browser origin</h2>
 <p>If a browser client on another origin cannot connect because of CORS, add the client&#39;s origin to the service configuration:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set cors http://192.168.1.10:3001
 <span class="tok-function">stackon </span>service get cors
@@ -191,13 +195,13 @@ use <code>stackon service start</code> to start it explicitly.</p>
 </code></pre></figure>
 <p>With <code>serve --service</code>, supplied <code>--cors</code> flags override the persisted list for that process. Without those flags, service
 mode uses the persisted list. CORS does not change the listening address or bypass server authentication.</p>
-<h2 id="inspect-the-api"><a class="anchor" href="#inspect-the-api" aria-hidden="true" tabindex="-1">#</a>Inspect the API</h2>
+<h2 id="inspect-the-api" tabindex="-1"><a class="anchor" href="#inspect-the-api" aria-label="Permalink to Inspect the API">#</a>Inspect the API</h2>
 <p>The <code>api</code> command uses the local service discovery and authentication flow. It accepts either an HTTP method and path or an
 OpenAPI operation ID.</p>
 <p>See the <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for all endpoints and operation IDs.</p>
 <p>Pass a JSON request body with <code>--data</code> or <code>-d</code>, and add headers with <code>--header</code> or <code>-H</code>.</p>
 <div class="callout callout-warning" role="note"><p>Running <code>stackon api</code> may start the background service when no compatible healthy service is available.</p>
-</div><h2 id="read-logs"><a class="anchor" href="#read-logs" aria-hidden="true" tabindex="-1">#</a>Read logs</h2>
+</div><h2 id="read-logs" tabindex="-1"><a class="anchor" href="#read-logs" aria-label="Permalink to Read logs">#</a>Read logs</h2>
 <p>Installed builds write logs to:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.local/share/opencode/log/opencode.log
 </code></pre></figure>
@@ -209,7 +213,7 @@ tool activity.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">grep </span><span class="tok-string">'role=server' </span>~/.local/share/opencode/log/opencode.log
 <span class="tok-function">grep </span><span class="tok-string">'run=8fc3b1d5' </span>~/.local/share/opencode/log/opencode.log
 </code></pre></figure>
-<h2 id="export-telemetry"><a class="anchor" href="#export-telemetry" aria-hidden="true" tabindex="-1">#</a>Export telemetry</h2>
+<h2 id="export-telemetry" tabindex="-1"><a class="anchor" href="#export-telemetry" aria-label="Permalink to Export telemetry">#</a>Export telemetry</h2>
 <p>Stackon can send its logs and traces to an OpenTelemetry collector or an APM backend that accepts OTLP over HTTP. Set
 the collector&#39;s base URL, without a path:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="tok-punct">=</span><span class="tok-variable">http</span>://<span class="tok-variable">localhost</span>:<span class="tok-variable">4318</span>
@@ -245,7 +249,7 @@ calls and tool runs are traced:</p>
 <span class="tok-function">stackon </span>service set env OTEL_EXPORTER_OTLP_HEADERS <span class="tok-string">&quot;authorization=Bearer example-token&quot;</span>
 <span class="tok-function">stackon </span>service start
 </code></pre></figure>
-<h2 id="capture-a-heap-snapshot"><a class="anchor" href="#capture-a-heap-snapshot" aria-hidden="true" tabindex="-1">#</a>Capture a heap snapshot</h2>
+<h2 id="capture-a-heap-snapshot" tabindex="-1"><a class="anchor" href="#capture-a-heap-snapshot" aria-label="Permalink to Capture a heap snapshot">#</a>Capture a heap snapshot</h2>
 <p>Write a memory (heap) snapshot of the running background server on any platform:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug heap-dump
 </code></pre></figure>
@@ -263,7 +267,7 @@ calls and tool runs are traced:</p>
 </ul>
 <div class="callout callout-warning" role="note"><p>The server pauses while it writes the snapshot, and its memory use can increase for a short time. The snapshot can
 contain prompts, file contents, and credentials. Do not share it publicly.</p>
-</div><h3 id="in-the-desktop-app"><a class="anchor" href="#in-the-desktop-app" aria-hidden="true" tabindex="-1">#</a>In the desktop app</h3>
+</div><h3 id="in-the-desktop-app" tabindex="-1"><a class="anchor" href="#in-the-desktop-app" aria-label="Permalink to In the desktop app">#</a>In the desktop app</h3>
 <p>Run <strong>Capture heap snapshots</strong> from the command palette. It writes one folder in your Downloads folder with a snapshot of
 each part of the app, plus a breakdown of the memory a snapshot cannot show:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">opencode-heap-2026-10-23T013012345Z/
@@ -282,7 +286,7 @@ each part of the app, plus a breakdown of the memory a snapshot cannot show:</p>
 <li>The server writes its snapshot straight into the folder, so nothing large is moved or copied.</li>
 <li>Browser tabs are not included, because their snapshots contain the content of the pages you visited.</li>
 </ul>
-<h2 id="capture-cpu-and-memory-profiles"><a class="anchor" href="#capture-cpu-and-memory-profiles" aria-hidden="true" tabindex="-1">#</a>Capture CPU and memory profiles</h2>
+<h2 id="capture-cpu-and-memory-profiles" tabindex="-1"><a class="anchor" href="#capture-cpu-and-memory-profiles" aria-label="Permalink to Capture CPU and memory profiles">#</a>Capture CPU and memory profiles</h2>
 <p>On macOS and Linux, you can signal a running Stackon process to capture diagnostic data. Get the background server PID
 from the health endpoint:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>api get /api/info
@@ -304,7 +308,7 @@ from the health endpoint:</p>
 log entry includes its complete path. You can inspect both file types in Chrome DevTools.</p>
 <div class="callout callout-note" role="note"><p>Signal-triggered profiles are not available on Windows. Use <code>stackon debug heap-dump</code> for heap snapshots instead.
 Writing a heap snapshot can pause the process and temporarily increase its memory usage.</p>
-</div><h2 id="service-files"><a class="anchor" href="#service-files" aria-hidden="true" tabindex="-1">#</a>Service files</h2>
+</div><h2 id="service-files" tabindex="-1"><a class="anchor" href="#service-files" aria-label="Permalink to Service files">#</a>Service files</h2>
 <p>The shared server registers itself at:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.local/state/opencode/service.json
 </code></pre></figure>
@@ -317,7 +321,7 @@ Writing a heap snapshot can pause the process and temporarily increase its memor
 <p><code>OPENCODE_DB</code> can override the database location.</p>
 <div class="callout callout-warning" role="note"><p>Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
 daemon, and make a backup before inspecting persistent data with external tools.</p>
-</div><h2 id="illegal-instruction-at-startup"><a class="anchor" href="#illegal-instruction-at-startup" aria-hidden="true" tabindex="-1">#</a>Illegal instruction at startup</h2>
+</div><h2 id="illegal-instruction-at-startup" tabindex="-1"><a class="anchor" href="#illegal-instruction-at-startup" aria-label="Permalink to Illegal instruction at startup">#</a>Illegal instruction at startup</h2>
 <p>If <code>stackon</code> exits right away with <code>Illegal instruction</code> or <code>SIGILL</code>, or the desktop app reports
 <code>Server process terminated by SIGILL</code>, the CPU is probably missing instructions that Stackon needs. Check it against the
 <a href="/docs#system-requirements">system requirements</a>:</p>
@@ -330,7 +334,7 @@ daemon, and make a backup before inspecting persistent data with external tools.
 <p>On a CPU without AVX, every crash report includes <code>CPU lacks AVX support</code>, whatever caused the crash. If the CPU meets
 the requirements, or Stackon crashes later instead of at startup, <a href="#report-an-issue">report an issue</a> with the full
 crash output, including the <code>bun.report</code> link.</p>
-<h2 id="report-an-issue"><a class="anchor" href="#report-an-issue" aria-hidden="true" tabindex="-1">#</a>Report an issue</h2>
+<h2 id="report-an-issue" tabindex="-1"><a class="anchor" href="#report-an-issue" aria-label="Permalink to Report an issue">#</a>Report an issue</h2>
 <p>Include the following when reporting a reproducible problem:</p>
 <ul>
 <li>Output from <code>stackon --version</code></li>

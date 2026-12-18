@@ -33,6 +33,11 @@ if (!shikiDir) throw new Error("shiki not found in node_modules/.bun; run bun in
 const { createHighlighter } = await import(
   pathToFileURL(path.join(root, "node_modules/.bun", shikiDir, "node_modules/shiki/dist/index.mjs")).href
 )
+const parse5Dir = fs.readdirSync(path.join(root, "node_modules/.bun")).find((n) => n.startsWith("parse5@"))
+if (!parse5Dir) throw new Error("parse5 not found in node_modules/.bun; run bun install")
+const { parseFragment } = await import(
+  pathToFileURL(path.join(root, "node_modules/.bun", parse5Dir, "node_modules/parse5/dist/index.js")).href
+)
 const { docsSections } = await import(pathToFileURL(path.join(upstream, "lib/navigation.ts")).href)
 
 const EXCLUDE = [
@@ -379,8 +384,9 @@ function renderMarkdown(markdown) {
         seen.set(base, n + 1)
         const id = n ? `${base}-${n}` : base
         if (depth === 2 || depth === 3) toc.push({ depth, id, text: html.replace(/<[^>]+>/g, "") })
-        // The "#" link is a pointer convenience; keyboard and screen-reader users reach sections from "On this page".
-        return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${html}</h${depth}>\n`
+        // Rendered text already contains HTML entities; escape only the attribute delimiter, not those entities again.
+        const label = html.replace(/<[^>]+>/g, "").replaceAll('"', "&quot;")
+        return `<h${depth} id="${id}" tabindex="-1"><a class="anchor" href="#${id}" aria-label="Permalink to ${label}">#</a>${html}</h${depth}>\n`
       },
       code({ text, lang }) {
         return renderCode(text, lang ?? "")
@@ -401,6 +407,57 @@ function renderMarkdown(markdown) {
     .replace(/(<a class="doc-card" href=")([^"]+)/g, (_, a, href) => a + rewriteLink(href))
     .replace(/<div class="callout callout-(\w+)">/g, '<div class="callout callout-$1" role="note">')
   return { html, toc }
+}
+
+// Index rendered content, not Markdown or navigation labels. The HTML parser decodes named/numeric entities
+// once, without confusing escaped code such as &lt;div&gt; with markup.
+function searchEntries(title, route, description, html) {
+  const url = `/${route}/`
+  const entries = [{ title, section: "", url, text: "" }]
+  const blocks = /^(?:address|article|aside|blockquote|br|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|ol|p|pre|section|summary|table|tbody|td|th|thead|tr|ul)$/
+  const attributes = (node) => Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
+  const skipped = (node) =>
+    /^(?:script|style|template|nav)$/.test(node.tagName) ||
+    (attributes(node).class ?? "").split(/\s+/).includes("anchor")
+  const boundary = (node) =>
+    blocks.test(node.tagName) ||
+    /(?:^|\s)(?:doc-card|code-title|code-lang)(?:\s|$)/.test(attributes(node).class ?? "") ||
+    (attributes(node.parentNode ?? {}).class ?? "").split(/\s+/).includes("doc-card")
+  const plain = (node) => {
+    if (skipped(node)) return ""
+    if (node.nodeName === "#text") return node.value
+    if (node.tagName === "img") return ` ${attributes(node).alt ?? ""} `
+    const text = (node.childNodes ?? []).map(plain).join("")
+    return boundary(node) ? ` ${text} ` : text
+  }
+  const normalize = (text) => text.replace(/\s+/g, " ").trim()
+  const visit = (node) => {
+    if (skipped(node)) return
+    if (/^h[2-6]$/.test(node.tagName)) {
+      const section = normalize(plain(node))
+      const id = attributes(node).id
+      entries.push({ title, section, url: id ? `${url}#${id}` : url, text: `${section} ` })
+      return
+    }
+    if (node.nodeName === "#text" || node.tagName === "img") {
+      entries.at(-1).text += plain(node)
+      return
+    }
+    if (boundary(node)) entries.at(-1).text += " "
+    for (const child of node.childNodes ?? []) visit(child)
+    if (boundary(node)) entries.at(-1).text += " "
+  }
+  visit(parseFragment(`${description ? `<p>${escapeHtml(description)}</p>` : ""}${html}`))
+  // Keep introductions and heading-only sections; only exact duplicate entries are redundant.
+  const seen = new Set()
+  return entries
+    .map((entry) => ({ ...entry, text: normalize(entry.text) }))
+    .filter((entry) => {
+      const key = JSON.stringify(entry)
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
 }
 
 const frontmatter = (source) => {
@@ -480,6 +537,7 @@ ${toc.map((h) => `        <li${h.depth === 3 ? ' class="sub"' : ""}><a href="#${
 // ---------------------------------------------------------------- write
 fs.rmSync(path.join(site, "docs"), { recursive: true, force: true })
 const errors = []
+const searchIndex = []
 for (const [i, item] of pages.entries()) {
   try {
     const local = item.slug === "index" ? INTRO : item.slug === "build" ? BUILD : undefined
@@ -508,6 +566,7 @@ for (const [i, item] of pages.entries()) {
     ].join("")
     const rendered = renderMarkdown(page.markdown)
     const route = item.slug === "index" ? "docs" : `docs/${item.slug}`
+    searchIndex.push(...searchEntries(page.fields.title, route, page.fields.description, rendered.html))
     writePage({
       route,
       title: `${page.fields.title} · Docs`,
@@ -521,9 +580,17 @@ for (const [i, item] of pages.entries()) {
     ${sidebar(item.slug, page.fields.title)}
     ${onThisPage(rendered.toc)}
       <article class="docs-body" id="article" tabindex="-1">
-        ${crumbs(item.slug)}
-        <h1>${escapeHtml(page.fields.title)}</h1>
-        ${page.fields.description ? `<p class="docs-lede">${escapeHtml(page.fields.description)}</p>` : ""}
+        <header class="docs-article-header">
+          ${crumbs(item.slug)}
+${item.slug === "index" ? '          <p class="docs-edition">The Stackon field manual</p>' : ""}
+          <h1 tabindex="-1">${item.slug === "index" ? "Make yourself at home." : escapeHtml(page.fields.title)}</h1>
+          ${page.fields.description ? `<p class="docs-lede">${escapeHtml(page.fields.description)}</p>` : ""}
+        </header>
+${item.slug === "index" ? `        <nav class="docs-entry" aria-label="Choose your Stackon interface">
+          <a href="#desktop"><span class="docs-entry-number" aria-hidden="true">01</span><strong>Desktop</strong><span>A dedicated app for your workspace.</span></a>
+          <a href="#cli"><span class="docs-entry-number" aria-hidden="true">02</span><strong>Terminal</strong><span>Start a session from your command line.</span></a>
+          <a href="#web"><span class="docs-entry-number" aria-hidden="true">03</span><strong>Web</strong><span>Open your workspace in a browser.</span></a>
+        </nav>` : ""}
 ${rendered.html}
         <footer class="docs-pager">${pager}</footer>${
           item.slug === "index" ? '\n        <p class="docs-source">Stackon documentation adapted from the OpenCode docs under the <a href="/legal">MIT License</a>.</p>' : ""
@@ -539,4 +606,5 @@ if (errors.length) {
   console.error(errors.join("\n"))
   process.exit(1)
 }
-console.log(`wrote ${pages.length} docs pages and a sitemap of ${writeSitemap()} URLs`)
+fs.writeFileSync(path.join(site, "docs/search-index.json"), `${JSON.stringify(searchIndex)}\n`)
+console.log(`wrote ${pages.length} docs pages, ${searchIndex.length} search entries and a sitemap of ${writeSitemap()} URLs`)

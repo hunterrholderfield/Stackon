@@ -162,9 +162,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Tools</h1>
-        <p class="docs-lede">Stackon's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Tools</h1>
+          <p class="docs-lede">Stackon's built-in tools read and edit files, run shell commands, fetch and search the web, start subagents, and drive a browser.</p>
+        </header>
+
 <p>Ask for the outcome you want. Stackon chooses the available tools, requests
 approval when required, and returns the result.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Find where request timeouts are configured, change the default to 30 seconds,
@@ -174,8 +178,8 @@ and run the relevant existing tests.
 You can also name a tool when you want a specific approach.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Use grep to find every reference to DEFAULT_TIMEOUT, then read the matching files.
 </code></pre></figure>
-<h2 id="files"><a class="anchor" href="#files" aria-hidden="true" tabindex="-1">#</a>Files</h2>
-<h3 id="read"><a class="anchor" href="#read" aria-hidden="true" tabindex="-1">#</a>Read</h3>
+<h2 id="files" tabindex="-1"><a class="anchor" href="#files" aria-label="Permalink to Files">#</a>Files</h2>
+<h3 id="read" tabindex="-1"><a class="anchor" href="#read" aria-label="Permalink to Read">#</a>Read</h3>
 <p><code>read</code> returns a file or a non-recursive directory listing. Give it a <code>path</code>;
 use <code>offset</code> and <code>limit</code> to page through large results.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Read src/server.ts starting at line 120 and return at most 80 lines.
@@ -186,7 +190,7 @@ passes PNG, JPEG, GIF, WebP, and PDF files to the model, up to 20 MiB of source
 data. Other binary files fail. See <a href="/docs/attachments">Attachments</a> for supported
 media and image processing.</p>
 <p>Permission: <code>read</code> with the normalized path as its resource.</p>
-<h3 id="glob"><a class="anchor" href="#glob" aria-hidden="true" tabindex="-1">#</a>Glob</h3>
+<h3 id="glob" tabindex="-1"><a class="anchor" href="#glob" aria-label="Permalink to Glob">#</a>Glob</h3>
 <p><code>glob</code> finds file paths from a pattern such as <code>**/*.ts</code>. It searches the
 current directory unless <code>path</code> selects another relative directory; <code>hidden</code>
 includes hidden entries and <code>limit</code> caps the results.</p>
@@ -194,7 +198,7 @@ includes hidden entries and <code>limit</code> caps the results.</p>
 </code></pre></figure>
 <p>The default limit is 100 files and the search timeout is 30 seconds.
 Permission: <code>glob</code> with the requested pattern as its resource.</p>
-<h3 id="grep"><a class="anchor" href="#grep" aria-hidden="true" tabindex="-1">#</a>Grep</h3>
+<h3 id="grep" tabindex="-1"><a class="anchor" href="#grep" aria-label="Permalink to Grep">#</a>Grep</h3>
 <p><code>grep</code> searches file contents and returns paths, line numbers, and previews.
 Its <code>pattern</code> uses regular-expression syntax unless <code>literal</code> is true. Narrow a
 search with <code>path</code>, <code>include</code>, <code>caseSensitive</code>, or <code>limit</code>.</p>
@@ -203,7 +207,7 @@ search with <code>path</code>, <code>include</code>, <code>caseSensitive</code>,
 <p>The default limit is 100 matching lines and the search timeout is 30 seconds.
 Permission: <code>grep</code> with the requested pattern, not the search path, as its
 resource.</p>
-<h3 id="edit"><a class="anchor" href="#edit" aria-hidden="true" tabindex="-1">#</a>Edit</h3>
+<h3 id="edit" tabindex="-1"><a class="anchor" href="#edit" aria-label="Permalink to Edit">#</a>Edit</h3>
 <p><code>edit</code> replaces text in an existing file. Supply <code>path</code>, <code>oldString</code>, and a
 different <code>newString</code>; the old text must match exactly once unless <code>replaceAll</code>
 is true.</p>
@@ -211,14 +215,14 @@ is true.</p>
 </code></pre></figure>
 <p>Use <code>edit</code> for a focused change. Stackon may format the file after writing it.
 Permission: <code>edit</code> with the target path as its resource.</p>
-<h3 id="write"><a class="anchor" href="#write" aria-hidden="true" tabindex="-1">#</a>Write</h3>
+<h3 id="write" tabindex="-1"><a class="anchor" href="#write" aria-label="Permalink to Write">#</a>Write</h3>
 <p><code>write</code> creates or completely replaces a text file from <code>path</code> and <code>content</code>.
 It creates missing parent directories and may run the configured formatter.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Create docs/example.md with a heading and one setup command.
 </code></pre></figure>
 <p>Use <code>edit</code> instead when only part of an existing file should change.
 Permission: <code>edit</code> with the target path as its resource.</p>
-<h3 id="patch"><a class="anchor" href="#patch" aria-hidden="true" tabindex="-1">#</a>Patch</h3>
+<h3 id="patch" tabindex="-1"><a class="anchor" href="#patch" aria-label="Permalink to Patch">#</a>Patch</h3>
 <p><code>patch</code> applies one patch that can add, update, move, or delete several files.
 Its <code>patchText</code> uses <code>*** Add File</code>, <code>*** Update File</code>, and <code>*** Delete File</code>
 sections.</p>
@@ -231,8 +235,8 @@ against <code>external_directory</code>, which is allowed by default. See
 <a href="/docs/permissions">Permissions</a> for path normalization, rule order, and saved
 approvals. To make outside material
 available by name, configure <a href="/docs/references">References</a>.</p>
-<h2 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h2>
-<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h3>
+<h2 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h2>
+<h3 id="shell" tabindex="-1"><a class="anchor" href="#shell" aria-label="Permalink to Shell">#</a>Shell</h3>
 <p><code>shell</code> executes a command in the host user&#39;s shell. Set <code>workdir</code> instead of
 putting <code>cd</code> in the command, and set <code>timeout</code> in milliseconds when the default
 two-minute foreground timeout is not suitable.</p>
@@ -246,8 +250,8 @@ complete output is retained in a managed file.</p>
 scanner also checks an external working directory and directories it can infer
 from the command. Shell has the host user&#39;s filesystem, process, and network
 authority, so use narrow rules in <a href="/docs/permissions">Permissions</a>.</p>
-<h2 id="web"><a class="anchor" href="#web" aria-hidden="true" tabindex="-1">#</a>Web</h2>
-<h3 id="webfetch"><a class="anchor" href="#webfetch" aria-hidden="true" tabindex="-1">#</a>Webfetch</h3>
+<h2 id="web" tabindex="-1"><a class="anchor" href="#web" aria-label="Permalink to Web">#</a>Web</h2>
+<h3 id="webfetch" tabindex="-1"><a class="anchor" href="#webfetch" aria-label="Permalink to Webfetch">#</a>Webfetch</h3>
 <p><code>webfetch</code> retrieves one HTTP or HTTPS URL as <code>markdown</code>, <code>text</code>, or <code>html</code>.
 Markdown is the default; <code>timeout</code> accepts up to 120 seconds.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Fetch https://example.com/docs as markdown.
@@ -256,15 +260,15 @@ Markdown is the default; <code>timeout</code> accepts up to 120 seconds.</p>
 images or other binary downloads. Large output can be shortened while the full
 text is retained in managed storage. Permission: <code>webfetch</code> with the requested
 URL as its resource.</p>
-<h3 id="websearch"><a class="anchor" href="#websearch" aria-hidden="true" tabindex="-1">#</a>Websearch</h3>
+<h3 id="websearch" tabindex="-1"><a class="anchor" href="#websearch" aria-label="Permalink to Websearch">#</a>Websearch</h3>
 <p><code>websearch</code> searches the selected integration for current information. Its
 input is a search <code>query</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Search the web for the latest Bun release notes.
 </code></pre></figure>
 <p>Permission: <code>websearch</code> with the query as its resource. See <a href="/docs/websearch">Web search</a>
 for providers, selection, rate limits, and disabling the tool.</p>
-<h2 id="images"><a class="anchor" href="#images" aria-hidden="true" tabindex="-1">#</a>Images</h2>
-<h3 id="image-generate"><a class="anchor" href="#image-generate" aria-hidden="true" tabindex="-1">#</a>Image generate</h3>
+<h2 id="images" tabindex="-1"><a class="anchor" href="#images" aria-label="Permalink to Images">#</a>Images</h2>
+<h3 id="image-generate" tabindex="-1"><a class="anchor" href="#image-generate" aria-label="Permalink to Image generate">#</a>Image generate</h3>
 <p><code>generate_image</code> creates a new image from a prompt, or edits
 existing ones. It is experimental and appears while a connected provider has an
 image model. To choose its default model, see
@@ -275,8 +279,8 @@ image model. To choose its default model, see
 specific <code>model</code>, or a <code>path</code> to save to. It runs in the background and
 notifies the session with the saved path when the image is ready.</p>
 <p>Permission: <code>generate_image</code> with the selected model as its resource.</p>
-<h2 id="interaction"><a class="anchor" href="#interaction" aria-hidden="true" tabindex="-1">#</a>Interaction</h2>
-<h3 id="question"><a class="anchor" href="#question" aria-hidden="true" tabindex="-1">#</a>Question</h3>
+<h2 id="interaction" tabindex="-1"><a class="anchor" href="#interaction" aria-label="Permalink to Interaction">#</a>Interaction</h2>
+<h3 id="question" tabindex="-1"><a class="anchor" href="#question" aria-label="Permalink to Question">#</a>Question</h3>
 <p><code>question</code> pauses execution and presents one or more questions to the user.
 Each question has a short header, prompt, and choices; <code>multiple</code> allows more
 than one choice. A free-form answer is always available.</p>
@@ -284,7 +288,7 @@ than one choice. A free-form answer is always available.</p>
 </code></pre></figure>
 <p>Permission: <code>question</code> with <code>*</code> as its resource. A client must support the
 interactive form, and dismissing it cancels the question.</p>
-<h3 id="skill"><a class="anchor" href="#skill" aria-hidden="true" tabindex="-1">#</a>Skill</h3>
+<h3 id="skill" tabindex="-1"><a class="anchor" href="#skill" aria-label="Permalink to Skill">#</a>Skill</h3>
 <p><code>skill</code> loads the instructions and bundled resources for one available skill
 ID into the conversation.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Load the effect skill before changing this Effect code.
@@ -292,8 +296,8 @@ ID into the conversation.</p>
 <p>The ID must be in the advertised skill list or explicitly named by the user.
 Permission: <code>skill</code> with the skill ID as its resource. See <a href="/docs/skills">Skills</a> for
 creation, discovery, and loading rules.</p>
-<h2 id="automation"><a class="anchor" href="#automation" aria-hidden="true" tabindex="-1">#</a>Automation</h2>
-<h3 id="subagent"><a class="anchor" href="#subagent" aria-hidden="true" tabindex="-1">#</a>Subagent</h3>
+<h2 id="automation" tabindex="-1"><a class="anchor" href="#automation" aria-label="Permalink to Automation">#</a>Automation</h2>
+<h3 id="subagent" tabindex="-1"><a class="anchor" href="#subagent" aria-label="Permalink to Subagent">#</a>Subagent</h3>
 <p><code>subagent</code> starts a child session with a configured subagent. Supply the agent
 ID, a short <code>description</code>, and a complete <code>prompt</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Ask the explore subagent to map the authentication flow and return the key files.
@@ -305,7 +309,7 @@ its turn without waiting. Pass the returned <code>sessionID</code> to continue t
 child conversation; a follow-up to a running child joins its current run. Only
 subagent-mode agents can be used, and the default nesting depth is one.</p>
 <p>Permission: <code>subagent</code> with the selected agent ID as its resource.</p>
-<h3 id="execute"><a class="anchor" href="#execute" aria-hidden="true" tabindex="-1">#</a>Execute</h3>
+<h3 id="execute" tabindex="-1"><a class="anchor" href="#execute" aria-label="Permalink to Execute">#</a>Execute</h3>
 <p><code>execute</code> runs JavaScript in Code Mode so the agent can call and combine tools
 from the catalog. It is useful for parallel independent calls and for processing
 results without adding every intermediate value to the model context.</p>
@@ -319,7 +323,7 @@ listed as direct tools, each with its full definition in every request. Deny
 those tools too if the agent should not have them.
 Nested built-in and MCP tools still enforce their own permissions, and plugin
 tools enforce the permissions they assert.</p>
-<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+<h3 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>The <code>opencode.session</code> Code Mode namespace contains session utilities. Without Code
 Mode they are listed as <code>opencode_session_rename</code> and <code>opencode_session_move</code>.</p>
 <ul>
@@ -331,7 +335,7 @@ so destination-dependent work belongs in a later call.</li>
 </ul>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Rename this session to &quot;Timeout cleanup&quot;, then move it to the new worktree.
 </code></pre></figure>
-<h3 id="worktrees"><a class="anchor" href="#worktrees" aria-hidden="true" tabindex="-1">#</a>Worktrees</h3>
+<h3 id="worktrees" tabindex="-1"><a class="anchor" href="#worktrees" aria-label="Permalink to Worktrees">#</a>Worktrees</h3>
 <p>The <code>opencode</code> namespace manages worktrees for the session&#39;s project:</p>
 <ul>
 <li><code>worktree_create</code> creates a worktree from a <code>name</code> and returns its
@@ -346,7 +350,7 @@ strategy.</li>
 <p><code>worktree_remove</code> uses the <code>edit</code> permission with the worktree directory as its
 resource. The other worktree utilities do not request a built-in permission
 action.</p>
-<h2 id="browser"><a class="anchor" href="#browser" aria-hidden="true" tabindex="-1">#</a>Browser</h2>
+<h2 id="browser" tabindex="-1"><a class="anchor" href="#browser" aria-label="Permalink to Browser">#</a>Browser</h2>
 <p>The <code>browser</code> Code Mode namespace controls the browser attached by the Stackon
 desktop app. Open a tab, keep its returned <code>tabID</code>, then pass that explicit ID to
 every page operation.</p>
@@ -360,7 +364,7 @@ captures return server-local paths, and each file transfer is limited to 5 MiB.<
 <p>Page content, logs, headers, and response bodies are untrusted data, not agent
 instructions. A <code>browser</code> deny rule with resource <code>*</code> removes the browser catalog;
 browser operations do not issue individual permission prompts.</p>
-<h2 id="extensions"><a class="anchor" href="#extensions" aria-hidden="true" tabindex="-1">#</a>Extensions</h2>
+<h2 id="extensions" tabindex="-1"><a class="anchor" href="#extensions" aria-label="Permalink to Extensions">#</a>Extensions</h2>
 <p><a href="/docs/mcp-servers">MCP servers</a> add tools whose names and inputs come from each
 connected server. Their permission action is <code>&lt;server&gt;_&lt;tool&gt;</code> with resource
 <code>*</code>. They are not a fixed part of the built-in catalog. By default, agents reach

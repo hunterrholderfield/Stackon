@@ -148,12 +148,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
-        <h1>Plugin RPC</h1>
-        <p class="docs-lede">Expose a plugin's custom methods and events to other plugins and clients.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
+
+          <h1 tabindex="-1">Plugin RPC</h1>
+          <p class="docs-lede">Expose a plugin's custom methods and events to other plugins and clients.</p>
+        </header>
+
 <p>Plugins can expose custom methods and events that run on the server and can be
 called by other plugins or clients.</p>
-<h2 id="define"><a class="anchor" href="#define" aria-hidden="true" tabindex="-1">#</a>Define</h2>
+<h2 id="define" tabindex="-1"><a class="anchor" href="#define" aria-label="Permalink to Define">#</a>Define</h2>
 <p>Use <code>Rpc.define</code> to list the RPC&#39;s methods, errors, and events.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/rpc.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Rpc <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/rpc&quot;</span>
 
@@ -198,7 +202,7 @@ called by other plugins or clients.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="validation"><a class="anchor" href="#validation" aria-hidden="true" tabindex="-1">#</a>Validation</h3>
+<h3 id="validation" tabindex="-1"><a class="anchor" href="#validation" aria-label="Permalink to Validation">#</a>Validation</h3>
 <p>An RPC definition describes the shapes of input and output of methods, events
 and errors. It supports two schema formats:</p>
 <ul>
@@ -210,7 +214,7 @@ and errors. It supports two schema formats:</p>
 </ul>
 </li>
 </ul>
-<h3 id="input-and-output"><a class="anchor" href="#input-and-output" aria-hidden="true" tabindex="-1">#</a>Input and output</h3>
+<h3 id="input-and-output" tabindex="-1"><a class="anchor" href="#input-and-output" aria-label="Permalink to Input and output">#</a>Input and output</h3>
 <p>Each method needs an <code>input</code> schema for its argument and an <code>output</code> schema for
 its return value. When a method takes or returns nothing, use an empty object
 schema, call it with <code>{}</code> and return <code>{}</code>:</p>
@@ -235,7 +239,7 @@ schema, call it with <code>{}</code> and return <code>{}</code>:</p>
 </code></pre></figure>
 <p>JSON Schema values are <code>unknown</code> in TypeScript, so narrow them before use.
 Standard Schema infers the input and output types.</p>
-<h3 id="errors"><a class="anchor" href="#errors" aria-hidden="true" tabindex="-1">#</a>Errors</h3>
+<h3 id="errors" tabindex="-1"><a class="anchor" href="#errors" aria-label="Permalink to Errors">#</a>Errors</h3>
 <p>Add an <code>errors</code> map to a method for expected failures. Each key becomes the
 error&#39;s <code>type</code>, and its schema defines the error&#39;s <code>data</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">errors<span class="tok-punct">: {</span>
@@ -248,7 +252,7 @@ error&#39;s <code>type</code>, and its schema defines the error&#39;s <code>data
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Error names beginning with <code>rpc.</code> are reserved by Stackon.</p>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<h3 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h3>
 <p>Add events to the top-level <code>events</code> map. Each event has a schema for the data
 sent to subscribers. The map is required; use <code>events: {}</code> when the RPC has no
 events.</p>
@@ -260,7 +264,7 @@ events.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Scalars, arrays, <code>null</code>, and <code>undefined</code> are not valid event data.</p>
-<h2 id="implement"><a class="anchor" href="#implement" aria-hidden="true" tabindex="-1">#</a>Implement</h2>
+<h2 id="implement" tabindex="-1"><a class="anchor" href="#implement" aria-label="Permalink to Implement">#</a>Implement</h2>
 <p>Register the implementation inside <code>setup</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;./rpc.js&quot;</span>
@@ -288,9 +292,9 @@ events.</p>
 <p>The second argument includes <code>signal</code> for cancellation and <code>context.error(...)</code>
 for declared errors. You can return or throw the error.</p>
 <p>One plugin can register more than one RPC. Disposing the registration removes it.</p>
-<h2 id="call"><a class="anchor" href="#call" aria-hidden="true" tabindex="-1">#</a>Call</h2>
+<h2 id="call" tabindex="-1"><a class="anchor" href="#call" aria-label="Permalink to Call">#</a>Call</h2>
 <p>Once the RPC is registered, it can be called over HTTP or from another plugin.</p>
-<h3 id="http"><a class="anchor" href="#http" aria-hidden="true" tabindex="-1">#</a>HTTP</h3>
+<h3 id="http" tabindex="-1"><a class="anchor" href="#http" aria-label="Permalink to HTTP">#</a>HTTP</h3>
 <p>Create a Stackon client, then use <code>client.rpc</code> to create a subclient for the
 RPC:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client&quot;</span>
@@ -303,7 +307,7 @@ RPC:</p>
 <span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>client<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
 <span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>Plugin</h3>
+<h3 id="plugin" tabindex="-1"><a class="anchor" href="#plugin" aria-label="Permalink to Plugin">#</a>Plugin</h3>
 <p>Plugins already have a Stackon client. For example, a TUI plugin can create
 the same RPC subclient from <code>context.client</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/tui.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/tui&quot;</span>
@@ -337,7 +341,7 @@ the same RPC subclient from <code>context.client</code>:</p>
 </code></pre></figure>
 <p>Read <code>ctx.client</code> where you call it: it changes after the server restarts. While the server is unreachable, every call
 rejects.</p>
-<h3 id="subscribe"><a class="anchor" href="#subscribe" aria-hidden="true" tabindex="-1">#</a>Subscribe</h3>
+<h3 id="subscribe" tabindex="-1"><a class="anchor" href="#subscribe" aria-label="Permalink to Subscribe">#</a>Subscribe</h3>
 <p>Use <code>events.on</code> for a callback and unsubscribe when the listener is no longer
 needed:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>unsubscribe <span class="tok-punct">= </span>acme<span class="tok-punct">.</span>events<span class="tok-punct">.</span><span class="tok-function">on</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>

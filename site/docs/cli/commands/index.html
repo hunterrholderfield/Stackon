@@ -156,15 +156,19 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI commands</h1>
-        <p class="docs-lede">Reference for the stackon command line.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI commands</h1>
+          <p class="docs-lede">Reference for the stackon command line.</p>
+        </header>
+
 <p>Every command accepts <code>--help</code> for its full flag list, for example <code>stackon run --help</code>. Some server-backed commands accept <code>--standalone</code> to run a private server or <code>--server &lt;url&gt;</code> to target a specific one; check the command&#39;s help for its supported flags.</p>
-<h2 id="run"><a class="anchor" href="#run" aria-hidden="true" tabindex="-1">#</a>run</h2>
+<h2 id="run" tabindex="-1"><a class="anchor" href="#run" aria-label="Permalink to run">#</a>run</h2>
 <p>Sends a message and prints the reply without opening the interactive interface.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-string">&quot;Explain this repository&quot;</span>
 </code></pre></figure>
-<h3 id="ci"><a class="anchor" href="#ci" aria-hidden="true" tabindex="-1">#</a>CI</h3>
+<h3 id="ci" tabindex="-1"><a class="anchor" href="#ci" aria-label="Permalink to CI">#</a>CI</h3>
 <p>In CI, pass a provider API key as a secret and use standalone mode so the private server receives it. For example, this GitHub Actions job reviews the checked-out repository:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">name</span><span class="tok-punct">: </span>Stackon review
 <span class="tok-literal">on</span><span class="tok-punct">: [</span><span class="tok-string">pull_request</span><span class="tok-punct">]</span>
@@ -206,7 +210,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>mini</h2>
+<h2 id="mini" tabindex="-1"><a class="anchor" href="#mini" aria-label="Permalink to mini">#</a>mini</h2>
 <p>Starts the minimal interactive interface instead of the full-screen TUI.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini
 </code></pre></figure>
@@ -222,7 +226,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="session"><a class="anchor" href="#session" aria-hidden="true" tabindex="-1">#</a>session</h2>
+<h2 id="session" tabindex="-1"><a class="anchor" href="#session" aria-label="Permalink to session">#</a>session</h2>
 <p>Manages sessions.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session list
 </code></pre></figure>
@@ -247,7 +251,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true" tabindex="-1">#</a>auth</h2>
+<h2 id="auth" tabindex="-1"><a class="anchor" href="#auth" aria-label="Permalink to auth">#</a>auth</h2>
 <p>Manages AI providers and credentials.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth list
 </code></pre></figure>
@@ -273,14 +277,14 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>models</h2>
+<h2 id="models" tabindex="-1"><a class="anchor" href="#models" aria-label="Permalink to models">#</a>models</h2>
 <p>Lists every available model.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models
 </code></pre></figure>
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true" tabindex="-1">#</a>mcp</h2>
+<h2 id="mcp" tabindex="-1"><a class="anchor" href="#mcp" aria-label="Permalink to mcp">#</a>mcp</h2>
 <p>Manages MCP (Model Context Protocol) servers.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp list
 </code></pre></figure>
@@ -305,7 +309,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>plugin</h2>
+<h2 id="plugin" tabindex="-1"><a class="anchor" href="#plugin" aria-label="Permalink to plugin">#</a>plugin</h2>
 <p>Manages plugins.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin list
 </code></pre></figure>
@@ -327,7 +331,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="stats"><a class="anchor" href="#stats" aria-hidden="true" tabindex="-1">#</a>stats</h2>
+<h2 id="stats" tabindex="-1"><a class="anchor" href="#stats" aria-label="Permalink to stats">#</a>stats</h2>
 <p>Shows shareable usage statistics.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats
 </code></pre></figure>
@@ -349,7 +353,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="serve"><a class="anchor" href="#serve" aria-hidden="true" tabindex="-1">#</a>serve</h2>
+<h2 id="serve" tabindex="-1"><a class="anchor" href="#serve" aria-label="Permalink to serve">#</a>serve</h2>
 <p>Starts the API and web server. See <a href="/docs/cli/web">Web</a>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve
 </code></pre></figure>
@@ -362,7 +366,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="pair"><a class="anchor" href="#pair" aria-hidden="true" tabindex="-1">#</a>pair</h2>
+<h2 id="pair" tabindex="-1"><a class="anchor" href="#pair" aria-label="Permalink to pair">#</a>pair</h2>
 <p>Prints one-time links, plus a QR code of the first one, that sign a browser or
 app in to the server. Links expire after 5 minutes and work once.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
@@ -381,7 +385,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="service"><a class="anchor" href="#service" aria-hidden="true" tabindex="-1">#</a>service</h2>
+<h2 id="service" tabindex="-1"><a class="anchor" href="#service" aria-label="Permalink to service">#</a>service</h2>
 <p>Manages the background server. See <a href="/docs/cli/web">Web</a>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
 </code></pre></figure>
@@ -412,11 +416,11 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true" tabindex="-1">#</a>reload</h2>
+<h2 id="reload" tabindex="-1"><a class="anchor" href="#reload" aria-label="Permalink to reload">#</a>reload</h2>
 <p>Reloads configuration without restarting the server. Running sessions continue with fresh services at the next step boundary.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>reload
 </code></pre></figure>
-<h2 id="api"><a class="anchor" href="#api" aria-hidden="true" tabindex="-1">#</a>api</h2>
+<h2 id="api" tabindex="-1"><a class="anchor" href="#api" aria-label="Permalink to api">#</a>api</h2>
 <p>Makes a request to the running server.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api GET /api/session
 </code></pre></figure>
@@ -432,14 +436,14 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true" tabindex="-1">#</a>acp</h2>
+<h2 id="acp" tabindex="-1"><a class="anchor" href="#acp" aria-label="Permalink to acp">#</a>acp</h2>
 <p>Starts an Agent Client Protocol server over stdin and stdout for editor integrations. It runs until the client closes the connection.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp
 </code></pre></figure>
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="debug"><a class="anchor" href="#debug" aria-hidden="true" tabindex="-1">#</a>debug</h2>
+<h2 id="debug" tabindex="-1"><a class="anchor" href="#debug" aria-label="Permalink to debug">#</a>debug</h2>
 <p>Provides debugging and troubleshooting tools.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug agents
 </code></pre></figure>
@@ -461,7 +465,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true" tabindex="-1">#</a>upgrade</h2>
+<h2 id="upgrade" tabindex="-1"><a class="anchor" href="#upgrade" aria-label="Permalink to upgrade">#</a>upgrade</h2>
 <p>Upgrades Stackon to the latest or a specific version. Alias: <code>update</code>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade
 </code></pre></figure>
@@ -471,7 +475,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true" tabindex="-1">#</a>uninstall</h2>
+<h2 id="uninstall" tabindex="-1"><a class="anchor" href="#uninstall" aria-label="Permalink to uninstall">#</a>uninstall</h2>
 <p>Stops background services, removes the global cache, and uninstalls Stackon. Session data, configuration, and
 state are not removed.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>uninstall

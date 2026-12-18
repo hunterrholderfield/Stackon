@@ -145,12 +145,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Snapshots</h1>
-        <p class="docs-lede">Undo and redo recent conversation and file changes with /undo and /redo, and see which files snapshots capture.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Snapshots</h1>
+          <p class="docs-lede">Undo and redo recent conversation and file changes with /undo and /redo, and see which files snapshots capture.</p>
+        </header>
+
 <p>Snapshots let you undo recent conversation and file changes together. Use them to revise recent work, but keep Git commits
 or backups for anything important.</p>
-<h2 id="workflow"><a class="anchor" href="#workflow" aria-hidden="true" tabindex="-1">#</a>Workflow</h2>
+<h2 id="workflow" tabindex="-1"><a class="anchor" href="#workflow" aria-label="Permalink to Workflow">#</a>Workflow</h2>
 <p>Run <code>/undo</code> after a response you want to revise. Stackon stages the rollback, restores the affected files, and puts the
 removed prompt back in the composer so you can edit it.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/undo
@@ -183,7 +187,7 @@ conversation and files you had before <code>/undo</code>.</p>
 </tr>
 </tbody></table>
 </div><p>You can also select an earlier message and choose <strong>Revert</strong> to stage a rollback to that point.</p>
-<h2 id="capture"><a class="anchor" href="#capture" aria-hidden="true" tabindex="-1">#</a>Capture</h2>
+<h2 id="capture" tabindex="-1"><a class="anchor" href="#capture" aria-label="Permalink to Capture">#</a>Capture</h2>
 <p>For each model step, Stackon attempts a snapshot immediately before the model call and another when the step reaches a
 recorded success or failure. The assistant message records which paths changed between those snapshots.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">before model step ── snapshot A
@@ -192,7 +196,7 @@ step finishes ────── snapshot B ── changed: src/api.ts
 </code></pre></figure>
 <p>Capture is best effort. If either snapshot is unavailable, the conversation continues, but that step may not have file
 changes available to restore.</p>
-<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true" tabindex="-1">#</a>Scope</h2>
+<h2 id="scope" tabindex="-1"><a class="anchor" href="#scope" aria-label="Permalink to Scope">#</a>Scope</h2>
 <p>Snapshots cover the session&#39;s active directory inside a Git worktree. For example, a session opened in <code>packages/app</code>
 captures eligible files below <code>packages/app</code>, not changes elsewhere in the repository.</p>
 <div class="table-scroll"><table>
@@ -236,7 +240,7 @@ captures eligible files below <code>packages/app</code>, not changes elsewhere i
 </tbody></table>
 </div><p>Filesystem snapshots require a Git repository. Outside one, <code>/undo</code> can still roll back conversation history, but it
 cannot restore files.</p>
-<h2 id="restore"><a class="anchor" href="#restore" aria-hidden="true" tabindex="-1">#</a>Restore</h2>
+<h2 id="restore" tabindex="-1"><a class="anchor" href="#restore" aria-label="Permalink to Restore">#</a>Restore</h2>
 <p>A rollback restores only paths attributed to assistant steps after the selected conversation boundary. Each path returns
 to its state before the first reverted step; a file created by those steps is removed if it did not exist then.</p>
 <div class="table-scroll"><table>
@@ -268,7 +272,7 @@ restored summary and <code>git diff</code> before continuing.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">git </span>diff <span class="tok-flag">--stat</span>
 <span class="tok-function">git </span>diff
 </code></pre></figure>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Stackon stores snapshots locally in a separate internal Git object database under its data directory. Snapshot capture
 does not create commits, move branches, or intentionally change your repository&#39;s index.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-comment"># Your repository remains an ordinary dirty worktree after capture.</span>
@@ -276,7 +280,7 @@ does not create commits, move branches, or intentionally change your repository&
 </code></pre></figure>
 <p>Snapshot objects can contain the complete contents of tracked and eligible untracked files. Treat the Stackon data
 directory as sensitive local data.</p>
-<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true" tabindex="-1">#</a>Settings</h2>
+<h2 id="settings" tabindex="-1"><a class="anchor" href="#settings" aria-label="Permalink to Settings">#</a>Settings</h2>
 <p>Snapshots are enabled by default. Set <code>snapshots</code> to <code>false</code> in your <a href="/docs/config#snapshots">configuration</a> to stop future
 filesystem capture.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -286,7 +290,7 @@ filesystem capture.</p>
 </code></pre></figure>
 <p>Disabling snapshots does not delete snapshots already stored. Conversation rollback remains available, but without a
 captured filesystem state it cannot restore related file changes.</p>
-<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true" tabindex="-1">#</a>Safety</h2>
+<h2 id="safety" tabindex="-1"><a class="anchor" href="#safety" aria-label="Permalink to Safety">#</a>Safety</h2>
 <p>Snapshots are a convenience, not a transaction or backup:</p>
 <ul>
 <li>Shell commands can change services, processes, network resources, databases, Git state, ignored output, or files outside

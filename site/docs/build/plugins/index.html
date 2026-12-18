@@ -141,9 +141,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
-        <h1>Building plugins</h1>
-        <p class="docs-lede">Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
+
+          <h1 tabindex="-1">Building plugins</h1>
+          <p class="docs-lede">Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination.</p>
+        </header>
+
 <p>Plugins modify Stackon&#39;s behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
 part, or any combination.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/plugins/example/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
@@ -156,7 +160,7 @@ part, or any combination.</p>
 <span class="tok-punct">})</span>
 </code></pre></figure>
 <p>Migrating an existing OpenCode 1 plugin? Follow the <a href="https://opencode.ai/docs/build/plugins/migrate-v1" rel="noopener">V1 plugin migration guide</a>.</p>
-<h2 id="parts"><a class="anchor" href="#parts" aria-hidden="true" tabindex="-1">#</a>Parts</h2>
+<h2 id="parts" tabindex="-1"><a class="anchor" href="#parts" aria-label="Permalink to Parts">#</a>Parts</h2>
 <p>Each part is an export of the package. Every part&#39;s SDK comes from the one <code>@opencode/plugin</code> dependency.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">package.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode-acme-plugin&quot;</span><span class="tok-punct">,</span>
@@ -187,7 +191,7 @@ main process, with <code>@opencode/plugin/gui</code>. See <a href="/docs/build/p
 <p>The plugin&#39;s <code>id</code> comes from its server part&#39;s <code>Plugin.define</code>. A package with a GUI part and no server part takes its
 package name (or a local directory&#39;s name) as its <code>id</code>. A TUI part declares its own <code>id</code>; a GUI part declares none and
 takes the plugin&#39;s.</p>
-<h2 id="load"><a class="anchor" href="#load" aria-hidden="true" tabindex="-1">#</a>Load</h2>
+<h2 id="load" tabindex="-1"><a class="anchor" href="#load" aria-label="Permalink to Load">#</a>Load</h2>
 <p>Plugins under <code>.opencode/plugins/</code> load automatically, like the local example above. To load published packages or
 plugin directories from other locations, add them to <code>plugins</code> in <code>opencode.json(c)</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -219,7 +223,7 @@ package. Without them, it uses file names at its root: <code>server</code> (else
 <code>.tsx</code>, or <code>.js</code> extension, and <code>gui-experimental.cjs</code> (or <code>.js</code>).</li>
 <li>See <a href="/docs/plugins">Configure plugins</a> for more loading and configuration options.</li>
 </ul>
-<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true" tabindex="-1">#</a>Publish</h2>
+<h2 id="publish" tabindex="-1"><a class="anchor" href="#publish" aria-label="Permalink to Publish">#</a>Publish</h2>
 <p>A published plugin is an npm package with the <code>package.json</code> above. Its parts use the same default exports as a local
 plugin.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">npm </span>publish

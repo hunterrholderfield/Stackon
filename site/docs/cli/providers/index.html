@@ -144,16 +144,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI providers</h1>
-        <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI providers</h1>
+          <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
+        </header>
+
 <p>Connect a provider in the TUI, then choose one of its models:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 /models
 </code></pre></figure>
 <p><code>/connect</code> lists the integrations available from the current server and project. Select a provider, choose an
 authentication method when it offers more than one, and follow the prompts.</p>
-<h2 id="tui"><a class="anchor" href="#tui" aria-hidden="true" tabindex="-1">#</a>TUI</h2>
+<h2 id="tui" tabindex="-1"><a class="anchor" href="#tui" aria-label="Permalink to TUI">#</a>TUI</h2>
 <p>The TUI supports API keys, OAuth, and provider authentication commands. OAuth opens an authorization URL or shows a
 code to enter; press <code>o</code> to open the URL and <code>c</code> to copy the authorization details.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
@@ -161,7 +165,7 @@ code to enter; press <code>o</code> to open the URL and <code>c</code> to copy t
 </code></pre></figure>
 <p>Run <code>/connect</code> again to add another account. Selecting an already connected provider opens its account list, where you
 can activate, rename, or delete a saved account.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
+<h2 id="cli" tabindex="-1"><a class="anchor" href="#cli" aria-label="Permalink to CLI">#</a>CLI</h2>
 <p>Use <code>auth login</code> for the same provider methods without opening the TUI. With no provider argument, the command opens an
 interactive provider picker.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login
@@ -175,7 +179,7 @@ more than one.</p>
 </code></pre></figure>
 <p>API-key entry and provider forms require an interactive terminal. OAuth methods that ask you to paste an authorization
 code also require one.</p>
-<h2 id="methods"><a class="anchor" href="#methods" aria-hidden="true" tabindex="-1">#</a>Methods</h2>
+<h2 id="methods" tabindex="-1"><a class="anchor" href="#methods" aria-label="Permalink to Methods">#</a>Methods</h2>
 <p>Stackon receives provider credentials through four integration methods:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -203,7 +207,7 @@ code also require one.</p>
 </tbody></table>
 </div><p>Providers can add forms to API-key and OAuth methods for required details such as an Azure resource name or a GitHub
 Enterprise domain. The CLI and TUI render those forms before starting authentication.</p>
-<h2 id="environment"><a class="anchor" href="#environment" aria-hidden="true" tabindex="-1">#</a>Environment</h2>
+<h2 id="environment" tabindex="-1"><a class="anchor" href="#environment" aria-label="Permalink to Environment">#</a>Environment</h2>
 <p>Set a provider&#39;s supported environment variable on the server process that runs model requests. For a one-off private
 server, pass it when starting standalone mode.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">ANTHROPIC_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">sk-ant-... </span><span class="tok-function">stackon </span><span class="tok-flag">--standalone</span>
@@ -234,7 +238,7 @@ in <code>/connect</code> or run <code>auth login claude-agent</code>.</li>
 <span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>See <a href="/docs/providers">Providers</a> for provider-specific and server-side setup.</p>
-<h2 id="accounts"><a class="anchor" href="#accounts" aria-hidden="true" tabindex="-1">#</a>Accounts</h2>
+<h2 id="accounts" tabindex="-1"><a class="anchor" href="#accounts" aria-label="Permalink to Accounts">#</a>Accounts</h2>
 <p>Each successful API-key, OAuth, or command login creates a saved account. The newest account becomes active; switch the
 active account by its label or credential ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth list
@@ -244,7 +248,7 @@ active account by its label or credential ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth logout anthropic work
 </code></pre></figure>
 <p>In the TUI, <code>/connect</code> provides the same add, activate, rename, and delete operations for saved accounts.</p>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Saved API keys and OAuth tokens live in the server&#39;s SQLite database. For the local server, print its database path with:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths db
 </code></pre></figure>

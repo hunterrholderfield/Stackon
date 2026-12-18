@@ -143,9 +143,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>CLI</li></ol></nav>
-        <h1>CLI intro</h1>
-        <p class="docs-lede">Start the Stackon terminal interface, run prompts from scripts and CI, and manage the shared background service.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>CLI</li></ol></nav>
+
+          <h1 tabindex="-1">CLI intro</h1>
+          <p class="docs-lede">Start the Stackon terminal interface, run prompts from scripts and CI, and manage the shared background service.</p>
+        </header>
+
 <p>Run the CLI in a project to open the full-screen terminal interface:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon</span>
 </code></pre></figure>
@@ -161,17 +165,17 @@
 </ul>
 <p>Truecolor support gives themes their most accurate colors; terminals without it use an approximation of the available
 palette.</p>
-<h2 id="automation"><a class="anchor" href="#automation" aria-hidden="true" tabindex="-1">#</a>Automation</h2>
+<h2 id="automation" tabindex="-1"><a class="anchor" href="#automation" aria-label="Permalink to Automation">#</a>Automation</h2>
 <p>Use <code>stackon run</code> to submit a prompt without opening the interactive interface. It is designed for scripts, CI jobs, and
 other workflows that need model output directly in the terminal.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-string">&quot;Explain this repository&quot;</span>
 </code></pre></figure>
-<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>Mini</h2>
+<h2 id="mini" tabindex="-1"><a class="anchor" href="#mini" aria-label="Permalink to Mini">#</a>Mini</h2>
 <p>Use <code>stackon mini</code> to start Stackon&#39;s minimal interactive interface instead of the full-screen TUI.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>mini
 </code></pre></figure>
 <p>Run <code>stackon mini --help</code> to see its session, model, agent, prompt, and replay options.</p>
-<h2 id="background-service"><a class="anchor" href="#background-service" aria-hidden="true" tabindex="-1">#</a>Background service</h2>
+<h2 id="background-service" tabindex="-1"><a class="anchor" href="#background-service" aria-label="Permalink to Background service">#</a>Background service</h2>
 <p>By default, Stackon discovers or starts one shared background server for your user account. Every local Stackon client
 connects to that server, which owns sessions, configuration, integrations, permissions, and tool execution.</p>
 <p>Use <code>--standalone</code> to run with a private server, or <code>--server</code> to connect to a specific server URL:</p>
@@ -186,7 +190,7 @@ connects to that server, which owns sessions, configuration, integrations, permi
 can still start the shared service explicitly. To return to automatic service use, run <code>stackon service unset disabled</code>.
 Pairing requires the shared service and is unavailable while it is disabled.</p>
 <p>See <a href="/docs/troubleshooting">Troubleshooting</a> for shared service diagnostics and the <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for server endpoints.</p>
-<h2 id="paths"><a class="anchor" href="#paths" aria-hidden="true" tabindex="-1">#</a>Paths</h2>
+<h2 id="paths" tabindex="-1"><a class="anchor" href="#paths" aria-label="Permalink to Paths">#</a>Paths</h2>
 <p>Print a specific local path for use with other tools:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths db
 <span class="tok-function">sqlite3 </span><span class="tok-string">&quot;</span><span class="tok-punct">$(</span><span class="tok-function">stackon </span>debug paths db<span class="tok-punct">)</span><span class="tok-string">&quot;</span>
@@ -197,7 +201,7 @@ resolve under the data directory, and <code>:memory:</code> is printed as-is. Th
 <p>Omit the selector to show all paths with labels:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths
 </code></pre></figure>
-<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true" tabindex="-1">#</a>Uninstall</h2>
+<h2 id="uninstall" tabindex="-1"><a class="anchor" href="#uninstall" aria-label="Permalink to Uninstall">#</a>Uninstall</h2>
 <p>Preview the files and installation that will be removed:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>uninstall <span class="tok-flag">--dry-run</span>
 </code></pre></figure>

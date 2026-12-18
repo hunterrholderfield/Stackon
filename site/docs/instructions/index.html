@@ -144,9 +144,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Instructions</h1>
-        <p class="docs-lede">Give Stackon persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Instructions</h1>
+          <p class="docs-lede">Give Stackon persistent project guidance with AGENTS.md files, and see where they apply, the order they load in, and how the CLAUDE.md fallback works.</p>
+        </header>
+
 <p>Add an <code>AGENTS.md</code> file to give Stackon persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">AGENTS.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct"># </span><span class="tok-heading">Project instructions</span>
 
@@ -155,7 +159,7 @@
 <span class="tok-punct">- </span>Do not edit generated files directly.
 </code></pre></figure>
 <p>Commit project instruction files so everyone working in the repository receives the same guidance.</p>
-<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true" tabindex="-1">#</a>Scope</h2>
+<h2 id="scope" tabindex="-1"><a class="anchor" href="#scope" aria-label="Permalink to Scope">#</a>Scope</h2>
 <p>Place <code>AGENTS.md</code> in the directory where its guidance should apply. Stackon loads the global file followed by every <code>AGENTS.md</code> from the current workspace directory toward the home directory. For workspaces outside the home directory, it stops at the project root.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/AGENTS.md
 ~/code/my-project/AGENTS.md
@@ -170,14 +174,14 @@ AGENTS.md
 </code></pre></figure>
 <p>Keep guidance that applies everywhere in the global file. Put repository-wide guidance at the project root and more specific guidance closer to the code it covers. Stackon combines the files and does not resolve conflicts between them.</p>
 <p>If the workspace is outside the project root, only the global file is loaded. Set <code>OPENCODE_DISABLE_PROJECT_CONFIG=1</code> to skip project <code>AGENTS.md</code> discovery without disabling the global file.</p>
-<h3 id="claudemd-fallback"><a class="anchor" href="#claudemd-fallback" aria-hidden="true" tabindex="-1">#</a>CLAUDE.md fallback</h3>
+<h3 id="claudemd-fallback" tabindex="-1"><a class="anchor" href="#claudemd-fallback" aria-label="Permalink to CLAUDE.md fallback">#</a>CLAUDE.md fallback</h3>
 <p>In any directory without an <code>AGENTS.md</code>, Stackon reads <code>CLAUDE.md</code> instead. Without a global
 <code>~/.config/opencode/AGENTS.md</code>, it reads <code>~/.claude/CLAUDE.md</code>. A directory&#39;s <code>AGENTS.md</code> always wins over its
 <code>CLAUDE.md</code>, so a symlink between the two loads once.</p>
 <p>Set <code>OPENCODE_DISABLE_CLAUDE_CODE_PROMPT=1</code> to skip every <code>CLAUDE.md</code>, or <code>OPENCODE_DISABLE_CLAUDE_CODE=1</code> to also skip
 <code>.claude</code> skills. The server reads both when it starts. For the background service, persist them with
 <code>stackon service set env</code> and run <code>stackon service restart</code>.</p>
-<h2 id="discovery"><a class="anchor" href="#discovery" aria-hidden="true" tabindex="-1">#</a>Discovery</h2>
+<h2 id="discovery" tabindex="-1"><a class="anchor" href="#discovery" aria-label="Permalink to Discovery">#</a>Discovery</h2>
 <p>Instruction files below the workspace are discovered as the agent explores the project. Reading a file or listing a directory loads any <code>AGENTS.md</code> files between that target and the workspace.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">my-project/                         ← current workspace
 ├── AGENTS.md                       loaded initially
@@ -189,7 +193,7 @@ AGENTS.md
 </code></pre></figure>
 <p>Nested files are loaded nearest-first and deduplicated while their instruction entry remains in model-visible history. Reading the same area again does not normally inject them again. If compaction or a revert removes that entry, a later read can load the file again.</p>
 <p>Edits to a nested file are not detected automatically after it loads. Start a new session when updated text must apply immediately.</p>
-<h2 id="ordering"><a class="anchor" href="#ordering" aria-hidden="true" tabindex="-1">#</a>Ordering</h2>
+<h2 id="ordering" tabindex="-1"><a class="anchor" href="#ordering" aria-label="Permalink to Ordering">#</a>Ordering</h2>
 <p>The selected agent or provider system prompt is sent first. Stackon then assembles initial instructions in this order:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">1. Agent or provider system prompt
 2. Code Mode tool guidance, when enabled
@@ -199,7 +203,7 @@ AGENTS.md
 6. Session-specific instruction entries supplied through the API
 </code></pre></figure>
 <p>These sources are combined rather than used as overrides. Nested <code>AGENTS.md</code> files discovered later are added to session history in discovery order.</p>
-<h2 id="updates"><a class="anchor" href="#updates" aria-hidden="true" tabindex="-1">#</a>Updates</h2>
+<h2 id="updates" tabindex="-1"><a class="anchor" href="#updates" aria-label="Permalink to Updates">#</a>Updates</h2>
 <p>Edit a global or upward-discovered <code>AGENTS.md</code> while a session is running to update its guidance.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">printf </span><span class="tok-string">'\n- Run the integration suite before committing.\n' </span><span class="tok-punct">&gt;&gt; </span>AGENTS.md
 </code></pre></figure>
@@ -215,7 +219,7 @@ AGENTS.md
 <li>Committing a session revert clears its instruction state and reloads instructions before the next prompt.</li>
 </ul>
 <p>Instruction values remain privileged. Clients can see which sources changed, but not their contents.</p>
-<h2 id="configuration"><a class="anchor" href="#configuration" aria-hidden="true" tabindex="-1">#</a>Configuration</h2>
+<h2 id="configuration" tabindex="-1"><a class="anchor" href="#configuration" aria-label="Permalink to Configuration">#</a>Configuration</h2>
 <p>Use the <code>instructions</code> array to add files, glob patterns, or HTTP(S) URLs alongside discovered <code>AGENTS.md</code> files:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>

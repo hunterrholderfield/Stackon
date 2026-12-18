@@ -149,9 +149,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Commands</h1>
-        <p class="docs-lede">Turn prompts into reusable slash commands in Markdown or JSON, with arguments, shell output, and attachments.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Commands</h1>
+          <p class="docs-lede">Turn prompts into reusable slash commands in Markdown or JSON, with arguments, shell output, and attachments.</p>
+        </header>
+
 <p>Create <code>.opencode/commands/review.md</code> to turn a prompt into <code>/review</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review $ARGUMENTS for bugs and missing tests.
 </code></pre></figure>
@@ -159,7 +163,7 @@
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/review src/auth.ts
 </code></pre></figure>
 <p>Stackon submits <code>Review src/auth.ts for bugs and missing tests.</code> as a user prompt.</p>
-<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true" tabindex="-1">#</a>Markdown</h2>
+<h2 id="markdown" tabindex="-1"><a class="anchor" href="#markdown" aria-label="Permalink to Markdown">#</a>Markdown</h2>
 <p>Put global commands in <code>~/.config/opencode/commands/</code> and project commands in <code>.opencode/commands/</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/commands/review.md
 .opencode/commands/review.md
@@ -178,7 +182,7 @@ but use <code>commands/</code> for new files.</p>
 
 Review $ARGUMENTS. Report bugs first.
 </code></pre></figure>
-<h2 id="json"><a class="anchor" href="#json" aria-hidden="true" tabindex="-1">#</a>JSON</h2>
+<h2 id="json" tabindex="-1"><a class="anchor" href="#json" aria-label="Permalink to JSON">#</a>JSON</h2>
 <p>Define commands under <code>commands</code> in any Stackon JSON or JSONC <a href="/docs/config">configuration file</a>. Each command requires a
 <code>template</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -191,7 +195,7 @@ Review $ARGUMENTS. Report bugs first.
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true" tabindex="-1">#</a>Fields</h2>
+<h2 id="fields" tabindex="-1"><a class="anchor" href="#fields" aria-label="Permalink to Fields">#</a>Fields</h2>
 <p>Markdown frontmatter and JSON entries accept the same fields, except that Markdown gets <code>template</code> from the file body.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -246,12 +250,12 @@ Review $ARGUMENTS. Report bugs first.
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Do not put <code>template</code> in Markdown frontmatter; the body supplies it.</p>
-<h2 id="arguments"><a class="anchor" href="#arguments" aria-hidden="true" tabindex="-1">#</a>Arguments</h2>
+<h2 id="arguments" tabindex="-1"><a class="anchor" href="#arguments" aria-label="Permalink to Arguments">#</a>Arguments</h2>
 <p>Use <code>$ARGUMENTS</code> for the complete argument string exactly as entered.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/component.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Create a typed React component named $ARGUMENTS.
 </code></pre></figure>
 <p>For <code>/component Account Settings</code>, the placeholder becomes <code>Account Settings</code>.</p>
-<h2 id="positions"><a class="anchor" href="#positions" aria-hidden="true" tabindex="-1">#</a>Positions</h2>
+<h2 id="positions" tabindex="-1"><a class="anchor" href="#positions" aria-label="Permalink to Positions">#</a>Positions</h2>
 <p>Use <code>$1</code>, <code>$2</code>, and higher numbers for parsed positional arguments. Single or double quotes group words and are removed.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/check.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Check $1. Focus on $2.
 </code></pre></figure>
@@ -260,7 +264,7 @@ Review $ARGUMENTS. Report bugs first.
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/compare.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Compare $1 with $2.
 </code></pre></figure>
 <p>For <code>/compare api stable branch</code>, Stackon submits <code>Compare api with stable branch.</code></p>
-<h2 id="fallback"><a class="anchor" href="#fallback" aria-hidden="true" tabindex="-1">#</a>Fallback</h2>
+<h2 id="fallback" tabindex="-1"><a class="anchor" href="#fallback" aria-label="Permalink to Fallback">#</a>Fallback</h2>
 <p>When a template has no <code>$ARGUMENTS</code> or positional placeholder, Stackon appends non-empty arguments after a blank line.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/explain.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Explain this code clearly.
 </code></pre></figure>
@@ -269,7 +273,7 @@ Review $ARGUMENTS. Report bugs first.
 
 src/cache.ts
 </code></pre></figure>
-<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h2>
+<h2 id="shell" tabindex="-1"><a class="anchor" href="#shell" aria-label="Permalink to Shell">#</a>Shell</h2>
 <p>Wrap a shell command in <code>!</code> followed by backticks to insert its output before the prompt is submitted.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review-diff.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review this diff:
 
@@ -284,13 +288,13 @@ Argument placeholders are expanded first:</p>
 <p>For <code>/history 5</code>, the shell receives <code>git log --oneline -5</code>. Do not place untrusted arguments inside shell blocks.</p>
 <div class="callout callout-warning" role="note"><p>Shell blocks run when Stackon evaluates the command, outside the agent&#39;s tool permission flow. Only use commands from
 sources you trust.</p>
-</div><h2 id="attachments"><a class="anchor" href="#attachments" aria-hidden="true" tabindex="-1">#</a>Attachments</h2>
+</div><h2 id="attachments" tabindex="-1"><a class="anchor" href="#attachments" aria-label="Permalink to Attachments">#</a>Attachments</h2>
 <p>Stored templates do not expand <code>@path</code>; it remains ordinary prompt text.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/readme.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review @README.md.
 </code></pre></figure>
 <p>To attach a file, add it through the composer when invoking the command. Stackon preserves those composer attachments
 when it submits the expanded prompt.</p>
-<h2 id="execution"><a class="anchor" href="#execution" aria-hidden="true" tabindex="-1">#</a>Execution</h2>
+<h2 id="execution" tabindex="-1"><a class="anchor" href="#execution" aria-label="Permalink to Execution">#</a>Execution</h2>
 <p>Commands expand arguments and shell blocks before submitting a durable user prompt. They run in the current session by
 default.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/plan.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
@@ -314,7 +318,7 @@ Plan $ARGUMENTS.
 
 Design $ARGUMENTS.
 </code></pre></figure>
-<h2 id="background"><a class="anchor" href="#background" aria-hidden="true" tabindex="-1">#</a>Background</h2>
+<h2 id="background" tabindex="-1"><a class="anchor" href="#background" aria-label="Permalink to Background">#</a>Background</h2>
 <p>Set <code>subagent: true</code> to run a command in a background child session.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/audit.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
 <span class="tok-key">description</span><span class="tok-punct">: </span>Audit changes
@@ -352,7 +356,7 @@ accepted; if both fields are present, <code>subagent</code> wins.</p>
 <span class="tok-key">subtask</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
 </code></pre></figure>
 <p>This example runs in the current session because <code>subagent</code> takes precedence.</p>
-<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true" tabindex="-1">#</a>Loading</h2>
+<h2 id="loading" tabindex="-1"><a class="anchor" href="#loading" aria-label="Permalink to Loading">#</a>Loading</h2>
 <p>Markdown and JSON commands share one registry. Later sources replace earlier commands with the same name.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
