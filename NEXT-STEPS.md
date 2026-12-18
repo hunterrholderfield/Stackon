@@ -1,9 +1,25 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-16 (Models refresh started by a Vercel Cron in the Console, link-preview image, support@ on the support page, the interactive home page with recorded product videos, docs syntax colouring and navigation, all live; Rune waits for an OpenCode release). Start the next session here. The pick-up point for all Stackon work is
+Last updated 2026-12-17 (homepage redesign, favicon and setup-flow animation published and approved). The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
+
+**Next session, start with Docs, Download, Pricing, and Mobile polish, in that order (owner).**
+Each needs a creative, unique design at the standard of the finished landing page, avoiding generic "AI slop".
+The homepage is **done**: preserve the approved design until the LLC footer update, and then the mobile app's
+publication, when its homepage feature should include a **Remotion video**.
+
+Website work lives in `site/`, not the Builder's `stackon-site-work` worktree. Start from the published `main`
+for this site work and keep unfinished changes branched because the twice-daily Models job deploys all of `site/`
+on `main`. Read `site/README.md` for generation and publishing. Docs use `site/tools/build-docs.mjs`,
+Download/Pricing/Mobile use `site/tools/make-pages.mjs`; shared styles are in `site/styles.css` and `site/docs.css`.
+Watch for shared-style regressions on the approved homepage.
+
+Published and verified: `db68ba22fa` centered site and homepage redesign; `aa6ed09ff7` corrected favicon and Apple
+touch icon; `b0df4080a5` animated setup circuit with sequential pulses and reduced-motion support.
+54 pages checked at 320–2560px, internal links passed, homepage interactions verified. Full `bun run check`
+passed (existing warnings); Safari/Firefox still need a check.
 
 **The main pick-up point for all work is `stackon-hq/NEXT-STEPS.md`** (private repo `hunterrholderfield/stackon-hq`,
 local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). It lists what is waiting on the owner, Claude's next
