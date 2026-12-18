@@ -1,14 +1,17 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-17 (homepage redesign, favicon and setup-flow animation published and approved). The pick-up point for all Stackon work is
+Last updated 2026-12-18 (Docs, Download, Pricing and Mobile redesigns published and approved). The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
 
-**Next session, start with Docs, Download, Pricing, and Mobile polish, in that order (owner).**
-Each needs a creative, unique design at the standard of the finished landing page, avoiding generic "AI slop".
+**Docs, Download, Pricing and Mobile are redesigned and live (owner approved each, 2026-12-18; `95ac0a0017`).**
+Each has its own stylesheet and, where needed, script (`docs.*`, `download.*`, `pricing.css`, `mobile.*`): see
+`site/README.md`. Docs has full-text Search Docs (`site/docs/search-index.json`, written by `build-docs.mjs`).
 The homepage is **done**: preserve the approved design until the LLC footer update, and then the mobile app's
-publication, when its homepage feature should include a **Remotion video**.
+publication, when its homepage feature should include a **Remotion video** and the Mobile page's illustrated phone
+should give way to real screenshots. `plan-legal` edits the old Pricing page and will conflict at its next merge.
+Firefox and Playwright's WebKit were checked on 2026-12-18; a real Mac Safari has not been.
 
 Website work lives in `site/`, not the Builder's `stackon-site-work` worktree. Start from the published `main`
 for this site work and keep unfinished changes branched because the twice-daily Models job deploys all of `site/`
