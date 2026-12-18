@@ -21,8 +21,10 @@ const footer = absolute(between('<footer class="footer">', '<div class="toast" r
 export const escapeHtml = (text) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;")
 
-/** Writes site/<route>/index.html. `main` is the page's <main> content. */
-export function writePage({ route, title, description, main, bodyClass }) {
+/** Writes site/<route>/index.html. `main` is the page's <main> content. `head` and `scripts` add a section's own
+ *  tags after the shared stylesheet and script; `skipTo` is the id the "Skip to content" link jumps to. */
+export function writePage({ route, title, description, main, bodyClass, head: extraHead, scripts, skipTo }) {
+  if (skipTo && !header.includes('href="#content"')) throw new Error("index.html: the skip link no longer points to #content")
   const url = `https://stackon.ai/${route}`
   const desc = escapeHtml(description ?? "")
   const html = `<!DOCTYPE html>
@@ -33,16 +35,17 @@ ${head
   .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`)
   .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(title)} — Stackon" />`)
   .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${desc}" />`)
-  .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)}
+  .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`)
+  .replace("</head>", extraHead ? `  ${extraHead}\n</head>` : "</head>")}
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
-  ${header}
+  ${skipTo ? header.replace('href="#content"', `href="#${skipTo}"`) : header}
 
   <main id="content">
 ${main}
   </main>
 
   ${footer}
-  <script src="/main.js" defer></script>
+  <script src="/main.js" defer></script>${scripts ? `\n  ${scripts}` : ""}
 </body>
 </html>
 `

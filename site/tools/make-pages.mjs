@@ -2,7 +2,7 @@
 // Writes the site's hand-written pages (mobile "coming soon", download, pricing, changelog, brand, legal, terms,
 // privacy) inside the home page's shell. /console is not here: vercel.json rewrites it to the Console app.
 // Re-run after editing index.html's header, nav or footer:   node site/tools/make-pages.mjs
-// Docs pages come from build-docs.mjs.
+// Docs pages come from build-docs.mjs, and /models from make-models.mjs.
 import { writePage, writeSitemap } from "./shell.mjs"
 
 const repo = "https://github.com/hunterrholderfield/Stackon"

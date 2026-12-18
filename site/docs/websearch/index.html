@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/websearch" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Web search</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,40 +106,54 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#providers">Providers</a></li>
+        <li class="sub"><a href="#claude-agent">Claude Agent</a></li>
+        <li><a href="#selection">Selection</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#permissions">Permissions</a></li>
+        <li><a href="#disable">Disable</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Web search</h1>
         <p class="docs-lede">Let Stackon search the web with Exa, Firecrawl, Parallel, Tavily, TinyFish, or your Claude plan, and choose the provider and permissions for searches.</p>
 <p>Ask Stackon for current information and it can search the web, read the results, and include source links in its response.</p>
-<pre><code class="language-text">Find the latest Bun release and summarize the changes.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Find the latest Bun release and summarize the changes.
+</code></pre></figure>
 <p>The first search asks you to allow web search and select a provider. Stackon remembers your choice for later sessions.</p>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
 <p>Stackon includes five search providers:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -171,64 +190,64 @@
 </tr>
 </tbody></table>
 </div><p>Connect an account from the TUI with <code>/connect</code>, or set the provider&#39;s environment variable before starting Stackon.</p>
-<pre><code class="language-bash">$ TAVILY_API_KEY=your-key opencode
-</code></pre>
-<h3 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true">#</a>Claude Agent</h3>
+<figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">TAVILY_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">your-key </span><span class="tok-function">stackon</span>
+</code></pre></figure>
+<h3 id="claude-agent"><a class="anchor" href="#claude-agent" aria-hidden="true" tabindex="-1">#</a>Claude Agent</h3>
 <p>When <a href="https://opencode.ai/docs/claude-agent" rel="noopener">Claude Agent</a> is connected, it also offers a search provider with the ID <code>claude-agent</code>. It runs Claude Code&#39;s WebSearch, so searches count toward your Claude plan and need no search API key. Every model can use it, not just Claude.</p>
 <p>Claude Agent is never picked automatically. Select it in <code>opencode.jsonc</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;websearch&quot;: {
-    &quot;provider&quot;: &quot;claude-agent&quot;,
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;websearch&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;provider&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;claude-agent&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>WebSearch returns page contents encrypted, so a Claude model has to run each search. Haiku runs it, and its short summary of the results comes first, followed by the links. Searches use the Claude Agent provider&#39;s connection settings and the account your chats used last.</p>
-<h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true">#</a>Selection</h2>
+<h2 id="selection"><a class="anchor" href="#selection" aria-hidden="true" tabindex="-1">#</a>Selection</h2>
 <p>Set a provider in <code>opencode.jsonc</code> to skip the selection prompt.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;websearch&quot;: {
-    &quot;provider&quot;: &quot;tavily&quot;,
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;websearch&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;provider&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tavily&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use <code>&quot;random&quot;</code> to choose an available provider automatically. Each session keeps using its selected provider until that provider fails over.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;websearch&quot;: {
-    &quot;provider&quot;: &quot;random&quot;,
-  },
-}
-</code></pre>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true">#</a>Limits</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;websearch&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;provider&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;random&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
 <p>With random selection, a search that hits a rate limit, a used-up quota or plan limit, or an error reported by the provider&#39;s search service is retried with another available provider. A rate-limited provider waits for its <code>Retry-After</code> period, or 60 seconds when the response does not include one. A provider with a used-up quota or a reported error waits 15 minutes. The session keeps using the new provider. If every provider fails, the search reports the last provider&#39;s error. A provider you chose directly never fails over.</p>
-<pre><code class="language-text">A provider returns HTTP 429
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">A provider returns HTTP 429
 → that provider enters cooldown
 → OpenCode retries with another provider
-</code></pre>
+</code></pre></figure>
 <p>If every provider is cooling down, the search fails immediately. Moving a session or restarting its server clears its remembered provider; cooldowns are shared by sessions in the same workspace.</p>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true">#</a>Permissions</h2>
+<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
 <p>Web searches use the <code>websearch</code> permission action and the search query as the resource. Ask before searches that are not explicitly allowed.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;permissions&quot;: [
-    {
-      &quot;action&quot;: &quot;websearch&quot;,
-      &quot;resource&quot;: &quot;*&quot;,
-      &quot;effect&quot;: &quot;ask&quot;,
-    },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;permissions&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;websearch&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ask&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>See <a href="/docs/permissions">Permissions</a> for rule order and matching.</p>
-<h2 id="disable"><a class="anchor" href="#disable" aria-hidden="true">#</a>Disable</h2>
+<h2 id="disable"><a class="anchor" href="#disable" aria-hidden="true" tabindex="-1">#</a>Disable</h2>
 <p>Set <code>websearch</code> to <code>false</code> to remove the web search tool from model requests.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;websearch&quot;: false,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;websearch&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/providers"><span>Previous</span>Providers</a><a class="next" href="/docs/network"><span>Next</span>Network</a></footer>
         <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
@@ -258,5 +277,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

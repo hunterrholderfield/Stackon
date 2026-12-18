@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/cli" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">CLI intro</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli" aria-current="page">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,41 +106,54 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#automation">Automation</a></li>
+        <li><a href="#mini">Mini</a></li>
+        <li><a href="#background-service">Background service</a></li>
+        <li><a href="#paths">Paths</a></li>
+        <li><a href="#uninstall">Uninstall</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>CLI</li></ol></nav>
         <h1>CLI intro</h1>
         <p class="docs-lede">Start the Stackon terminal interface, run prompts from scripts and CI, and manage the shared background service.</p>
 <p>Run the CLI in a project to open the full-screen terminal interface:</p>
-<pre><code class="language-bash">stackon
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon</span>
+</code></pre></figure>
 <p>Pass a directory to work in a different project:</p>
-<pre><code class="language-bash">opencode ~/code/my-project
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>~/code/my-project
+</code></pre></figure>
 <p>Suggested terminals:</p>
 <ul>
 <li><a href="https://ghostty.org" rel="noopener">Ghostty</a></li>
@@ -145,46 +163,46 @@
 </ul>
 <p>Truecolor support gives themes their most accurate colors; terminals without it use an approximation of the available
 palette.</p>
-<h2 id="automation"><a class="anchor" href="#automation" aria-hidden="true">#</a>Automation</h2>
+<h2 id="automation"><a class="anchor" href="#automation" aria-hidden="true" tabindex="-1">#</a>Automation</h2>
 <p>Use <code>stackon run</code> to submit a prompt without opening the interactive interface. It is designed for scripts, CI jobs, and
 other workflows that need model output directly in the terminal.</p>
-<pre><code class="language-bash">stackon run &quot;Explain this repository&quot;
-</code></pre>
-<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true">#</a>Mini</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-string">&quot;Explain this repository&quot;</span>
+</code></pre></figure>
+<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>Mini</h2>
 <p>Use <code>stackon mini</code> to start Stackon&#39;s minimal interactive interface instead of the full-screen TUI.</p>
-<pre><code class="language-bash">stackon mini
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>mini
+</code></pre></figure>
 <p>Run <code>stackon mini --help</code> to see its session, model, agent, prompt, and replay options.</p>
-<h2 id="background-service"><a class="anchor" href="#background-service" aria-hidden="true">#</a>Background service</h2>
+<h2 id="background-service"><a class="anchor" href="#background-service" aria-hidden="true" tabindex="-1">#</a>Background service</h2>
 <p>By default, Stackon discovers or starts one shared background server for your user account. Every local Stackon client
 connects to that server, which owns sessions, configuration, integrations, permissions, and tool execution.</p>
 <p>Use <code>--standalone</code> to run with a private server, or <code>--server</code> to connect to a specific server URL:</p>
-<pre><code class="language-bash">stackon --standalone
-stackon --server http://localhost:4096
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span><span class="tok-flag">--standalone</span>
+<span class="tok-function">stackon </span><span class="tok-flag">--server </span>http://localhost:4096
+</code></pre></figure>
 <p>To make private servers the default for CLI commands instead of starting the shared service, disable it:</p>
-<pre><code class="language-bash">stackon service set disabled true
-stackon
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set disabled <span class="tok-literal">true</span>
+<span class="tok-function">stackon</span>
+</code></pre></figure>
 <p>This stops the running background service. <code>--server</code> still connects to an explicitly selected server; <code>stackon service start</code>
 can still start the shared service explicitly. To return to automatic service use, run <code>stackon service unset disabled</code>.
 Pairing requires the shared service and is unavailable while it is disabled.</p>
 <p>See <a href="/docs/troubleshooting">Troubleshooting</a> for shared service diagnostics and the <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for server endpoints.</p>
-<h2 id="paths"><a class="anchor" href="#paths" aria-hidden="true">#</a>Paths</h2>
+<h2 id="paths"><a class="anchor" href="#paths" aria-hidden="true" tabindex="-1">#</a>Paths</h2>
 <p>Print a specific local path for use with other tools:</p>
-<pre><code class="language-bash">stackon debug paths db
-sqlite3 &quot;$(stackon debug paths db)&quot;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths db
+<span class="tok-function">sqlite3 </span><span class="tok-string">&quot;</span><span class="tok-punct">$(</span><span class="tok-function">stackon </span>debug paths db<span class="tok-punct">)</span><span class="tok-string">&quot;</span>
+</code></pre></figure>
 <p>The optional selector accepts <code>db</code>, <code>home</code>, <code>data</code>, <code>config</code>, <code>cache</code>, <code>state</code>, <code>tmp</code>, <code>bin</code>, <code>log</code>, or <code>repos</code> and prints
 only the path and a newline. The database path respects the release channel and <code>OPENCODE_DB</code>; relative database overrides
 resolve under the data directory, and <code>:memory:</code> is printed as-is. This command does not start a server or open the database.</p>
 <p>Omit the selector to show all paths with labels:</p>
-<pre><code class="language-bash">stackon debug paths
-</code></pre>
-<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true">#</a>Uninstall</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths
+</code></pre></figure>
+<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true" tabindex="-1">#</a>Uninstall</h2>
 <p>Preview the files and installation that will be removed:</p>
-<pre><code class="language-bash">stackon uninstall --dry-run
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>uninstall <span class="tok-flag">--dry-run</span>
+</code></pre></figure>
 <p>Run <code>stackon uninstall</code> to confirm removal. Stackon stops registered background services and persistent terminals before
 removing the global cache directory, which is shared by Stackon versions and channels. Session data, configuration, and
 state are never removed.</p>
@@ -222,5 +240,6 @@ the executable manually.</li>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

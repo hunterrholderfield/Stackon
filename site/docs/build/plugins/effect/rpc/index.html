@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/build/plugins/effect/rpc" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Effect plugin RPC</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,159 +106,177 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc" aria-current="page">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#define">Define</a></li>
+        <li class="sub"><a href="#validation">Validation</a></li>
+        <li class="sub"><a href="#input-and-output">Input and output</a></li>
+        <li class="sub"><a href="#errors">Errors</a></li>
+        <li class="sub"><a href="#events">Events</a></li>
+        <li><a href="#implement">Implement</a></li>
+        <li><a href="#call">Call</a></li>
+        <li class="sub"><a href="#http">HTTP</a></li>
+        <li class="sub"><a href="#plugin">Plugin</a></li>
+        <li class="sub"><a href="#subscribe">Subscribe</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
         <h1>Effect plugin RPC</h1>
         <p class="docs-lede">Expose an Effect plugin's methods and events as typed Effects and Streams.</p>
 <p>Effect plugins can expose methods and events that return typed Effects and
 Streams.</p>
-<h2 id="define"><a class="anchor" href="#define" aria-hidden="true">#</a>Define</h2>
+<h2 id="define"><a class="anchor" href="#define" aria-hidden="true" tabindex="-1">#</a>Define</h2>
 <p>Use <code>Rpc.define</code> with Effect Schema to define the RPC.</p>
-<pre><code class="language-ts">import { Rpc } from &quot;@opencode/plugin/rpc&quot;
-import { Schema } from &quot;effect&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-title">src/rpc.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Rpc <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/rpc&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Schema <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
-export const Acme = Rpc.define({
-  id: &quot;acme&quot;,
-  methods: {
-    search: {
-      input: Schema.Struct({ query: Schema.String }),
-      output: Schema.Struct({ text: Schema.String }),
-      errors: {
-        not_found: Schema.Struct({ query: Schema.String }),
-      },
-    },
-  },
-  events: {
-    updated: {
-      schema: Schema.Struct({ itemID: Schema.String, text: Schema.String }),
-    },
-  },
-})
-</code></pre>
-<h3 id="validation"><a class="anchor" href="#validation" aria-hidden="true">#</a>Validation</h3>
+<span class="tok-keyword">export const </span>Acme <span class="tok-punct">= </span>Rpc<span class="tok-punct">.</span><span class="tok-function">define</span><span class="tok-punct">({</span>
+  <span class="tok-key">id</span><span class="tok-punct">: </span><span class="tok-string">&quot;acme&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">methods</span><span class="tok-punct">: {</span>
+    <span class="tok-key">search</span><span class="tok-punct">: {</span>
+      <span class="tok-key">input</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+      <span class="tok-key">output</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+      <span class="tok-key">errors</span><span class="tok-punct">: {</span>
+        <span class="tok-key">not_found</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">events</span><span class="tok-punct">: {</span>
+    <span class="tok-key">updated</span><span class="tok-punct">: {</span>
+      <span class="tok-key">schema</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">itemID</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String<span class="tok-punct">, </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
+<h3 id="validation"><a class="anchor" href="#validation" aria-hidden="true" tabindex="-1">#</a>Validation</h3>
 <p>Effect Schema validates values and infers their TypeScript types.</p>
-<pre><code class="language-ts">input: Schema.Struct({ query: Schema.String })
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">input<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">})</span>
+</code></pre></figure>
 <p>JSON Schema and Standard Schema are also supported.</p>
-<h3 id="input-and-output"><a class="anchor" href="#input-and-output" aria-hidden="true">#</a>Input and output</h3>
+<h3 id="input-and-output"><a class="anchor" href="#input-and-output" aria-hidden="true" tabindex="-1">#</a>Input and output</h3>
 <p>Use <code>input</code> for the method argument and <code>output</code> for its return value. Both
 are required. When a method takes or returns nothing, use <code>Schema.Struct({})</code>,
 call it with <code>{}</code> and return <code>{}</code>.</p>
-<pre><code class="language-ts">search: {
-  input: Schema.Struct({ query: Schema.String }),
-  output: Schema.Struct({ text: Schema.String }),
-}
-</code></pre>
-<h3 id="errors"><a class="anchor" href="#errors" aria-hidden="true">#</a>Errors</h3>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">search<span class="tok-punct">: {</span>
+  input<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+  output<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h3 id="errors"><a class="anchor" href="#errors" aria-hidden="true" tabindex="-1">#</a>Errors</h3>
 <p>Add expected failures to <code>errors</code>. Each key becomes the error&#39;s <code>type</code>.</p>
-<pre><code class="language-ts">errors: {
-  not_found: Schema.Struct({ query: Schema.String }),
-}
-</code></pre>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true">#</a>Events</h3>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">errors<span class="tok-punct">: {</span>
+  not_found<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
 <p>Add events to the top-level <code>events</code> map. Event data must be an object. The map
 is required; use <code>events: {}</code> when the RPC has no events.</p>
-<pre><code class="language-ts">events: {
-  updated: {
-    schema: Schema.Struct({ itemID: Schema.String, text: Schema.String }),
-  },
-}
-</code></pre>
-<h2 id="implement"><a class="anchor" href="#implement" aria-hidden="true">#</a>Implement</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">events<span class="tok-punct">: {</span>
+  updated<span class="tok-punct">: {</span>
+    schema<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">itemID</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String<span class="tok-punct">, </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="implement"><a class="anchor" href="#implement" aria-hidden="true" tabindex="-1">#</a>Implement</h2>
 <p>Register the implementation from the plugin Effect:</p>
-<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin/effect&quot;
-import { Effect } from &quot;effect&quot;
-import { Acme } from &quot;./rpc.js&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-title">src/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;./rpc.js&quot;</span>
 
-export default Plugin.define({
-  id: &quot;acme-effect-plugin&quot;,
-  effect: (ctx) =&gt;
-    Effect.gen(function* () {
-      const registration = yield* ctx.rpc.register(Acme, {
-        search: ({ query }, context) =&gt;
-          findText(query).pipe(
-            Effect.flatMap((text) =&gt;
+<span class="tok-keyword">export default </span>Plugin<span class="tok-punct">.</span><span class="tok-function">define</span><span class="tok-punct">({</span>
+  <span class="tok-key">id</span><span class="tok-punct">: </span><span class="tok-string">&quot;acme-effect-plugin&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-function">effect</span><span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+    Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
+      <span class="tok-keyword">const </span>registration <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>ctx<span class="tok-punct">.</span>rpc<span class="tok-punct">.</span><span class="tok-function">register</span><span class="tok-punct">(</span>Acme<span class="tok-punct">, {</span>
+        <span class="tok-function">search</span><span class="tok-punct">: ({ </span>query <span class="tok-punct">}, </span>context<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+          <span class="tok-function">findText</span><span class="tok-punct">(</span>query<span class="tok-punct">).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+            Effect<span class="tok-punct">.</span><span class="tok-function">flatMap</span><span class="tok-punct">((</span>text<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
               text
-                ? Effect.succeed({ text })
-                : Effect.fail(context.error(&quot;not_found&quot;, &quot;Result not found&quot;, { query })),
-            ),
-          ),
-      })
+                <span class="tok-punct">? </span>Effect<span class="tok-punct">.</span><span class="tok-function">succeed</span><span class="tok-punct">({ </span>text <span class="tok-punct">})</span>
+                <span class="tok-punct">: </span>Effect<span class="tok-punct">.</span><span class="tok-function">fail</span><span class="tok-punct">(</span>context<span class="tok-punct">.</span><span class="tok-function">error</span><span class="tok-punct">(</span><span class="tok-string">&quot;not_found&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;Result not found&quot;</span><span class="tok-punct">, { </span>query <span class="tok-punct">})),</span>
+            <span class="tok-punct">),</span>
+          <span class="tok-punct">),</span>
+      <span class="tok-punct">})</span>
 
-      const acme = ctx.rpc(Acme)
-      const result = yield* acme.search({ query: &quot;hello&quot; })
+      <span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>ctx<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
+      <span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">})</span>
 
-      yield* registration.events.emit(&quot;updated&quot;, { itemID: &quot;item-1&quot;, text: result.text })
-    }).pipe(Effect.orDie),
-})
-</code></pre>
+      <span class="tok-keyword">yield* </span>registration<span class="tok-punct">.</span>events<span class="tok-punct">.</span><span class="tok-function">emit</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">, { </span><span class="tok-key">itemID</span><span class="tok-punct">: </span><span class="tok-string">&quot;item-1&quot;</span><span class="tok-punct">, </span><span class="tok-key">text</span><span class="tok-punct">: </span>result<span class="tok-punct">.</span>text <span class="tok-punct">})</span>
+    <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">),</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
 <p>The error map becomes the error type of each method Effect. Use
 <code>context.error(...)</code> to create a declared error.</p>
-<h2 id="call"><a class="anchor" href="#call" aria-hidden="true">#</a>Call</h2>
+<h2 id="call"><a class="anchor" href="#call" aria-hidden="true" tabindex="-1">#</a>Call</h2>
 <p>Once the RPC is registered, it can be called over HTTP or from another plugin.</p>
-<h3 id="http"><a class="anchor" href="#http" aria-hidden="true">#</a>HTTP</h3>
+<h3 id="http"><a class="anchor" href="#http" aria-hidden="true" tabindex="-1">#</a>HTTP</h3>
 <p>Create the Effect client, then create the RPC subclient:</p>
-<pre><code class="language-ts">import { OpenCode } from &quot;@opencode/client/effect&quot;
-import { Effect } from &quot;effect&quot;
-import { FetchHttpClient } from &quot;effect/http&quot;
-import { Acme } from &quot;opencode-acme-plugin/rpc&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>FetchHttpClient <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;opencode-acme-plugin/rpc&quot;</span>
 
-const program = Effect.gen(function* () {
-  const client = yield* OpenCode.make({ baseUrl: &quot;http://localhost:4096&quot; })
-  const acme = client.rpc(Acme)
-  return yield* acme.search({ query: &quot;hello&quot; })
-})
+<span class="tok-keyword">const </span>program <span class="tok-punct">= </span>Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
+  <span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://localhost:4096&quot; </span><span class="tok-punct">})</span>
+  <span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>client<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
+  <span class="tok-keyword">return yield* </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">})</span>
+<span class="tok-punct">})</span>
 
-const result = await Effect.runPromise(program.pipe(Effect.provide(FetchHttpClient.layer)))
-</code></pre>
-<h3 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true">#</a>Plugin</h3>
+<span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">)))</span>
+</code></pre></figure>
+<h3 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>Plugin</h3>
 <p>Another Effect plugin can create a local subclient from its context:</p>
-<pre><code class="language-ts">import { Effect } from &quot;effect&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
-effect: (ctx) =&gt;
-  Effect.gen(function* () {
-    const acme = ctx.rpc(Acme)
-    const result = yield* acme.search({ query: &quot;hello&quot; })
-    yield* Effect.logInfo(result.text)
-  }).pipe(Effect.orDie)
-</code></pre>
-<h3 id="subscribe"><a class="anchor" href="#subscribe" aria-hidden="true">#</a>Subscribe</h3>
+effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+  Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
+    <span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>ctx<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
+    <span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">})</span>
+    <span class="tok-keyword">yield* </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span>result<span class="tok-punct">.</span>text<span class="tok-punct">)</span>
+  <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">)</span>
+</code></pre></figure>
+<h3 id="subscribe"><a class="anchor" href="#subscribe" aria-hidden="true" tabindex="-1">#</a>Subscribe</h3>
 <p>RPC events are Streams. Subscribe by event name and run the Stream in a scoped
 fiber:</p>
-<pre><code class="language-ts">import { Effect, Stream } from &quot;effect&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect<span class="tok-punct">, </span>Stream <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
-const acme = ctx.rpc(Acme)
+<span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>ctx<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
 
-yield* acme.events.subscribe(&quot;updated&quot;).pipe(
-  Stream.runForEach((event) =&gt; Effect.logInfo(event.data.text)),
-  Effect.forkScoped,
-)
-</code></pre>
+<span class="tok-keyword">yield* </span>acme<span class="tok-punct">.</span>events<span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+  Stream<span class="tok-punct">.</span><span class="tok-function">runForEach</span><span class="tok-punct">((</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>data<span class="tok-punct">.</span>text<span class="tok-punct">)),</span>
+  Effect<span class="tok-punct">.</span>forkScoped<span class="tok-punct">,</span>
+<span class="tok-punct">)</span>
+</code></pre></figure>
 <p>Subscriptions are live only and close when Stream consumption stops.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/effect"><span>Previous</span>Plugins</a><a class="next" href="/docs/build/client/effect"><span>Next</span>Client</a></footer>
@@ -284,5 +307,6 @@ yield* acme.events.subscribe(&quot;updated&quot;).pipe(
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="favicon.ico" />
@@ -48,7 +48,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -57,80 +57,220 @@
   </nav>
 
   <main id="content">
-    <section class="hero">
+    <section class="hero home-hero">
+      <div>
       <h1 class="mono">The coding agent<br />you stack on<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon is an open source, MIT-licensed coding agent. Bring your own model provider keys, run local models, or start with free hosted ones. It runs on your machine, and you can drive it from your desktop, your terminal, a browser or your own code.</p>
+      <p class="lede">An open source AI coding agent that runs on your machine. Bring your own model, run one locally, or start with a free hosted model.</p>
+      <div class="actions">
+        <a class="btn" href="/download">Download Stackon <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="/docs">Explore the docs <span aria-hidden="true">→</span></a>
+      </div>
+      </div>
+      <a class="blueprint" href="#products-h" aria-label="Explore one session across four interfaces">
+        <svg viewBox="0 0 400 340" aria-hidden="true" fill="none">
+          <defs>
+            <pattern id="mesh" width="48" height="24" patternUnits="userSpaceOnUse">
+              <path d="M0 12 24 0 48 12 24 24Z" stroke="currentColor" stroke-opacity=".16" stroke-width=".75"/>
+            </pattern>
+            <path id="plate" d="M200 54 306 107 200 160 94 107Z"/>
+            <path id="rim" d="M94 107 200 160 306 107V122L200 175 94 122Z"/>
+          </defs>
+          <rect width="400" height="340" fill="url(#mesh)"/>
+          <g stroke="currentColor" opacity=".5" stroke-dasharray="2 5">
+            <path d="M94 44V271M306 44V271M200 6V336M17 199 383 16M17 16 383 199M17 323 383 140M17 140 383 323"/>
+          </g>
+          <g class="base-plate">
+            <use href="#rim" y="124" fill="#98999a"/>
+            <use href="#plate" y="124" fill="#ececec"/>
+          </g>
+          <use href="#rim" y="62" fill="#b85e37"/>
+          <use href="#plate" y="62" fill="#e07a4f"/>
+          <g class="top-plate">
+            <use href="#rim" fill="#1f2326" stroke="#53575a"/>
+            <use href="#plate" fill="#343a40" stroke="#797e81"/>
+            <path d="M176 95 156 107 176 119M224 95 244 107 224 119M208 86 192 128" stroke="#fafafa" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g stroke="var(--accent)" stroke-width="2">
+            <path class="signal" d="M12 128 94 169M306 169 388 210"/>
+            <circle cx="12" cy="128" r="4"/><circle cx="388" cy="210" r="4"/>
+          </g>
+        </svg>
+      </a>
     </section>
 
     <section class="products" aria-labelledby="products-h">
-      <h2 id="products-h" class="sr-only">Products</h2>
-      <div class="carousel" tabindex="0">
+      <div class="view-heading">
+        <h2 id="products-h">One session. Every way you work.</h2>
+        <div class="location-switch" role="group" aria-label="Where your project runs" hidden>
+          <button aria-pressed="true" data-location="local">Local</button>
+          <button aria-pressed="false" data-location="remote">Remote</button>
+        </div>
+      </div>
+      <p class="demo-intro local-only">Hover or tap to watch Stackon work on a reported login issue: plan the fix, make it, and drive it over HTTP.</p>
+      <p class="demo-intro remote-only">Keep your code on another machine. Preview each connection or open its setup guide.</p>
+      <div class="views">
         <article class="card">
-          <a class="card-art art-desktop" href="/download" aria-label="Desktop">
-            <div class="mock-window">
-              <div class="mock-word">Stack<span class="on">on</span></div>
-              <div class="mock-input">
+          <button class="card-art art-desktop" aria-label="Preview Desktop: plan a fix for a reported login issue" data-remote-label="Preview Desktop: add an SSH server and open a remote project" aria-pressed="false">
+            <span class="mock-window still">
+              <span class="mock-word">Stack<span class="on">on</span></span>
+              <span class="mock-input">
                 <span>Ask anything · / for commands · @ for files</span>
-                <div class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></div>
-              </div>
-              <div class="mock-meta"><span>▣ my-app</span><span>⌂ Local</span><span>⑂ main</span></div>
-            </div>
-          </a>
+                <span class="mock-row"><span>+</span><span class="pill">Claude Opus 5.5 ▾</span><span class="send">↑</span></span>
+              </span>
+              <span class="mock-meta"><span>▣ my-app</span><span class="local-only">⌂ Local</span><span class="remote-only">↗ devbox</span><span>⑂ main</span></span>
+            </span>
+            <span class="recording">
+              <video src="assets/desktop.webm" muted playsinline preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="scene remote-scene">
+              <span class="window-title">Add SSH server</span>
+              <span class="field"><small>Host or SSH command</small><span class="type">ssh dev@devbox</span></span>
+              <span class="mini-action">Add server →</span>
+              <span class="progress">Installing Stackon</span>
+              <span class="result">✓ Open project on devbox</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/download">Desktop</a></h3>
-          <p>Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
-          <div class="split">
+          <p class="local-only">Sessions, tabs, side-by-side diffs and a built-in browser on macOS, Windows and Linux.</p>
+          <div class="split local-only">
             <a class="btn" href="/download" data-os-label>Download</a>
             <button class="btn btn-icon" aria-label="More desktop downloads" data-menu="dl">▾</button>
           </div>
+          <p class="remote-only">Add an SSH host. Desktop installs Stackon there and opens the remote project in your local window.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="ssh-guide">Set up Desktop →</button>
+          <dialog id="ssh-guide" aria-labelledby="ssh-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="ssh-title">Desktop over SSH</h3>
+            <p>Use a Linux or macOS host with <code>tar</code> and SSH access. Your computer needs the OpenSSH client.</p>
+            <ol>
+              <li>Open the command palette in Stackon Desktop and choose <strong>Add SSH server</strong>.</li>
+              <li>Enter your SSH command, for example <code>ssh dev@devbox</code>. Choose <strong>Add server</strong>.</li>
+              <li>Verify the host fingerprint and sign in if prompted. Desktop installs or reuses a compatible Stackon service on the host.</li>
+              <li>Choose your project folder on the remote machine.</li>
+            </ol>
+            <a class="btn" href="/download#desktop-h">Download Desktop</a>
+          </dialog>
         </article>
 
         <article class="card">
-          <a class="card-art art-term" href="/docs/cli" aria-label="Terminal">
-            <div class="term mono">
-              <div class="term-cursor">▌</div>
-              <div><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</div>
-              <div class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></div>
-            </div>
-          </a>
+          <button class="card-art art-term" aria-label="Preview Terminal: fix the login issue from the terminal UI" data-remote-label="Preview Terminal: install Stackon over SSH and launch its TUI" aria-pressed="false">
+            <span class="term mono still">
+              <span class="term-cursor"><span class="remote-only">dev@devbox:~/my-app </span>▌</span>
+              <span><span class="accent">Build</span> <span class="dim">·</span> Claude Opus 5.5</span>
+              <span class="term-status"><span class="bar"><i></i><i></i><i></i><i></i></span> <b>esc</b> <span class="dim">interrupt</span></span>
+            </span>
+            <span class="recording">
+              <video src="assets/terminal.webm" muted playsinline preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="scene remote-scene">
+              <span class="type">$ ssh dev@devbox</span>
+              <span class="progress">Installing Stackon</span>
+              <span class="accent">devbox ~/my-app</span>
+              <span class="type">$ stackon</span>
+              <span class="tui-input">› Ask anything ▌<small>Build · my-app</small></span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/docs/cli">Terminal</a></h3>
-          <p>A fast TUI that works in any shell, any editor and over SSH on any server.</p>
-          <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash">Install <span class="dim-btn">▾</span></button>
+          <p class="local-only">A fast terminal UI (TUI) for your shell or editor.</p>
+          <a class="btn local-only" href="/download#cli-h">Install</a>
+          <p class="remote-only">SSH into a machine and run the TUI right there. No desktop app or extra listening port required.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="tui-guide">Install remotely →</button>
+          <dialog id="tui-guide" aria-labelledby="tui-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="tui-title">Install the TUI over SSH</h3>
+            <ol>
+              <li>Connect to your Linux or macOS host. Replace <code>dev@devbox</code> with your SSH destination.
+                <pre>ssh dev@devbox</pre></li>
+              <li>Run the installer in that remote shell.
+                <pre>curl -fsSL https://stackon.ai/install | bash</pre></li>
+              <li>Go to your project and launch the TUI. Replace <code>~/my-app</code> with your folder.
+                <pre>cd ~/my-app &amp;&amp; ~/.stackon/bin/stackon</pre></li>
+            </ol>
+            <p>Prefer a local TUI connected to a remote service? Use <a href="/docs/cli/web#standalone">stackon --server</a> over an SSH tunnel.</p>
+          </dialog>
         </article>
 
         <article class="card">
-          <a class="card-art art-mobile" href="/docs/cli/web" aria-label="Web">
-            <div class="layers" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          </a>
+          <button class="card-art art-web" aria-label="Preview Web: a paired browser connects to your Stackon server and project" data-remote-label="Preview Web: pair a browser with a remote Stackon service through OpenTunnel" aria-pressed="false">
+            <span class="layers" aria-hidden="true"><i>my-app · auth.ts</i><i>Stackon server</i><i>Login fix</i><i>Paired browser</i></span>
+            <span class="scene remote-scene">
+              <span class="type">$ stackon pair --remote</span>
+              <span>Enable remote access? <b>Yes</b></span>
+              <span class="route">devbox <i></i> OpenTunnel</span>
+              <span class="window-title">Browser · my-app</span>
+              <span class="result">✓ Paired · Login fix</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/docs/cli/web">Web</a></h3>
-          <p>Pair a browser with <code>stackon pair</code> and work with the same sessions from another device on your network.</p>
-          <a class="btn" href="/docs/cli/web">Read docs</a>
+          <p class="local-only">Run <code>stackon pair</code> and open the one-time link in your browser to continue the session.</p>
+          <a class="btn local-only" href="/docs/cli/web">Read docs</a>
+          <p class="remote-only">Pair your browser through OpenTunnel to reach Stackon when you’re away from your network.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="web-guide">Pair a browser →</button>
+          <dialog id="web-guide" aria-labelledby="web-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="web-title">Pair a remote browser</h3>
+            <ol>
+              <li>On the computer with your project, <a href="/download#cli-h">install Stackon</a> and run:
+                <pre>stackon pair --remote</pre></li>
+              <li>Confirm remote access when prompted. This makes your password-protected server reachable over the internet through OpenTunnel.</li>
+              <li>Open the private one-time link in the browser you want to pair within five minutes.</li>
+            </ol>
+            <p>To turn remote access off on the host:</p>
+            <pre>stackon service set remote false</pre>
+            <a href="/docs/cli/web#remote-access">Remote access documentation →</a>
+          </dialog>
         </article>
 
         <article class="card">
-          <a class="card-art art-sdk" href="/docs/build/client" aria-label="API">
-            <pre class="code mono"><span class="k">import</span> { OpenCode } <span class="k">from</span> <span class="s">"@opencode/client"</span>
+          <button class="card-art art-sdk" aria-label="Preview API: create a session and send it a prompt over HTTP" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
+            <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
+  baseUrl
+})
 
-<span class="k">const</span> api = OpenCode.<span class="f">make</span>({ baseUrl })
-<span class="k">await</span> api.session.<span class="f">prompt</span>({ sessionID, text: <span class="s">"fix the failing tests"</span> })</pre>
-          </a>
+<span class="k">await</span> api.session.<span class="f">prompt</span>({
+  sessionID,
+  text: <span class="s">"Summarize"</span>
+})</span>
+            <span class="recording">
+              <video src="assets/api.webm" muted playsinline preload="none" aria-hidden="true"></video>
+            </span>
+            <span class="scene remote-scene">
+              <span class="route">:4096 <i></i> devbox</span>
+              <span class="accent">GET /api/info</span>
+              <span>Authorization: Basic •••</span>
+              <span class="wire"></span>
+              <span class="result">200 OK · Connected</span>
+            </span>
+          </button>
           <h3 class="mono"><a href="/docs/build/client">API</a></h3>
-          <p>Run <code>stackon serve</code> and drive it over HTTP from your own scripts, CI pipelines and tools.</p>
-          <a class="btn" href="/docs/build/client">Read docs</a>
+          <p class="local-only">Run <code>stackon serve</code> and drive it over HTTP from your own scripts, CI pipelines and tools.</p>
+          <a class="btn local-only" href="/docs/build/client">JavaScript client</a>
+          <p class="remote-only">Run the API on your server and reach it from a local script through an SSH tunnel.</p>
+          <button class="btn remote-only" aria-haspopup="dialog" aria-controls="api-guide">Connect the API →</button>
+          <dialog id="api-guide" aria-labelledby="api-title">
+            <form method="dialog"><button aria-label="Close">×</button></form>
+            <h3 id="api-title">Connect through SSH</h3>
+            <ol>
+              <li>On the remote computer, <a href="/download#cli-h">install Stackon</a>. From the project folder, start the server and leave it running.
+                <pre>stackon serve --hostname 127.0.0.1 --port 4096</pre></li>
+              <li>In a local terminal, replace <code>dev@devbox</code> with your SSH destination. Keep this tunnel open.
+                <pre>ssh -N -L 4096:127.0.0.1:4096 dev@devbox</pre></li>
+              <li>In a second local terminal, request server information. Enter the server password when prompted.
+                <pre>curl -u opencode http://127.0.0.1:4096/api/info</pre></li>
+            </ol>
+            <a href="/docs/cli/web#authentication">Server authentication →</a>
+          </dialog>
         </article>
-      </div>
-      <div class="carousel-nav">
-        <button class="cbtn" data-dir="-1" aria-label="Previous">‹</button>
-        <button class="cbtn" data-dir="1" aria-label="Next">›</button>
       </div>
     </section>
 
     <section class="block" aria-labelledby="what-h">
       <h2 id="what-h" class="mono">What is Stackon?</h2>
-      <p>Stackon is an open coding agent you can stack your whole workflow on. Use it in the desktop app, the terminal, a browser, or from your own code through its HTTP API. Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>. <a href="/docs">Read the docs</a>.</p>
+      <p>Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>. Your sessions live on your Stackon server, so you can switch interfaces without starting over. <a href="/docs">Read the docs</a>.</p>
       <ul class="features">
-        <li><a href="/docs/models"><strong>Any model</strong><span>Hosted frontier models, open-weight models, or models running locally on your own hardware</span></a></li>
+        <li><a href="/models"><strong>Any model</strong><span>Hosted frontier models, open-weight models, or models running locally on your own hardware</span></a></li>
         <li><a href="/docs"><strong>Any surface</strong><span>A desktop app, a terminal UI, a web UI and an HTTP API, all on the same local server and sessions</span></a></li>
-        <li><a href="/docs/agents"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project without stepping on each other</span></a></li>
+        <li><a href="/docs/agents"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project</span></a></li>
         <li><a href="/docs/plugins"><strong>Plugins</strong><span>Hook into agent events and extend Stackon with your own logic</span></a></li>
         <li><a href="/docs/mcp-servers"><strong>MCP servers</strong><span>Connect local and remote MCP servers to give agents new tools</span></a></li>
         <li><a href="/docs/agents"><strong>Custom agents</strong><span>Define specialized agents with their own prompts, models and toolsets</span></a></li>
@@ -161,7 +301,7 @@
           <span class="step-n mono">03</span>
           <h3 class="mono">Or try it free</h3>
           <p>No key yet? OpenCode Zen's free models work without an account. Zen is a separate service run by the OpenCode team.</p>
-          <a class="btn btn-ghost" href="/docs/models">Models</a>
+          <a class="btn btn-ghost" href="/models">Models</a>
         </li>
       </ol>
     </section>
@@ -169,17 +309,36 @@
     <section class="block" aria-labelledby="byo-h">
       <h2 id="byo-h" class="mono">Bring your own models</h2>
       <p>Use the providers and subscriptions you already have, or point Stackon at a local model server.</p>
-      <ul class="chips" aria-label="Example model providers">
-        <li>Anthropic</li><li>OpenAI</li><li>Google</li><li>Mistral</li><li>DeepSeek</li><li>xAI</li><li>Groq</li><li>OpenRouter</li><li>Ollama</li><li>LM Studio</li><li>Any OpenAI‑compatible API</li>
+      <ul class="chips" data-examples aria-label="Example model providers">
+        <li data-provider="anthropic">Anthropic</li>
+        <li data-provider="openai">OpenAI</li>
+        <li data-provider="google">Google</li>
+        <li data-provider="mistral">Mistral</li>
+        <li data-provider="deepseek">DeepSeek</li>
+        <li data-provider="xai">xAI</li>
+        <li data-guide="setup" data-example="Connect your Groq API key, then choose a model from your account.">Groq</li>
+        <li data-guide="gateways" data-example="Use one OpenRouter account to switch between models from different labs.">OpenRouter</li>
+        <li data-guide="ollama" data-example="Run Ollama locally and pick a model you’ve downloaded.">Ollama</li>
+        <li data-guide="runtimes" data-example="Start the local server in LM Studio so Stackon can discover your models.">LM Studio</li>
+        <li data-guide="custom" data-example="Add your server’s base URL and the model ID it exposes.">Any OpenAI‑compatible API</li>
       </ul>
+      <div class="example-line"><span role="status"></span><a href="/models">Browse models →</a></div>
     </section>
 
     <section class="block" aria-labelledby="tools-h">
       <h2 id="tools-h" class="mono">Bring your own tools</h2>
       <p>Connect any service that has an <a href="/docs/mcp-servers">MCP server</a>, hook into Stackon with <a href="/docs/plugins">plugins</a>, and teach agents your team's workflows with <a href="/docs/skills">skills</a>.</p>
-      <ul class="chips" aria-label="Examples of services with MCP servers">
-        <li>GitHub</li><li>Linear</li><li>Figma</li><li>Sentry</li><li>Notion</li><li>Slack</li><li>Supabase</li><li>Stripe</li>
+      <ul class="chips" data-examples aria-label="Examples of services with MCP servers">
+        <li data-example="Summarize the review comments on my latest pull request.">GitHub</li>
+        <li data-example="Which issues in this cycle are blocked, and by what?">Linear</li>
+        <li data-example="Compare our checkout component with this Figma frame.">Figma</li>
+        <li data-example="Find the most frequent new error since our last release.">Sentry</li>
+        <li data-example="Turn the launch notes in Notion into a QA checklist.">Notion</li>
+        <li data-example="Summarize the decisions in this thread and list who owns each task.">Slack</li>
+        <li data-example="Which tables in the public schema have row-level security disabled?">Supabase</li>
+        <li data-example="Check whether this customer’s latest invoice was paid.">Stripe</li>
       </ul>
+      <div class="example-line"><span role="status"></span><a href="/docs/mcp-servers">Set up MCP →</a></div>
     </section>
 
     <section class="block" aria-labelledby="oss-h">
@@ -198,12 +357,30 @@
         <p>Stackon is free and open source. Your prompts go straight to the model provider you choose, and you pay them directly. OpenCode's hosted services (Zen, Go, Console) also work as providers; they're run and billed by the OpenCode team.</p>
         <a class="btn btn-invert" href="/pricing">How pricing works</a>
       </div>
-      <div class="console-art" aria-hidden="true">
-        <div class="stat"><span class="mono">Where your models run</span></div>
-        <div class="meter"><span class="mono">frontier</span><i style="--w:72%"></i></div>
-        <div class="meter"><span class="mono">open-weight</span><i style="--w:48%"></i></div>
-        <div class="meter"><span class="mono">local</span><i style="--w:26%"></i></div>
-      </div>
+      <label class="console-art">
+        <input type="checkbox" aria-label="Keep Stackon layers expanded: Your code, Your models, Your infrastructure" />
+        <svg viewBox="0 -9 64 50" aria-hidden="true">
+          <g class="stack-base">
+            <polygon points="4,22 16,28 28,22 28,24.5 16,30.5 4,24.5" fill="#b9b9b9"/>
+            <polygon points="16,16 28,22 16,28 4,22" fill="#ececec"/>
+            <path d="M28 22h4"/>
+            <text x="34" y="22">Your infrastructure</text>
+          </g>
+          <g>
+            <polygon points="4,15 16,21 28,15 28,17.5 16,23.5 4,17.5" fill="#b85e37"/>
+            <polygon points="16,9 28,15 16,21 4,15" fill="#e07a4f"/>
+            <path d="M28 15h4"/>
+            <text x="34" y="15" fill="var(--accent)">Your models</text>
+          </g>
+          <g class="stack-code">
+            <polygon points="4,8 16,14 28,8 28,10.5 16,16.5 4,10.5" fill="#1f2326"/>
+            <polygon points="16,2 28,8 16,14 4,8" fill="#343a40"/>
+            <path d="M13.2 6.6 11 8l2.2 1.4M18.8 6.6 21 8l-2.2 1.4M16.9 5.6l-1.8 4.8" fill="none" stroke="#fafafa" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 8h4"/>
+            <text x="34" y="8">Your code</text>
+          </g>
+        </svg>
+      </label>
     </section>
   </main>
 

@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/build/plugins" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Building plugins</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,65 +106,76 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins" aria-current="page">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#parts">Parts</a></li>
+        <li><a href="#load">Load</a></li>
+        <li><a href="#publish">Publish</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
         <h1>Building plugins</h1>
         <p class="docs-lede">Build a Stackon plugin: one package with a server part, a TUI part, a GUI part, or any combination.</p>
 <p>Plugins modify Stackon&#39;s behavior and add new features. A plugin is one package with a server part, a TUI part, a GUI
 part, or any combination.</p>
-<pre><code class="language-ts">import { Plugin } from &quot;@opencode/plugin&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/plugins/example/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
 
-export default Plugin.define({
-  id: &quot;example&quot;,
-  async setup(ctx) {
-    await ctx.storage.set(&quot;loaded&quot;, true)
-  },
-})
-</code></pre>
+<span class="tok-keyword">export default </span>Plugin<span class="tok-punct">.</span><span class="tok-function">define</span><span class="tok-punct">({</span>
+  <span class="tok-key">id</span><span class="tok-punct">: </span><span class="tok-string">&quot;example&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-keyword">async </span><span class="tok-function">setup</span><span class="tok-punct">(</span>ctx<span class="tok-punct">) {</span>
+    <span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>storage<span class="tok-punct">.</span><span class="tok-function">set</span><span class="tok-punct">(</span><span class="tok-string">&quot;loaded&quot;</span><span class="tok-punct">, </span><span class="tok-literal">true</span><span class="tok-punct">)</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
 <p>Migrating an existing Stackon 1 plugin? Follow the <a href="https://opencode.ai/docs/build/plugins/migrate-v1" rel="noopener">V1 plugin migration guide</a>.</p>
-<h2 id="parts"><a class="anchor" href="#parts" aria-hidden="true">#</a>Parts</h2>
+<h2 id="parts"><a class="anchor" href="#parts" aria-hidden="true" tabindex="-1">#</a>Parts</h2>
 <p>Each part is an export of the package. Every part&#39;s SDK comes from the one <code>@opencode/plugin</code> dependency.</p>
-<pre><code class="language-json">{
-  &quot;name&quot;: &quot;opencode-acme-plugin&quot;,
-  &quot;version&quot;: &quot;1.0.0&quot;,
-  &quot;type&quot;: &quot;module&quot;,
-  &quot;exports&quot;: {
-    &quot;.&quot;: &quot;./src/index.ts&quot;,
-    &quot;./tui&quot;: &quot;./src/tui.tsx&quot;,
-    &quot;./gui-experimental&quot;: &quot;./dist/gui-experimental.cjs&quot;,
-    &quot;./rpc&quot;: &quot;./src/rpc.ts&quot;
-  },
-  &quot;files&quot;: [&quot;src&quot;, &quot;dist&quot;],
-  &quot;dependencies&quot;: {
-    &quot;@opencode/plugin&quot;: &quot;latest&quot;
-  }
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">package.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode-acme-plugin&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;version&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;1.0.0&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;type&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;module&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;exports&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;.&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;./src/index.ts&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;./tui&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;./src/tui.tsx&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;./gui-experimental&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;./dist/gui-experimental.cjs&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;./rpc&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;./src/rpc.ts&quot;</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;files&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;src&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;dist&quot;</span><span class="tok-punct">],</span>
+  <span class="tok-key">&quot;dependencies&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;@opencode/plugin&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;latest&quot;</span>
+  <span class="tok-punct">}</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li><strong>Server</strong> (<code>.</code> or <code>./server</code>) runs in the Stackon server with <code>@opencode/plugin</code>. It adds tools, hooks,
 integrations, commands, and agents. See <a href="/docs/build/plugins/server">Server</a>, or <a href="/docs/build/plugins/effect">Effect plugins</a>
@@ -173,29 +189,29 @@ main process, with <code>@opencode/plugin/gui</code>. See <a href="/docs/build/p
 <p>The plugin&#39;s <code>id</code> comes from its server part&#39;s <code>Plugin.define</code>. A package with a GUI part and no server part takes its
 package name (or a local directory&#39;s name) as its <code>id</code>. A TUI part declares its own <code>id</code>; a GUI part declares none and
 takes the plugin&#39;s.</p>
-<h2 id="load"><a class="anchor" href="#load" aria-hidden="true">#</a>Load</h2>
+<h2 id="load"><a class="anchor" href="#load" aria-hidden="true" tabindex="-1">#</a>Load</h2>
 <p>Plugins under <code>.opencode/plugins/</code> load automatically, like the local example above. To load published packages or
 plugin directories from other locations, add them to <code>plugins</code> in <code>opencode.json(c)</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;plugins&quot;: [
-    &quot;opencode-acme-plugin&quot;,
-    &quot;opencode-acme-plugin@1.2.0&quot;,
-    &quot;@acme/opencode-plugin&quot;,
-    &quot;./plugins/local&quot;,
-    &quot;../shared/plugin&quot;,
-    &quot;/absolute/path/plugin&quot;,
-    &quot;file:///home/me/plugins/local&quot;,
-    {
-      &quot;package&quot;: &quot;@acme/opencode-plugin&quot;,
-      &quot;options&quot;: {
-        &quot;agent&quot;: &quot;reviewer&quot;,
-        &quot;strict&quot;: true,
-      },
-    },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-string">&quot;opencode-acme-plugin&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;opencode-acme-plugin@1.2.0&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;@acme/opencode-plugin&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;./plugins/local&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;../shared/plugin&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;/absolute/path/plugin&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-string">&quot;file:///home/me/plugins/local&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">{</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@acme/opencode-plugin&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;options&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;agent&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;reviewer&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;strict&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li>One entry loads every part. The TUI loads the TUI parts of the plugins its server loads, and Stackon Desktop loads
 the GUI parts of the plugins in your global <code>opencode.json(c)</code>.</li>
@@ -205,11 +221,11 @@ package. Without them, it uses file names at its root: <code>server</code> (else
 <code>.tsx</code>, or <code>.js</code> extension, and <code>gui-experimental.cjs</code> (or <code>.js</code>).</li>
 <li>See <a href="/docs/plugins">Configure plugins</a> for more loading and configuration options.</li>
 </ul>
-<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true">#</a>Publish</h2>
+<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true" tabindex="-1">#</a>Publish</h2>
 <p>A published plugin is an npm package with the <code>package.json</code> above. Its parts use the same default exports as a local
 plugin.</p>
-<pre><code class="language-bash">npm publish
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">npm </span>publish
+</code></pre></figure>
 <ul>
 <li>Export <code>./rpc</code> when other plugins and clients should import your <a href="/docs/build/plugins/rpc">RPC contract</a> without loading
 your implementation.</li>
@@ -253,5 +269,6 @@ workspace-linked copy. Publish a compatible plugin update when you adopt a newer
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

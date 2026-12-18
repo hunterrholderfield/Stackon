@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/build/client" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">JavaScript</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,82 +106,96 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client" aria-current="page">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#create-a-client">Create a client</a></li>
+        <li><a href="#headers-and-requests">Headers and requests</a></li>
+        <li><a href="#stream-events">Stream events</a></li>
+        <li><a href="#plugin-rpc">Plugin RPC</a></li>
+        <li><a href="#local-background-service">Local background service</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Client</li></ol></nav>
         <h1>JavaScript</h1>
         <p class="docs-lede">Connect your application to a Stackon server with @opencode/client, the TypeScript client for the Stackon HTTP API.</p>
 <p><code>@opencode/client</code> is the TypeScript client for the Stackon HTTP
 API. Use it when your application connects to a Stackon server over the
 network. Its native types and methods are generated from the same contract as the
 <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a>. Plugin RPC types come from imported RPC definitions.</p>
-<h2 id="install"><a class="anchor" href="#install" aria-hidden="true">#</a>Install</h2>
-<pre><code class="language-sh">bun add @opencode/client
-</code></pre>
-<h2 id="create-a-client"><a class="anchor" href="#create-a-client" aria-hidden="true">#</a>Create a client</h2>
+<h2 id="install"><a class="anchor" href="#install" aria-hidden="true" tabindex="-1">#</a>Install</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">bun </span>add @opencode/client
+</code></pre></figure>
+<h2 id="create-a-client"><a class="anchor" href="#create-a-client" aria-hidden="true" tabindex="-1">#</a>Create a client</h2>
 <p>Create a client with the server URL, then call methods grouped by API resource:</p>
-<pre><code class="language-ts">import { OpenCode } from &quot;@opencode/client&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client&quot;</span>
 
-const client = OpenCode.make({
-  baseUrl: &quot;http://localhost:4096&quot;,
-})
+<span class="tok-keyword">const </span>client <span class="tok-punct">= </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({</span>
+  <span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://localhost:4096&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">})</span>
 
-const session = await client.session.create({
-  location: { directory: &quot;/workspace&quot; },
-})
+<span class="tok-keyword">const </span>session <span class="tok-punct">= </span><span class="tok-keyword">await </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">({</span>
+  <span class="tok-key">location</span><span class="tok-punct">: { </span><span class="tok-key">directory</span><span class="tok-punct">: </span><span class="tok-string">&quot;/workspace&quot; </span><span class="tok-punct">},</span>
+<span class="tok-punct">})</span>
 
-await client.session.prompt({
-  sessionID: session.id,
-  text: &quot;Review the current changes&quot;,
-})
-</code></pre>
-<h2 id="headers-and-requests"><a class="anchor" href="#headers-and-requests" aria-hidden="true">#</a>Headers and requests</h2>
+<span class="tok-keyword">await </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">prompt</span><span class="tok-punct">({</span>
+  <span class="tok-key">sessionID</span><span class="tok-punct">: </span>session<span class="tok-punct">.</span>id<span class="tok-punct">,</span>
+  <span class="tok-key">text</span><span class="tok-punct">: </span><span class="tok-string">&quot;Review the current changes&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
+<h2 id="headers-and-requests"><a class="anchor" href="#headers-and-requests" aria-hidden="true" tabindex="-1">#</a>Headers and requests</h2>
 <p>Pass default authentication or application headers to <code>OpenCode.make</code> with
 <code>headers</code>. You can also supply a custom <code>fetch</code> implementation. Each operation
 accepts request options as its final argument for an <code>AbortSignal</code> or
 per-request headers. Event subscriptions are the exception: they accept only
 subscriber-local cancellation and use the base client&#39;s headers.</p>
-<pre><code class="language-ts">const client = OpenCode.make({
-  baseUrl: &quot;https://opencode.example.com&quot;,
-  headers: {
-    authorization: `Bearer ${process.env.OPENCODE_TOKEN}`,
-  },
-})
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>client <span class="tok-punct">= </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({</span>
+  <span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.example.com&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">headers</span><span class="tok-punct">: {</span>
+    <span class="tok-key">authorization</span><span class="tok-punct">: </span><span class="tok-string">`Bearer </span><span class="tok-punct">${</span><span class="tok-string">process</span><span class="tok-punct">.</span><span class="tok-string">env</span><span class="tok-punct">.</span><span class="tok-string">OPENCODE_TOKEN</span><span class="tok-punct">}</span><span class="tok-string">`</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">})</span>
 
-await client.session.list(undefined, {
-  signal: AbortSignal.timeout(10_000),
-})
-</code></pre>
-<h2 id="stream-events"><a class="anchor" href="#stream-events" aria-hidden="true">#</a>Stream events</h2>
+<span class="tok-keyword">await </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">(</span><span class="tok-literal">undefined</span><span class="tok-punct">, {</span>
+  <span class="tok-key">signal</span><span class="tok-punct">: </span>AbortSignal<span class="tok-punct">.</span><span class="tok-function">timeout</span><span class="tok-punct">(</span><span class="tok-number">10_000</span><span class="tok-punct">),</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
+<h2 id="stream-events"><a class="anchor" href="#stream-events" aria-hidden="true" tabindex="-1">#</a>Stream events</h2>
 <p>Streaming endpoints return async iterables:</p>
-<pre><code class="language-ts">for await (const event of client.event.subscribe()) {
-  console.log(event.type)
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">for await </span><span class="tok-punct">(</span><span class="tok-keyword">const </span>event <span class="tok-keyword">of </span>client<span class="tok-punct">.</span>event<span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">()) {</span>
+  console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>type<span class="tok-punct">)</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Native and RPC event subscribers share one lazy connection per client. Client,
 handle, and iterable creation open no event connection; consumption starts it.
 Breaking iteration or aborting a subscriber ends only that iterator. The last
@@ -188,25 +207,25 @@ subscriber receives the current <code>server.connected</code> marker, not past b
 <p>Pass <code>types</code> to receive only some event types. The events are typed to match, and
 <code>server.connected</code> always comes through so a filtered subscriber still knows when to resync.
 Filtering happens on the shared connection, inside the client.</p>
-<pre><code class="language-ts">for await (const event of client.event.subscribe({ types: [&quot;config.updated&quot;] })) {
-  // event.type is &quot;config.updated&quot; | &quot;server.connected&quot;
-}
-</code></pre>
-<h2 id="plugin-rpc"><a class="anchor" href="#plugin-rpc" aria-hidden="true">#</a>Plugin RPC</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">for await </span><span class="tok-punct">(</span><span class="tok-keyword">const </span>event <span class="tok-keyword">of </span>client<span class="tok-punct">.</span>event<span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">({ </span><span class="tok-key">types</span><span class="tok-punct">: [</span><span class="tok-string">&quot;config.updated&quot;</span><span class="tok-punct">] })) {</span>
+  <span class="tok-comment">// event.type is &quot;config.updated&quot; | &quot;server.connected&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="plugin-rpc"><a class="anchor" href="#plugin-rpc" aria-hidden="true" tabindex="-1">#</a>Plugin RPC</h2>
 <p>Import a plugin&#39;s shared contract and pass it to <code>client.rpc</code>:</p>
-<pre><code class="language-ts">import { OpenCode } from &quot;@opencode/client&quot;
-import { Acme } from &quot;opencode-acme-plugin/rpc&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;opencode-acme-plugin/rpc&quot;</span>
 
-const acme = client.rpc(Acme)
-const result = await acme.search(
-  { query: &quot;hello&quot; },
-  { location: { directory: &quot;/workspace&quot; }, signal: AbortSignal.timeout(10_000) },
-)
+<span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>client<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
+<span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">(</span>
+  <span class="tok-punct">{ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">{ </span><span class="tok-key">location</span><span class="tok-punct">: { </span><span class="tok-key">directory</span><span class="tok-punct">: </span><span class="tok-string">&quot;/workspace&quot; </span><span class="tok-punct">}, </span><span class="tok-key">signal</span><span class="tok-punct">: </span>AbortSignal<span class="tok-punct">.</span><span class="tok-function">timeout</span><span class="tok-punct">(</span><span class="tok-number">10_000</span><span class="tok-punct">) },</span>
+<span class="tok-punct">)</span>
 
-const unsubscribe = acme.events.on(&quot;updated&quot;, (event) =&gt; {
-  console.log(event.type, event.location.directory, event.data.text)
-})
-</code></pre>
+<span class="tok-keyword">const </span>unsubscribe <span class="tok-punct">= </span>acme<span class="tok-punct">.</span>events<span class="tok-punct">.</span><span class="tok-function">on</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
+  console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>type<span class="tok-punct">, </span>event<span class="tok-punct">.</span>location<span class="tok-punct">.</span>directory<span class="tok-punct">, </span>event<span class="tok-punct">.</span>data<span class="tok-punct">.</span>text<span class="tok-punct">)</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
 <p>The second optional method argument holds <code>location</code>, <code>signal</code>, and <code>headers</code>,
 separate from the plugin-defined input. Omitted location follows native request
 defaults: base location headers, then the server&#39;s working directory. No location
@@ -225,10 +244,10 @@ client representations.</p>
 <p>RPC subscriptions use local names and receive that RPC&#39;s events across all
 locations. Inspect the required <code>event.location</code> to filter them. <code>events.subscribe</code>
 matches the native async iterable API:</p>
-<pre><code class="language-ts">for await (const event of acme.events.subscribe(&quot;updated&quot;)) {
-  console.log(event.data.text)
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">for await </span><span class="tok-punct">(</span><span class="tok-keyword">const </span>event <span class="tok-keyword">of </span>acme<span class="tok-punct">.</span>events<span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">)) {</span>
+  console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>data<span class="tok-punct">.</span>text<span class="tok-punct">)</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>events.on</code> is a convenience wrapper over the same source. It returns unsubscribe;
 async callbacks are awaited sequentially. Callback or source failures are logged
 and end that listener. Native and typed subscriptions receive the same normal
@@ -239,7 +258,7 @@ definition does not register it. See <a href="/docs/build/plugins/rpc">plugin RP
 definition and registration API. Any HTTP client can also invoke the generic
 <code>POST /api/rpc/{rpcID}/{method}</code> route with <code>{ &quot;input&quot;: ... }</code> and receive
 <code>{ &quot;output&quot;: ... }</code>. Omitted input/output fields represent no value.</p>
-<h2 id="local-background-service"><a class="anchor" href="#local-background-service" aria-hidden="true">#</a>Local background service</h2>
+<h2 id="local-background-service"><a class="anchor" href="#local-background-service" aria-hidden="true" tabindex="-1">#</a>Local background service</h2>
 <p>The main client entrypoints are browser-compatible and do not include local
 process management. In a Node application, import the native Promise service
 API from <code>@opencode/client/service</code>.</p>
@@ -250,29 +269,29 @@ a process.</li>
 <li><code>Service.stop()</code> stops the exact registered service instance.</li>
 <li><code>Service.headers(endpoint)</code> creates the authentication headers for a client.</li>
 </ul>
-<pre><code class="language-ts">import { OpenCode } from &quot;@opencode/client&quot;
-import { Service } from &quot;@opencode/client/service&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Service <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/service&quot;</span>
 
-const endpoint = await Service.ensure()
-const client = OpenCode.make({
-  baseUrl: endpoint.url,
-  headers: Service.headers(endpoint),
-})
+<span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">await </span>Service<span class="tok-punct">.</span><span class="tok-function">ensure</span><span class="tok-punct">()</span>
+<span class="tok-keyword">const </span>client <span class="tok-punct">= </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({</span>
+  <span class="tok-key">baseUrl</span><span class="tok-punct">: </span>endpoint<span class="tok-punct">.</span>url<span class="tok-punct">,</span>
+  <span class="tok-key">headers</span><span class="tok-punct">: </span>Service<span class="tok-punct">.</span><span class="tok-function">headers</span><span class="tok-punct">(</span>endpoint<span class="tok-punct">),</span>
+<span class="tok-punct">})</span>
 
-const info = await client.server.info()
-</code></pre>
+<span class="tok-keyword">const </span>info <span class="tok-punct">= </span><span class="tok-keyword">await </span>client<span class="tok-punct">.</span>server<span class="tok-punct">.</span><span class="tok-function">info</span><span class="tok-punct">()</span>
+</code></pre></figure>
 <p><code>Service.ensure()</code> accepts an optional registration file, version, service
 command, and <code>onStart</code> callback. <code>version</code> accepts either an exact value or a
 compatibility predicate:</p>
-<pre><code class="language-ts">const endpoint = await Service.ensure({
-  file: &quot;/var/run/opencode/service.json&quot;,
-  version: (version) =&gt; version.startsWith(&quot;2.&quot;),
-  command: [&quot;opencode&quot;, &quot;serve&quot;, &quot;--service&quot;],
-  onStart(reason, previousVersion) {
-    console.log(reason, previousVersion)
-  },
-})
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">await </span>Service<span class="tok-punct">.</span><span class="tok-function">ensure</span><span class="tok-punct">({</span>
+  <span class="tok-key">file</span><span class="tok-punct">: </span><span class="tok-string">&quot;/var/run/opencode/service.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-function">version</span><span class="tok-punct">: (</span>version<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>version<span class="tok-punct">.</span><span class="tok-function">startsWith</span><span class="tok-punct">(</span><span class="tok-string">&quot;2.&quot;</span><span class="tok-punct">),</span>
+  <span class="tok-key">command</span><span class="tok-punct">: [</span><span class="tok-string">&quot;opencode&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;serve&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;--service&quot;</span><span class="tok-punct">],</span>
+  <span class="tok-function">onStart</span><span class="tok-punct">(</span>reason<span class="tok-punct">, </span>previousVersion<span class="tok-punct">) {</span>
+    console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>reason<span class="tok-punct">, </span>previousVersion<span class="tok-punct">)</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">})</span>
+</code></pre></figure>
 <p>Omit these options to use the standard registration path and
 <code>stackon serve --service</code> command.</p>
 
@@ -304,5 +323,6 @@ compatibility predicate:</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

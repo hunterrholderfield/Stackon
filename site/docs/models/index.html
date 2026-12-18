@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/models" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Models</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models" aria-current="page">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,64 +106,90 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#select">Select</a></li>
+        <li><a href="#runs">Runs</a></li>
+        <li><a href="#defaults">Defaults</a></li>
+        <li><a href="#free-models">Free models</a></li>
+        <li><a href="#variants">Variants</a></li>
+        <li><a href="#options">Options</a></li>
+        <li><a href="#aliases">Aliases</a></li>
+        <li><a href="#reasoning">Reasoning</a></li>
+        <li><a href="#prompt-caching">Prompt caching</a></li>
+        <li class="sub"><a href="#cache-lifetime">Cache lifetime</a></li>
+        <li><a href="#compatibility">Compatibility</a></li>
+        <li><a href="#local">Local</a></li>
+        <li class="sub"><a href="#ollama">Ollama</a></li>
+        <li class="sub"><a href="#lm-studio">LM Studio</a></li>
+        <li class="sub"><a href="#vllm">vLLM</a></li>
+        <li class="sub"><a href="#compatible">Compatible</a></li>
+        <li><a href="#references">References</a></li>
+        <li><a href="#caveats">Caveats</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Models</h1>
         <p class="docs-lede">Choose a model per session or run, set a default, and configure variants, reasoning, prompt caching, and local models.</p>
 <p>Choose a model for the current session with <code>/models</code>:</p>
-<pre><code class="language-text">/models
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/models
+</code></pre></figure>
 <p>Stackon lists models from <a href="https://models.dev" rel="noopener">models.dev</a>, provider integrations, and your configuration. The selector
 only shows enabled models whose provider is available in the current project. Connect providers in
 <a href="/docs/providers">Providers</a>.</p>
-<h2 id="select"><a class="anchor" href="#select" aria-hidden="true">#</a>Select</h2>
+<h2 id="select"><a class="anchor" href="#select" aria-hidden="true" tabindex="-1">#</a>Select</h2>
 <p>Pick an entry from <code>/models</code> instead of guessing its provider or model ID. The selection applies to the current session
 and does not change your configuration.</p>
-<pre><code class="language-text">anthropic/claude-sonnet-5-5
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">anthropic/claude-sonnet-5-5
+</code></pre></figure>
 <p>Availability is project-specific:</p>
 <ul>
 <li>The model must be enabled.</li>
 <li>Its provider must be available in the current project.</li>
 <li>Credentials and configuration from another project do not carry over automatically.</li>
 </ul>
-<h2 id="runs"><a class="anchor" href="#runs" aria-hidden="true">#</a>Runs</h2>
+<h2 id="runs"><a class="anchor" href="#runs" aria-hidden="true" tabindex="-1">#</a>Runs</h2>
 <p>Use <code>--model</code> to choose a model for one command-line run without changing the configured default:</p>
-<pre><code class="language-bash">stackon run --model anthropic/claude-sonnet-5-5 &quot;Refactor parseToken&quot;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-flag">--model </span>anthropic/claude-sonnet-5-5 <span class="tok-string">&quot;Refactor parseToken&quot;</span>
+</code></pre></figure>
 <p>Agents and commands can also choose their own model. See <a href="/docs/agents">Agents</a> and <a href="/docs/commands">Commands</a>.</p>
-<h2 id="defaults"><a class="anchor" href="#defaults" aria-hidden="true">#</a>Defaults</h2>
+<h2 id="defaults"><a class="anchor" href="#defaults" aria-hidden="true" tabindex="-1">#</a>Defaults</h2>
 <p>Set <code>model</code> in <code>opencode.json</code> or <code>opencode.jsonc</code> to choose the default for new work:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5&quot;,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic/claude-sonnet-5-5&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The configured model becomes the catalog default when it is enabled and its provider is available. Otherwise, Stackon
 falls back to the newest available supported model.</p>
 <ul>
@@ -167,75 +198,75 @@ falls back to the newest available supported model.</p>
 <li>The root <code>model</code> currently retains only the default provider and model, not a variant.</li>
 </ul>
 <p>See <a href="/docs/config">Config</a> for configuration locations and precedence.</p>
-<h2 id="free-models"><a class="anchor" href="#free-models" aria-hidden="true">#</a>Free models</h2>
+<h2 id="free-models"><a class="anchor" href="#free-models" aria-hidden="true" tabindex="-1">#</a>Free models</h2>
 <p>Set <code>OPENCODE_DISABLE_FREE_MODELS=1</code> (or <code>true</code>) on the server process to hide <a href="https://opencode.ai/docs/console/models#free-models" rel="noopener">free Stackon models</a>:</p>
-<pre><code class="language-bash">OPENCODE_DISABLE_FREE_MODELS=1 stackon serve
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">OPENCODE_DISABLE_FREE_MODELS</span><span class="tok-punct">=</span><span class="tok-string">1 </span><span class="tok-function">stackon </span>serve
+</code></pre></figure>
 <p>For the shared background server:</p>
-<pre><code class="language-bash">stackon service set env OPENCODE_DISABLE_FREE_MODELS 1
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set env OPENCODE_DISABLE_FREE_MODELS <span class="tok-number">1</span>
+</code></pre></figure>
 <p>Free means an <code>stackon</code> or <code>opencode-go</code> model with no input price. These models disappear from the catalog and defaults;
 explicitly selecting one fails with <code>Model unavailable</code>. Signed out, the <code>stackon</code> provider is absent until you connect
 an OpenCode Console account or set <code>OPENCODE_API_KEY</code>, which restores its paid models.</p>
 <p>To block free models for everyone in an organization, use a policy instead. See <a href="https://opencode.ai/docs/enterprise#block-free-models" rel="noopener">Enterprise</a>.</p>
-<h2 id="variants"><a class="anchor" href="#variants" aria-hidden="true">#</a>Variants</h2>
+<h2 id="variants"><a class="anchor" href="#variants" aria-hidden="true" tabindex="-1">#</a>Variants</h2>
 <p>Variants are named options for one model, often used for reasoning effort or token budgets. Add <code>#variant</code> when selecting
 one for a run, session, agent, or command:</p>
-<pre><code class="language-bash">stackon run --model openai/gpt-6.1-sol#high &quot;Review this migration plan&quot;
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>run <span class="tok-flag">--model </span>openai/gpt-6.1-sol#high <span class="tok-string">&quot;Review this migration plan&quot;</span>
+</code></pre></figure>
 <p>Variant names come from the selected model&#39;s current catalog metadata. Names such as <code>low</code>, <code>high</code>, and <code>max</code> are not
 available for every model, and an unknown variant produces a model-resolution error.</p>
 <p>Define new variants, or replace catalog variants with the same ID, in the model&#39;s <code>variants</code> array:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: {
-          &quot;settings&quot;: {
-            &quot;reasoningEffort&quot;: &quot;medium&quot;,
-          },
-          &quot;variants&quot;: [
-            {
-              &quot;id&quot;: &quot;fast&quot;,
-              &quot;settings&quot;: {
-                &quot;reasoningEffort&quot;: &quot;low&quot;,
-              },
-            },
-            {
-              &quot;id&quot;: &quot;deep&quot;,
-              &quot;settings&quot;: {
-                &quot;reasoningEffort&quot;: &quot;high&quot;,
-                &quot;reasoningSummary&quot;: &quot;auto&quot;,
-              },
-            },
-          ],
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;reasoningEffort&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;medium&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+          <span class="tok-key">&quot;variants&quot;</span><span class="tok-punct">: [</span>
+            <span class="tok-punct">{</span>
+              <span class="tok-key">&quot;id&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;fast&quot;</span><span class="tok-punct">,</span>
+              <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+                <span class="tok-key">&quot;reasoningEffort&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;low&quot;</span><span class="tok-punct">,</span>
+              <span class="tok-punct">},</span>
+            <span class="tok-punct">},</span>
+            <span class="tok-punct">{</span>
+              <span class="tok-key">&quot;id&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deep&quot;</span><span class="tok-punct">,</span>
+              <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+                <span class="tok-key">&quot;reasoningEffort&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;high&quot;</span><span class="tok-punct">,</span>
+                <span class="tok-key">&quot;reasoningSummary&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;auto&quot;</span><span class="tok-punct">,</span>
+              <span class="tok-punct">},</span>
+            <span class="tok-punct">},</span>
+          <span class="tok-punct">],</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Each variant can contain <code>settings</code>, <code>headers</code>, and <code>body</code>. Its values are applied after provider and model values.</p>
 <p>To replace a model&#39;s reasoning variants, describe its reasoning controls in <code>capabilities.reasoning</code>, using the
 <a href="https://models.dev" rel="noopener">models.dev</a> v2 shape. Stackon builds the variants for the model&#39;s package from them:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: {
-          &quot;capabilities&quot;: {
-            &quot;reasoning&quot;: {
-              &quot;supported&quot;: true,
-              &quot;effort&quot;: [&quot;low&quot;, &quot;medium&quot;, &quot;high&quot;],
-            },
-          },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;capabilities&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;reasoning&quot;</span><span class="tok-punct">: {</span>
+              <span class="tok-key">&quot;supported&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+              <span class="tok-key">&quot;effort&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;low&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;medium&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;high&quot;</span><span class="tok-punct">],</span>
+            <span class="tok-punct">},</span>
+          <span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -261,31 +292,31 @@ available for every model, and an unknown variant produces a model-resolution er
 </tr>
 </tbody></table>
 </div><p>Variants listed in <code>variants</code> are applied on top of the ones built from <code>capabilities.reasoning</code>.</p>
-<h2 id="options"><a class="anchor" href="#options" aria-hidden="true">#</a>Options</h2>
+<h2 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h2>
 <p>Provider and model entries can customize requests with <code>settings</code>, <code>headers</code>, and <code>body</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;https://api.example.com/v1&quot;,
-      },
-      &quot;headers&quot;: {
-        &quot;X-Team&quot;: &quot;platform&quot;,
-      },
-      &quot;models&quot;: {
-        &quot;gpt-6.1-sol&quot;: {
-          &quot;settings&quot;: {
-            &quot;reasoningEffort&quot;: &quot;high&quot;,
-          },
-          &quot;body&quot;: {
-            &quot;store&quot;: false,
-          },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://api.example.com/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;X-Team&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;platform&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;reasoningEffort&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;high&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+          <span class="tok-key">&quot;body&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;store&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -313,33 +344,33 @@ available for every model, and an unknown variant produces a model-resolution er
 <li>Header names are matched case-insensitively.</li>
 <li>Options are provider-specific and may be ignored or rejected by another provider package.</li>
 </ul>
-<h2 id="aliases"><a class="anchor" href="#aliases" aria-hidden="true">#</a>Aliases</h2>
+<h2 id="aliases"><a class="anchor" href="#aliases" aria-hidden="true" tabindex="-1">#</a>Aliases</h2>
 <p>Use <code>modelID</code> to give an API model a friendlier catalog ID:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;openai/coding-default&quot;,
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;coding-default&quot;: {
-          &quot;modelID&quot;: &quot;gpt-6.1-sol&quot;,
-          &quot;name&quot;: &quot;Coding default&quot;,
-          &quot;capabilities&quot;: {
-            &quot;tools&quot;: true,
-            &quot;freeform&quot;: [&quot;text&quot;, &quot;lark&quot;],
-            &quot;input&quot;: [&quot;text&quot;, &quot;image&quot;],
-            &quot;output&quot;: [&quot;text&quot;],
-          },
-          &quot;limit&quot;: {
-            &quot;context&quot;: 200000,
-            &quot;output&quot;: 32000,
-          },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai/coding-default&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;coding-default&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Coding default&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;capabilities&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;tools&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+            <span class="tok-key">&quot;freeform&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;lark&quot;</span><span class="tok-punct">],</span>
+            <span class="tok-key">&quot;input&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;image&quot;</span><span class="tok-punct">],</span>
+            <span class="tok-key">&quot;output&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">],</span>
+          <span class="tok-punct">},</span>
+          <span class="tok-key">&quot;limit&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;context&quot;</span><span class="tok-punct">: </span><span class="tok-number">200000</span><span class="tok-punct">,</span>
+            <span class="tok-key">&quot;output&quot;</span><span class="tok-punct">: </span><span class="tok-number">32000</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Here, <code>openai/coding-default</code> is the selectable reference and <code>gpt-6.1-sol</code> is sent to the provider. For a model that is not
 already in the catalog, Stackon assumes:</p>
 <ul>
@@ -351,81 +382,81 @@ already in the catalog, Stackon assumes:</p>
 <p>These are fallback assumptions, not detected capabilities. Set accurate <code>capabilities</code> and <code>limit</code> values when known;
 explicit values replace the fallbacks. Automatic compaction uses <code>limit.input</code> capped at <code>limit.context</code>; see
 <a href="/docs/compaction#window">Window</a>. Add <code>disabled: true</code> to hide a model from the available catalog:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;openai&quot;: {
-      &quot;models&quot;: {
-        &quot;legacy-model&quot;: {
-          &quot;disabled&quot;: true,
-        },
-      },
-    },
-  },
-}
-</code></pre>
-<h2 id="reasoning"><a class="anchor" href="#reasoning" aria-hidden="true">#</a>Reasoning</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;openai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;legacy-model&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;disabled&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="reasoning"><a class="anchor" href="#reasoning" aria-hidden="true" tabindex="-1">#</a>Reasoning</h2>
 <p>For an OpenAI-compatible model that streams reasoning in a custom assistant-message field, set
 <code>compatibility.reasoningField</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;local&quot;: {
-      &quot;models&quot;: {
-        &quot;reasoner&quot;: {
-          &quot;compatibility&quot;: {
-            &quot;reasoningField&quot;: &quot;reasoning_content&quot;,
-          },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;local&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;reasoner&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;compatibility&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;reasoningField&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;reasoning_content&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon recognizes <code>reasoning</code>, <code>reasoning_content</code>, and <code>reasoning_text</code>, and also accepts another provider-specific
 string. It reads streamed reasoning from that field and restores the field when sending prior assistant messages back to
 the model. See <a href="#compatibility">Compatibility</a> for the related <code>requireReasoning</code> field.</p>
-<h2 id="prompt-caching"><a class="anchor" href="#prompt-caching" aria-hidden="true">#</a>Prompt caching</h2>
+<h2 id="prompt-caching"><a class="anchor" href="#prompt-caching" aria-hidden="true" tabindex="-1">#</a>Prompt caching</h2>
 <p>Stackon places prompt-cache breakpoints automatically on routes that are known to need them, such as Anthropic. When
 Claude models are served through an OpenAI-compatible proxy such as LiteLLM, Stackon cannot tell that they need
 Anthropic-style <code>cache_control</code> breakpoints. Set <code>compatibility.cacheFormat</code> on those Claude models:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;litellm&quot;: {
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://litellm.example.com/v1&quot; },
-      &quot;models&quot;: {
-        &quot;claude-sonnet-5-5&quot;: {
-          &quot;compatibility&quot;: { &quot;cacheFormat&quot;: &quot;anthropic&quot; },
-        },
-        &quot;claude-opus-5-5&quot;: {
-          &quot;compatibility&quot;: { &quot;cacheFormat&quot;: &quot;anthropic&quot; },
-        },
-        // Other models on the same proxy cache automatically and need no setting.
-        &quot;gpt-6.1-sol&quot;: {},
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;litellm&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://litellm.example.com/v1&quot; </span><span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;claude-sonnet-5-5&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;compatibility&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cacheFormat&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic&quot; </span><span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+        <span class="tok-key">&quot;claude-opus-5-5&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;compatibility&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cacheFormat&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic&quot; </span><span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+        <span class="tok-comment">// Other models on the same proxy cache automatically and need no setting.</span>
+        <span class="tok-key">&quot;gpt-6.1-sol&quot;</span><span class="tok-punct">: {},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon then marks the last tool definition, the system prompt, and the latest message with
 <code>cache_control: { &quot;type&quot;: &quot;ephemeral&quot; }</code>, which uses the endpoint&#39;s default five-minute cache lifetime. Use <code>&quot;alibaba&quot;</code>
 for Alibaba Model Studio models, which accept the same markers but ignore them on tool definitions. Set
 <code>compatibility.cacheFormat</code> on the provider instead when every model it serves accepts the same format. See
 <a href="#compatibility">Compatibility</a> for the other fields.</p>
-<h3 id="cache-lifetime"><a class="anchor" href="#cache-lifetime" aria-hidden="true">#</a>Cache lifetime</h3>
+<h3 id="cache-lifetime"><a class="anchor" href="#cache-lifetime" aria-hidden="true" tabindex="-1">#</a>Cache lifetime</h3>
 <p>Stackon doesn&#39;t send a cache lifetime by default, so each provider uses its own default, such as five minutes on
 Anthropic. Set <code>settings.cache.ttl</code> on a provider or model to request a different one. A model setting overrides the
 provider setting.</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;anthropic&quot;: {
-      &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;1h&quot; } },
-      &quot;models&quot;: {
-        &quot;claude-haiku-5-5&quot;: { &quot;settings&quot;: { &quot;cache&quot;: { &quot;ttl&quot;: &quot;5m&quot; } } },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;anthropic&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cache&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;ttl&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;1h&quot; </span><span class="tok-punct">} },</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;claude-haiku-5-5&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;cache&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;ttl&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;5m&quot; </span><span class="tok-punct">} } },</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>ttl</code> takes a number and a unit: <code>ms</code>, <code>s</code>, <code>m</code>, <code>h</code> or <code>d</code>, such as <code>&quot;5m&quot;</code>, <code>&quot;1h&quot;</code> or <code>&quot;24h&quot;</code>. Stackon sends it as
 given, so use a value the provider accepts:</p>
 <div class="table-scroll"><table>
@@ -451,23 +482,23 @@ given, so use a value the provider accepts:</p>
 </div><p>Providers that cache automatically without markers, such as Gemini, ignore it. A longer lifetime usually costs more to
 write: Anthropic charges 2× the input price for a one-hour cache write and 1.25× for a five-minute one.</p>
 <p><a href="/docs/warming">Warming</a> can use the lifetime to time its requests with <code>interval: &quot;auto&quot;</code>.</p>
-<h2 id="compatibility"><a class="anchor" href="#compatibility" aria-hidden="true">#</a>Compatibility</h2>
+<h2 id="compatibility"><a class="anchor" href="#compatibility" aria-hidden="true" tabindex="-1">#</a>Compatibility</h2>
 <p><code>compatibility</code> describes request and response quirks of the API a model is served through, such as which field carries
 reasoning or whether the endpoint accepts <code>prompt_cache_key</code>. Each model is served through one API, and a field only
 takes effect when that API reads it. Other fields are ignored.</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;local&quot;: {
-      &quot;compatibility&quot;: { &quot;streamUsage&quot;: false },
-      &quot;models&quot;: {
-        &quot;reasoner&quot;: {
-          &quot;compatibility&quot;: { &quot;reasoningField&quot;: &quot;reasoning_content&quot;, &quot;maxTokensField&quot;: &quot;max_tokens&quot; },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;local&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;compatibility&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;streamUsage&quot;</span><span class="tok-punct">: </span><span class="tok-literal">false </span><span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;reasoner&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;compatibility&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;reasoningField&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;reasoning_content&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;maxTokensField&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;max_tokens&quot; </span><span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Provider <code>compatibility</code> applies to every model of that provider. A model&#39;s own <code>compatibility</code> overrides it field by
 field: Stackon starts from the values <a href="https://models.dev" rel="noopener">models.dev</a> publishes for the model&#39;s API (<code>reasoningField</code>,
 <code>maxTokensField</code>, and <code>mediaInput</code>, and <code>supportsEffortUpdates</code> and <code>supportsSystemUpdates</code> when models.dev marks the
@@ -562,133 +593,133 @@ model-only.</p>
 <td><code>assets</code> (images referenced from the state), <code>state</code> (inline in the state), or <code>root</code> (top-level <code>images</code>, <code>audio</code>, and <code>videos</code> lists). Unset uses the provider default.</td>
 </tr>
 </tbody></table>
-</div><h2 id="local"><a class="anchor" href="#local" aria-hidden="true">#</a>Local</h2>
+</div><h2 id="local"><a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a>Local</h2>
 <p>Stackon automatically discovers models from Ollama, LM Studio, and vLLM at their default local addresses. You can also
 configure any OpenAI-compatible server manually.</p>
-<pre><code class="language-text">ollama/gemma3:4b
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">ollama/gemma3:4b
 lmstudio/google/gemma-4-26b-a4b
 vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct
-</code></pre>
-<h3 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true">#</a>Ollama</h3>
+</code></pre></figure>
+<h3 id="ollama"><a class="anchor" href="#ollama" aria-hidden="true" tabindex="-1">#</a>Ollama</h3>
 <p>With Ollama listening at <code>http://127.0.0.1:11434</code>, select a discovered model with the <code>ollama</code> provider ID:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;ollama/gemma3:4b&quot;,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;ollama/gemma3:4b&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon refreshes the inventory in the background and reads context, vision, and tool-use capabilities from Ollama.
 Embedding-only models are excluded.</p>
 <p>For another host or port, set Ollama&#39;s OpenAI-compatible URL. Discovery still uses the native Ollama API at the same
 path prefix:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;ollama&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;http://127.0.0.1:5678/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:OLLAMA_API_KEY}&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;ollama&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://127.0.0.1:5678/v1&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:OLLAMA_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li>Omit <code>apiKey</code> when the endpoint does not require bearer authentication.</li>
 <li>Disable discovery with <code>&quot;plugins&quot;: [&quot;-opencode.provider.ollama&quot;]</code>.</li>
 </ul>
-<h3 id="lm-studio"><a class="anchor" href="#lm-studio" aria-hidden="true">#</a>LM Studio</h3>
+<h3 id="lm-studio"><a class="anchor" href="#lm-studio" aria-hidden="true" tabindex="-1">#</a>LM Studio</h3>
 <p>With an unauthenticated LM Studio server at <code>http://127.0.0.1:1234</code>, select a discovered model with the <code>lmstudio</code>
 provider ID:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;lmstudio/google/gemma-4-26b-a4b&quot;,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;lmstudio/google/gemma-4-26b-a4b&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon refreshes the inventory in the background and reads context, vision, and tool-use capabilities from LM Studio.
 Embedding models are excluded.</p>
 <p>For another host or port, set the OpenAI-compatible URL. Models are still discovered automatically:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;lmstudio&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;http://127.0.0.1:5678/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:LMSTUDIO_API_KEY}&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;lmstudio&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://127.0.0.1:5678/v1&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:LMSTUDIO_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li>Omit <code>apiKey</code> when LM Studio authentication is disabled.</li>
 <li>Disable discovery with <code>&quot;plugins&quot;: [&quot;-opencode.provider.lmstudio&quot;]</code>.</li>
 </ul>
-<h3 id="vllm"><a class="anchor" href="#vllm" aria-hidden="true">#</a>vLLM</h3>
+<h3 id="vllm"><a class="anchor" href="#vllm" aria-hidden="true" tabindex="-1">#</a>vLLM</h3>
 <p>With vLLM listening at <code>http://127.0.0.1:8000</code>, select a discovered model with the <code>vllm</code> provider ID:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct&quot;,
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;vllm/Qwen/Qwen3-Coder-30B-A3B-Instruct&quot;</span><span class="tok-punct">,</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Stackon checks <code>/health</code>, refreshes <code>/v1/models</code> in the background, uses the reported <code>max_model_len</code> as the context
 limit, and includes only model cards owned by <code>vllm</code>.</p>
 <p>Discovered models advertise text input and output, but not vision or tools. vLLM enables tool calling with server flags
 such as <code>--enable-auto-tool-choice</code> and <code>--tool-call-parser</code>, which discovery does not report.</p>
 <p>For another endpoint or an authenticated server, set its OpenAI-compatible URL:</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;vllm&quot;: {
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;http://127.0.0.1:9000/v1&quot;,
-        &quot;apiKey&quot;: &quot;{env:VLLM_API_KEY}&quot;,
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;vllm&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://127.0.0.1:9000/v1&quot;</span><span class="tok-punct">,</span>
+        <span class="tok-key">&quot;apiKey&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;{env:VLLM_API_KEY}&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li>Omit <code>apiKey</code> when authentication is disabled.</li>
 <li>Disable discovery with <code>&quot;plugins&quot;: [&quot;-opencode.provider.vllm&quot;]</code>.</li>
 <li>Path-prefixed proxies are supported. For example, <code>https://example.com/vllm/v1</code> checks <code>/vllm/health</code> and discovers
 <code>/vllm/v1/models</code>.</li>
 </ul>
-<h3 id="compatible"><a class="anchor" href="#compatible" aria-hidden="true">#</a>Compatible</h3>
+<h3 id="compatible"><a class="anchor" href="#compatible" aria-hidden="true" tabindex="-1">#</a>Compatible</h3>
 <p>For another OpenAI-compatible server, define its provider package, endpoint, and at least one model:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;model&quot;: &quot;local/coder&quot;,
-  &quot;providers&quot;: {
-    &quot;local&quot;: {
-      &quot;name&quot;: &quot;Local server&quot;,
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: {
-        &quot;baseURL&quot;: &quot;http://127.0.0.1:1234/v1&quot;,
-      },
-      &quot;models&quot;: {
-        &quot;coder&quot;: {
-          &quot;modelID&quot;: &quot;model-name-on-server&quot;,
-          &quot;capabilities&quot;: {
-            &quot;tools&quot;: true,
-            &quot;input&quot;: [&quot;text&quot;],
-            &quot;output&quot;: [&quot;text&quot;],
-          },
-          &quot;limit&quot;: {
-            &quot;context&quot;: 32768,
-            &quot;output&quot;: 8192,
-          },
-        },
-      },
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;local/coder&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;local&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;name&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Local server&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://127.0.0.1:1234/v1&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-punct">},</span>
+      <span class="tok-key">&quot;models&quot;</span><span class="tok-punct">: {</span>
+        <span class="tok-key">&quot;coder&quot;</span><span class="tok-punct">: {</span>
+          <span class="tok-key">&quot;modelID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;model-name-on-server&quot;</span><span class="tok-punct">,</span>
+          <span class="tok-key">&quot;capabilities&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;tools&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+            <span class="tok-key">&quot;input&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">],</span>
+            <span class="tok-key">&quot;output&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;text&quot;</span><span class="tok-punct">],</span>
+          <span class="tok-punct">},</span>
+          <span class="tok-key">&quot;limit&quot;</span><span class="tok-punct">: {</span>
+            <span class="tok-key">&quot;context&quot;</span><span class="tok-punct">: </span><span class="tok-number">32768</span><span class="tok-punct">,</span>
+            <span class="tok-key">&quot;output&quot;</span><span class="tok-punct">: </span><span class="tok-number">8192</span><span class="tok-punct">,</span>
+          <span class="tok-punct">},</span>
+        <span class="tok-punct">},</span>
+      <span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Use the server&#39;s real model name, limits, input and output types, and tool support. Stackon cannot detect whether the
 custom-model fallback values are accurate. If the endpoint requires a key, add <code>apiKey</code> to <code>settings</code> with an environment
 substitution such as <code>&quot;apiKey&quot;: &quot;{env:LOCAL_API_KEY}&quot;</code>; do not commit secrets.</p>
-<h2 id="references"><a class="anchor" href="#references" aria-hidden="true">#</a>References</h2>
+<h2 id="references"><a class="anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h2>
 <p>Model selectors use <code>provider/model</code> with an optional <code>#variant</code>:</p>
-<pre><code class="language-text">openai/gpt-6.1-sol
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">openai/gpt-6.1-sol
 openai/gpt-6.1-sol#high
 openrouter/anthropic/claude-sonnet-5.5#high
-</code></pre>
+</code></pre></figure>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -715,20 +746,20 @@ openrouter/anthropic/claude-sonnet-5.5#high
 </tbody></table>
 </div><p>Use catalog IDs rather than provider display names. Root, agent, and command <code>model</code> fields accept the string form above
 or an expanded object:</p>
-<pre><code class="language-jsonc">{
-  &quot;model&quot;: {
-    &quot;providerID&quot;: &quot;openrouter&quot;,
-    &quot;model&quot;: &quot;anthropic/claude-sonnet-5.5&quot;,
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;providerID&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openrouter&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic/claude-sonnet-5.5&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The expanded form is useful for generated or programmatic configuration.</p>
-<h2 id="caveats"><a class="anchor" href="#caveats" aria-hidden="true">#</a>Caveats</h2>
+<h2 id="caveats"><a class="anchor" href="#caveats" aria-hidden="true" tabindex="-1">#</a>Caveats</h2>
 <p>Keep these rules in mind when configuring models:</p>
-<pre><code class="language-jsonc">{
-  &quot;model&quot;: &quot;openai/gpt-6.1-sol&quot;
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai/gpt-6.1-sol&quot;</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <ul>
 <li>A selector object uses <code>model</code>; a provider catalog entry uses <code>modelID</code> for the ID sent to the provider.</li>
 <li>Although the root selection shape accepts a variant, the V2 catalog default does not retain it. Select variants for a
@@ -768,5 +799,6 @@ with.</li>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

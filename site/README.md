@@ -2,7 +2,8 @@
 
 The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico` and `assets/`, plus
 generated pages. The only external requests are Google Fonts (Geist, Geist Mono and Hanken Grotesk, the Stackon brand
-fonts) and, on `/changelog`, the GitHub releases API. Once `CF_BEACON_TOKEN` at the top of `main.js` is set, every page
+fonts) and, on `/changelog`, the GitHub releases API. (`/models` reads models.dev only when it is generated, not in
+the browser.) Once `CF_BEACON_TOKEN` at the top of `main.js` is set, every page
 also loads the Cloudflare Web Analytics beacon (cookieless visit counts; skipped on `localhost` and `127.0.0.1`).
 
 - `install` is served at `https://stackon.ai/install` (`curl -fsSL https://stackon.ai/install | bash`). It downloads
@@ -15,14 +16,27 @@ also loads the Cloudflare Web Analytics beacon (cookieless visit counts; skipped
 
 ## Generated pages
 
-Both generators wrap content in `index.html`'s head, header, nav and footer (`tools/shell.mjs`), so re-run them after
-editing those parts of `index.html`. Commit the output.
+The generators wrap content in `index.html`'s head, header, nav and footer (`tools/shell.mjs`), so re-run all three
+after editing those parts of `index.html`. Commit the output.
 
 - `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/` and
   `privacy/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
-- Both generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
+- `node tools/make-models.mjs` writes `models/`: the Models, Data and Subscriptions tabs. The model table is a snapshot
+  of [models.dev](https://models.dev) (the latest model in each family from the labs in `LABS`, plus OpenCode Zen's
+  free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The labs'
+  logos (models.dev, single colour) are inlined into the page as SVG symbols, so it makes no extra requests. The hero's
+  lab stack (`STACK`) and the "From free to frontier" price line are built from the same snapshot. The Data tab is a
+  "coming soon" placeholder, and the Subscriptions tab shows free Console sign-in. The `stackon-models` workflow
+  (`.github/workflows/stackon-models.yml`) re-runs the generator at 8 AM and 5 PM Central, commits real price or
+  model changes to `main`, and deploys `site/`, so the page's "Prices checked" time (shown in each visitor's time
+  zone) stays current. It deploys everything in `site/` on `main`, so unfinished site work belongs on a branch. The tabs, lab chips, search,
+  column sorting and "View all" are in `main.js`; without JavaScript every tab and every model shows.
+- The generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
   hand and points to it. The home page's structured data (JSON-LD) sits after the footer, so it stays on the home page
   only.
+- Docs pages also load `docs.css` and `docs.js` (code colours, Copy buttons, "On this page", the sidebar filter). The
+  generator colours code at build time with Shiki, borrowed from the repo's `node_modules`; code blocks are dark in
+  every theme.
 - `bun tools/build-docs.mjs` writes `docs/` from upstream OpenCode's English docs (`services/site/src/docs`), rebranded
   for Stackon. Re-run it after merging upstream. Pages about OpenCode's hosted products (Console, Enterprise), the V1
   migration and the embedded SDK are left out, and links to them go to opencode.ai. The intro page is written in the

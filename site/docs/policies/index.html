@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/policies" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Policies</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies" aria-current="page">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,33 +106,54 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#configure">Configure</a></li>
+        <li><a href="#statements">Statements</a></li>
+        <li><a href="#matching">Matching</a></li>
+        <li><a href="#order">Order</a></li>
+        <li><a href="#providers">Providers</a></li>
+        <li><a href="#tools">Tools</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#mcp-servers-skills-and-plugins">MCP servers, skills, and plugins</a></li>
+        <li class="sub"><a href="#upgrading-from-integrationuse">Upgrading from integration.use</a></li>
+        <li><a href="#web-search">Web search</a></li>
+        <li><a href="#remote-access">Remote access</a></li>
+        <li><a href="#precedence">Precedence</a></li>
+        <li><a href="#console">Console</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Policies</h1>
         <p class="docs-lede">Allow or deny Stackon actions on named resources, with managed and organization policy outranking user and project configuration.</p>
 <p>Policies decide whether Stackon may perform an action on a named resource. They are
@@ -136,24 +162,24 @@ authored under <code>policies</code> and can also be delivered by a connected
 <p>Policies are separate from <a href="/docs/permissions">permissions</a>. Permissions are per-agent tool
 rules that can <code>allow</code>, <code>deny</code>, or <code>ask</code>. Policies are binary, never prompt, and only
 ever tighten what permissions and providers would otherwise allow.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true">#</a>Configure</h2>
+<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
 <p>Deny one provider everywhere by adding a statement to <code>opencode.jsonc</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A denied provider disappears from the catalog and model selection even when it has
 valid credentials.</p>
 <p>Earlier releases read policies from <code>experimental.policies</code>. That key still works and
 merges into <code>policies</code>:</p>
-<pre><code class="language-jsonc">{
-  &quot;experimental&quot;: {
-    &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-  },
-}
-</code></pre>
-<h2 id="statements"><a class="anchor" href="#statements" aria-hidden="true">#</a>Statements</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;experimental&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="statements"><a class="anchor" href="#statements" aria-hidden="true" tabindex="-1">#</a>Statements</h2>
 <p>Each statement has three fields:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -181,61 +207,61 @@ merges into <code>policies</code>:</p>
 </tbody></table>
 </div><p>Statements that fail validation are dropped with a warning in the server log and
 the rest of the list still applies. Check the log after editing a <code>deny</code>.</p>
-<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true">#</a>Matching</h2>
+<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true" tabindex="-1">#</a>Matching</h2>
 <p>Resources use the same whole-value wildcards as permissions: <code>*</code> matches zero or
 more characters and <code>?</code> matches one.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;company-*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;company-*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>This denies <code>company-us</code> and <code>company-eu</code>. A pattern ending in <code> *</code> also matches the
 value without arguments, so <code>shell:git push *</code> covers <code>git push</code> on its own.</p>
-<h2 id="order"><a class="anchor" href="#order" aria-hidden="true">#</a>Order</h2>
+<h2 id="order"><a class="anchor" href="#order" aria-hidden="true" tabindex="-1">#</a>Order</h2>
 <p>When several statements match, the last one wins. There is no specificity rule, so
 put broad statements first and exceptions after them. If nothing matches, the
 action is allowed.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;anthropic&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Only Anthropic remains available.</p>
-<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true">#</a>Providers</h2>
+<h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
 <p><code>provider.use</code> controls whether a provider is usable at all. The resource is the
 provider ID: <code>anthropic</code>, <code>openai</code>, <code>stackon</code>, or a custom ID from
 <a href="/docs/providers"><code>providers</code></a>.</p>
-<pre><code class="language-jsonc">{
-  &quot;providers&quot;: {
-    &quot;company-ai&quot;: {
-      &quot;package&quot;: &quot;@opencode/ai/providers/openai-compatible&quot;,
-      &quot;settings&quot;: { &quot;baseURL&quot;: &quot;https://ai.company.example/v1&quot; },
-    },
-  },
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;company-ai&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;company-ai&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;package&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;@opencode/ai/providers/openai-compatible&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;settings&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;baseURL&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://ai.company.example/v1&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;company-ai&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>The <code>providers</code> entry configures the endpoint; the statements make it the only
 provider Stackon will use. Policy applies however a provider became known: catalog
 data, environment variables, saved accounts, built-in plugins, or configuration.</p>
 <p>Use <code>provider.use</code> instead of the V1 <code>enabled_providers</code> and <code>disabled_providers</code>
 lists. V1 files still load; see
 <a href="https://opencode.ai/docs/migrate-v1#supported-fields-without-direct-native-equivalents" rel="noopener">Migrate from V1</a>.</p>
-<h2 id="tools"><a class="anchor" href="#tools" aria-hidden="true">#</a>Tools</h2>
+<h2 id="tools"><a class="anchor" href="#tools" aria-hidden="true" tabindex="-1">#</a>Tools</h2>
 <p><code>tool.use</code> statements hard-deny a <a href="/docs/permissions">permission</a> check. The resource is
 <code>&lt;action&gt;:&lt;value&gt;</code>, matched against every resource the tool checks.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:git push *&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;edit:*.env&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;webfetch:*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tool.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;shell:git push *&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tool.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;edit:*.env&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tool.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;webfetch:*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A denied check fails with <code>Blocked by configuration policy</code> instead of prompting. It
 applies after agent rules and saved approvals, so it overrides an <code>ask</code> and an
 &quot;Allow always&quot; approval alike.</p>
@@ -273,15 +299,15 @@ applies after agent rules and saved approvals, so it overrides an <code>ask</cod
 </tbody></table>
 </div><p>A <code>tool.use</code> statement with <code>allow</code> never grants access. It only lifts an earlier
 broader <code>deny</code>, after which the agent&#39;s own rules decide.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;tool.use&quot;, &quot;resource&quot;: &quot;shell:git status *&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tool.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;shell:*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tool.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;shell:git status *&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>git status</code> falls back to the agent&#39;s <code>shell</code> rule; every other command is blocked.</p>
-<h2 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true">#</a>Integrations</h2>
+<h2 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true" tabindex="-1">#</a>Integrations</h2>
 <p>An integration is anything you connect in <code>/connect</code>: the OpenCode Console
 (<code>stackon</code>), a provider such as <code>anthropic</code>, a web search service such as <code>exa</code>,
 or a well-known config origin such as <code>https://ai.acme.com</code>. Signing in to an MCP
@@ -298,22 +324,22 @@ bare integration ID: the signed-out free tier is <code>stackon</code>, an <code>
 environment variable is <code>anthropic</code>, and a provider from <code>opencode.json</code> is its
 provider ID.</p>
 <p>This MDM policy requires one Console workspace and nothing else. See <a href="https://opencode.ai/docs/enterprise" rel="noopener">Enterprise</a> for more examples:</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;integration.connect&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;integration.connect&quot;, &quot;resource&quot;: &quot;opencode&quot;, &quot;effect&quot;: &quot;allow&quot; },
-    { &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;integration.connect&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;integration.connect&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;integration.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;integration.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>/connect</code> offers only the Console so members can sign in. The free tier, personal
 Console accounts, other organizations, environment API keys, and providers from
 <code>opencode.json</code> are all unavailable. The workspace&#39;s providers, MCP servers, and
 web search work, and changing them in the Console needs no new MDM profile.</p>
 <p>Only managed policies can withhold the MCP servers and config an integration
 delivers; its own policies keep applying either way.</p>
-<h2 id="mcp-servers-skills-and-plugins"><a class="anchor" href="#mcp-servers-skills-and-plugins" aria-hidden="true">#</a>MCP servers, skills, and plugins</h2>
+<h2 id="mcp-servers-skills-and-plugins"><a class="anchor" href="#mcp-servers-skills-and-plugins" aria-hidden="true" tabindex="-1">#</a>MCP servers, skills, and plugins</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -340,70 +366,70 @@ and <code>acme/plugin</code> as <code>github:acme/plugin</code>. Wildcards don&#
 over a URL is not a safe boundary; only a bare <code>*</code> does. A <code>file:</code> or other local plugin
 is matched by its absolute path, and an npm alias by the package it installs. A deny also
 matches the plugin as written in config.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;github&quot;, &quot;effect&quot;: &quot;allow&quot; },
-    { &quot;action&quot;: &quot;plugin.use&quot;, &quot;resource&quot;: &quot;opencode-acme-cli&quot;, &quot;effect&quot;: &quot;deny&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;mcp.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;mcp.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;github&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;plugin.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode-acme-cli&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>A denied MCP server or skill is removed, and a denied plugin is not loaded, however
 it was configured.</p>
-<h3 id="upgrading-from-integrationuse"><a class="anchor" href="#upgrading-from-integrationuse" aria-hidden="true">#</a>Upgrading from <code>integration.use</code></h3>
+<h3 id="upgrading-from-integrationuse"><a class="anchor" href="#upgrading-from-integrationuse" aria-hidden="true" tabindex="-1">#</a>Upgrading from <code>integration.use</code></h3>
 <p>Before Stackon 2.2.3, <code>integration.use</code> covered MCP servers, skills, and plugins
 through an <code>mcp:</code>, <code>skill:</code>, or <code>plugin:</code> prefix. Prefixed statements still load and
 are converted to <code>mcp.use</code>, <code>skill.use</code>, or <code>plugin.use</code>.</p>
 <p>A statement without one of those prefixes, including a bare <code>*</code>, now applies to
 integrations instead. A broad deny such as</p>
-<pre><code class="language-jsonc">{ &quot;action&quot;: &quot;integration.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;integration.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}</span>
+</code></pre></figure>
 <p>no longer blocks MCP servers, skills, or plugins. Instead it blocks every provider,
 including the free tier, unless a later statement allows an integration. To keep
 the old meaning, replace it with:</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;mcp.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;skill.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;plugin.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;mcp.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;skill.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;plugin.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Exceptions move the same way: <code>integration.use</code> <code>mcp:github</code> becomes <code>mcp.use</code>
 <code>github</code>, and <code>skill:team:review</code> becomes <code>skill.use</code> <code>team:review</code>.</p>
 <p>Clients older than 2.2.3 ignore <code>integration.connect</code>, <code>integration.use</code> (in its new
 meaning), <code>mcp.use</code>, <code>skill.use</code>, and <code>plugin.use</code>, so require 2.2.3 or newer
 wherever you rely on them.</p>
-<h2 id="web-search"><a class="anchor" href="#web-search" aria-hidden="true">#</a>Web search</h2>
+<h2 id="web-search"><a class="anchor" href="#web-search" aria-hidden="true" tabindex="-1">#</a>Web search</h2>
 <p><code>websearch.use</code> controls the web search providers the <code>websearch</code> tool can use. The
 resource is the provider ID: <code>stackon</code> for Stackon Web Search from the Console, a
 built-in provider such as <code>exa</code>, <code>firecrawl</code>, <code>parallel</code>, <code>tavily</code>, or <code>tinyfish</code>, or
 the ID of a provider a plugin adds.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [
-    { &quot;action&quot;: &quot;websearch.use&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; },
-    { &quot;action&quot;: &quot;websearch.use&quot;, &quot;resource&quot;: &quot;opencode&quot;, &quot;effect&quot;: &quot;allow&quot; },
-  ],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;websearch.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">},</span>
+    <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;websearch.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;opencode&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
+  <span class="tok-punct">],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Denied providers are removed even when they work without an API key, such as Exa and
 TinyFish. When every provider is denied, the <code>websearch</code> tool is no longer offered.
 Clients older than 2.2.6 ignore <code>websearch.use</code>.</p>
-<h2 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true">#</a>Remote access</h2>
+<h2 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true" tabindex="-1">#</a>Remote access</h2>
 <p><code>experimental.server.pair</code> with resource <code>*</code> and <code>deny</code> turns off remote access to the
 background service. Stackon refuses pairing links, devices that already paired, and
 connections from other machines, and doesn&#39;t start the <code>stackon pair --remote</code> tunnel.
 The CLI, desktop app and editors on the same machine keep working.</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;experimental.server.pair&quot;, &quot;resource&quot;: &quot;*&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;experimental.server.pair&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Put it in managed configuration to enforce it from the moment the service starts and keep
 the tunnel from starting. A Console workspace policy loads asynchronously after startup,
 so once loaded it refuses pairing, paired sessions, and non-loopback connections without
 preventing the tunnel from starting. Run <code>stackon service restart</code> after changing managed
 configuration to stop a running tunnel and close open connections.</p>
-<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true">#</a>Precedence</h2>
+<h2 id="precedence"><a class="anchor" href="#precedence" aria-hidden="true" tabindex="-1">#</a>Precedence</h2>
 <p>Ordinary settings let the nearest configuration win. Policies reverse that: statements
 from broader configuration are evaluated later, so they override narrower ones. Managed
 configuration and the connected Console always outrank user and project files.</p>
@@ -440,16 +466,16 @@ configuration and the connected Console always outrank user and project files.</
 </tr>
 </tbody></table>
 </div><p>A repository cannot re-enable a provider you deny globally:</p>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;deny&quot; }],
-}
-</code></pre>
-<pre><code class="language-jsonc">{
-  &quot;policies&quot;: [{ &quot;action&quot;: &quot;provider.use&quot;, &quot;resource&quot;: &quot;openai&quot;, &quot;effect&quot;: &quot;allow&quot; }],
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<figure class="code"><figcaption class="code-head"><span class="code-title">project/opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;policies&quot;</span><span class="tok-punct">: [{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;provider.use&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;openai&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">}],</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p><code>openai</code> stays denied. Within one file, statements keep their written order.</p>
-<h2 id="console"><a class="anchor" href="#console" aria-hidden="true">#</a>Console</h2>
+<h2 id="console"><a class="anchor" href="#console" aria-hidden="true" tabindex="-1">#</a>Console</h2>
 <p>A workspace on the <a href="https://opencode.ai/docs/console" rel="noopener">OpenCode Console</a> compiles its Providers and Tools
 policies into regular <code>policies</code> statements in the workspace configuration. Stackon
 merges that configuration like a configuration file that ranks right below managed
@@ -457,8 +483,8 @@ preferences and the system file, so an organization <code>deny</code> cannot be 
 repository or user <code>allow</code>, and an organization <code>allow</code> lifts a lower-authority <code>deny</code>.
 Managed preferences and the system file still override the workspace.</p>
 <p>Denials from these statements name the workspace:</p>
-<pre><code class="language-text">Blocked by Acme&#39;s policy
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Blocked by Acme's policy
+</code></pre></figure>
 <p>Statements follow the connected account.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -486,7 +512,7 @@ Managed preferences and the system file still override the workspace.</p>
 </tbody></table>
 </div><p>The Console plugin and the policy plugin cannot be disabled from <code>plugins</code>; see
 <a href="/docs/plugins#control">plugin control</a>.</p>
-<div class="callout callout-note"><p>Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
+<div class="callout callout-note" role="note"><p>Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
 sandbox plugin code: a denied provider is blocked on the normal provider and model path.</p>
 </div>
 
@@ -518,5 +544,6 @@ sandbox plugin code: a denied provider is blocked on the normal provider and mod
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/build/client/effect" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Effect client</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,105 +106,118 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect" aria-current="page">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#create-a-client">Create a client</a></li>
+        <li><a href="#headers-and-requests">Headers and requests</a></li>
+        <li><a href="#stream-events">Stream events</a></li>
+        <li><a href="#plugin-rpc">Plugin RPC</a></li>
+        <li><a href="#local-background-service">Local background service</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
         <h1>Effect client</h1>
         <p class="docs-lede">Call the Stackon HTTP API from Effect with @opencode/client/effect, which returns typed Effects and Streams.</p>
 <p><code>@opencode/client/effect</code> is the Effect-native client for the Stackon HTTP API. It returns typed Effects and Streams
 and decodes responses into Stackon schema values.</p>
-<pre><code class="language-sh">bun add @opencode/client effect@4.0.1
-</code></pre>
-<h2 id="create-a-client"><a class="anchor" href="#create-a-client" aria-hidden="true">#</a>Create a client</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">bun </span>add @opencode/client effect@4.0.1
+</code></pre></figure>
+<h2 id="create-a-client"><a class="anchor" href="#create-a-client" aria-hidden="true" tabindex="-1">#</a>Create a client</h2>
 <p>Create a client with the server URL, then call methods grouped by API resource.</p>
-<pre><code class="language-ts">import { AbsolutePath, Location, OpenCode } from &quot;@opencode/client/effect&quot;
-import { Effect } from &quot;effect&quot;
-import { FetchHttpClient } from &quot;effect/http&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>AbsolutePath<span class="tok-punct">, </span>Location<span class="tok-punct">, </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>FetchHttpClient <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
 
-const program = Effect.gen(function* () {
-  const client = yield* OpenCode.make({ baseUrl: &quot;http://localhost:4096&quot; })
-  const session = yield* client.session.create({
-    location: Location.Ref.make({ directory: AbsolutePath.make(&quot;/workspace&quot;) }),
-  })
-  yield* client.session.prompt({
-    sessionID: session.id,
-    text: &quot;Review the current changes&quot;,
-  })
-  return session
-})
+<span class="tok-keyword">const </span>program <span class="tok-punct">= </span>Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
+  <span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;http://localhost:4096&quot; </span><span class="tok-punct">})</span>
+  <span class="tok-keyword">const </span>session <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">({</span>
+    <span class="tok-key">location</span><span class="tok-punct">: </span>Location<span class="tok-punct">.</span>Ref<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">directory</span><span class="tok-punct">: </span>AbsolutePath<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">(</span><span class="tok-string">&quot;/workspace&quot;</span><span class="tok-punct">) }),</span>
+  <span class="tok-punct">})</span>
+  <span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">prompt</span><span class="tok-punct">({</span>
+    <span class="tok-key">sessionID</span><span class="tok-punct">: </span>session<span class="tok-punct">.</span>id<span class="tok-punct">,</span>
+    <span class="tok-key">text</span><span class="tok-punct">: </span><span class="tok-string">&quot;Review the current changes&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-punct">})</span>
+  <span class="tok-keyword">return </span>session
+<span class="tok-punct">})</span>
 
-const session = await Effect.runPromise(program.pipe(Effect.provide(FetchHttpClient.layer)))
-</code></pre>
-<h2 id="headers-and-requests"><a class="anchor" href="#headers-and-requests" aria-hidden="true">#</a>Headers and requests</h2>
+<span class="tok-keyword">const </span>session <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">)))</span>
+</code></pre></figure>
+<h2 id="headers-and-requests"><a class="anchor" href="#headers-and-requests" aria-hidden="true" tabindex="-1">#</a>Headers and requests</h2>
 <p>Configure default headers on the supplied <code>HttpClient</code>. Native operations use
 normal Effect interruption for cancellation. RPC methods additionally accept
 per-call location, header, and signal options.</p>
-<pre><code class="language-ts">import { HttpClient, HttpClientRequest } from &quot;effect/http&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>HttpClient<span class="tok-punct">, </span>HttpClientRequest <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
 
-const httpClient = yield* HttpClient.HttpClient
-const client = yield* OpenCode.make({ baseUrl: &quot;https://opencode.example.com&quot; }).pipe(
-  Effect.provideService(
-    HttpClient.HttpClient,
-    HttpClient.mapRequest(httpClient, (request) =&gt;
-      HttpClientRequest.setHeaders(request, { authorization: `Bearer ${process.env.OPENCODE_TOKEN}` }),
-    ),
-  ),
-)
+<span class="tok-keyword">const </span>httpClient <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>HttpClient<span class="tok-punct">.</span>HttpClient
+<span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.example.com&quot; </span><span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+  Effect<span class="tok-punct">.</span><span class="tok-function">provideService</span><span class="tok-punct">(</span>
+    HttpClient<span class="tok-punct">.</span>HttpClient<span class="tok-punct">,</span>
+    HttpClient<span class="tok-punct">.</span><span class="tok-function">mapRequest</span><span class="tok-punct">(</span>httpClient<span class="tok-punct">, (</span>request<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+      HttpClientRequest<span class="tok-punct">.</span><span class="tok-function">setHeaders</span><span class="tok-punct">(</span>request<span class="tok-punct">, { </span><span class="tok-key">authorization</span><span class="tok-punct">: </span><span class="tok-string">`Bearer </span><span class="tok-punct">${</span><span class="tok-string">process</span><span class="tok-punct">.</span><span class="tok-string">env</span><span class="tok-punct">.</span><span class="tok-string">OPENCODE_TOKEN</span><span class="tok-punct">}</span><span class="tok-string">` </span><span class="tok-punct">}),</span>
+    <span class="tok-punct">),</span>
+  <span class="tok-punct">),</span>
+<span class="tok-punct">)</span>
 
-const sessions = yield* client.session.list()
-</code></pre>
-<h2 id="stream-events"><a class="anchor" href="#stream-events" aria-hidden="true">#</a>Stream events</h2>
+<span class="tok-keyword">const </span>sessions <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
+</code></pre></figure>
+<h2 id="stream-events"><a class="anchor" href="#stream-events" aria-hidden="true" tabindex="-1">#</a>Stream events</h2>
 <p>Streaming operations such as <code>event.subscribe()</code> and <code>experimental.session.log()</code> return Effect Streams.</p>
-<pre><code class="language-ts">import { Effect, Stream } from &quot;effect&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect<span class="tok-punct">, </span>Stream <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
-yield* client.event
-  .subscribe()
-  .pipe(Stream.runForEach((event) =&gt; Effect.logInfo(&quot;OpenCode event&quot;, { type: event.type })))
-</code></pre>
+<span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>event
+  <span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">()</span>
+  <span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Stream<span class="tok-punct">.</span><span class="tok-function">runForEach</span><span class="tok-punct">((</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span><span class="tok-string">&quot;OpenCode event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>type <span class="tok-punct">})))</span>
+</code></pre></figure>
 <p>Native and RPC event Streams share one lazy connection per client. Constructing
 a Stream does not connect; consuming it does. Stopping one consumer leaves others
 running, and the last consumer leaving closes the source. Source EOF or failure
 ends current subscriptions without automatic retry or replay. Late native consumers
 receive the current connection marker before live events.</p>
-<h2 id="plugin-rpc"><a class="anchor" href="#plugin-rpc" aria-hidden="true">#</a>Plugin RPC</h2>
+<h2 id="plugin-rpc"><a class="anchor" href="#plugin-rpc" aria-hidden="true" tabindex="-1">#</a>Plugin RPC</h2>
 <p>Use the same shared contract as Promise clients and server plugins:</p>
-<pre><code class="language-ts">import { Acme } from &quot;opencode-acme-plugin/rpc&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Acme <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;opencode-acme-plugin/rpc&quot;</span>
 
-const acme = client.rpc(Acme)
-const result = yield* acme.search({ query: &quot;hello&quot; }, { location: { directory: &quot;/workspace&quot; } })
+<span class="tok-keyword">const </span>acme <span class="tok-punct">= </span>client<span class="tok-punct">.</span><span class="tok-function">rpc</span><span class="tok-punct">(</span>Acme<span class="tok-punct">)</span>
+<span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>acme<span class="tok-punct">.</span><span class="tok-function">search</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;hello&quot; </span><span class="tok-punct">}, { </span><span class="tok-key">location</span><span class="tok-punct">: { </span><span class="tok-key">directory</span><span class="tok-punct">: </span><span class="tok-string">&quot;/workspace&quot; </span><span class="tok-punct">} })</span>
 
-yield* acme.events
-  .subscribe(&quot;updated&quot;)
-  .pipe(
-    Stream.runForEach((event) =&gt;
-      Effect.logInfo(&quot;Plugin event&quot;, { type: event.type, location: event.location, text: event.data.text }),
-    ),
-  )
-</code></pre>
+<span class="tok-keyword">yield* </span>acme<span class="tok-punct">.</span>events
+  <span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">(</span><span class="tok-string">&quot;updated&quot;</span><span class="tok-punct">)</span>
+  <span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+    Stream<span class="tok-punct">.</span><span class="tok-function">runForEach</span><span class="tok-punct">((</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+      Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span><span class="tok-string">&quot;Plugin event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>type<span class="tok-punct">, </span><span class="tok-key">location</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>location<span class="tok-punct">, </span><span class="tok-key">text</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>data<span class="tok-punct">.</span>text <span class="tok-punct">}),</span>
+    <span class="tok-punct">),</span>
+  <span class="tok-punct">)</span>
+</code></pre></figure>
 <p>Method arguments and results are inferred from the contract. The second optional
 argument holds <code>location</code>, <code>signal</code>, and <code>headers</code>; omitted location uses the
 normal request defaults. Calls are interrupted with their consuming Effect.
@@ -211,40 +229,40 @@ RPC&#39;s events from all locations, each with required <code>location</code> an
 prefixed type such as <code>rpc.acme.updated</code>. This differs from server-plugin handles,
 which are fixed to their own location. See <a href="/docs/build/plugins/effect/rpc">Effect plugin RPC</a> for
 definitions, schemas, registration, and live subscription semantics.</p>
-<h2 id="local-background-service"><a class="anchor" href="#local-background-service" aria-hidden="true">#</a>Local background service</h2>
+<h2 id="local-background-service"><a class="anchor" href="#local-background-service" aria-hidden="true" tabindex="-1">#</a>Local background service</h2>
 <p>The Node-only <code>@opencode/client/effect/service</code> entrypoint discovers, starts, authenticates, and stops the local
 background service as Effects.</p>
-<pre><code class="language-sh">bun add @effect/platform-node@4.0.1
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">bun </span>add @effect/platform-node@4.0.1
+</code></pre></figure>
 <p>Create an authenticated client for the ensured service.</p>
-<pre><code class="language-ts">import { NodeFileSystem } from &quot;@effect/platform-node&quot;
-import { OpenCode } from &quot;@opencode/client/effect&quot;
-import { Service } from &quot;@opencode/client/effect/service&quot;
-import { Effect } from &quot;effect&quot;
-import { FetchHttpClient, HttpClient, HttpClientRequest } from &quot;effect/http&quot;
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>NodeFileSystem <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@effect/platform-node&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Service <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect/service&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
+<span class="tok-keyword">import </span><span class="tok-punct">{ </span>FetchHttpClient<span class="tok-punct">, </span>HttpClient<span class="tok-punct">, </span>HttpClientRequest <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
 
-const program = Effect.gen(function* () {
-  const endpoint = yield* Service.ensure()
-  const httpClient = yield* HttpClient.HttpClient
-  const client = yield* OpenCode.make({ baseUrl: endpoint.url }).pipe(
-    Effect.provideService(
-      HttpClient.HttpClient,
-      HttpClient.mapRequest(httpClient, (request) =&gt;
-        HttpClientRequest.setHeaders(request, Service.headers(endpoint) ?? {}),
-      ),
-    ),
-  )
-  return yield* client.server.info()
-})
+<span class="tok-keyword">const </span>program <span class="tok-punct">= </span>Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
+  <span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>Service<span class="tok-punct">.</span><span class="tok-function">ensure</span><span class="tok-punct">()</span>
+  <span class="tok-keyword">const </span>httpClient <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>HttpClient<span class="tok-punct">.</span>HttpClient
+  <span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span>endpoint<span class="tok-punct">.</span>url <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+    Effect<span class="tok-punct">.</span><span class="tok-function">provideService</span><span class="tok-punct">(</span>
+      HttpClient<span class="tok-punct">.</span>HttpClient<span class="tok-punct">,</span>
+      HttpClient<span class="tok-punct">.</span><span class="tok-function">mapRequest</span><span class="tok-punct">(</span>httpClient<span class="tok-punct">, (</span>request<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
+        HttpClientRequest<span class="tok-punct">.</span><span class="tok-function">setHeaders</span><span class="tok-punct">(</span>request<span class="tok-punct">, </span>Service<span class="tok-punct">.</span><span class="tok-function">headers</span><span class="tok-punct">(</span>endpoint<span class="tok-punct">) ?? {}),</span>
+      <span class="tok-punct">),</span>
+    <span class="tok-punct">),</span>
+  <span class="tok-punct">)</span>
+  <span class="tok-keyword">return yield* </span>client<span class="tok-punct">.</span>server<span class="tok-punct">.</span><span class="tok-function">info</span><span class="tok-punct">()</span>
+<span class="tok-punct">})</span>
 
-const health = await Effect.runPromise(
-  program.pipe(Effect.provide(FetchHttpClient.layer), Effect.provide(NodeFileSystem.layer)),
-)
-</code></pre>
+<span class="tok-keyword">const </span>health <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>
+  program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">), </span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>NodeFileSystem<span class="tok-punct">.</span>layer<span class="tok-punct">)),</span>
+<span class="tok-punct">)</span>
+</code></pre></figure>
 <p>Discover without starting, or stop the exact registered service.</p>
-<pre><code class="language-ts">const endpoint = yield* Service.discover()
-yield* Service.stop()
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>Service<span class="tok-punct">.</span><span class="tok-function">discover</span><span class="tok-punct">()</span>
+<span class="tok-keyword">yield* </span>Service<span class="tok-punct">.</span><span class="tok-function">stop</span><span class="tok-punct">()</span>
+</code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/effect/rpc"><span>Previous</span>RPC</a><span></span></footer>
         <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
@@ -274,5 +292,6 @@ yield* Service.stop()
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

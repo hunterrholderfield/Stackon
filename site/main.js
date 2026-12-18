@@ -55,23 +55,86 @@ document.querySelectorAll('[data-menu="dl"]').forEach((b) =>
   b.addEventListener("click", () => (location.href = "/download"))
 );
 
-// Carousel (home page only)
-const track = document.querySelector(".carousel");
-const [prev, next] = document.querySelectorAll(".cbtn");
-if (track && prev && next) {
-function syncNav() {
-  prev.disabled = track.scrollLeft <= 4;
-  next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+// Hover or focus to preview; click, tap or press Space to keep a scene open.
+const previews = document.querySelectorAll(".card-art");
+function resetPreview(button) {
+  button.querySelector("video")?.pause();
+  button.classList.remove("active");
+  button.setAttribute("aria-pressed", "false");
 }
-document.querySelectorAll(".cbtn").forEach((b) =>
-  b.addEventListener("click", () => {
-    const step = track.querySelector(".card").getBoundingClientRect().width + 16;
-    track.scrollBy({ left: step * Number(b.dataset.dir), behavior: "smooth" });
-  })
-);
-track.addEventListener("scroll", syncNav, { passive: true });
-window.addEventListener("resize", syncNav);
-syncNav();
+previews.forEach((button) => {
+  const close = () => resetPreview(button);
+  const preview = () => {
+    previews.forEach((other) => {
+      if (other !== button) resetPreview(other);
+    });
+    button.classList.add("active");
+    const clip = button.querySelector("video");
+    if (!clip || button.closest(".remote") || !clip.paused || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (clip.currentTime > 0) clip.currentTime = 0;
+    clip.play().catch(() => {
+      if (clip.error) clip.style.display = "none";
+    });
+  };
+  const leave = () => {
+    if (button.getAttribute("aria-pressed") !== "true") close();
+  };
+  button.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") preview();
+  });
+  button.addEventListener("pointerleave", leave);
+  button.addEventListener("focus", () => {
+    if (button.matches(":focus-visible")) preview();
+  });
+  button.addEventListener("blur", leave);
+  button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return close();
+    preview();
+    button.setAttribute("aria-pressed", "true");
+  });
+  button.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+});
+
+const locations = document.querySelector(".location-switch");
+if (locations) {
+  const products = locations.closest(".products");
+  locations.hidden = false;
+  locations.querySelectorAll("button").forEach((choice) => {
+    choice.addEventListener("click", () => {
+      if (choice.getAttribute("aria-pressed") === "true") return;
+      const remote = choice.dataset.location === "remote";
+      products.classList.toggle("remote", remote);
+      locations.querySelector('[aria-pressed="true"]').setAttribute("aria-pressed", "false");
+      choice.setAttribute("aria-pressed", "true");
+      previews.forEach((button) => {
+        resetPreview(button);
+        button.dataset.localLabel ??= button.getAttribute("aria-label");
+        button.setAttribute("aria-label", remote ? button.dataset.remoteLabel : button.dataset.localLabel);
+      });
+    });
+  });
+  products.querySelectorAll("[aria-haspopup=dialog]").forEach((button) => {
+    const dialog = document.getElementById(button.getAttribute("aria-controls"));
+    button.addEventListener("click", () => dialog.showModal());
+    dialog.querySelectorAll("pre").forEach((line) => {
+      const copy = document.createElement("button");
+      copy.textContent = "Copy";
+      copy.setAttribute("aria-label", `Copy ${line.textContent}`);
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(line.textContent);
+          copy.textContent = "Copied";
+          setTimeout(() => (copy.textContent = "Copy"), 1800);
+        } catch {
+          window.getSelection().selectAllChildren(line);
+          copy.textContent = "Selected";
+        }
+      });
+      line.after(copy);
+    });
+  });
 }
 
 // Mobile menu
@@ -99,7 +162,19 @@ themeBtn.addEventListener("click", () => {
 });
 
 // Wordmark: letters stack up in sequence on click
-document.querySelector(".wordmark")?.addEventListener("click", (e) => {
+const wordmark = document.querySelector(".wordmark");
+if (wordmark && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  wordmark.setAttribute("role", "button");
+  wordmark.setAttribute("aria-label", "Animate Stackon wordmark");
+  wordmark.tabIndex = 0;
+  wordmark.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    wordmark.click();
+  });
+}
+wordmark?.addEventListener("click", (e) => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const letters = [...e.currentTarget.children];
   letters.forEach((s, i) =>
     setTimeout(() => {
@@ -140,3 +215,240 @@ if (releaseList) {
       releaseList.append(li);
     });
 }
+
+// Models page: the Models / Data / Subscriptions tabs (the URL hash picks one), and the model table's search, provider
+// filter and "View all". Without JavaScript every section shows in order and every model is listed.
+const tabNav = document.querySelector("[data-tabs]");
+if (tabNav) {
+  const tabLinks = [...tabNav.querySelectorAll("[data-tab]")];
+  const panels = [...document.querySelectorAll("[data-panel]")];
+  tabNav.setAttribute("role", "tablist");
+  tabLinks.forEach((a) => {
+    a.setAttribute("role", "tab");
+    a.setAttribute("aria-controls", a.dataset.tab);
+    a.id = `tab-${a.dataset.tab}`;
+  });
+  panels.forEach((p) => {
+    p.setAttribute("role", "tabpanel");
+    p.setAttribute("aria-labelledby", `tab-${p.dataset.panel}`);
+  });
+  const selectTab = (wanted) => {
+    const id = panels.some((p) => p.dataset.panel === wanted) ? wanted : panels[0].dataset.panel;
+    tabLinks.forEach((a) => {
+      const on = a.dataset.tab === id;
+      a.setAttribute("aria-selected", String(on));
+      a.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== id));
+  };
+  const openTab = (id) => {
+    history.replaceState(null, "", `#${id}`);
+    selectTab(id);
+  };
+  document.body.classList.add("tabs-ready");
+  selectTab(location.hash.slice(1));
+  tabLinks.forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openTab(a.dataset.tab);
+    })
+  );
+  // Arrow keys, Home and End move between tabs, as in any tab list.
+  tabNav.addEventListener("keydown", (e) => {
+    const i = tabLinks.indexOf(document.activeElement);
+    if (i < 0 || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    e.preventDefault();
+    const n = tabLinks.length;
+    const next = e.key === "Home" ? 0 : e.key === "End" ? n - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + n) % n;
+    openTab(tabLinks[next].dataset.tab);
+    tabLinks[next].focus();
+  });
+  document.querySelectorAll("[data-tab-link]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      openTab(a.dataset.tabLink);
+      tabNav.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
+  window.addEventListener("hashchange", () => selectTab(location.hash.slice(1)));
+}
+
+const catalog = document.querySelector("[data-catalog]");
+if (catalog) {
+  const tbody = catalog.querySelector("tbody");
+  const rows = [...tbody.rows];
+  const search = catalog.querySelector("[data-search]");
+  const chips = [...catalog.querySelectorAll(".chip")];
+  const headers = [...catalog.querySelectorAll("thead th[aria-sort]")];
+  const more = catalog.querySelector("[data-more]");
+  const provider = new URLSearchParams(location.search).get("provider");
+  const lab = chips.find((c) => c.dataset.lab === provider)?.dataset.lab || "";
+  const state = { lab, all: false, sort: null, dir: 1 };
+  const selectLab = (id) => {
+    state.lab = id;
+    const url = new URL(location.href);
+    if (id) url.searchParams.set("provider", id);
+    else url.searchParams.delete("provider");
+    history.replaceState(null, "", url);
+    render();
+  };
+
+  // Lab chips, search, sorting and "View all" together decide which rows show and in what order. With no lab and no
+  // search, only the featured rows show until "View all".
+  const render = () => {
+    const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const filtering = words.length > 0 || state.lab !== "";
+    const shown = new Set(
+      rows.filter(
+        (r) =>
+          (!state.lab || r.dataset.provider === state.lab) &&
+          words.every((w) => r.dataset.search.includes(w)) &&
+          (filtering || state.all || r.hasAttribute("data-featured"))
+      )
+    );
+    const ordered = state.sort ? [...rows].sort(compare) : rows;
+    ordered.forEach((r) => {
+      r.hidden = !shown.has(r);
+      tbody.append(r);
+    });
+    chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.lab === state.lab)));
+    headers.forEach((h) => {
+      const key = h.querySelector("[data-sort]").dataset.sort;
+      h.setAttribute("aria-sort", key === state.sort ? (state.dir > 0 ? "ascending" : "descending") : "none");
+    });
+    catalog.querySelector("[data-count]").textContent = `Showing ${shown.size} of ${rows.length} models`;
+    catalog.querySelector("[data-empty]").hidden = shown.size > 0;
+    // The toggle expands to every model and collapses back to the featured ones; a lab or a search shows every match.
+    catalog.querySelector("[data-more-wrap]").hidden = filtering;
+    more.textContent = state.all ? "Show fewer models" : `View all ${rows.length} models`;
+    more.setAttribute("aria-expanded", String(state.all));
+  };
+  // Names sort alphabetically, numbers numerically; prices a model doesn't list always go last.
+  const compare = (a, b) => {
+    const x = a.dataset[camel(state.sort)];
+    const y = b.dataset[camel(state.sort)];
+    if (x === "" || y === "") return x === y ? 0 : x === "" ? 1 : -1;
+    if (state.sort === "name") return x.localeCompare(y) * state.dir;
+    return (Number(x) - Number(y)) * state.dir;
+  };
+  const camel = (key) => key.replace(/-(\w)/g, (_, c) => c.toUpperCase());
+
+  catalog.querySelector("[data-tools]").hidden = false;
+  search.addEventListener("input", render);
+  chips.forEach((c) =>
+    c.addEventListener("click", () => selectLab(c.dataset.lab))
+  );
+  // A header sorts ascending, then descending (names A to Z first, numbers lowest first), then back to the default.
+  headers.forEach((h) =>
+    h.querySelector("[data-sort]").addEventListener("click", (e) => {
+      const key = e.currentTarget.dataset.sort;
+      if (state.sort !== key) Object.assign(state, { sort: key, dir: 1 });
+      else if (state.dir > 0) state.dir = -1;
+      else state.sort = null;
+      render();
+    })
+  );
+  more.addEventListener("click", () => {
+    state.all = !state.all;
+    render();
+    // After collapsing, the button would be far below the shortened list; bring the table back into view.
+    if (!state.all && catalog.getBoundingClientRect().top < 0) catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  // A layer of the hero's lab stack opens the table filtered to that lab.
+  document.querySelectorAll("[data-stack] [data-lab]").forEach((slab) =>
+    slab.addEventListener("click", () => {
+      document.querySelector('[data-tab="models"]')?.click();
+      search.value = "";
+      selectLab(slab.dataset.lab);
+      catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+    })
+  );
+  render();
+  if (lab && !catalog.closest("[hidden]") && !location.hash) catalog.scrollIntoView({ block: "start" });
+}
+
+// Times written in UTC by the generators (<time data-local-time>), shown in the visitor's own time zone. Next to the
+// Models page's "Prices checked" time, how long ago that was, updated every minute.
+document.querySelectorAll("time[data-local-time]").forEach((t) => {
+  const when = new Date(t.dateTime);
+  if (Number.isNaN(when.getTime())) return;
+  t.textContent = when.toLocaleString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+  t.title = when.toISOString();
+  const ago = t.parentElement.querySelector("[data-ago]");
+  if (!ago) return;
+  const relative = new Intl.RelativeTimeFormat(undefined, { numeric: "auto" });
+  const tick = () => {
+    const minutes = Math.round((when.getTime() - Date.now()) / 60000);
+    const [value, unit] =
+      Math.abs(minutes) < 60 ? [minutes, "minute"] : Math.abs(minutes) < 1440 ? [Math.round(minutes / 60), "hour"] : [Math.round(minutes / 1440), "day"];
+    ago.textContent = ` · ${relative.format(value, unit)}`;
+  };
+  tick();
+  setInterval(tick, 60000);
+});
+
+// Keep the catalog off the homepage's initial request path. Share one lookup across previews.
+let modelNames;
+async function loadModelNames() {
+  const response = await fetch("/models");
+  if (!response.ok) throw new Error("Catalog unavailable");
+  const page = new DOMParser().parseFromString(await response.text(), "text/html");
+  const names = new Map();
+  page.querySelectorAll("[data-catalog] tr[data-provider]").forEach((row) => {
+    const name = row.querySelector(".model-name")?.textContent.trim();
+    if (!name) return;
+    const id = row.dataset.provider;
+    if (!names.has(id)) names.set(id, []);
+    names.get(id).push(name);
+  });
+  return names;
+}
+
+document.querySelectorAll("[data-examples]").forEach((list) => {
+  const line = list.nextElementSibling;
+  const status = line.querySelector("[role=status]");
+  const link = line.querySelector("a");
+  let active;
+  const show = async (button, item) => {
+    if (button === active) return;
+    active?.setAttribute("aria-pressed", "false");
+    active = button;
+    button.setAttribute("aria-pressed", "true");
+    const { provider, guide, example } = item.dataset;
+    const label = button.textContent;
+    if (guide) {
+      status.textContent = example;
+      link.href = `/docs/providers#${guide}`;
+      link.textContent = "Provider setup →";
+      return;
+    }
+    if (!provider) {
+      status.textContent = `${label} · “${example}”`;
+      return;
+    }
+    link.href = `/models?provider=${provider}`;
+    link.textContent = `View ${label} models →`;
+    status.textContent = `Loading ${label} models…`;
+    modelNames ??= loadModelNames().catch(() => {
+      modelNames = null;
+      return new Map();
+    });
+    const names = (await modelNames).get(provider);
+    if (button !== active) return;
+    status.textContent = names?.length ? names.slice(0, 3).join(" · ") : `Explore ${label} in the model catalog.`;
+  };
+  list.querySelectorAll("li").forEach((item) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = item.textContent;
+    button.setAttribute("aria-pressed", "false");
+    item.replaceChildren(button);
+    button.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") show(button, item);
+    });
+    button.addEventListener("focus", () => show(button, item));
+    button.addEventListener("click", () => show(button, item));
+    if (!active && !item.dataset.provider && !item.dataset.guide) show(button, item);
+  });
+  if (!active) status.textContent = "Choose a provider to preview models or see setup details.";
+});

@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/cli/providers" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">CLI providers</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,64 +106,78 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#tui">TUI</a></li>
+        <li><a href="#cli">CLI</a></li>
+        <li><a href="#methods">Methods</a></li>
+        <li><a href="#environment">Environment</a></li>
+        <li><a href="#accounts">Accounts</a></li>
+        <li><a href="#storage">Storage</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
         <h1>CLI providers</h1>
         <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
 <p>Connect a provider in the TUI, then choose one of its models:</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 /models
-</code></pre>
+</code></pre></figure>
 <p><code>/connect</code> lists the integrations available from the current server and project. Select a provider, choose an
 authentication method when it offers more than one, and follow the prompts.</p>
-<h2 id="tui"><a class="anchor" href="#tui" aria-hidden="true">#</a>TUI</h2>
+<h2 id="tui"><a class="anchor" href="#tui" aria-hidden="true" tabindex="-1">#</a>TUI</h2>
 <p>The TUI supports API keys, OAuth, and provider authentication commands. OAuth opens an authorization URL or shows a
 code to enter; press <code>o</code> to open the URL and <code>c</code> to copy the authorization details.</p>
-<pre><code class="language-text">/connect
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 # Select OpenAI, then Codex device code (legacy).
-</code></pre>
+</code></pre></figure>
 <p>Run <code>/connect</code> again to add another account. Selecting an already connected provider opens its account list, where you
 can activate, rename, or delete a saved account.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true">#</a>CLI</h2>
+<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
 <p>Use <code>auth login</code> for the same provider methods without opening the TUI. With no provider argument, the command opens an
 interactive provider picker.</p>
-<pre><code class="language-bash">stackon auth login
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login
+</code></pre></figure>
 <p>Pass an integration ID or name to skip the first picker. Use <code>--method key</code> to select API-key entry explicitly.</p>
-<pre><code class="language-bash">stackon auth login anthropic --method key
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login anthropic <span class="tok-flag">--method </span>key
+</code></pre></figure>
 <p>Method IDs are provider-specific. Run the command without <code>--method</code> to see the available methods when a provider has
 more than one.</p>
-<pre><code class="language-bash">stackon auth login openai
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login openai
+</code></pre></figure>
 <p>API-key entry and provider forms require an interactive terminal. OAuth methods that ask you to paste an authorization
 code also require one.</p>
-<h2 id="methods"><a class="anchor" href="#methods" aria-hidden="true">#</a>Methods</h2>
+<h2 id="methods"><a class="anchor" href="#methods" aria-hidden="true" tabindex="-1">#</a>Methods</h2>
 <p>Stackon receives provider credentials through four integration methods:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -186,22 +205,22 @@ code also require one.</p>
 </tbody></table>
 </div><p>Providers can add forms to API-key and OAuth methods for required details such as an Azure resource name or a GitHub
 Enterprise domain. The CLI and TUI render those forms before starting authentication.</p>
-<h2 id="environment"><a class="anchor" href="#environment" aria-hidden="true">#</a>Environment</h2>
+<h2 id="environment"><a class="anchor" href="#environment" aria-hidden="true" tabindex="-1">#</a>Environment</h2>
 <p>Set a provider&#39;s supported environment variable on the server process that runs model requests. For a one-off private
 server, pass it when starting standalone mode.</p>
-<pre><code class="language-bash">ANTHROPIC_API_KEY=sk-ant-... stackon --standalone
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">ANTHROPIC_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">sk-ant-... </span><span class="tok-function">stackon </span><span class="tok-flag">--standalone</span>
+</code></pre></figure>
 <p>For the shared background server, add the variable to its managed environment. This stops a running service; the next
 Stackon command starts it with the new value.</p>
-<pre><code class="language-bash">stackon service set env ANTHROPIC_API_KEY sk-ant-...
-stackon auth list
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set env ANTHROPIC_API_KEY sk-ant-...
+<span class="tok-function">stackon </span>auth list
+</code></pre></figure>
 <p>Environment connections appear in <code>auth list</code> with type <code>environment</code>. They are not accounts: <code>auth logout</code> cannot
 remove them, so unset the variable to disconnect. A saved account takes precedence over an environment connection for
 the same integration.</p>
-<pre><code class="language-bash">stackon auth list
-stackon service unset env ANTHROPIC_API_KEY
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth list
+<span class="tok-function">stackon </span>service unset env ANTHROPIC_API_KEY
+</code></pre></figure>
 <p>Some providers also use their native ambient credential chain instead of an API-key variable:</p>
 <ul>
 <li>Amazon Bedrock supports the AWS default credential chain, including profiles, access-key environments, web identity,
@@ -213,24 +232,24 @@ select that method in <code>/connect</code> or <code>auth login azure</code>.</l
 <li><a href="/docs/providers#claude-agent">Claude Agent</a> uses your Claude Code login. Run <code>claude auth login</code> first, then select Claude Agent
 in <code>/connect</code> or run <code>auth login claude-agent</code>.</li>
 </ul>
-<pre><code class="language-bash">gcloud auth application-default login
-GOOGLE_CLOUD_PROJECT=my-project opencode
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">gcloud </span>auth application-default login
+<span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-function">stackon</span>
+</code></pre></figure>
 <p>See <a href="/docs/providers">Providers</a> for provider-specific and server-side setup.</p>
-<h2 id="accounts"><a class="anchor" href="#accounts" aria-hidden="true">#</a>Accounts</h2>
+<h2 id="accounts"><a class="anchor" href="#accounts" aria-hidden="true" tabindex="-1">#</a>Accounts</h2>
 <p>Each successful API-key, OAuth, or command login creates a saved account. The newest account becomes active; switch the
 active account by its label or credential ID.</p>
-<pre><code class="language-bash">stackon auth list
-stackon auth switch anthropic work
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth list
+<span class="tok-function">stackon </span>auth switch anthropic work
+</code></pre></figure>
 <p>Remove a saved account with <code>auth logout</code>. Both commands open pickers when their arguments are omitted.</p>
-<pre><code class="language-bash">stackon auth logout anthropic work
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth logout anthropic work
+</code></pre></figure>
 <p>In the TUI, <code>/connect</code> provides the same add, activate, rename, and delete operations for saved accounts.</p>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true">#</a>Storage</h2>
+<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
 <p>Saved API keys and OAuth tokens live in the server&#39;s SQLite database. For the local server, print its database path with:</p>
-<pre><code class="language-bash">stackon debug paths db
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths db
+</code></pre></figure>
 <p>The usual release path is <code>~/.local/share/opencode/opencode.db</code>; <code>XDG_DATA_HOME</code>, the release channel, and <code>OPENCODE_DB</code>
 can change it. Do not edit the database to manage credentials; use <code>/connect</code> or the <code>auth</code> commands.</p>
 <p>V2 imports supported credentials from the legacy <code>auth.json</code> in the Stackon data directory during its database
@@ -264,5 +283,6 @@ migration. New and updated credentials are stored in SQLite rather than written 
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>

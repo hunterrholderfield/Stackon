@@ -11,11 +11,11 @@
   <meta property="og:url" content="https://stackon.ai/docs/commands" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
-  <meta property="og:image" content="https://stackon.ai/assets/stackon-mark.png" />
-  <meta property="og:image:width" content="1024" />
-  <meta property="og:image:height" content="1024" />
-  <meta property="og:image:alt" content="The Stackon logo" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://stackon.ai/assets/stackon-og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="The Stackon logo above the words: Open source AI coding agent" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
@@ -29,9 +29,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/docs.css" />
 </head>
 <body class="docs">
-  <a class="skip" href="#content">Skip to content</a>
+  <a class="skip" href="#article">Skip to content</a>
 
   <header class="topbar">
     <a class="brand" href="/" aria-label="Stackon home">
@@ -48,7 +49,7 @@
     <ol>
       <li><a href="/docs"><span>[1]</span> Docs</a></li>
       <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/docs/models"><span>[3]</span> Models</a></li>
+      <li><a href="/models"><span>[3]</span> Models</a></li>
       <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
       <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
       <li><a href="/console"><span>[6]</span> Console</a></li>
@@ -58,14 +59,17 @@
 
   <main id="content">
     <div class="docs-layout">
-    <nav class="docs-nav" aria-label="Docs">
-      <div class="docs-nav-section"><h2 class="mono">Docs</h2>
+    <details class="docs-menu">
+      <summary><span>Docs menu</span><span class="docs-menu-current">Commands</span></summary>
+      <nav class="docs-nav" aria-label="Docs">
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Docs</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs">Intro</a></li>
           <li><a href="/docs/config">Config</a></li>
           <li><a href="/docs/troubleshooting">Troubleshooting</a></li>
-        </ul>
-        <h3>Configure</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Configure</p>
         <ul>
           <li><a href="/docs/agents">Agents</a></li>
           <li><a href="/docs/models">Models</a></li>
@@ -87,9 +91,10 @@
           <li><a href="/docs/policies">Policies</a></li>
           <li><a href="/docs/instructions">Instructions</a></li>
           <li><a href="/docs/warming">Warming</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">CLI</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">CLI</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/cli">Intro</a></li>
           <li><a href="/docs/cli/tui">TUI</a></li>
@@ -101,75 +106,94 @@
           <li><a href="/docs/cli/theme">Theme</a></li>
           <li><a href="/docs/cli/plugins">Plugins</a></li>
           <li><a href="/docs/cli/keybinds">Keybinds</a></li>
-        </ul>
+        </ul></div>
       </div>
-      <div class="docs-nav-section"><h2 class="mono">Build</h2>
+      <div class="docs-nav-section"><p class="docs-nav-title mono">Build</p>
+        <div class="docs-nav-group">
         <ul>
           <li><a href="/docs/build">Intro</a></li>
-        </ul>
-        <h3>Plugins</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Plugins</p>
         <ul>
           <li><a href="/docs/build/plugins">Overview</a></li>
           <li><a href="/docs/build/plugins/server">Server</a></li>
           <li><a href="/docs/build/plugins/cli">TUI</a></li>
           <li><a href="/docs/build/plugins/gui">GUI</a></li>
           <li><a href="/docs/build/plugins/rpc">RPC</a></li>
-        </ul>
-        <h3>Client</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Client</p>
         <ul>
           <li><a href="/docs/build/client">JavaScript</a></li>
-        </ul>
-        <h3>Effect</h3>
+        </ul></div>
+        <div class="docs-nav-group"><p class="docs-nav-subtitle">Effect</p>
         <ul>
           <li><a href="/docs/build/plugins/effect">Plugins</a></li>
           <li><a href="/docs/build/plugins/effect/rpc">RPC</a></li>
           <li><a href="/docs/build/client/effect">Client</a></li>
-        </ul>
+        </ul></div>
       </div>
-    </nav>
-      <article class="docs-body">
+      </nav>
+    </details>
+    <details class="docs-toc">
+      <summary><span>On this page</span></summary>
+      <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
+        <li><a href="#markdown">Markdown</a></li>
+        <li><a href="#json">JSON</a></li>
+        <li><a href="#fields">Fields</a></li>
+        <li><a href="#arguments">Arguments</a></li>
+        <li><a href="#positions">Positions</a></li>
+        <li><a href="#fallback">Fallback</a></li>
+        <li><a href="#shell">Shell</a></li>
+        <li><a href="#attachments">Attachments</a></li>
+        <li><a href="#execution">Execution</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a href="#loading">Loading</a></li>
+      </ol></nav>
+    </details>
+      <article class="docs-body" id="article" tabindex="-1">
+        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
         <h1>Commands</h1>
         <p class="docs-lede">Turn prompts into reusable slash commands in Markdown or JSON, with arguments, shell output, and attachments.</p>
 <p>Create <code>.opencode/commands/review.md</code> to turn a prompt into <code>/review</code>:</p>
-<pre><code class="language-md">Review $ARGUMENTS for bugs and missing tests.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review $ARGUMENTS for bugs and missing tests.
+</code></pre></figure>
 <p>Run it from the TUI with a target:</p>
-<pre><code class="language-text">/review src/auth.ts
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/review src/auth.ts
+</code></pre></figure>
 <p>Stackon submits <code>Review src/auth.ts for bugs and missing tests.</code> as a user prompt.</p>
-<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true">#</a>Markdown</h2>
+<h2 id="markdown"><a class="anchor" href="#markdown" aria-hidden="true" tabindex="-1">#</a>Markdown</h2>
 <p>Put global commands in <code>~/.config/opencode/commands/</code> and project commands in <code>.opencode/commands/</code>.</p>
-<pre><code class="language-text">~/.config/opencode/commands/review.md
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/commands/review.md
 .opencode/commands/review.md
-</code></pre>
+</code></pre></figure>
 <p>Only <code>.md</code> files are discovered. Nested paths become command names with <code>/</code> separators:</p>
-<pre><code class="language-md">Review $ARGUMENTS using the team&#39;s checklist.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/team/review.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review $ARGUMENTS using the team's checklist.
+</code></pre></figure>
 <p>Run the nested command as <code>/team/review src/auth.ts</code>. The legacy singular directory <code>command/</code> is also discovered,
 but use <code>commands/</code> for new files.</p>
 <p>Add YAML frontmatter when the command needs metadata. The trimmed Markdown body is always the prompt template.</p>
-<pre><code class="language-md">---
-description: Review code for correctness
-agent: plan
-model: anthropic/claude-sonnet-5-5#high
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
+<span class="tok-key">description</span><span class="tok-punct">: </span>Review code for correctness
+<span class="tok-key">agent</span><span class="tok-punct">: </span>plan
+<span class="tok-key">model</span><span class="tok-punct">: </span>anthropic/claude-sonnet-5-5#high
+<span class="tok-punct">---</span>
 
 Review $ARGUMENTS. Report bugs first.
-</code></pre>
-<h2 id="json"><a class="anchor" href="#json" aria-hidden="true">#</a>JSON</h2>
+</code></pre></figure>
+<h2 id="json"><a class="anchor" href="#json" aria-hidden="true" tabindex="-1">#</a>JSON</h2>
 <p>Define commands under <code>commands</code> in any Stackon JSON or JSONC <a href="/docs/config">configuration file</a>. Each command requires a
 <code>template</code>.</p>
-<pre><code class="language-jsonc">{
-  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
-  &quot;commands&quot;: {
-    &quot;review&quot;: {
-      &quot;description&quot;: &quot;Review code for correctness&quot;,
-      &quot;template&quot;: &quot;Review $ARGUMENTS. Report bugs first.&quot;,
-    },
-  },
-}
-</code></pre>
-<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true">#</a>Fields</h2>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
+  <span class="tok-key">&quot;commands&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;review&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;description&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Review code for correctness&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;template&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Review $ARGUMENTS. Report bugs first.&quot;</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
+<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true" tabindex="-1">#</a>Fields</h2>
 <p>Markdown frontmatter and JSON entries accept the same fields, except that Markdown gets <code>template</code> from the file body.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -211,72 +235,72 @@ Review $ARGUMENTS. Report bugs first.
 </tr>
 </tbody></table>
 </div><p>For example, this JSON command sets every current optional field:</p>
-<pre><code class="language-jsonc">{
-  &quot;commands&quot;: {
-    &quot;audit&quot;: {
-      &quot;template&quot;: &quot;Audit $ARGUMENTS.&quot;,
-      &quot;description&quot;: &quot;Audit a package&quot;,
-      &quot;agent&quot;: &quot;general&quot;,
-      &quot;model&quot;: &quot;anthropic/claude-sonnet-5-5#high&quot;,
-      &quot;subagent&quot;: true,
-    },
-  },
-}
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
+  <span class="tok-key">&quot;commands&quot;</span><span class="tok-punct">: {</span>
+    <span class="tok-key">&quot;audit&quot;</span><span class="tok-punct">: {</span>
+      <span class="tok-key">&quot;template&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Audit $ARGUMENTS.&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;description&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Audit a package&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;agent&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;general&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;model&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic/claude-sonnet-5-5#high&quot;</span><span class="tok-punct">,</span>
+      <span class="tok-key">&quot;subagent&quot;</span><span class="tok-punct">: </span><span class="tok-literal">true</span><span class="tok-punct">,</span>
+    <span class="tok-punct">},</span>
+  <span class="tok-punct">},</span>
+<span class="tok-punct">}</span>
+</code></pre></figure>
 <p>Do not put <code>template</code> in Markdown frontmatter; the body supplies it.</p>
-<h2 id="arguments"><a class="anchor" href="#arguments" aria-hidden="true">#</a>Arguments</h2>
+<h2 id="arguments"><a class="anchor" href="#arguments" aria-hidden="true" tabindex="-1">#</a>Arguments</h2>
 <p>Use <code>$ARGUMENTS</code> for the complete argument string exactly as entered.</p>
-<pre><code class="language-md">Create a typed React component named $ARGUMENTS.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/component.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Create a typed React component named $ARGUMENTS.
+</code></pre></figure>
 <p>For <code>/component Account Settings</code>, the placeholder becomes <code>Account Settings</code>.</p>
-<h2 id="positions"><a class="anchor" href="#positions" aria-hidden="true">#</a>Positions</h2>
+<h2 id="positions"><a class="anchor" href="#positions" aria-hidden="true" tabindex="-1">#</a>Positions</h2>
 <p>Use <code>$1</code>, <code>$2</code>, and higher numbers for parsed positional arguments. Single or double quotes group words and are removed.</p>
-<pre><code class="language-md">Check $1. Focus on $2.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/check.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Check $1. Focus on $2.
+</code></pre></figure>
 <p>For <code>/check src/auth.ts &quot;error handling&quot;</code>, <code>$1</code> becomes <code>src/auth.ts</code> and <code>$2</code> becomes <code>error handling</code>.</p>
 <p>The highest-numbered placeholder consumes its argument and everything after it. Missing positions become empty strings.</p>
-<pre><code class="language-md">Compare $1 with $2.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/compare.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Compare $1 with $2.
+</code></pre></figure>
 <p>For <code>/compare api stable branch</code>, Stackon submits <code>Compare api with stable branch.</code></p>
-<h2 id="fallback"><a class="anchor" href="#fallback" aria-hidden="true">#</a>Fallback</h2>
+<h2 id="fallback"><a class="anchor" href="#fallback" aria-hidden="true" tabindex="-1">#</a>Fallback</h2>
 <p>When a template has no <code>$ARGUMENTS</code> or positional placeholder, Stackon appends non-empty arguments after a blank line.</p>
-<pre><code class="language-md">Explain this code clearly.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/explain.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Explain this code clearly.
+</code></pre></figure>
 <p>For <code>/explain src/cache.ts</code>, the prompt becomes:</p>
-<pre><code class="language-text">Explain this code clearly.
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Explain this code clearly.
 
 src/cache.ts
-</code></pre>
-<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true">#</a>Shell</h2>
+</code></pre></figure>
+<h2 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h2>
 <p>Wrap a shell command in <code>!</code> followed by backticks to insert its output before the prompt is submitted.</p>
-<pre><code class="language-md">Review this diff:
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review-diff.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review this diff:
 
-!`git diff --stat &amp;&amp; git diff`
-</code></pre>
+!<span class="tok-punct">`</span><span class="tok-string">git diff --stat &amp;&amp; git diff</span><span class="tok-punct">`</span>
+</code></pre></figure>
 <p>Stackon runs each block with the configured shell in the active project location and inserts its combined output.
 Argument placeholders are expanded first:</p>
-<pre><code class="language-md">Summarize these commits:
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/history.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Summarize these commits:
 
-!`git log --oneline -$1`
-</code></pre>
+!<span class="tok-punct">`</span><span class="tok-string">git log --oneline -$1</span><span class="tok-punct">`</span>
+</code></pre></figure>
 <p>For <code>/history 5</code>, the shell receives <code>git log --oneline -5</code>. Do not place untrusted arguments inside shell blocks.</p>
-<div class="callout callout-warning"><p>Shell blocks run when Stackon evaluates the command, outside the agent&#39;s tool permission flow. Only use commands from
+<div class="callout callout-warning" role="note"><p>Shell blocks run when Stackon evaluates the command, outside the agent&#39;s tool permission flow. Only use commands from
 sources you trust.</p>
-</div><h2 id="attachments"><a class="anchor" href="#attachments" aria-hidden="true">#</a>Attachments</h2>
+</div><h2 id="attachments"><a class="anchor" href="#attachments" aria-hidden="true" tabindex="-1">#</a>Attachments</h2>
 <p>Stored templates do not expand <code>@path</code>; it remains ordinary prompt text.</p>
-<pre><code class="language-md">Review @README.md.
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/readme.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review @README.md.
+</code></pre></figure>
 <p>To attach a file, add it through the composer when invoking the command. Stackon preserves those composer attachments
 when it submits the expanded prompt.</p>
-<h2 id="execution"><a class="anchor" href="#execution" aria-hidden="true">#</a>Execution</h2>
+<h2 id="execution"><a class="anchor" href="#execution" aria-hidden="true" tabindex="-1">#</a>Execution</h2>
 <p>Commands expand arguments and shell blocks before submitting a durable user prompt. They run in the current session by
 default.</p>
-<pre><code class="language-md">---
-agent: plan
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/plan.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
+<span class="tok-key">agent</span><span class="tok-punct">: </span>plan
+<span class="tok-punct">---</span>
 
 Plan $ARGUMENTS.
-</code></pre>
+</code></pre></figure>
 <p>Running <code>/plan migration</code> switches the current session to <code>plan</code> before submitting the prompt.</p>
 <p>Model selection follows these rules:</p>
 <ol>
@@ -285,23 +309,23 @@ Plan $ARGUMENTS.
 <li>Otherwise, the current session model remains active.</li>
 </ol>
 <p>For example, this command selects both its agent and an explicit model:</p>
-<pre><code class="language-md">---
-agent: plan
-model: openai/gpt-6.1-sol#high
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/design.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
+<span class="tok-key">agent</span><span class="tok-punct">: </span>plan
+<span class="tok-key">model</span><span class="tok-punct">: </span>openai/gpt-6.1-sol#high
+<span class="tok-punct">---</span>
 
 Design $ARGUMENTS.
-</code></pre>
-<h2 id="background"><a class="anchor" href="#background" aria-hidden="true">#</a>Background</h2>
+</code></pre></figure>
+<h2 id="background"><a class="anchor" href="#background" aria-hidden="true" tabindex="-1">#</a>Background</h2>
 <p>Set <code>subagent: true</code> to run a command in a background child session.</p>
-<pre><code class="language-md">---
-description: Audit changes
-agent: general
-subagent: true
----
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/audit.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md"><span class="tok-punct">---</span>
+<span class="tok-key">description</span><span class="tok-punct">: </span>Audit changes
+<span class="tok-key">agent</span><span class="tok-punct">: </span>general
+<span class="tok-key">subagent</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
+<span class="tok-punct">---</span>
 
 Audit $ARGUMENTS for bugs and missing tests.
-</code></pre>
+</code></pre></figure>
 <p>The parent stays available and keeps its agent and model. Stackon sends the child&#39;s result or failure back to the parent
 when the child finishes.</p>
 <div class="table-scroll"><table>
@@ -326,20 +350,20 @@ when the child finishes.</p>
 </tbody></table>
 </div><p>The child uses the command model, then the selected agent&#39;s model, then the parent&#39;s model. Legacy <code>subtask</code> remains
 accepted; if both fields are present, <code>subagent</code> wins.</p>
-<pre><code class="language-yaml">subagent: false
-subtask: true
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">subagent</span><span class="tok-punct">: </span><span class="tok-literal">false</span>
+<span class="tok-key">subtask</span><span class="tok-punct">: </span><span class="tok-literal">true</span>
+</code></pre></figure>
 <p>This example runs in the current session because <code>subagent</code> takes precedence.</p>
-<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true">#</a>Loading</h2>
+<h2 id="loading"><a class="anchor" href="#loading" aria-hidden="true" tabindex="-1">#</a>Loading</h2>
 <p>Markdown and JSON commands share one registry. Later sources replace earlier commands with the same name.</p>
-<pre><code class="language-text">~/.config/opencode/commands/review.md   # Lower priority
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.config/opencode/commands/review.md   # Lower priority
 .opencode/commands/review.md           # Replaces the global command
-</code></pre>
+</code></pre></figure>
 <p>Project sources take precedence over global sources, and nearer project sources take precedence over ancestor sources.
 A custom definition can also replace an earlier built-in command. Stackon reloads command files and configuration changes
 automatically.</p>
-<pre><code class="language-md">Review only the staged changes: !`git diff --cached`
-</code></pre>
+<figure class="code"><figcaption class="code-head"><span class="code-title">.opencode/commands/review.md</span><span class="code-lang">markdown</span></figcaption><pre><code class="language-md">Review only the staged changes: !<span class="tok-punct">`</span><span class="tok-string">git diff --cached</span><span class="tok-punct">`</span>
+</code></pre></figure>
 <p>Saving this file updates <code>/review</code> without restarting Stackon.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/themes"><span>Previous</span>Themes</a><a class="next" href="/docs/plugins"><span>Next</span>Plugins</a></footer>
@@ -370,5 +394,6 @@ automatically.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/docs.js" defer></script>
 </body>
 </html>
