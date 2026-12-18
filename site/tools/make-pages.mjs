@@ -62,7 +62,7 @@ const pages = {
         <div class="mb-phone" aria-hidden="true">
           <div class="mb-island"></div>
           <div class="mb-screen">
-            <p class="mb-bar"><span class="mb-app"><img src="/assets/mark.svg" alt="" width="18" height="18" />Stackon</span><span class="mb-running"><i></i>Running</span></p>
+            <p class="mb-bar"><span class="mb-app"><img src="/assets/mark.svg" alt="" width="18" height="18" />Stackon</span><span class="mb-running"><i></i>Live</span></p>
             <p class="mb-line mb-user">Fix the login issue reported for event #4821</p>
             <p class="mb-line">Found it: the session cookie is cleared before the redirect. Applying the fix.</p>
             <p class="mb-tool"><span>edit</span>src/auth/session.ts</p>
@@ -72,7 +72,8 @@ const pages = {
               <p class="mb-ask-cmd">bun run build</p>
               <p class="mb-ask-actions"><span>Deny</span><span class="mb-approve">Approve</span></p>
             </div>
-            <p class="mb-composer"><span>Reply to the agent</span><i></i></p>
+            <p class="mb-composer"><span>Reply to the agent</span><svg class="mb-send" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 14.5v-9M6.2 9.2 10 5.4l3.8 3.8" /></svg></p>
+            <p class="mb-pickers"><span>Build</span><span>Sonnet 5.5</span><span>Medium</span></p>
           </div>
         </div>
         <figcaption>Illustration of the planned app, not a screenshot.</figcaption>
