@@ -30,8 +30,9 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/pricing.css" />
 </head>
-<body>
+<body class="pricing">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -55,38 +56,61 @@
   </header>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Pricing<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon is free and open source under the MIT license. You don't need an account, a subscription or a usage plan to use it.</p>
-    </section>
+    <header class="pr-hero">
+      <p class="pr-eyebrow">Pricing / one plan</p>
+      <h1><span class="pr-zero">$0</span><span class="pr-title">Stackon is free.</span></h1>
+      <p class="pr-lede">Stackon is free and open source under the MIT license. You don't need an account, a subscription or a usage plan to use it.</p>
+    </header>
 
-    <section class="block" aria-labelledby="plan-h">
-      <h2 id="plan-h" class="mono">One plan: free</h2>
-      <ol class="steps">
+    <section class="pr-bill" aria-labelledby="plan-h">
+      <div class="pr-bill-head">
+        <h2 id="plan-h">What you pay</h2>
+        <p>Paid to Stackon</p>
+      </div>
+      <ol>
         <li>
-          <span class="step-n mono">$0</span>
-          <h3 class="mono">Stackon</h3>
-          <p>The desktop app, terminal app, web UI and HTTP API. Every feature, for individuals and teams, commercial use included.</p>
-          <a class="btn" href="/download">Download</a>
+          <span class="pr-n" aria-hidden="true">01</span>
+          <div>
+            <h3>Stackon</h3>
+            <p>The desktop app, terminal app, web UI and HTTP API. Every feature, for individuals and teams, commercial use included.</p>
+            <a href="/download">Download</a>
+          </div>
+          <p class="pr-amount">$0</p>
         </li>
         <li>
-          <span class="step-n mono">BYO</span>
-          <h3 class="mono">Your models</h3>
-          <p>Connect Anthropic, OpenAI, Google, OpenRouter and many more with your own key or subscription. You pay the provider directly, at their prices.</p>
-          <a class="btn btn-ghost" href="/docs/providers">Providers</a>
+          <span class="pr-n" aria-hidden="true">02</span>
+          <div>
+            <h3>Your models</h3>
+            <p>Connect Anthropic, OpenAI, Google, OpenRouter and many more with your own key or subscription. You pay the provider directly, at their prices.</p>
+            <a href="/docs/providers">Providers</a> <a href="/models">Model prices</a>
+          </div>
+          <p class="pr-amount">$0 <small>The provider bills you</small></p>
         </li>
         <li>
-          <span class="step-n mono">$0</span>
-          <h3 class="mono">Local models</h3>
-          <p>Run models on your own hardware with Ollama, LM Studio or any OpenAI-compatible server. No per-token cost at all.</p>
-          <a class="btn btn-ghost" href="/docs/models">Models</a>
+          <span class="pr-n" aria-hidden="true">03</span>
+          <div>
+            <h3>Local models</h3>
+            <p>Run models on your own hardware with Ollama, LM Studio or any OpenAI-compatible server. No per-token cost at all.</p>
+            <a href="/docs/models">Models</a>
+          </div>
+          <p class="pr-amount">$0</p>
+        </li>
+        <li>
+          <span class="pr-n" aria-hidden="true">04</span>
+          <div>
+            <h3>Stackon Console</h3>
+            <p>Sign in, save your own provider keys once, and every Stackon you sign in to uses them.</p>
+            <a href="/console">Console</a>
+          </div>
+          <p class="pr-amount">$0</p>
         </li>
       </ol>
+      <p class="pr-total"><span>Total paid to Stackon</span><strong>$0</strong></p>
     </section>
 
-    <section class="block" aria-labelledby="faq-h">
-      <h2 id="faq-h" class="mono">Questions</h2>
-      <dl class="faq">
+    <section class="pr-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <dl>
         <dt>Does Stackon see my prompts or code?</dt>
         <dd>No. The desktop, terminal and web apps run on your machine and send requests straight to the provider you choose,
         with no Stackon server in between. Stackon Console only stores your provider keys (encrypted) and the devices you
