@@ -27,6 +27,20 @@ const downloads = (rows) =>
     )
     .join("\n")}\n        </tbody></table>`
 
+// Download page: one group of files per platform. Each row is a link showing what it is and the exact file name.
+const dlGroups = (groups) =>
+  groups
+    .map(
+      ([os, name, files, note]) =>
+        `<div class="dl-group" data-os="${os}">
+          <h3>${name}</h3>
+          <ul>
+${files.map(([label, file]) => `            <li><a href="${latest(file)}"><span class="dl-label">${label}</span><span class="dl-file">${file}</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>`).join("\n")}
+          </ul>${note ? `\n          <p class="dl-note">${note}</p>` : ""}
+        </div>`,
+    )
+    .join("\n        ")
+
 const comingSoon = (name, lede, points) => `    <section class="hero">
       <span class="status-pill">Coming soon</span>
       <h1 class="mono">${name}<span class="caret" aria-hidden="true"></span></h1>
@@ -58,50 +72,69 @@ const pages = {
   download: {
     title: "Download",
     description: "Download the Stackon desktop app for macOS, Windows and Linux, or install the CLI with one command.",
-    main: `${hero("Download", "Stackon is free and open source. Get the desktop app, or install the terminal app with one command. Every release is on <a data-link=\"releases\" href=\"#\">GitHub</a>.")}
-
-    <section class="block" aria-labelledby="desktop-h">
-      <h2 id="desktop-h" class="mono">Desktop</h2>
-      <p>The desktop app bundles the Stackon CLI and server, so there's nothing else to install.</p>
-      ${downloads([
-        ["macOS", [["Apple silicon (.dmg)", "stackon-desktop-mac-arm64.dmg"], ["Intel (.dmg)", "stackon-desktop-mac-x64.dmg"]]],
-        ["Windows", [["x64 installer (.exe)", "stackon-desktop-win-x64.exe"]]],
-        [
-          "Linux",
-          [
-            ["AppImage", "stackon-desktop-linux-x86_64.AppImage"],
-            [".deb", "stackon-desktop-linux-amd64.deb"],
-            [".rpm", "stackon-desktop-linux-x86_64.rpm"],
-          ],
-        ],
-      ])}
-      <div class="callout callout-note">
-        <p><strong>The installers aren't code-signed yet.</strong> On macOS, the first time you open Stackon, right-click the
-        app in Applications and choose <em>Open</em> (or allow it in System Settings → Privacy &amp; Security). On Windows,
-        choose <em>More info → Run anyway</em> in the SmartScreen prompt. Windows and Linux builds update themselves; on
-        macOS, download new versions from this page.</p>
+    bodyClass: "download",
+    head: '<link rel="stylesheet" href="/download.css" />',
+    scripts: '<script src="/download.js" defer></script>',
+    // The platform switch is four radio buttons and download.css filters on :has(:checked), so it works without
+    // JavaScript; download.js only preselects the visitor's platform.
+    main: `    <header class="dl-hero">
+      <div>
+        <p class="dl-eyebrow">Download / free and open source</p>
+        <h1>Take the whole stack.</h1>
+        <p class="dl-lede">Stackon is free under the MIT license. Get the desktop app, or install the terminal app with one command. Every release is on <a data-link="releases" href="#">GitHub</a>.</p>
       </div>
-    </section>
+      <fieldset class="dl-os">
+        <legend>Show downloads for</legend>
+        <div class="dl-os-options">
+          <label><input type="radio" name="dl-os" id="dl-os-all" value="all" checked /><span>All</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-mac" value="mac" /><span>macOS</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-win" value="win" /><span>Windows</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-linux" value="linux" /><span>Linux</span></label>
+        </div>
+        <p class="dl-detected" role="status" hidden></p>
+      </fieldset>
+    </header>
 
-    <section class="block" aria-labelledby="cli-h">
-      <h2 id="cli-h" class="mono">Terminal</h2>
-      <p>Install the <code>stackon</code> CLI on macOS, Linux, or Windows (from Git Bash or WSL):</p>
-      <div class="actions">
-        <button class="btn" data-copy="${install}"><code>${install}</code></button>
-      </div>
-      <p>It installs to <code>~/.stackon/bin</code>. Run <code>stackon</code> in a project to start, and <code>stackon upgrade</code> to update.
-      Prefer a manual download? Each platform has an archive with the single <code>stackon</code> binary:</p>
-      ${downloads([
-        ["macOS", [["Apple silicon", "stackon-darwin-arm64.tar.gz"], ["Intel", "stackon-darwin-x64.tar.gz"]]],
-        ["Windows", [["x64", "stackon-windows-x64.tar.gz"], ["ARM64", "stackon-windows-arm64.tar.gz"]]],
-        ["Linux", [["x64", "stackon-linux-x64.tar.gz"], ["ARM64", "stackon-linux-arm64.tar.gz"], ["x64 (musl)", "stackon-linux-x64-musl.tar.gz"], ["ARM64 (musl)", "stackon-linux-arm64-musl.tar.gz"]]],
-      ])}
-      <p>Older CPUs without AVX2 can use the <code>-baseline</code> archives on the <a data-link="releases" href="#">releases page</a>, which also lists <code>SHA256SUMS</code>.</p>
-    </section>
+    <div class="dl-slabs">
+      <section class="dl-slab" aria-labelledby="desktop-h">
+        <p class="dl-number" aria-hidden="true">01</p>
+        <h2 id="desktop-h">Desktop app</h2>
+        <p class="dl-about">The desktop app bundles the Stackon CLI and server, so there's nothing else to install.</p>
+        ${dlGroups([
+          ["mac", "macOS", [["Apple silicon", "stackon-desktop-mac-arm64.dmg"], ["Intel", "stackon-desktop-mac-x64.dmg"]],
+            "<strong>Not code-signed yet.</strong> The first time you open Stackon, right-click the app in Applications and choose <em>Open</em> (or allow it in System Settings → Privacy &amp; Security). Download new versions from this page."],
+          ["win", "Windows", [["x64 installer", "stackon-desktop-win-x64.exe"]],
+            "<strong>Not code-signed yet.</strong> In the SmartScreen prompt, choose <em>More info → Run anyway</em>. The app updates itself."],
+          ["linux", "Linux", [["AppImage", "stackon-desktop-linux-x86_64.AppImage"], ["Debian, Ubuntu", "stackon-desktop-linux-amd64.deb"], ["Fedora, RHEL", "stackon-desktop-linux-x86_64.rpm"]],
+            "The app updates itself."],
+        ])}
+      </section>
 
-    <section class="block" aria-labelledby="next-h">
-      <h2 id="next-h" class="mono">Next</h2>
-      <p>Connect a model provider with <code>/connect</code>. See <a href="/docs/providers">Providers</a> and the <a href="/docs">docs</a>.</p>
+      <section class="dl-slab dl-slab-dark" aria-labelledby="cli-h">
+        <p class="dl-number" aria-hidden="true">02</p>
+        <h2 id="cli-h">Terminal</h2>
+        <p class="dl-about">Install the <code>stackon</code> CLI on macOS, Linux, or Windows (from Git Bash or WSL):</p>
+        <button class="dl-cmd" type="button" data-copy="${install}" aria-label="Copy the install command: ${install}">
+          <span class="dl-cmd-prompt" aria-hidden="true">$</span><code>${install}</code><span class="dl-cmd-copy" aria-hidden="true">Copy</span>
+        </button>
+        <p class="dl-about">It installs to <code>~/.stackon/bin</code>. Run <code>stackon</code> in a project to start, and <code>stackon upgrade</code> to update.</p>
+        <h3 class="dl-manual">Or download an archive with the single <code>stackon</code> binary</h3>
+        ${dlGroups([
+          ["mac", "macOS", [["Apple silicon", "stackon-darwin-arm64.tar.gz"], ["Intel", "stackon-darwin-x64.tar.gz"]]],
+          ["win", "Windows", [["x64", "stackon-windows-x64.tar.gz"], ["ARM64", "stackon-windows-arm64.tar.gz"]]],
+          ["linux", "Linux", [["x64", "stackon-linux-x64.tar.gz"], ["ARM64", "stackon-linux-arm64.tar.gz"], ["x64, musl", "stackon-linux-x64-musl.tar.gz"], ["ARM64, musl", "stackon-linux-arm64-musl.tar.gz"]]],
+        ])}
+        <p class="dl-fine">Older CPUs without AVX2 can use the <code>-baseline</code> archives on the <a data-link="releases" href="#">releases page</a>. Check a download against <a href="${latest("SHA256SUMS")}"><code>SHA256SUMS</code></a>.</p>
+      </section>
+    </div>
+
+    <section class="dl-next" aria-labelledby="next-h">
+      <h2 id="next-h">Then</h2>
+      <ol>
+        <li><span class="dl-number" aria-hidden="true">01</span><strong>Start a session</strong><span>Open the desktop app, or run <code>stackon</code> in a project folder.</span></li>
+        <li><span class="dl-number" aria-hidden="true">02</span><strong>Connect a model</strong><span>Run <code>/connect</code> to add a provider. See <a href="/docs/providers">Providers</a>.</span></li>
+        <li><span class="dl-number" aria-hidden="true">03</span><strong>Read the manual</strong><span>Everything else is in the <a href="/docs">docs</a>.</span></li>
+      </ol>
     </section>`,
   },
 

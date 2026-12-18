@@ -30,8 +30,9 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/download.css" />
 </head>
-<body>
+<body class="download">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -55,46 +56,98 @@
   </header>
 
   <main id="content">
-    <section class="hero">
-      <h1 class="mono">Download<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon is free and open source. Get the desktop app, or install the terminal app with one command. Every release is on <a data-link="releases" href="#">GitHub</a>.</p>
-    </section>
-
-    <section class="block" aria-labelledby="desktop-h">
-      <h2 id="desktop-h" class="mono">Desktop</h2>
-      <p>The desktop app bundles the Stackon CLI and server, so there's nothing else to install.</p>
-      <table class="dl-table"><tbody>
-          <tr><th scope="row">macOS</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-arm64.dmg">Apple silicon (.dmg)</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-x64.dmg">Intel (.dmg)</a></td></tr>
-          <tr><th scope="row">Windows</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-win-x64.exe">x64 installer (.exe)</a></td></tr>
-          <tr><th scope="row">Linux</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.AppImage">AppImage</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-amd64.deb">.deb</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.rpm">.rpm</a></td></tr>
-        </tbody></table>
-      <div class="callout callout-note">
-        <p><strong>The installers aren't code-signed yet.</strong> On macOS, the first time you open Stackon, right-click the
-        app in Applications and choose <em>Open</em> (or allow it in System Settings → Privacy &amp; Security). On Windows,
-        choose <em>More info → Run anyway</em> in the SmartScreen prompt. Windows and Linux builds update themselves; on
-        macOS, download new versions from this page.</p>
+    <header class="dl-hero">
+      <div>
+        <p class="dl-eyebrow">Download / free and open source</p>
+        <h1>Take the whole stack.</h1>
+        <p class="dl-lede">Stackon is free under the MIT license. Get the desktop app, or install the terminal app with one command. Every release is on <a data-link="releases" href="#">GitHub</a>.</p>
       </div>
-    </section>
+      <fieldset class="dl-os">
+        <legend>Show downloads for</legend>
+        <div class="dl-os-options">
+          <label><input type="radio" name="dl-os" id="dl-os-all" value="all" checked /><span>All</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-mac" value="mac" /><span>macOS</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-win" value="win" /><span>Windows</span></label>
+          <label><input type="radio" name="dl-os" id="dl-os-linux" value="linux" /><span>Linux</span></label>
+        </div>
+        <p class="dl-detected" role="status" hidden></p>
+      </fieldset>
+    </header>
 
-    <section class="block" aria-labelledby="cli-h">
-      <h2 id="cli-h" class="mono">Terminal</h2>
-      <p>Install the <code>stackon</code> CLI on macOS, Linux, or Windows (from Git Bash or WSL):</p>
-      <div class="actions">
-        <button class="btn" data-copy="curl -fsSL https://stackon.ai/install | bash"><code>curl -fsSL https://stackon.ai/install | bash</code></button>
-      </div>
-      <p>It installs to <code>~/.stackon/bin</code>. Run <code>stackon</code> in a project to start, and <code>stackon upgrade</code> to update.
-      Prefer a manual download? Each platform has an archive with the single <code>stackon</code> binary:</p>
-      <table class="dl-table"><tbody>
-          <tr><th scope="row">macOS</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-arm64.tar.gz">Apple silicon</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-x64.tar.gz">Intel</a></td></tr>
-          <tr><th scope="row">Windows</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-x64.tar.gz">x64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-arm64.tar.gz">ARM64</a></td></tr>
-          <tr><th scope="row">Linux</th><td><a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64.tar.gz">x64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64.tar.gz">ARM64</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64-musl.tar.gz">x64 (musl)</a> <a class="btn btn-ghost" href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64-musl.tar.gz">ARM64 (musl)</a></td></tr>
-        </tbody></table>
-      <p>Older CPUs without AVX2 can use the <code>-baseline</code> archives on the <a data-link="releases" href="#">releases page</a>, which also lists <code>SHA256SUMS</code>.</p>
-    </section>
+    <div class="dl-slabs">
+      <section class="dl-slab" aria-labelledby="desktop-h">
+        <p class="dl-number" aria-hidden="true">01</p>
+        <h2 id="desktop-h">Desktop app</h2>
+        <p class="dl-about">The desktop app bundles the Stackon CLI and server, so there's nothing else to install.</p>
+        <div class="dl-group" data-os="mac">
+          <h3>macOS</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-arm64.dmg"><span class="dl-label">Apple silicon</span><span class="dl-file">stackon-desktop-mac-arm64.dmg</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-mac-x64.dmg"><span class="dl-label">Intel</span><span class="dl-file">stackon-desktop-mac-x64.dmg</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+          <p class="dl-note"><strong>Not code-signed yet.</strong> The first time you open Stackon, right-click the app in Applications and choose <em>Open</em> (or allow it in System Settings → Privacy &amp; Security). Download new versions from this page.</p>
+        </div>
+        <div class="dl-group" data-os="win">
+          <h3>Windows</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-win-x64.exe"><span class="dl-label">x64 installer</span><span class="dl-file">stackon-desktop-win-x64.exe</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+          <p class="dl-note"><strong>Not code-signed yet.</strong> In the SmartScreen prompt, choose <em>More info → Run anyway</em>. The app updates itself.</p>
+        </div>
+        <div class="dl-group" data-os="linux">
+          <h3>Linux</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.AppImage"><span class="dl-label">AppImage</span><span class="dl-file">stackon-desktop-linux-x86_64.AppImage</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-amd64.deb"><span class="dl-label">Debian, Ubuntu</span><span class="dl-file">stackon-desktop-linux-amd64.deb</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-desktop-linux-x86_64.rpm"><span class="dl-label">Fedora, RHEL</span><span class="dl-file">stackon-desktop-linux-x86_64.rpm</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+          <p class="dl-note">The app updates itself.</p>
+        </div>
+      </section>
 
-    <section class="block" aria-labelledby="next-h">
-      <h2 id="next-h" class="mono">Next</h2>
-      <p>Connect a model provider with <code>/connect</code>. See <a href="/docs/providers">Providers</a> and the <a href="/docs">docs</a>.</p>
+      <section class="dl-slab dl-slab-dark" aria-labelledby="cli-h">
+        <p class="dl-number" aria-hidden="true">02</p>
+        <h2 id="cli-h">Terminal</h2>
+        <p class="dl-about">Install the <code>stackon</code> CLI on macOS, Linux, or Windows (from Git Bash or WSL):</p>
+        <button class="dl-cmd" type="button" data-copy="curl -fsSL https://stackon.ai/install | bash" aria-label="Copy the install command: curl -fsSL https://stackon.ai/install | bash">
+          <span class="dl-cmd-prompt" aria-hidden="true">$</span><code>curl -fsSL https://stackon.ai/install | bash</code><span class="dl-cmd-copy" aria-hidden="true">Copy</span>
+        </button>
+        <p class="dl-about">It installs to <code>~/.stackon/bin</code>. Run <code>stackon</code> in a project to start, and <code>stackon upgrade</code> to update.</p>
+        <h3 class="dl-manual">Or download an archive with the single <code>stackon</code> binary</h3>
+        <div class="dl-group" data-os="mac">
+          <h3>macOS</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-arm64.tar.gz"><span class="dl-label">Apple silicon</span><span class="dl-file">stackon-darwin-arm64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-darwin-x64.tar.gz"><span class="dl-label">Intel</span><span class="dl-file">stackon-darwin-x64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <div class="dl-group" data-os="win">
+          <h3>Windows</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-x64.tar.gz"><span class="dl-label">x64</span><span class="dl-file">stackon-windows-x64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-windows-arm64.tar.gz"><span class="dl-label">ARM64</span><span class="dl-file">stackon-windows-arm64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <div class="dl-group" data-os="linux">
+          <h3>Linux</h3>
+          <ul>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64.tar.gz"><span class="dl-label">x64</span><span class="dl-file">stackon-linux-x64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64.tar.gz"><span class="dl-label">ARM64</span><span class="dl-file">stackon-linux-arm64.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-x64-musl.tar.gz"><span class="dl-label">x64, musl</span><span class="dl-file">stackon-linux-x64-musl.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+            <li><a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/stackon-linux-arm64-musl.tar.gz"><span class="dl-label">ARM64, musl</span><span class="dl-file">stackon-linux-arm64-musl.tar.gz</span><span class="dl-arrow" aria-hidden="true">↓</span></a></li>
+          </ul>
+        </div>
+        <p class="dl-fine">Older CPUs without AVX2 can use the <code>-baseline</code> archives on the <a data-link="releases" href="#">releases page</a>. Check a download against <a href="https://github.com/hunterrholderfield/Stackon/releases/latest/download/SHA256SUMS"><code>SHA256SUMS</code></a>.</p>
+      </section>
+    </div>
+
+    <section class="dl-next" aria-labelledby="next-h">
+      <h2 id="next-h">Then</h2>
+      <ol>
+        <li><span class="dl-number" aria-hidden="true">01</span><strong>Start a session</strong><span>Open the desktop app, or run <code>stackon</code> in a project folder.</span></li>
+        <li><span class="dl-number" aria-hidden="true">02</span><strong>Connect a model</strong><span>Run <code>/connect</code> to add a provider. See <a href="/docs/providers">Providers</a>.</span></li>
+        <li><span class="dl-number" aria-hidden="true">03</span><strong>Read the manual</strong><span>Everything else is in the <a href="/docs">docs</a>.</span></li>
+      </ol>
     </section>
   </main>
 
@@ -120,5 +173,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/download.js" defer></script>
 </body>
 </html>

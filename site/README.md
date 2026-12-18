@@ -21,6 +21,9 @@ after editing those parts of `index.html`. Commit the output.
 
 - `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/` and
   `privacy/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
+- The Download page also loads `download.css` and `download.js`. Its "Show downloads for" switch is four radio
+  buttons that the stylesheet filters on, so it works without JavaScript; the script only preselects the visitor's
+  platform. File names in `make-pages.mjs` must match the release assets.
 - `node tools/make-models.mjs` writes `models/`: the Models, Data and Subscriptions tabs. The model table is a snapshot
   of [models.dev](https://models.dev) (the latest model in each family from the labs in `LABS`, plus OpenCode Zen's
   free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The labs'
