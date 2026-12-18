@@ -41,32 +41,54 @@ ${files.map(([label, file]) => `            <li><a href="${latest(file)}"><span 
     )
     .join("\n        ")
 
-const comingSoon = (name, lede, points) => `    <section class="hero">
-      <span class="status-pill">Coming soon</span>
-      <h1 class="mono">${name}<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">${lede}</p>
-    </section>
-
-    <section class="block" aria-labelledby="planned-h">
-      <h2 id="planned-h" class="mono">Planned</h2>
-      <ul class="faq-list">
-${points.map((p) => `        <li>${p}</li>`).join("\n")}
-      </ul>
-      <p>It isn't available yet, and plans may change. Watch the <a data-link="github" href="#">GitHub repo</a> for
-      releases, or follow progress in <a data-link="community" href="#">Discussions</a>. Until then, use the
-      <a href="/download">desktop and terminal apps</a>.</p>
-    </section>`
-
 const pages = {
   mobile: {
     title: "Stackon Mobile",
     description: "Stackon Mobile, a native iOS app, is coming soon.",
-    main: comingSoon("Stackon Mobile", "A native iOS app for Stackon: follow and steer your coding sessions from your iPhone.", [
-      "Native app for iPhone",
-      "Check on running sessions and read results",
-      "Approve permissions and reply to the agent",
-      "Connect to your own Stackon server, or sign in to Stackon Console",
-    ]),
+    bodyClass: "mobile",
+    head: '<link rel="stylesheet" href="/mobile.css" />',
+    // The phone is a drawing made of HTML and CSS, hidden from screen readers and labelled as an illustration: the
+    // app is not out, so the page shows no screenshots. Its project, "acme-web", is the fictional one from the home
+    // page's videos.
+    main: `    <header class="mb-hero">
+      <div class="mb-copy">
+        <p class="mb-eyebrow"><span class="mb-dot" aria-hidden="true"></span>Coming soon / iPhone</p>
+        <h1>Stackon Mobile</h1>
+        <p class="mb-lede">A native iOS app for Stackon: follow and steer your coding sessions from your iPhone.</p>
+        <p class="mb-status">It isn't available yet, and plans may change. Watch the <a data-link="github" href="#">GitHub repo</a> for
+        releases, or follow progress in <a data-link="community" href="#">Discussions</a>. Until then, use the
+        <a href="/download">desktop and terminal apps</a>.</p>
+      </div>
+      <figure class="mb-figure">
+        <div class="mb-phone" aria-hidden="true">
+          <div class="mb-island"></div>
+          <div class="mb-screen">
+            <p class="mb-bar"><span>acme-web</span><span class="mb-running"><i></i>Running</span></p>
+            <p class="mb-line mb-user">Fix the login issue reported for event #4821</p>
+            <p class="mb-line">Found it: the session cookie is cleared before the redirect. Applying the fix.</p>
+            <p class="mb-tool"><span>edit</span>src/auth/session.ts</p>
+            <p class="mb-line">Building the project to check the change compiles.</p>
+            <div class="mb-ask">
+              <p class="mb-ask-title">Permission needed</p>
+              <p class="mb-ask-cmd">bun run build</p>
+              <p class="mb-ask-actions"><span>Deny</span><span class="mb-approve">Approve</span></p>
+            </div>
+            <p class="mb-composer"><span>Reply to the agent</span><i></i></p>
+          </div>
+        </div>
+        <figcaption>Illustration of the planned app, not a screenshot.</figcaption>
+      </figure>
+    </header>
+
+    <section class="mb-planned" aria-labelledby="planned-h">
+      <h2 id="planned-h">Planned</h2>
+      <ol>
+        <li><span class="mb-n" aria-hidden="true">01</span><strong>Native app for iPhone</strong></li>
+        <li><span class="mb-n" aria-hidden="true">02</span><strong>Check on running sessions and read results</strong></li>
+        <li><span class="mb-n" aria-hidden="true">03</span><strong>Approve permissions and reply to the agent</strong></li>
+        <li><span class="mb-n" aria-hidden="true">04</span><strong>Connect to your own Stackon server, or sign in to Stackon Console</strong></li>
+      </ol>
+    </section>`,
   },
 
   download: {

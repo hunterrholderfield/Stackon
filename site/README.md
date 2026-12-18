@@ -25,6 +25,8 @@ after editing those parts of `index.html`. Commit the output.
   buttons that the stylesheet filters on, so it works without JavaScript; the script only preselects the visitor's
   platform. File names in `make-pages.mjs` must match the release assets.
 - The Pricing page also loads `pricing.css` (no script): it is laid out as an itemised bill whose total is $0.
+- The Mobile page also loads `mobile.css` (no script). Its phone is drawn in HTML and CSS and captioned as an
+  illustration, because the app is not out; replace it with real screenshots or a video when the app is published.
 - `node tools/make-models.mjs` writes `models/`: the Models, Data and Subscriptions tabs. The model table is a snapshot
   of [models.dev](https://models.dev) (the latest model in each family from the labs in `LABS`, plus OpenCode Zen's
   free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The labs'
