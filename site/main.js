@@ -137,12 +137,38 @@ if (locations) {
   });
 }
 
-// Mobile menu
+// Try a single edit without touching a project.
+const patch = document.querySelector(".patch-demo");
+if (patch) {
+  const toggle = patch.querySelector("button");
+  const before = patch.querySelector("del");
+  const removed = before.textContent;
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => {
+    const reverted = patch.classList.toggle("reverted");
+    before.textContent = reverted ? removed.replace("−", " ") : removed;
+    patch.querySelector("[role=status]").textContent = reverted ? "Change undone" : "1 file changed";
+    toggle.textContent = reverted ? "↷ Redo change" : "↶ Undo change";
+  });
+}
+
+// Primary navigation
 const menuBtn = document.querySelector(".menu-toggle");
 const nav = document.getElementById("primary-nav");
+const section = location.pathname.split("/")[1];
+const currentLink = [...nav.querySelectorAll("a")].find((link) => link.pathname === `/${section}`);
+currentLink?.setAttribute("aria-current", location.pathname.replace(/\/$/, "") === `/${section}` ? "page" : "location");
 menuBtn.addEventListener("click", () => {
   const open = nav.classList.toggle("open");
   menuBtn.setAttribute("aria-expanded", String(open));
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || !nav.classList.contains("open")) return;
+  menuBtn.click();
+  menuBtn.focus();
+});
+document.addEventListener("click", (event) => {
+  if (nav.classList.contains("open") && !menuBtn.contains(event.target)) menuBtn.click();
 });
 
 // Theme cycle: system → light → dark
@@ -408,12 +434,16 @@ document.querySelectorAll("[data-examples]").forEach((list) => {
   const line = list.nextElementSibling;
   const status = line.querySelector("[role=status]");
   const link = line.querySelector("a");
+  const copy = line.querySelector("button");
+  const traces = list.closest(".connections").querySelectorAll(".routing svg")[copy ? 1 : 0];
+  const columns = copy ? 2 : 3;
   let active;
-  const show = async (button, item) => {
+  const show = async (button, item, index) => {
     if (button === active) return;
     active?.setAttribute("aria-pressed", "false");
     active = button;
     button.setAttribute("aria-pressed", "true");
+    traces.querySelectorAll("path").forEach((path, row) => path.classList.toggle("wired", row === Math.floor(index / columns)));
     const { provider, guide, example } = item.dataset;
     const label = button.textContent;
     if (guide) {
@@ -423,7 +453,16 @@ document.querySelectorAll("[data-examples]").forEach((list) => {
       return;
     }
     if (!provider) {
-      status.textContent = `${label} · “${example}”`;
+      status.textContent = `“${example}”`;
+      copy.hidden = false;
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(example);
+          showToast("Prompt copied");
+        } catch {
+          window.getSelection().selectAllChildren(status);
+        }
+      };
       return;
     }
     link.href = `/models?provider=${provider}`;
@@ -435,20 +474,23 @@ document.querySelectorAll("[data-examples]").forEach((list) => {
     });
     const names = (await modelNames).get(provider);
     if (button !== active) return;
-    status.textContent = names?.length ? names.slice(0, 3).join(" · ") : `Explore ${label} in the model catalog.`;
+    status.textContent = names?.length ? names.slice(0, 3).map((name) => name.replaceAll(" ", "\u00a0")).join(" · ") : `Explore ${label} in the model catalog.`;
   };
-  list.querySelectorAll("li").forEach((item) => {
+  list.querySelectorAll("li").forEach((item, index) => {
     const button = document.createElement("button");
     button.type = "button";
-    button.textContent = item.textContent;
+    button.append(...item.childNodes);
     button.setAttribute("aria-pressed", "false");
     item.replaceChildren(button);
-    button.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse") show(button, item);
-    });
-    button.addEventListener("focus", () => show(button, item));
-    button.addEventListener("click", () => show(button, item));
-    if (!active && !item.dataset.provider && !item.dataset.guide) show(button, item);
+    const select = () => show(button, item, index);
+    button.addEventListener("click", select);
+    if (index !== 0) return;
+    if (copy) return select();
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (!active) select();
+    }, { rootMargin: "350px" });
+    observer.observe(list);
   });
-  if (!active) status.textContent = "Choose a provider to preview models or see setup details.";
 });

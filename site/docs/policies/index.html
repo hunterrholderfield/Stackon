@@ -40,22 +40,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -230,7 +227,7 @@ action is allowed.</p>
 <p>Only Anthropic remains available.</p>
 <h2 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h2>
 <p><code>provider.use</code> controls whether a provider is usable at all. The resource is the
-provider ID: <code>anthropic</code>, <code>openai</code>, <code>stackon</code>, or a custom ID from
+provider ID: <code>anthropic</code>, <code>openai</code>, <code>opencode</code>, or a custom ID from
 <a href="/docs/providers"><code>providers</code></a>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;providers&quot;</span><span class="tok-punct">: {</span>
@@ -309,7 +306,7 @@ broader <code>deny</code>, after which the agent&#39;s own rules decide.</p>
 <p><code>git status</code> falls back to the agent&#39;s <code>shell</code> rule; every other command is blocked.</p>
 <h2 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true" tabindex="-1">#</a>Integrations</h2>
 <p>An integration is anything you connect in <code>/connect</code>: the OpenCode Console
-(<code>stackon</code>), a provider such as <code>anthropic</code>, a web search service such as <code>exa</code>,
+(<code>opencode</code>), a provider such as <code>anthropic</code>, a web search service such as <code>exa</code>,
 or a well-known config origin such as <code>https://ai.acme.com</code>. Signing in to an MCP
 server is not affected by integration policies; use <code>mcp.use</code> to control MCP
 servers.</p>
@@ -320,7 +317,7 @@ models, its web search, and the MCP servers and config a Console workspace or
 well-known origin delivers. The resource is <code>&lt;integration&gt;#&lt;account&gt;</code>, where the
 account is the connected organization or account ID, such as
 <code>opencode#org_01M3CAP8H43Z49CER6NT0Y3ZF1</code>. Without a connected account it is the
-bare integration ID: the signed-out free tier is <code>stackon</code>, an <code>ANTHROPIC_API_KEY</code>
+bare integration ID: the signed-out free tier is <code>opencode</code>, an <code>ANTHROPIC_API_KEY</code>
 environment variable is <code>anthropic</code>, and a provider from <code>opencode.json</code> is its
 provider ID.</p>
 <p>This MDM policy requires one Console workspace and nothing else. See <a href="https://opencode.ai/docs/enterprise" rel="noopener">Enterprise</a> for more examples:</p>
@@ -377,7 +374,7 @@ matches the plugin as written in config.</p>
 <p>A denied MCP server or skill is removed, and a denied plugin is not loaded, however
 it was configured.</p>
 <h3 id="upgrading-from-integrationuse"><a class="anchor" href="#upgrading-from-integrationuse" aria-hidden="true" tabindex="-1">#</a>Upgrading from <code>integration.use</code></h3>
-<p>Before Stackon 2.2.3, <code>integration.use</code> covered MCP servers, skills, and plugins
+<p>Before OpenCode 2.2.3, <code>integration.use</code> covered MCP servers, skills, and plugins
 through an <code>mcp:</code>, <code>skill:</code>, or <code>plugin:</code> prefix. Prefixed statements still load and
 are converted to <code>mcp.use</code>, <code>skill.use</code>, or <code>plugin.use</code>.</p>
 <p>A statement without one of those prefixes, including a bare <code>*</code>, now applies to
@@ -397,12 +394,12 @@ the old meaning, replace it with:</p>
 </code></pre></figure>
 <p>Exceptions move the same way: <code>integration.use</code> <code>mcp:github</code> becomes <code>mcp.use</code>
 <code>github</code>, and <code>skill:team:review</code> becomes <code>skill.use</code> <code>team:review</code>.</p>
-<p>Clients older than 2.2.3 ignore <code>integration.connect</code>, <code>integration.use</code> (in its new
+<p>OpenCode clients older than 2.2.3 ignore <code>integration.connect</code>, <code>integration.use</code> (in its new
 meaning), <code>mcp.use</code>, <code>skill.use</code>, and <code>plugin.use</code>, so require 2.2.3 or newer
 wherever you rely on them.</p>
 <h2 id="web-search"><a class="anchor" href="#web-search" aria-hidden="true" tabindex="-1">#</a>Web search</h2>
 <p><code>websearch.use</code> controls the web search providers the <code>websearch</code> tool can use. The
-resource is the provider ID: <code>stackon</code> for Stackon Web Search from the Console, a
+resource is the provider ID: <code>opencode</code> for OpenCode Web Search from the Console, a
 built-in provider such as <code>exa</code>, <code>firecrawl</code>, <code>parallel</code>, <code>tavily</code>, or <code>tinyfish</code>, or
 the ID of a provider a plugin adds.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -517,7 +514,6 @@ sandbox plugin code: a denied provider is blocked on the normal provider and mod
 </div>
 
         <footer class="docs-pager"><a class="prev" href="/docs/permissions"><span>Previous</span>Permissions</a><a class="next" href="/docs/instructions"><span>Next</span>Instructions</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>

@@ -39,8 +39,12 @@ after editing those parts of `index.html`. Commit the output.
   every theme.
 - `bun tools/build-docs.mjs` writes `docs/` from upstream OpenCode's English docs (`services/site/src/docs`), rebranded
   for Stackon. Re-run it after merging upstream. Pages about OpenCode's hosted products (Console, Enterprise), the V1
-  migration and the embedded SDK are left out, and links to them go to opencode.ai. The intro page is written in the
+  migration and the embedded SDK are left out, and links to them go to opencode.ai. The Intro and Build overview pages are written in the
   generator. It needs Bun and `bun install` at the repo root.
+
+The homepage uses `assets/integrations.svg` for the provider and tool buttons (monochrome symbols from
+`services/site/public/logos/` and `services/site/public/providers/`). The provider previews read names from
+the generated `/models` catalog as the section comes into view. The MCP prompts and the sample diff are local examples.
 
 ## Preview locally
 

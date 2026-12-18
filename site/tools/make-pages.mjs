@@ -141,10 +141,10 @@ const pages = {
         <dd>No. The desktop, terminal and web apps run on your machine and send requests straight to the provider you choose,
         with no Stackon server in between. Stackon Console only stores your provider keys (encrypted) and the devices you
         sign in; see the <a href="/privacy">Privacy Policy</a>.</dd>
-        <dt>What are OpenCode Zen and OpenCode Go?</dt>
-        <dd>Stackon is a fork of OpenCode, and it can use OpenCode's hosted model services as providers, including Zen's free
-        models, which work without an account. Those services are run, priced and billed by the OpenCode team (Anomaly
-        Innovations), not by Stackon. Using them is optional.</dd>
+        <dt>Can I try Stackon without an API key?</dt>
+        <dd>Yes. Start with a free model from OpenCode Zen without signing in, or run a model on your own computer.
+        If you already have an OpenCode Go subscription, you can <a href="/docs/providers#go">connect it to Stackon</a>.
+        Anomaly Innovations operates both hosted services and handles their pricing and billing.</dd>
         <dt>What about Stackon Console and Stackon Mobile?</dt>
         <dd><a href="/console">Console</a> is free: sign in with GitHub or Microsoft, save your own provider keys once, and
         every Stackon you sign in to uses them. You pay the providers directly. <a href="/mobile">Mobile</a>, a native iOS

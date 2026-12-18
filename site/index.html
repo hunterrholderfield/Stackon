@@ -39,22 +39,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <section class="hero home-hero">
@@ -223,14 +220,13 @@
 
         <article class="card">
           <button class="card-art art-sdk" aria-label="Preview API: create a session and send it a prompt over HTTP" data-remote-label="Preview API: connect to a remote Stackon server through SSH" aria-pressed="false">
-            <span class="code mono still"><span class="k">const</span> api = OpenCode.<span class="f">make</span>({
-  baseUrl
-})
+            <span class="code mono still"><span class="k">const</span> info = <span class="k">await</span> <span class="f">fetch</span>(
+  baseUrl + <span class="s">"/api/info"</span>,
+  { headers }
+)
 
-<span class="k">await</span> api.session.<span class="f">prompt</span>({
-  sessionID,
-  text: <span class="s">"Summarize"</span>
-})</span>
+<span class="k">const</span> server =
+  <span class="k">await</span> info.<span class="f">json</span>()</span>
             <span class="recording">
               <video src="assets/api.webm" muted playsinline preload="none" aria-hidden="true"></video>
             </span>
@@ -264,98 +260,202 @@
       </div>
     </section>
 
-    <section class="block" aria-labelledby="what-h">
-      <h2 id="what-h" class="mono">What is Stackon?</h2>
-      <p>Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>. Your sessions live on your Stackon server, so you can switch interfaces without starting over. <a href="/docs">Read the docs</a>.</p>
-      <ul class="features">
-        <li><a href="/models"><strong>Any model</strong><span>Hosted frontier models, open-weight models, or models running locally on your own hardware</span></a></li>
-        <li><a href="/docs"><strong>Any surface</strong><span>A desktop app, a terminal UI, a web UI and an HTTP API, all on the same local server and sessions</span></a></li>
-        <li><a href="/docs/agents"><strong>Parallel sessions</strong><span>Run several agents side by side on the same project</span></a></li>
-        <li><a href="/docs/plugins"><strong>Plugins</strong><span>Hook into agent events and extend Stackon with your own logic</span></a></li>
-        <li><a href="/docs/mcp-servers"><strong>MCP servers</strong><span>Connect local and remote MCP servers to give agents new tools</span></a></li>
-        <li><a href="/docs/agents"><strong>Custom agents</strong><span>Define specialized agents with their own prompts, models and toolsets</span></a></li>
-        <li><a href="/docs/skills"><strong>Skills</strong><span>Teach agents repeatable workflows with plain SKILL.md files</span></a></li>
-        <li><a href="/docs/commands"><strong>Slash commands</strong><span>Turn the tasks you repeat every day into one-line commands</span></a></li>
-        <li><a href="/docs/permissions"><strong>Permissions</strong><span>Decide what runs automatically and what waits for your approval</span></a></li>
-        <li><a href="/docs/snapshots"><strong>Undo and redo</strong><span>Roll back file changes and conversation turns with /undo</span></a></li>
-      </ul>
+    <section class="home-section overview" aria-labelledby="what-h">
+      <div>
+        <h2 id="what-h">What is Stackon?</h2>
+        <p>Stackon is an open source AI coding agent that works in your project. Ask it to trace a bug, change the code and run your tests. Review the diff, then keep the fix or undo it.</p>
+        <figure class="patch-demo">
+          <figcaption><img src="assets/mark.svg" width="24" height="24" alt="" /> Fix the login redirect <span>Example</span></figcaption>
+          <p>“After sign-in, take me back to the page I was on.”</p>
+          <div class="patch-file">src/auth/login.ts <span>+1</span> <span>−1</span></div>
+          <pre><code>  const user = await signIn()
+<del>− redirect("/")</del><ins>+ redirect(savedRoute ?? "/")</ins>  return user</code></pre>
+          <div class="patch-actions">
+            <span role="status">1 file changed</span>
+            <button type="button" hidden>↶ Undo change</button>
+          </div>
+        </figure>
+      </div>
+      <div class="capabilities">
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+          <h3>Any model</h3>
+          <p>Try a <a href="/models?provider=zen">free hosted model</a>, connect a subscription or run a model locally. Switch mid-session without repeating your brief.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M8 21h8M6 8l3 3-3 3M12 14h5"/></svg>
+          <h3>Any surface</h3>
+          <p>Start in the terminal, review changes on desktop and pick up in a <a href="/docs/cli/web">paired browser</a>. Your machine keeps the session.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M8 12c5 0 3-7 8-7M8 12c5 0 3 7 8 7"/></svg>
+          <h3>Parallel sessions</h3>
+          <p>Have one <a href="/docs/agents">agent</a> trace the redirect while another checks for gaps in your login tests.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 3l-4 18"/></svg>
+          <h3>Your workflow, on repeat</h3>
+          <p>Save a code review checklist as a <a href="/docs/skills">skill</a>. Run it with a <a href="/docs/commands">slash command</a> or build a <a href="/docs/plugins">plugin</a> that runs on agent events.</p>
+        </section>
+        <section>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 4v6c0 4-4 8-9 10-5-2-9-6-9-10V6zM8 12l3 3 5-6"/></svg>
+          <h3>Control over changes</h3>
+          <p>Let Stackon read files freely but <a href="/docs/permissions">ask before editing</a>. Use <a href="/docs/snapshots"><code>/undo</code></a> to roll back a change.</p>
+        </section>
+      </div>
     </section>
 
-    <section class="block" aria-labelledby="start-h">
-      <h2 id="start-h" class="mono">Get started</h2>
-      <p>The fastest way in is to <a href="/download">download Stackon</a> and connect <a href="/docs/providers">the provider you already use</a>. Stackon is free; you pay your model provider directly.</p>
-      <ol class="steps">
+    <section class="home-section setup-flow" aria-labelledby="start-h">
+      <h2 id="start-h">Get started</h2>
+      <ol role="list">
         <li>
-          <span class="step-n mono">01</span>
-          <h3 class="mono">Download</h3>
-          <p>Desktop app or terminal.</p>
-          <a class="btn" href="/download" data-os-label>Download</a>
+          <div class="setup-flow-copy">
+            <h3>Install Stackon</h3>
+            <p>Open your project folder in the desktop app or run <code>stackon</code> there in a terminal.</p>
+            <a class="btn" href="/download" data-os-label>Download Stackon</a>
+          </div>
+          <svg class="setup-flow-stack" viewBox="0 0 112 100" aria-hidden="true">
+            <defs>
+              <g id="setup-plate">
+                <path d="M10 46 56 23 102 46 56 69Z" fill="currentColor"/>
+                <path d="M10 46 56 69 102 46V53L56 76 10 53Z" fill="currentColor"/>
+                <path d="M10 46 56 69V76L10 53Z" fill="#000" opacity=".18"/>
+                <path d="M102 46 56 69V76L102 53Z" fill="#000" opacity=".32"/>
+              </g>
+              <path id="setup-guides" d="M0 18 112 74M112 18 0 74M56 2V98M10 30V78M102 30V78"
+                    fill="none" stroke="var(--muted)" stroke-dasharray="2 4" opacity=".5"/>
+            </defs>
+            <use href="#setup-guides"/>
+            <use href="#setup-plate" color="var(--accent)"/>
+            <text x="56" y="54">1</text>
+          </svg>
+          <div class="setup-flow-trace" aria-hidden="true">
+            <svg viewBox="0 0 320 160" preserveAspectRatio="none">
+              <g id="setup-wire">
+                <path class="setup-flow-rails" d="M0 9 152 71V98L320 166M0 -6 168 62V89L320 151"/>
+                <path d="M0 0 160 65V95L320 160"/>
+              </g>
+              <g id="setup-turn">
+                <path class="setup-flow-rails" d="M10 0 58 58H282L320 121M0 39 38 102H262L310 160"/>
+                <path d="M0 0 48 80H272L320 160"/>
+              </g>
+            </svg>
+          </div>
         </li>
         <li>
-          <span class="step-n mono">02</span>
-          <h3 class="mono">Connect a provider</h3>
-          <p>Sign in to a provider or paste an API key with <code>/connect</code>. Local models work too.</p>
-          <a class="btn btn-ghost" href="/docs/providers">Providers</a>
+          <div class="setup-flow-copy">
+            <h3>Choose a provider</h3>
+            <p>Use <code>/connect</code> to sign in or add an API key. You can also start with a free model or run one locally.</p>
+            <div class="setup-flow-links">
+              <a href="/docs/providers">Provider setup</a>
+              <a href="/models">Browse models</a>
+            </div>
+          </div>
+          <svg class="setup-flow-stack" viewBox="0 0 112 100" aria-hidden="true">
+            <use href="#setup-guides"/>
+            <use href="#setup-plate" y="11" color="#9da3a7"/>
+            <use href="#setup-plate" color="var(--accent)"/>
+            <text x="56" y="54">2</text>
+          </svg>
+          <div class="setup-flow-trace" aria-hidden="true">
+            <svg viewBox="0 0 320 160" preserveAspectRatio="none">
+              <use href="#setup-wire"/>
+              <use href="#setup-turn"/>
+            </svg>
+          </div>
         </li>
         <li>
-          <span class="step-n mono">03</span>
-          <h3 class="mono">Or try it free</h3>
-          <p>No key yet? OpenCode Zen's free models work without an account. Zen is a separate service run by the OpenCode team.</p>
-          <a class="btn btn-ghost" href="/models">Models</a>
+          <div class="setup-flow-copy">
+            <h3>Give Stackon a task</h3>
+            <p>In a new session, try a question like this:</p>
+            <div class="setup-flow-prompt">
+              <samp>Trace the login flow. Why might refreshing the page sign me out? Show me the relevant files.</samp>
+              <button type="button" aria-label="Copy prompt" title="Copy prompt"
+                      data-copy="Trace the login flow. Why might refreshing the page sign me out? Show me the relevant files.">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <rect x="6" y="6" width="10" height="10" rx="1.5"/>
+                  <path d="M12 4V3a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+          <svg class="setup-flow-stack" viewBox="0 0 112 100" aria-hidden="true">
+            <use href="#setup-guides"/>
+            <use href="#setup-plate" y="22" color="#9da3a7"/>
+            <use href="#setup-plate" y="11" color="#444b51"/>
+            <use href="#setup-plate" color="var(--accent)"/>
+            <text x="56" y="54">3</text>
+          </svg>
         </li>
       </ol>
     </section>
 
-    <section class="block" aria-labelledby="byo-h">
-      <h2 id="byo-h" class="mono">Bring your own models</h2>
-      <p>Use the providers and subscriptions you already have, or point Stackon at a local model server.</p>
-      <ul class="chips" data-examples aria-label="Example model providers">
-        <li data-provider="anthropic">Anthropic</li>
-        <li data-provider="openai">OpenAI</li>
-        <li data-provider="google">Google</li>
-        <li data-provider="mistral">Mistral</li>
-        <li data-provider="deepseek">DeepSeek</li>
-        <li data-provider="xai">xAI</li>
-        <li data-guide="setup" data-example="Connect your Groq API key, then choose a model from your account.">Groq</li>
-        <li data-guide="gateways" data-example="Use one OpenRouter account to switch between models from different labs.">OpenRouter</li>
-        <li data-guide="ollama" data-example="Run Ollama locally and pick a model you’ve downloaded.">Ollama</li>
-        <li data-guide="runtimes" data-example="Start the local server in LM Studio so Stackon can discover your models.">LM Studio</li>
-        <li data-guide="custom" data-example="Add your server’s base URL and the model ID it exposes.">Any OpenAI‑compatible API</li>
-      </ul>
-      <div class="example-line"><span role="status"></span><a href="/models">Browse models →</a></div>
-    </section>
-
-    <section class="block" aria-labelledby="tools-h">
-      <h2 id="tools-h" class="mono">Bring your own tools</h2>
-      <p>Connect any service that has an <a href="/docs/mcp-servers">MCP server</a>, hook into Stackon with <a href="/docs/plugins">plugins</a>, and teach agents your team's workflows with <a href="/docs/skills">skills</a>.</p>
-      <ul class="chips" data-examples aria-label="Examples of services with MCP servers">
-        <li data-example="Summarize the review comments on my latest pull request.">GitHub</li>
-        <li data-example="Which issues in this cycle are blocked, and by what?">Linear</li>
-        <li data-example="Compare our checkout component with this Figma frame.">Figma</li>
-        <li data-example="Find the most frequent new error since our last release.">Sentry</li>
-        <li data-example="Turn the launch notes in Notion into a QA checklist.">Notion</li>
-        <li data-example="Summarize the decisions in this thread and list who owns each task.">Slack</li>
-        <li data-example="Which tables in the public schema have row-level security disabled?">Supabase</li>
-        <li data-example="Check whether this customer’s latest invoice was paid.">Stripe</li>
-      </ul>
-      <div class="example-line"><span role="status"></span><a href="/docs/mcp-servers">Set up MCP →</a></div>
-    </section>
-
-    <section class="block" aria-labelledby="oss-h">
-      <h2 id="oss-h" class="mono">Open by default</h2>
-      <p>Stackon is MIT-licensed and built in the open on top of OpenCode. Read the code, file an issue, send a pull request, or fork it and build your own stack on top.</p>
-      <div class="actions">
-        <a class="btn" data-link="github" href="#">★ Star on GitHub</a>
-        <a class="btn btn-ghost" data-link="contributing" href="#">Contribute</a>
+    <div class="home-section connections">
+      <section aria-labelledby="byo-h">
+        <h2 id="byo-h">Bring your own models</h2>
+        <p>Use your API key, a subscription or a local server. Pick a provider to see what you can run.</p>
+        <ul data-examples aria-label="Model providers">
+          <li data-provider="anthropic"><svg aria-hidden="true"><use href="assets/integrations.svg#anthropic"/></svg>Anthropic</li>
+          <li data-provider="openai"><svg aria-hidden="true"><use href="assets/integrations.svg#openai"/></svg>OpenAI</li>
+          <li data-provider="google"><svg aria-hidden="true"><use href="assets/integrations.svg#google"/></svg>Google</li>
+          <li data-provider="mistral"><svg aria-hidden="true"><use href="assets/integrations.svg#mistral"/></svg>Mistral</li>
+          <li data-provider="deepseek"><svg aria-hidden="true"><use href="assets/integrations.svg#deepseek"/></svg>DeepSeek</li>
+          <li data-provider="xai"><svg aria-hidden="true"><use href="assets/integrations.svg#xai"/></svg>xAI</li>
+          <li data-provider="moonshotai"><svg aria-hidden="true"><use href="assets/integrations.svg#moonshotai"/></svg>Moonshot</li>
+          <li data-guide="setup" data-example="Connect your Groq API key, then choose a model from your account."><svg aria-hidden="true"><use href="assets/integrations.svg#groq"/></svg>Groq</li>
+          <li data-guide="gateways" data-example="Use one OpenRouter account to switch between models from different labs."><svg aria-hidden="true"><use href="assets/integrations.svg#openrouter"/></svg>OpenRouter</li>
+          <li data-guide="ollama" data-example="Run Ollama locally and pick a model you’ve downloaded."><svg aria-hidden="true"><use href="assets/integrations.svg#ollama"/></svg>Ollama</li>
+          <li data-guide="runtimes" data-example="Start the local server in LM Studio so Stackon can discover your models."><svg aria-hidden="true"><use href="assets/integrations.svg#lmstudio"/></svg>LM Studio</li>
+          <li data-guide="custom" data-example="Enter the base URL and model ID for any OpenAI-compatible API."><svg aria-hidden="true"><use href="assets/integrations.svg#customapi"/></svg>Custom API</li>
+        </ul>
+        <div class="example-line"><span role="status"></span><a href="/models">Browse models →</a></div>
+      </section>
+      <div class="routing" aria-hidden="true">
+        <svg viewBox="0 0 100 320" preserveAspectRatio="none">
+          <path d="M0 40H28Q46 40 46 58V142Q46 160 64 160H100"/>
+          <path d="M0 120H20Q38 120 38 138V142Q38 160 56 160H100"/>
+          <path d="M0 200H20Q38 200 38 182V178Q38 160 56 160H100"/>
+          <path d="M0 280H28Q46 280 46 262V178Q46 160 64 160H100"/>
+        </svg>
+        <img width="76" height="76" alt="" src="assets/mark.svg"/>
+        <svg viewBox="0 0 100 320" preserveAspectRatio="none">
+          <path d="M0 40H28Q46 40 46 58V142Q46 160 64 160H100"/>
+          <path d="M0 120H20Q38 120 38 138V142Q38 160 56 160H100"/>
+          <path d="M0 200H20Q38 200 38 182V178Q38 160 56 160H100"/>
+          <path d="M0 280H28Q46 280 46 262V178Q46 160 64 160H100"/>
+        </svg>
       </div>
-    </section>
+      <section aria-labelledby="tools-h">
+        <h2 id="tools-h">Bring your own tools</h2>
+        <p>Connect a service through its <a href="/docs/mcp-servers">MCP server</a>. Pick a tool to see a prompt you can try in Stackon.</p>
+        <ul data-examples aria-label="Tools with MCP servers">
+          <li data-example="Summarize the review comments on my latest pull request. Group them by file."><svg aria-hidden="true"><use href="assets/integrations.svg#github"/></svg>GitHub</li>
+          <li data-example="Which issues in this cycle are blocked, and by what?"><svg aria-hidden="true"><use href="assets/integrations.svg#linear"/></svg>Linear</li>
+          <li data-example="Compare our checkout component with this Figma frame. List the spacing differences."><svg aria-hidden="true"><use href="assets/integrations.svg#figma"/></svg>Figma</li>
+          <li data-example="Find the most frequent new error since our last release and trace it back to the code."><svg aria-hidden="true"><use href="assets/integrations.svg#sentry"/></svg>Sentry</li>
+          <li data-example="Turn the launch notes in Notion into a QA checklist."><svg aria-hidden="true"><use href="assets/integrations.svg#notion"/></svg>Notion</li>
+          <li data-example="Summarize the decisions in this thread and list who owns each task."><svg aria-hidden="true"><use href="assets/integrations.svg#slack"/></svg>Slack</li>
+          <li data-example="Which tables in the public schema have row-level security disabled?"><svg aria-hidden="true"><use href="assets/integrations.svg#supabase"/></svg>Supabase</li>
+          <li data-example="Check whether this customer’s latest invoice was paid."><svg aria-hidden="true"><use href="assets/integrations.svg#stripe"/></svg>Stripe</li>
+        </ul>
+        <div class="example-line">
+          <span role="status"></span>
+          <a href="/docs/mcp-servers">Set up MCP →</a>
+          <button type="button" hidden>Copy prompt</button>
+        </div>
+      </section>
+    </div>
 
     <section class="console" aria-labelledby="console-h">
       <div>
         <h2 id="console-h" class="mono eyebrow">Free and open</h2>
         <h3 class="mono">No Stackon account. No Stackon bill.</h3>
         <p>Stackon is free and open source. Your prompts go straight to the model provider you choose, and you pay them directly. OpenCode's hosted services (Zen, Go, Console) also work as providers; they're run and billed by the OpenCode team.</p>
-        <a class="btn btn-invert" href="/pricing">How pricing works</a>
+        <div class="actions">
+          <a class="btn btn-invert" href="/pricing">How pricing works</a>
+          <a class="btn btn-ghost" data-link="github" href="https://github.com/hunterrholderfield/Stackon">★ Star on GitHub</a>
+          <a class="btn btn-ghost" data-link="contributing" href="https://github.com/hunterrholderfield/Stackon/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
       </div>
       <label class="console-art">
         <input type="checkbox" aria-label="Keep Stackon layers expanded: Your code, Your models, Your infrastructure" />

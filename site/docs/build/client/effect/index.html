@@ -40,22 +40,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -179,7 +176,7 @@ per-call location, header, and signal options.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>HttpClient<span class="tok-punct">, </span>HttpClientRequest <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
 
 <span class="tok-keyword">const </span>httpClient <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>HttpClient<span class="tok-punct">.</span>HttpClient
-<span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.example.com&quot; </span><span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
+<span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://stackon.example.com&quot; </span><span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">provideService</span><span class="tok-punct">(</span>
     HttpClient<span class="tok-punct">.</span>HttpClient<span class="tok-punct">,</span>
     HttpClient<span class="tok-punct">.</span><span class="tok-function">mapRequest</span><span class="tok-punct">(</span>httpClient<span class="tok-punct">, (</span>request<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
@@ -196,7 +193,7 @@ per-call location, header, and signal options.</p>
 
 <span class="tok-keyword">yield* </span>client<span class="tok-punct">.</span>event
   <span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">()</span>
-  <span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Stream<span class="tok-punct">.</span><span class="tok-function">runForEach</span><span class="tok-punct">((</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span><span class="tok-string">&quot;OpenCode event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>type <span class="tok-punct">})))</span>
+  <span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Stream<span class="tok-punct">.</span><span class="tok-function">runForEach</span><span class="tok-punct">((</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span><span class="tok-string">&quot;Stackon event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>event<span class="tok-punct">.</span>type <span class="tok-punct">})))</span>
 </code></pre></figure>
 <p>Native and RPC event Streams share one lazy connection per client. Constructing
 a Stream does not connect; consuming it does. Stopping one consumer leaves others
@@ -242,7 +239,7 @@ background service as Effects.</p>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>FetchHttpClient<span class="tok-punct">, </span>HttpClient<span class="tok-punct">, </span>HttpClientRequest <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect/http&quot;</span>
 
 <span class="tok-keyword">const </span>program <span class="tok-punct">= </span>Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
-  <span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>Service<span class="tok-punct">.</span><span class="tok-function">ensure</span><span class="tok-punct">()</span>
+  <span class="tok-keyword">const </span>endpoint <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>Service<span class="tok-punct">.</span><span class="tok-function">ensure</span><span class="tok-punct">({ </span><span class="tok-key">command</span><span class="tok-punct">: [</span><span class="tok-string">&quot;stackon&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;serve&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;--service&quot;</span><span class="tok-punct">] })</span>
   <span class="tok-keyword">const </span>httpClient <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>HttpClient<span class="tok-punct">.</span>HttpClient
   <span class="tok-keyword">const </span>client <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>OpenCode<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">({ </span><span class="tok-key">baseUrl</span><span class="tok-punct">: </span>endpoint<span class="tok-punct">.</span>url <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
     Effect<span class="tok-punct">.</span><span class="tok-function">provideService</span><span class="tok-punct">(</span>
@@ -265,7 +262,6 @@ background service as Effects.</p>
 </code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/effect/rpc"><span>Previous</span>RPC</a><span></span></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>

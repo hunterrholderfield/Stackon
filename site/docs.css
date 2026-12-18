@@ -54,6 +54,7 @@ body.docs {
    below that (the menu folds too). The menu and the contents list are <details>; where they sit in a column their
    content shows whatever the open state, so they need no JavaScript. */
 .docs-layout {
+  justify-content: center;
   grid-template-columns: 200px minmax(0, 720px) 184px; grid-template-areas: "menu body toc"; gap: 0 44px;
 }
 .docs-menu { grid-area: menu; }
@@ -130,6 +131,7 @@ body.docs {
   .docs-toc a { padding-top: 6px; padding-bottom: 6px; }
 }
 @media (max-width: 1100px) {
+  body.docs main { max-width: 720px; }
   .docs-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "menu" "toc" "body"; }
   .docs-menu + .docs-toc { margin-top: -1px; }
   .docs-menu:not(:has(+ .docs-toc)) { margin-bottom: 28px; }
@@ -173,7 +175,7 @@ body.docs {
 /* Inline code: breaks only when it has to, and keeps its box on both lines when it does. */
 .docs-body :not(pre) > code {
   font-size: 0.86em; padding: 2px 5px; background: var(--tint);
-  overflow-wrap: break-word; box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
 }
 .docs-body :is(h1, h2, h3, h4) code { font-size: 0.9em; }
 
@@ -200,7 +202,7 @@ body.docs {
 .docs-body pre:focus-visible, .docs-body .table-scroll:focus-visible { outline-offset: -2px; }
 .docs-body li > .code, .docs-body li > .table-scroll { margin: 12px 0; }
 
-/* Tables scroll inside their own box (styles.css turns that off below 700px for the Models page). */
+/* Tables scroll inside their own box. */
 .docs-body .table-scroll { overflow-x: auto; margin: 22px 0; border: 1px solid var(--line); scrollbar-width: thin; }
 .docs-body table { font-size: 14.5px; line-height: 1.5; }
 .docs-body th, .docs-body td { border: 0; border-bottom: 1px solid var(--line); padding: 10px 14px; }
@@ -238,7 +240,7 @@ body.docs {
 
 /* Previous / next */
 .docs-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 64px; }
-.docs-pager a { gap: 4px; border: 1px solid var(--line); padding: 14px 16px; min-width: 0; transition: border-color .15s; }
+.docs-pager a { gap: 4px; border: 1px solid var(--line); padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; transition: border-color .15s; }
 .docs-pager a:hover { border-color: var(--accent); }
 .docs-pager .next { grid-column: 2; margin-left: 0; }
 
@@ -246,7 +248,6 @@ body.docs {
   .docs-body [id] { scroll-margin-top: 76px; }
 }
 @media (max-width: 560px) {
-  body.docs main { padding-right: 20px; }
   .docs-body > .docs-lede { font-size: 17px; }
   .docs-body h2 { font-size: 24px; margin-top: 48px; }
   .docs-body .code pre { font-size: 13px; padding: 12px 14px 14px; }
