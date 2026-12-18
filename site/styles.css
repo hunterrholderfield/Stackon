@@ -370,6 +370,36 @@ body:has(.products dialog[open]) { overflow: hidden; }
   content: ""; position: absolute; left: 50%; top: 50%; width: 9px; height: 9px;
   border: solid currentColor; border-width: 0 2px 2px 0; transform: translate(-50%, -50%) rotate(45deg);
 }
+.setup-flow-signal { display: none; }
+
+/* A short packet crosses each circuit in order; the receiving plate acknowledges it. */
+@media (prefers-reduced-motion: no-preference) {
+  .setup-flow li { --signal-delay: 0s; --arrival-delay: -.4s; }
+  .setup-flow li:nth-child(2) { --signal-delay: 3s; --arrival-delay: 2.3s; }
+  .setup-flow li:nth-child(3) { --arrival-delay: 5.3s; }
+  :is(#setup-wire, #setup-turn) .setup-flow-signal {
+    display: inline; stroke: var(--signal); stroke-width: 3.5px;
+    stroke-linecap: round; stroke-dasharray: 9 111; stroke-dashoffset: 9;
+    filter: drop-shadow(0 0 4px var(--accent));
+    animation: setup-packet 6s linear infinite;
+    animation-delay: var(--signal-delay);
+    opacity: 0;
+  }
+  .setup-flow-stack {
+    animation: setup-arrival 6s ease-out infinite;
+    animation-delay: var(--arrival-delay);
+  }
+  @keyframes setup-packet {
+    0% { stroke-dashoffset: 9; opacity: 0; }
+    4% { opacity: 1; }
+    41% { opacity: 1; }
+    46%, 100% { stroke-dashoffset: -100; opacity: 0; }
+  }
+  @keyframes setup-arrival {
+    0%, 16%, 100% { filter: drop-shadow(0 0 0 transparent); }
+    4% { filter: drop-shadow(0 0 9px var(--accent)); }
+  }
+}
 
 /* On phones, route across the space between paragraphs, keeping the turn visible. */
 @container setup-flow (max-width: 740px) {
