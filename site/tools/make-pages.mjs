@@ -72,7 +72,7 @@ const pages = {
               <p class="mb-ask-cmd">bun run build</p>
               <p class="mb-ask-actions"><span>Deny</span><span class="mb-approve">Approve</span></p>
             </div>
-            <p class="mb-composer"><span>Reply to the agent</span><svg class="mb-send" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 14.5v-9M6.2 9.2 10 5.4l3.8 3.8" /></svg></p>
+            <p class="mb-composer"><svg class="mb-attach" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 5.6v8.8M5.6 10h8.8" /></svg><span>Reply to the agent</span><svg class="mb-send" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 14.5v-9M6.2 9.2 10 5.4l3.8 3.8" /></svg></p>
             <p class="mb-pickers"><span>Build</span><span>Sonnet 5.5</span><span>Medium</span></p>
           </div>
         </div>
