@@ -1,22 +1,19 @@
 name: stackon-models
 run-name: "refresh model prices"
 
-# Keeps stackon.ai/models current: at 8 AM and 5 PM Central it re-runs site/tools/make-models.mjs (prices and logos
-# from models.dev), commits the page to main when a price or model changed, and deploys site/ to stackon.ai so the
-# page also shows when it was last checked. Deploying publishes everything in site/ on main, as `vercel deploy
-# --prod` from site/ does, so site changes that aren't ready belong on a branch.
+# Keeps stackon.ai/models current: each run re-runs site/tools/make-models.mjs (prices and logos from models.dev),
+# commits the page to main when a price or model changed, and deploys site/ to stackon.ai so the page also shows
+# when it was last checked. Deploying publishes everything in site/ on main, as `vercel deploy --prod` from site/
+# does, so site changes that aren't ready belong on a branch.
+#
+# It has no schedule of its own: GitHub started scheduled runs hours late. The Stackon Console starts it at 8 AM and
+# 5 PM Central from a Vercel Cron (its route /console/api/cron/models-refresh sends a workflow_dispatch), and it can
+# be run by hand from Actions.
 #
 # Needs the repository secret VERCEL_TOKEN (a Vercel access token for the team that owns the stackon-site project) and
 # the repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID (from site/.vercel/project.json).
 
 on:
-  schedule:
-    # GitHub schedules are UTC. Each local time has one entry per Central offset; the first step runs only the one that
-    # matches Chicago's clock today, so daylight saving needs no edits.
-    - cron: "0 13 * * *" # 8 AM CDT
-    - cron: "0 14 * * *" # 8 AM CST
-    - cron: "0 22 * * *" # 5 PM CDT
-    - cron: "0 23 * * *" # 5 PM CST
   workflow_dispatch:
 
 concurrency:
@@ -36,41 +33,18 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - name: Only at 8 AM and 5 PM Central
-        id: when
-        env:
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          zone="$(TZ=America/Chicago date +%Z)"
-          echo "Chicago: $(TZ=America/Chicago date '+%Y-%m-%d %H:%M %Z')"
-          if [ "$zone" != "CST" ] && [ "$zone" != "CDT" ]; then
-            echo "::error::Expected Chicago to be on CST or CDT, got '$zone' (is tzdata missing on the runner?)"
-            exit 1
-          fi
-          # A run started by hand always goes ahead.
-          if [ -z "$SCHEDULE" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
-          hour="$(echo "$SCHEDULE" | cut -d' ' -f2)"
-          case "$zone:$hour" in
-            CDT:13 | CDT:22 | CST:14 | CST:23) echo "run=true" >> "$GITHUB_OUTPUT" ;;
-            *) echo "run=false" >> "$GITHUB_OUTPUT"; echo "Not this one: Chicago is on $zone." ;;
-          esac
-
       - name: Check out
-        if: steps.when.outputs.run == 'true'
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
 
       - name: Set up Node
-        if: steps.when.outputs.run == 'true'
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
 
       - name: Refresh from models.dev
-        if: steps.when.outputs.run == 'true'
         run: node site/tools/make-models.mjs
 
       - name: Commit price changes
-        if: steps.when.outputs.run == 'true'
         run: |
           # The check time changes on every run; only a change on any other line (a price, a model) is committed.
           changed="$(git diff -U0 -- site | grep -E '^[+-][^+-]' | grep -v 'data-checked' || true)"
@@ -89,7 +63,6 @@ jobs:
           echo "- Prices or models changed: committed to main" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Deploy stackon.ai
-        if: steps.when.outputs.run == 'true'
         working-directory: site
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
