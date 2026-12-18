@@ -1,6 +1,6 @@
 # stackon.ai
 
-The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico` and `assets/`, plus
+The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (the last two rendered from `assets/mark.svg`) and `assets/`, plus
 generated pages. The only external requests are Google Fonts (Geist, Geist Mono and Hanken Grotesk, the Stackon brand
 fonts) and, on `/changelog`, the GitHub releases API. (`/models` reads models.dev only when it is generated, not in
 the browser.) Once `CF_BEACON_TOKEN` at the top of `main.js` is set, every page
