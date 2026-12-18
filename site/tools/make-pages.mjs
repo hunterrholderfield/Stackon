@@ -47,8 +47,10 @@ const pages = {
     description: "Stackon Mobile, a native iOS app, is coming soon.",
     bodyClass: "mobile",
     head: '<link rel="stylesheet" href="/mobile.css" />',
-    // The phone is a drawing made of HTML and CSS, hidden from screen readers and labelled as an illustration: the
-    // app is not out, so the page shows no screenshots. Its request is the fictional one from the home page's videos.
+    scripts: '<script src="/mobile.js" defer></script>',
+    // The phone is a drawing made of HTML and CSS, labelled as an illustration: the app is not out, so the page shows
+    // no screenshots. Its request is the fictional one from the home page's videos. mobile.js turns Deny and Approve
+    // into buttons that play a short scripted demonstration; without it the phone is a still picture.
     main: `    <header class="mb-hero">
       <div class="mb-copy">
         <p class="mb-eyebrow"><span class="mb-dot" aria-hidden="true"></span>Coming soon / iPhone</p>
@@ -59,7 +61,7 @@ const pages = {
         <a href="/download">desktop and terminal apps</a>.</p>
       </div>
       <figure class="mb-figure">
-        <div class="mb-phone" aria-hidden="true">
+        <div class="mb-phone" role="group" aria-label="Demonstration of a permission request in Stackon Mobile">
           <div class="mb-island"></div>
           <div class="mb-screen">
             <p class="mb-bar"><span class="mb-app"><img src="/assets/mark.svg" alt="" width="18" height="18" />Stackon</span><span class="mb-running"><i></i>Live</span></p>
@@ -67,16 +69,19 @@ const pages = {
             <p class="mb-line">Found it: the session cookie is cleared before the redirect. Applying the fix.</p>
             <p class="mb-tool"><span>edit</span>src/auth/session.ts</p>
             <p class="mb-line">Building the project to check the change compiles.</p>
+            <div class="mb-run" hidden><p class="mb-tool"><span>run</span>bun run build</p><p class="mb-out"></p></div>
+            <p class="mb-line mb-result" hidden>The build passes. The login fix is ready to review.</p>
             <div class="mb-ask">
               <p class="mb-ask-title">Permission needed</p>
               <p class="mb-ask-cmd">bun run build</p>
-              <p class="mb-ask-actions"><span>Deny</span><span class="mb-approve">Approve</span></p>
+              <p class="mb-ask-actions"><span data-act="deny">Deny</span><span data-act="approve" class="mb-approve">Approve</span></p>
             </div>
             <p class="mb-composer"><svg class="mb-attach" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 5.6v8.8M5.6 10h8.8" /></svg><span>Reply to the agent</span><svg class="mb-send" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 14.5v-9M6.2 9.2 10 5.4l3.8 3.8" /></svg></p>
             <p class="mb-pickers"><span>Build</span><span>Sonnet 5.5</span><span>Medium</span></p>
           </div>
         </div>
-        <figcaption>Illustration of the planned app, not a screenshot.</figcaption>
+        <figcaption>Illustration of the planned app, not a screenshot.<span class="mb-hint" hidden> Try Deny or Approve.</span></figcaption>
+        <p class="sr-only mb-announce" role="status"></p>
       </figure>
     </header>
 

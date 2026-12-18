@@ -49,6 +49,21 @@ body.mobile main a:hover { text-decoration-thickness: 2px; }
 .mb-ask-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font: 600 12px var(--sans); text-align: center; }
 .mb-ask-actions span { padding: 9px 0; border: 1px solid var(--ph-line); }
 .mb-ask-actions .mb-approve { background: var(--ph-fg); border-color: var(--ph-fg); color: #0a0a0a; animation: mb-approve 4.8s ease-in-out infinite; }
+.mb-ask-actions button { padding: 9px 0; border: 1px solid var(--ph-line); border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; transition: border-color .15s, opacity .15s; }
+.mb-ask-actions button:hover { border-color: var(--ph-fg); }
+.mb-ask-actions button.mb-approve:hover { opacity: .88; }
+.mb-ask-actions button:focus-visible { outline: 2px solid var(--ph-live); outline-offset: 2px; }
+/* The demonstration's states (mobile.js): denied, then asked again; or approved, and the command runs. */
+.mb-ask[data-state="denied"] { border-color: var(--ph-line); background: rgba(255, 255, 255, 0.04); }
+.mb-ask[data-state="denied"] .mb-ask-title { color: var(--ph-muted); }
+.mb-screen .mb-ask[data-state="denied"] .mb-ask-cmd { margin-bottom: 0; font: 12px/1.45 var(--sans); color: var(--ph-muted); }
+.mb-ask[data-state="denied"] .mb-ask-actions { display: none; }
+.mb-ask[hidden] + .mb-composer { margin-top: auto; }
+.mb-run { display: flex; flex-direction: column; gap: 6px; padding: 9px 10px; border: 1px solid var(--ph-line); background: rgba(255, 255, 255, 0.03); }
+.mb-run[hidden] { display: none; }
+.mb-out { min-height: 4.5em; font: 10.5px/1.5 var(--mono); color: var(--ph-muted); white-space: pre-line; }
+.mb-out b { font-weight: 400; color: var(--ph-live); }
+.mb-result { color: var(--ph-fg); }
 .mb-composer { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid var(--ph-line); color: var(--ph-muted); }
 .mb-send, .mb-attach { width: 20px; height: 20px; flex-shrink: 0; }
 /* Attach a picture: a blue circle with a white plus, before the reply text. */
