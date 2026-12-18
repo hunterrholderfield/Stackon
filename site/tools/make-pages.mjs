@@ -48,8 +48,7 @@ const pages = {
     bodyClass: "mobile",
     head: '<link rel="stylesheet" href="/mobile.css" />',
     // The phone is a drawing made of HTML and CSS, hidden from screen readers and labelled as an illustration: the
-    // app is not out, so the page shows no screenshots. Its project, "acme-web", is the fictional one from the home
-    // page's videos.
+    // app is not out, so the page shows no screenshots. Its request is the fictional one from the home page's videos.
     main: `    <header class="mb-hero">
       <div class="mb-copy">
         <p class="mb-eyebrow"><span class="mb-dot" aria-hidden="true"></span>Coming soon / iPhone</p>
@@ -63,7 +62,7 @@ const pages = {
         <div class="mb-phone" aria-hidden="true">
           <div class="mb-island"></div>
           <div class="mb-screen">
-            <p class="mb-bar"><span>acme-web</span><span class="mb-running"><i></i>Running</span></p>
+            <p class="mb-bar"><span class="mb-app"><img src="/assets/mark.svg" alt="" width="18" height="18" />Stackon</span><span class="mb-running"><i></i>Running</span></p>
             <p class="mb-line mb-user">Fix the login issue reported for event #4821</p>
             <p class="mb-line">Found it: the session cookie is cleared before the redirect. Applying the fix.</p>
             <p class="mb-tool"><span>edit</span>src/auth/session.ts</p>

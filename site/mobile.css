@@ -35,6 +35,8 @@ body.mobile main a:hover { text-decoration-thickness: 2px; }
 }
 .mb-screen p { margin: 0; }
 .mb-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--ph-line); font: 500 13px var(--mono); }
+.mb-app { display: flex; align-items: center; gap: 7px; }
+.mb-app img { display: block; width: 18px; height: 18px; }
 .mb-running { display: flex; align-items: center; gap: 6px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--ph-live); }
 .mb-running i { width: 6px; height: 6px; border-radius: 50%; background: var(--ph-live); animation: mb-pulse 1.6s ease-in-out infinite; }
 .mb-line { color: var(--ph-muted); }
