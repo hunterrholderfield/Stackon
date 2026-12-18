@@ -307,3 +307,45 @@ test("/usage lists the Go allowance above the Console limits once the workspace 
   expect(off).not.toContain("5-hour")
   expect(off).toContain("No limits apply to your models")
 })
+
+// Stackon-only: a Stackon Plan subscriber has no OpenCode Console limits, which is also what a signed-out install has.
+test("/usage waits for the Stackon Plan meter before suggesting an OpenCode Console sign-in", async () => {
+  await using state = await tmpdir()
+  const hint = "Sign in to OpenCode Console with /connect"
+  const plan = {
+    plan: { id: "base", name: "Base", periodEnd: Date.UTC(2027, 0, 11, 12) },
+    credits: { available: 1234.56, thisPeriod: 800, carriedOver: 334.56, topUps: 100 },
+    used: { medium: 210.4, high: 55, background: 0.9 },
+    manageURL: "https://stackon.ai/console/plan",
+  }
+  const answers = [Promise.withResolvers<Response>(), Promise.withResolvers<Response>()]
+  let asked = 0
+  await using setup = await createAppFixture({
+    width: 110,
+    height: 30,
+    state: state.path,
+    fetch: (url) => (url.pathname === "/api/experimental/usage/plan" ? answers[asked++]?.promise : undefined),
+  })
+  await setup.ready
+  await setup.waitForFrame((frame) => frame.includes("Ask anything"))
+
+  // Without a plan the hint is upstream's, shown once the plan's answer is in.
+  await setup.mockInput.typeText("/usage")
+  setup.mockInput.pressEnter()
+  await setup.waitForFrame((frame) => frame.includes("Loading…"))
+  answers[0].resolve(json({ location, data: null }))
+  await setup.waitForFrame((frame) => frame.includes(hint))
+
+  // Reopened after subscribing, both answers loaded before say there is nothing to show; neither is the plan's answer.
+  setup.mockInput.pressEscape()
+  await setup.waitForFrame((frame) => !frame.includes(hint))
+  await setup.mockInput.typeText("/usage")
+  setup.mockInput.pressEnter()
+  await setup.waitForFrame((frame) => frame.includes("Loading…"))
+  expect(setup.captureCharFrame()).not.toContain(hint)
+  answers[1].resolve(json({ location, data: plan }))
+  await setup.waitForFrame(
+    (frame) =>
+      frame.includes("Stackon Base plan") && frame.includes("1,234 credits available") && !frame.includes(hint),
+  )
+})

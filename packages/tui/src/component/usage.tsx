@@ -150,8 +150,9 @@ export function DialogUsage() {
         )}
       </Match>
       {/* Stackon-only: the Stackon Plan's meter, for installs without OpenCode Console limits to show. */}
-      <Match when={plan()}>{(usage) => <StackonPlanUsage usage={usage()} />}</Match>
-      <Match when={limits.info() === null}>
+      <Match when={plan.usage()}>{(usage) => <StackonPlanUsage usage={usage()} />}</Match>
+      {/* A Stackon Plan subscriber must not see this hint while the meter is still on its way. */}
+      <Match when={limits.info() === null && !plan.loading()}>
         <DialogLayout header={<DialogHeader title="Usage" />}>
           <text fg={theme.text.muted} wrapMode="word">
             Sign in to OpenCode Console with /connect to see your workspace's usage limits.
@@ -170,20 +171,28 @@ export function DialogUsage() {
 /**
  * Stackon-only (not in upstream): the usage of the active Stackon Plan this location's Stackon Console sign-in has.
  * The server answers null without asking Console while its `stackon_plan` flag is off. Credits move with every
- * request, so it reloads each time it is opened.
+ * request, so it reloads each time it is opened; `loading` holds until that reload answers or fails, since what was
+ * loaded before may say there is no plan when there is one now.
  */
 function useStackonPlanUsage() {
   const data = useData()
   const location = useLocation()
   const ref = () => location.ref ?? data.location.default()
+  const [loading, setLoading] = createSignal(true)
   onMount(() => {
     data.location.usage.plan.invalidate(ref())
-    void data.location.usage.plan.sync(ref()).catch(() => undefined)
+    void data.location.usage.plan
+      .sync(ref())
+      .catch(() => undefined)
+      .finally(() => setLoading(false))
   })
-  return createMemo(() => {
-    const info = data.location.usage.plan.info(ref())
-    return info ? planUsage(info) : undefined
-  })
+  return {
+    usage: createMemo(() => {
+      const info = data.location.usage.plan.info(ref())
+      return info ? planUsage(info) : undefined
+    }),
+    loading,
+  }
 }
 
 function StackonPlanUsage(props: { usage: ReturnType<typeof planUsage> }) {
