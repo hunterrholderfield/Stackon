@@ -405,7 +405,11 @@ function renderMarkdown(markdown) {
   const html = marked
     .parse(markdown)
     .replace(/(<a class="doc-card" href=")([^"]+)/g, (_, a, href) => a + rewriteLink(href))
-    .replace(/<div class="callout callout-(\w+)">/g, '<div class="callout callout-$1" role="note">')
+    .replace(/<div class="callout callout-(\w+)">/g, (_, type) =>
+      `<div class="callout callout-${type}" role="note"><p class="callout-label">${
+        { note: "Note", tip: "Tip", warning: "Warning", caution: "Caution", danger: "Danger" }[type] ?? "Note"
+      }</p>`,
+    )
   return { html, toc }
 }
 
@@ -418,7 +422,7 @@ function searchEntries(title, route, description, html) {
   const attributes = (node) => Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
   const skipped = (node) =>
     /^(?:script|style|template|nav)$/.test(node.tagName) ||
-    (attributes(node).class ?? "").split(/\s+/).includes("anchor")
+    (attributes(node).class ?? "").split(/\s+/).some((name) => name === "anchor" || name === "callout-label")
   const boundary = (node) =>
     blocks.test(node.tagName) ||
     /(?:^|\s)(?:doc-card|code-title|code-lang)(?:\s|$)/.test(attributes(node).class ?? "") ||
@@ -436,7 +440,7 @@ function searchEntries(title, route, description, html) {
     if (/^h[2-6]$/.test(node.tagName)) {
       const section = normalize(plain(node))
       const id = attributes(node).id
-      entries.push({ title, section, url: id ? `${url}#${id}` : url, text: `${section} ` })
+      entries.push({ title, section, url: id ? `${url}#${id}` : url, text: "" })
       return
     }
     if (node.nodeName === "#text" || node.tagName === "img") {
@@ -524,15 +528,26 @@ const crumbs = (slug) => {
 }
 
 // "On this page": a <details> like the sidebar, collapsed above the page on narrow screens and a sticky column on wide.
-const onThisPage = (toc) =>
-  toc.length < 2
-    ? ""
-    : `<details class="docs-toc">
+const onThisPage = (toc) => {
+  if (toc.length < 2) return ""
+  const groups = toc.reduce((items, heading) => {
+    const parent = items.at(-1)
+    if (heading.depth === 3 && parent?.depth === 2) {
+      parent.children.push(heading)
+      return items
+    }
+    items.push({ ...heading, children: [] })
+    return items
+  }, [])
+  return `<details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-${toc.map((h) => `        <li${h.depth === 3 ? ' class="sub"' : ""}><a href="#${h.id}">${h.text}</a></li>`).join("\n")}
+${groups.map((h) => `        <li${h.depth === 3 ? ' class="sub"' : ""}><a href="#${h.id}">${h.text}</a>${
+  h.children.length ? `<ol>${h.children.map((child) => `<li class="sub"><a href="#${child.id}">${child.text}</a></li>`).join("")}</ol>` : ""
+}</li>`).join("\n")}
       </ol></nav>
     </details>`
+}
 
 // ---------------------------------------------------------------- write
 fs.rmSync(path.join(site, "docs"), { recursive: true, force: true })

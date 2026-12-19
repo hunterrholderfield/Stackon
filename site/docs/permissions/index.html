@@ -170,7 +170,7 @@ inspection, and always block pushes. Add these ordered rules to <code>opencode.j
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The last matching rule wins, so the specific exceptions follow the broad rule.</p>
-<div class="callout callout-warning" role="note"><p>V1 uses different field and action names. In V2, use <code>permissions</code>, <code>shell</code>, and <code>subagent</code> instead of <code>permission</code>,
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>V1 uses different field and action names. In V2, use <code>permissions</code>, <code>shell</code>, and <code>subagent</code> instead of <code>permission</code>,
 <code>bash</code>, and <code>task</code>.</p>
 </div><h2 id="rules" tabindex="-1"><a class="anchor" href="#rules" aria-label="Permalink to Rules">#</a>Rules</h2>
 <p>Each rule requires three string fields:</p>
@@ -385,7 +385,7 @@ scanner before checking <code>shell</code> resources.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;read&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$HOME/reference/*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Shell resources remain raw command text and are not home-expanded.</p>
-<div class="callout callout-warning" role="note"><p><code>shell</code> runs with the host user&#39;s filesystem, process, and network authority. Directory inference from command text is
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p><code>shell</code> runs with the host user&#39;s filesystem, process, and network authority. Directory inference from command text is
 best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.</p>
 </div><p>Relative mutation paths may leave the active Location while remaining inside
 its project worktree. Explicit external paths are canonicalized before matching,

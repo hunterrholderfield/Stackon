@@ -137,40 +137,9 @@
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
         <li><a href="#format">Format</a></li>
         <li><a href="#locations">Locations</a></li>
-        <li><a href="#schema">Schema</a></li>
-        <li class="sub"><a href="#shell">Shell</a></li>
-        <li class="sub"><a href="#model">Model</a></li>
-        <li class="sub"><a href="#agent">Agent</a></li>
-        <li class="sub"><a href="#updates">Updates</a></li>
-        <li class="sub"><a href="#username">Username</a></li>
-        <li class="sub"><a href="#permissions">Permissions</a></li>
-        <li class="sub"><a href="#policies">Policies</a></li>
-        <li class="sub"><a href="#agents">Agents</a></li>
-        <li class="sub"><a href="#snapshots">Snapshots</a></li>
-        <li class="sub"><a href="#watcher">Watcher</a></li>
-        <li class="sub"><a href="#formatter">Formatter</a></li>
-        <li class="sub"><a href="#media">Media</a></li>
-        <li class="sub"><a href="#output">Output</a></li>
-        <li class="sub"><a href="#search">Search</a></li>
-        <li class="sub"><a href="#mcp">MCP</a></li>
-        <li class="sub"><a href="#compaction">Compaction</a></li>
-        <li class="sub"><a href="#warming">Warming</a></li>
-        <li class="sub"><a href="#skills">Skills</a></li>
-        <li class="sub"><a href="#commands">Commands</a></li>
-        <li class="sub"><a href="#instructions">Instructions</a></li>
-        <li class="sub"><a href="#references">References</a></li>
-        <li class="sub"><a href="#worktrees">Worktrees</a></li>
-        <li class="sub"><a href="#plugins">Plugins</a></li>
-        <li class="sub"><a href="#providers">Providers</a></li>
-        <li><a href="#variables">Variables</a></li>
-        <li class="sub"><a href="#env-vars">Env vars</a></li>
-        <li class="sub"><a href="#files">Files</a></li>
-        <li><a href="#experimental">Experimental</a></li>
-        <li class="sub"><a href="#todos">Todos</a></li>
-        <li class="sub"><a href="#subagent-depth">Subagent depth</a></li>
-        <li class="sub"><a href="#image-generation">Image generation</a></li>
-        <li class="sub"><a href="#location-idle-timeout">Location idle timeout</a></li>
-        <li class="sub"><a href="#deprecated-policies">Deprecated policies</a></li>
+        <li><a href="#schema">Schema</a><ol><li class="sub"><a href="#shell">Shell</a></li><li class="sub"><a href="#model">Model</a></li><li class="sub"><a href="#agent">Agent</a></li><li class="sub"><a href="#updates">Updates</a></li><li class="sub"><a href="#username">Username</a></li><li class="sub"><a href="#permissions">Permissions</a></li><li class="sub"><a href="#policies">Policies</a></li><li class="sub"><a href="#agents">Agents</a></li><li class="sub"><a href="#snapshots">Snapshots</a></li><li class="sub"><a href="#watcher">Watcher</a></li><li class="sub"><a href="#formatter">Formatter</a></li><li class="sub"><a href="#media">Media</a></li><li class="sub"><a href="#output">Output</a></li><li class="sub"><a href="#search">Search</a></li><li class="sub"><a href="#mcp">MCP</a></li><li class="sub"><a href="#compaction">Compaction</a></li><li class="sub"><a href="#warming">Warming</a></li><li class="sub"><a href="#skills">Skills</a></li><li class="sub"><a href="#commands">Commands</a></li><li class="sub"><a href="#instructions">Instructions</a></li><li class="sub"><a href="#references">References</a></li><li class="sub"><a href="#worktrees">Worktrees</a></li><li class="sub"><a href="#plugins">Plugins</a></li><li class="sub"><a href="#providers">Providers</a></li></ol></li>
+        <li><a href="#variables">Variables</a><ol><li class="sub"><a href="#env-vars">Env vars</a></li><li class="sub"><a href="#files">Files</a></li></ol></li>
+        <li><a href="#experimental">Experimental</a><ol><li class="sub"><a href="#todos">Todos</a></li><li class="sub"><a href="#subagent-depth">Subagent depth</a></li><li class="sub"><a href="#image-generation">Image generation</a></li><li class="sub"><a href="#location-idle-timeout">Location idle timeout</a></li><li class="sub"><a href="#deprecated-policies">Deprecated policies</a></li></ol></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
@@ -642,7 +611,7 @@ headers, and model variants.</p>
 <li>Sharing common configuration snippets across multiple config files.</li>
 </ul>
 <h2 id="experimental" tabindex="-1"><a class="anchor" href="#experimental" aria-label="Permalink to Experimental">#</a>Experimental</h2>
-<div class="callout callout-warning" role="note"><p>Experimental settings may change, break, or be removed in any release without notice. Don&#39;t rely on them for stable
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Experimental settings may change, break, or be removed in any release without notice. Don&#39;t rely on them for stable
 workflows.</p>
 </div><p>All experimental settings live under the <code>experimental</code> key:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>

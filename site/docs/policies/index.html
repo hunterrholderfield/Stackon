@@ -142,8 +142,7 @@
         <li><a href="#providers">Providers</a></li>
         <li><a href="#tools">Tools</a></li>
         <li><a href="#integrations">Integrations</a></li>
-        <li><a href="#mcp-servers-skills-and-plugins">MCP servers, skills, and plugins</a></li>
-        <li class="sub"><a href="#upgrading-from-integrationuse">Upgrading from integration.use</a></li>
+        <li><a href="#mcp-servers-skills-and-plugins">MCP servers, skills, and plugins</a><ol><li class="sub"><a href="#upgrading-from-integrationuse">Upgrading from integration.use</a></li></ol></li>
         <li><a href="#web-search">Web search</a></li>
         <li><a href="#remote-access">Remote access</a></li>
         <li><a href="#precedence">Precedence</a></li>
@@ -514,7 +513,7 @@ Managed preferences and the system file still override the workspace.</p>
 </tbody></table>
 </div><p>The Console plugin and the policy plugin cannot be disabled from <code>plugins</code>; see
 <a href="/docs/plugins#control">plugin control</a>.</p>
-<div class="callout callout-note" role="note"><p>Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
+<div class="callout callout-note" role="note"><p class="callout-label">Note</p><p>Policies do not configure endpoints or credentials, and they cannot make an unusable provider usable. They also do not
 sandbox plugin code: a denied provider is blocked on the normal provider and model path.</p>
 </div>
 

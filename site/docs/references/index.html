@@ -198,7 +198,7 @@ another repository.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<div class="callout callout-note" role="note"><p>A shorthand string is a local path only when it starts with <code>.</code>, <code>/</code>, or <code>~</code>. Use <code>./docs</code>, not <code>docs</code>; a bare <code>docs</code>
+<div class="callout callout-note" role="note"><p class="callout-label">Note</p><p>A shorthand string is a local path only when it starts with <code>.</code>, <code>/</code>, or <code>~</code>. Use <code>./docs</code>, not <code>docs</code>; a bare <code>docs</code>
 value is interpreted as a Git repository.</p>
 </div><h2 id="git" tabindex="-1"><a class="anchor" href="#git" aria-label="Permalink to Git">#</a>Git</h2>
 <p>Use <code>repository</code> for a remote Git repository:</p>
@@ -281,7 +281,7 @@ can appear before its checkout is ready.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Attachment created → cached content
 Background refresh completes → later tool read sees newer content
 </code></pre></figure>
-<div class="callout callout-warning" role="note"><p>Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
 refresh resets them.</p>
 </div><h2 id="guidance" tabindex="-1"><a class="anchor" href="#guidance" aria-label="Permalink to Guidance">#</a>Guidance</h2>
 <p><code>description</code> tells agents when a reference is relevant. References with a

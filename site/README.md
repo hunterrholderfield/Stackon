@@ -41,9 +41,15 @@ after editing those parts of `index.html`. Commit the output.
 - The generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
   hand and points to it. The home page's structured data (JSON-LD) sits after the footer, so it stays on the home page
   only.
-- Docs pages also load `docs.css` and `docs.js` (code colours, Copy buttons, "On this page", full-text Search Docs). The
+- Docs pages also load `docs.css` and `docs.js` (code colours, Copy/Wrap buttons, "On this page", full-text Search Docs). The
   generator colours code at build time with Shiki, borrowed from the repo's `node_modules`; code blocks are dark in
   every theme.
+- The docs-only frame places navigation near the viewport edges: three columns from 1200px, two from 901px,
+  disclosures below that. The article grows to 1120px for examples/tables; running prose stays at 74ch. Keep CSS and
+  JS breakpoints in sync. Mobile search sits outside the collapsed menu; Alt+/ opens search, Escape closes it and
+  restores the opener. Code wrapping is per block and never changes copied text.
+- Contents use nested lists for H2/H3 hierarchy. Callout labels are real text, available without CSS. The generator
+  emits body-only search excerpts so the section title is not repeated; heading-only entries remain searchable.
 - The docs build also writes `docs/search-index.json`: all article text and code, split at headings with deep links.
   Search loads this index on first use and runs locally in the browser. All query words must match a section's title,
   page title, or text; results show highlighted excerpts and sort by relevance or page title. Rebuild the index whenever

@@ -136,24 +136,12 @@
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
         <li><a href="#locations">Locations</a></li>
-        <li><a href="#formats">Formats</a></li>
-        <li class="sub"><a href="#markdown">Markdown</a></li>
-        <li class="sub"><a href="#jsonc">JSONC</a></li>
+        <li><a href="#formats">Formats</a><ol><li class="sub"><a href="#markdown">Markdown</a></li><li class="sub"><a href="#jsonc">JSONC</a></li></ol></li>
         <li><a href="#selection">Selection</a></li>
         <li><a href="#modes">Modes</a></li>
         <li><a href="#built-ins">Built-ins</a></li>
         <li><a href="#merging">Merging</a></li>
-        <li><a href="#options">Options</a></li>
-        <li class="sub"><a href="#description">Description</a></li>
-        <li class="sub"><a href="#mode">Mode</a></li>
-        <li class="sub"><a href="#model">Model</a></li>
-        <li class="sub"><a href="#system">System</a></li>
-        <li class="sub"><a href="#permissions">Permissions</a></li>
-        <li class="sub"><a href="#steps">Steps</a></li>
-        <li class="sub"><a href="#hidden">Hidden</a></li>
-        <li class="sub"><a href="#color">Color</a></li>
-        <li class="sub"><a href="#disabled">Disabled</a></li>
-        <li class="sub"><a href="#request">Request</a></li>
+        <li><a href="#options">Options</a><ol><li class="sub"><a href="#description">Description</a></li><li class="sub"><a href="#mode">Mode</a></li><li class="sub"><a href="#model">Model</a></li><li class="sub"><a href="#system">System</a></li><li class="sub"><a href="#permissions">Permissions</a></li><li class="sub"><a href="#steps">Steps</a></li><li class="sub"><a href="#hidden">Hidden</a></li><li class="sub"><a href="#color">Color</a></li><li class="sub"><a href="#disabled">Disabled</a></li><li class="sub"><a href="#request">Request</a></li></ol></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
@@ -477,7 +465,7 @@ which agents it may launch; the child uses its own configured permissions.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<div class="callout callout-warning" role="note"><p>The V2 session runner preserves these values but does not yet send them with model requests. Configure active request
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>The V2 session runner preserves these values but does not yet send them with model requests. Configure active request
 settings on the provider, model, or model variant instead.</p>
 </div><p>Do not use legacy top-level fields such as <code>temperature</code>, <code>top_p</code>, <code>prompt</code>, <code>permission</code>, <code>tools</code>, <code>disable</code>, or <code>maxSteps</code> in new V2 agent configuration.</p>
 

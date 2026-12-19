@@ -137,8 +137,7 @@
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
         <li><a href="#setup">Setup</a></li>
         <li><a href="#go">Go</a></li>
-        <li><a href="#chatgpt">ChatGPT</a></li>
-        <li class="sub"><a href="#context-limits">Context limits</a></li>
+        <li><a href="#chatgpt">ChatGPT</a><ol><li class="sub"><a href="#context-limits">Context limits</a></li></ol></li>
         <li><a href="#claude-agent">Claude Agent</a></li>
         <li><a href="#google">Google</a></li>
         <li><a href="#custom">Custom</a></li>
@@ -148,8 +147,7 @@
         <li><a href="#request-encoding">Request encoding</a></li>
         <li><a href="#packages">Packages</a></li>
         <li><a href="#models">Models</a></li>
-        <li><a href="#azure">Azure</a></li>
-        <li class="sub"><a href="#deployments">Deployments</a></li>
+        <li><a href="#azure">Azure</a><ol><li class="sub"><a href="#deployments">Deployments</a></li></ol></li>
         <li><a href="#bedrock">Bedrock</a></li>
         <li><a href="#vertex">Vertex</a></li>
         <li><a href="#copilot">Copilot</a></li>
@@ -769,7 +767,7 @@ models do not appear because Stackon only adds models whose Ollama metadata incl
 discovery cannot infer tool support, so discovered vLLM models start with tools disabled. For another OpenAI-compatible
 runtime, use the <a href="#custom">custom provider</a> recipe and list its models explicitly.</p>
 <h2 id="portkey" tabindex="-1"><a class="anchor" href="#portkey" aria-label="Permalink to Portkey">#</a>Portkey</h2>
-<div class="callout callout-warning" role="note"><p>Portkey support is experimental and may change in any release. It&#39;s on in development builds; in releases, turn it on
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Portkey support is experimental and may change in any release. It&#39;s on in development builds; in releases, turn it on
 with <code>&quot;experimental&quot;: { &quot;portkey&quot;: true }</code> or <code>OPENCODE_FLAGS=portkey</code>.</p>
 </div><p>Run <code>/connect</code>, select Portkey, and enter a Portkey API key. Stackon lists the models in that workspace&#39;s
 <a href="https://portkey.ai/docs/product/model-catalog" rel="noopener">Model Catalog</a> by their full ID, such as <code>portkey/@openai-prod/gpt-4o</code>.

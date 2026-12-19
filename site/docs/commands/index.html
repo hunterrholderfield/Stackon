@@ -286,7 +286,7 @@ Argument placeholders are expanded first:</p>
 !<span class="tok-punct">`</span><span class="tok-string">git log --oneline -$1</span><span class="tok-punct">`</span>
 </code></pre></figure>
 <p>For <code>/history 5</code>, the shell receives <code>git log --oneline -5</code>. Do not place untrusted arguments inside shell blocks.</p>
-<div class="callout callout-warning" role="note"><p>Shell blocks run when Stackon evaluates the command, outside the agent&#39;s tool permission flow. Only use commands from
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Shell blocks run when Stackon evaluates the command, outside the agent&#39;s tool permission flow. Only use commands from
 sources you trust.</p>
 </div><h2 id="attachments" tabindex="-1"><a class="anchor" href="#attachments" aria-label="Permalink to Attachments">#</a>Attachments</h2>
 <p>Stored templates do not expand <code>@path</code>; it remains ordinary prompt text.</p>

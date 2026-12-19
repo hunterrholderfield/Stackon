@@ -14,8 +14,8 @@
   document.body.append(status);
 
   // ---- Menu and contents list: open where they are columns, collapsed where they fold above the page.
-  const menuColumn = matchMedia("(min-width: 1101px)");
-  const tocColumn = matchMedia("(min-width: 1400px)");
+  const menuColumn = matchMedia("(min-width: 901px)");
+  const tocColumn = matchMedia("(min-width: 1200px)");
   const syncMenu = () => (menu.open = menuColumn.matches);
   const syncToc = () => toc && (toc.open = tocColumn.matches);
   syncMenu();
@@ -37,9 +37,14 @@
   // ---- Search index is built from every article, including code, and fetched only when search opens.
   const search = document.createElement("div");
   search.className = "docs-search";
-  search.innerHTML = '<button type="button" class="docs-search-open" aria-haspopup="dialog" aria-keyshortcuts="Alt+/" title="Search Docs (Alt+/)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>Search Docs</span></button>';
+  search.innerHTML = '<button type="button" class="docs-search-open" aria-haspopup="dialog" aria-keyshortcuts="Alt+/" title="Search Docs (Alt+/)"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><span>Search</span><kbd aria-hidden="true">Alt /</kbd></button>';
   nav.prepend(search);
   const trigger = search.querySelector("button");
+  const mobileSearch = search.cloneNode(true);
+  mobileSearch.className = "docs-mobile-search";
+  mobileSearch.querySelector("span").textContent = "Search all docs";
+  menu.before(mobileSearch);
+  const mobileTrigger = mobileSearch.querySelector("button");
   const dialog = document.createElement("dialog");
   dialog.className = "docs-search-dialog";
   dialog.setAttribute("aria-labelledby", "docs-search-title");
@@ -58,6 +63,7 @@
   let index;
   let loading;
   let searchTimer;
+  let searchOpener;
 
   // Only DOM text nodes are used for indexed content or queries, including match highlighting.
   const highlight = (element, text, words) => {
@@ -129,7 +135,8 @@
       const start = Number.isFinite(first) ? Math.max(0, entry.text.lastIndexOf(" ", Math.max(0, first - 70))) : 0;
       const text = `${start ? "…" : ""}${entry.text.slice(start, start + 220).trim()}${entry.text.length > start + 220 ? "…" : ""}`;
       highlight(excerpt, text, words);
-      link.append(title, heading, path, excerpt);
+      link.append(title, heading, path);
+      if (entry.text) link.append(excerpt);
       item.append(link);
       fragment.append(item);
     }
@@ -162,15 +169,25 @@
       loading = false;
     }
   };
-  const openSearch = () => {
-    if (!dialog.open) dialog.showModal();
+  const openSearch = (opener = document.activeElement) => {
+    if (!dialog.open) {
+      searchOpener = opener;
+      dialog.showModal();
+    }
     input.focus();
     if (index) renderResults();
     else loadIndex();
   };
-  trigger.addEventListener("click", openSearch);
+  trigger.addEventListener("click", (event) => openSearch(event.currentTarget));
+  mobileTrigger.addEventListener("click", (event) => openSearch(event.currentTarget));
   retry.addEventListener("click", loadIndex);
   dialog.querySelector(".docs-search-close").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    // Search inputs can consume the first Escape to clear their value; our Close hint promises one keypress.
+    if (event.key !== "Escape" || event.isComposing) return;
+    event.preventDefault();
+    dialog.close();
+  });
   // A press outside the panel (on the backdrop) closes search, like Close and Esc. Checked on mousedown so a text
   // selection dragged out of the search box does not close it.
   dialog.addEventListener("mousedown", (event) => {
@@ -179,8 +196,11 @@
     if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    if (!menuColumn.matches) menu.open = true;
-    trigger.focus({ preventScroll: true });
+    // Keyboard search should return to the reader's place, not open the collapsed navigation.
+    const opener = searchOpener?.getClientRects().length && searchOpener !== document.body
+      ? searchOpener
+      : article;
+    opener.focus({ preventScroll: true });
   });
   input.addEventListener("input", () => {
     clearTimeout(searchTimer);
@@ -271,7 +291,21 @@
         flash("Selected");
       }
     });
-    figure.querySelector(".code-head").append(button);
+    const wrap = document.createElement("button");
+    wrap.type = "button";
+    wrap.className = "code-wrap";
+    wrap.textContent = "Wrap";
+    wrap.setAttribute("aria-label", context ? `Wrap code: ${context}` : "Wrap code");
+    wrap.setAttribute("aria-pressed", "false");
+    wrap.addEventListener("click", () => {
+      const wrapped = figure.toggleAttribute("data-wrap");
+      wrap.setAttribute("aria-pressed", String(wrapped));
+      markScrollers();
+    });
+    const actions = document.createElement("div");
+    actions.className = "code-actions";
+    actions.append(wrap, button);
+    figure.querySelector(".code-head").append(actions);
   });
 
   // ---- Wide code and tables scroll sideways inside their own box; make those boxes reachable by keyboard.

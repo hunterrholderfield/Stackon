@@ -140,8 +140,7 @@
         <li><a href="#inspect-the-api">Inspect the API</a></li>
         <li><a href="#read-logs">Read logs</a></li>
         <li><a href="#export-telemetry">Export telemetry</a></li>
-        <li><a href="#capture-a-heap-snapshot">Capture a heap snapshot</a></li>
-        <li class="sub"><a href="#in-the-desktop-app">In the desktop app</a></li>
+        <li><a href="#capture-a-heap-snapshot">Capture a heap snapshot</a><ol><li class="sub"><a href="#in-the-desktop-app">In the desktop app</a></li></ol></li>
         <li><a href="#capture-cpu-and-memory-profiles">Capture CPU and memory profiles</a></li>
         <li><a href="#service-files">Service files</a></li>
         <li><a href="#illegal-instruction-at-startup">Illegal instruction at startup</a></li>
@@ -156,7 +155,7 @@
           <p class="docs-lede">Diagnose Stackon problems by checking the background service, inspecting the API, reading logs, and capturing profiles.</p>
         </header>
 
-<div class="callout callout-tip" role="note"><p>You can ask Stackon to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
+<div class="callout callout-tip" role="note"><p class="callout-label">Tip</p><p>You can ask Stackon to debug itself. Describe the problem and ask it to use this troubleshooting page; it can read
 the steps below, inspect its service and logs, and help identify the issue.</p>
 </div><p>Stackon uses a client-server architecture. A background server owns sessions, plugins, permissions, and other application
 state. Start by determining whether an issue is in a client, the shared server, or a specific project.</p>
@@ -174,7 +173,7 @@ state. Start by determining whether an issue is in a client, the shared server, 
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service stop
 <span class="tok-function">stackon </span>service start
 </code></pre></figure>
-<div class="callout callout-note" role="note"><p>Stackon normally discovers or starts the shared background service automatically. The service commands are only
+<div class="callout callout-note" role="note"><p class="callout-label">Note</p><p>Stackon normally discovers or starts the shared background service automatically. The service commands are only
 needed when diagnosing its lifecycle.</p>
 </div><h2 id="allow-a-browser-origin" tabindex="-1"><a class="anchor" href="#allow-a-browser-origin" aria-label="Permalink to Allow a browser origin">#</a>Allow a browser origin</h2>
 <p>If a browser client on another origin cannot connect because of CORS, add the client&#39;s origin to the service configuration:</p>
@@ -200,7 +199,7 @@ mode uses the persisted list. CORS does not change the listening address or bypa
 OpenAPI operation ID.</p>
 <p>See the <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for all endpoints and operation IDs.</p>
 <p>Pass a JSON request body with <code>--data</code> or <code>-d</code>, and add headers with <code>--header</code> or <code>-H</code>.</p>
-<div class="callout callout-warning" role="note"><p>Running <code>stackon api</code> may start the background service when no compatible healthy service is available.</p>
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Running <code>stackon api</code> may start the background service when no compatible healthy service is available.</p>
 </div><h2 id="read-logs" tabindex="-1"><a class="anchor" href="#read-logs" aria-label="Permalink to Read logs">#</a>Read logs</h2>
 <p>Installed builds write logs to:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.local/share/opencode/log/opencode.log
@@ -265,7 +264,7 @@ calls and tool runs are traced:</p>
 <code>--directory</code> is then a path on the server&#39;s machine.</li>
 <li>Open the file in the Memory panel of Chrome DevTools.</li>
 </ul>
-<div class="callout callout-warning" role="note"><p>The server pauses while it writes the snapshot, and its memory use can increase for a short time. The snapshot can
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>The server pauses while it writes the snapshot, and its memory use can increase for a short time. The snapshot can
 contain prompts, file contents, and credentials. Do not share it publicly.</p>
 </div><h3 id="in-the-desktop-app" tabindex="-1"><a class="anchor" href="#in-the-desktop-app" aria-label="Permalink to In the desktop app">#</a>In the desktop app</h3>
 <p>Run <strong>Capture heap snapshots</strong> from the command palette. It writes one folder in your Downloads folder with a snapshot of
@@ -306,7 +305,7 @@ from the health endpoint:</p>
 </ul>
 <p>Wait for <code>CPU profile written</code> or <code>heap snapshot written</code> in <code>opencode.log</code> before opening the file. The corresponding
 log entry includes its complete path. You can inspect both file types in Chrome DevTools.</p>
-<div class="callout callout-note" role="note"><p>Signal-triggered profiles are not available on Windows. Use <code>stackon debug heap-dump</code> for heap snapshots instead.
+<div class="callout callout-note" role="note"><p class="callout-label">Note</p><p>Signal-triggered profiles are not available on Windows. Use <code>stackon debug heap-dump</code> for heap snapshots instead.
 Writing a heap snapshot can pause the process and temporarily increase its memory usage.</p>
 </div><h2 id="service-files" tabindex="-1"><a class="anchor" href="#service-files" aria-label="Permalink to Service files">#</a>Service files</h2>
 <p>The shared server registers itself at:</p>
@@ -319,7 +318,7 @@ Writing a heap snapshot can pause the process and temporarily increase its memor
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.local/share/opencode/opencode.db
 </code></pre></figure>
 <p><code>OPENCODE_DB</code> can override the database location.</p>
-<div class="callout callout-warning" role="note"><p>Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Do not delete or edit service files or the database while troubleshooting. Use the service commands to manage the
 daemon, and make a backup before inspecting persistent data with external tools.</p>
 </div><h2 id="illegal-instruction-at-startup" tabindex="-1"><a class="anchor" href="#illegal-instruction-at-startup" aria-label="Permalink to Illegal instruction at startup">#</a>Illegal instruction at startup</h2>
 <p>If <code>stackon</code> exits right away with <code>Illegal instruction</code> or <code>SIGILL</code>, or the desktop app reports
