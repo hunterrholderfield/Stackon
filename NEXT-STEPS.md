@@ -139,7 +139,8 @@ Console and site numbers.
   is buying an Apple Developer membership.
 - Code signing: none. Installers stay unsigned.
 - **Never delete the old Vercel project `stackon`** (the former Next.js site). It stays as the rollback.
-- Terms and Privacy: operator **Hunter Holderfield**, **Kansas** law, contact **privacy@stackon.ai** (Cloudflare Email
+- Terms and Privacy: operator **ANOMALIZING LLC, a Missouri limited liability company** (since 2026-12-18; the
+  footer on every page reads "© <year> ANOMALIZING LLC"), **Missouri** law, contact **privacy@stackon.ai** (Cloudflare Email
   Routing, verified working).
 
 ## Stackon Console (v1 complete)
