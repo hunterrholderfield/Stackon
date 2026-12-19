@@ -1,16 +1,23 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-18 (Docs, Download, Pricing and Mobile redesigns published and approved). The pick-up point for all Stackon work is
+Last updated 2026-12-19 (footer link published and owner-verified; legal/docs releases complete). The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
 
+**Latest published change:** `08555864c3` links **ANOMALIZING LLC** in all 57 site footers to
+`https://anomaliz.ing` in the same tab. Owner confirmed it works. Final deployment:
+`dpl_HoLWn9Lbpw5uYrAgX7sK6ZRJpa2B`; live homepage/Docs/Models link checks and `bun run check` passed.
+December 19 policies and the wider docs layout are also published; see `site/README.md` and the HQ handoff.
+Mercury business bank approval is still pending (owner confirmed at closeout). Start next session with the HQ
+date-dependent grace-test instructions, then the undeployed paid-plan policy alignment.
+
 **Docs, Download, Pricing and Mobile are redesigned and live (owner approved each, 2026-12-18; `95ac0a0017`).**
 Each has its own stylesheet and, where needed, script (`docs.*`, `download.*`, `pricing.css`, `mobile.*`): see
 `site/README.md`. Docs has full-text Search Docs (`site/docs/search-index.json`, written by `build-docs.mjs`).
-The homepage is **done**: preserve the approved design until the LLC footer update, and then the mobile app's
+The homepage is **done**, including the LLC footer link: preserve the approved design until the mobile app's
 publication, when its homepage feature should include a **Remotion video** and the Mobile page's illustrated phone
-should give way to real screenshots. `plan-legal` edits the old Pricing page and will conflict at its next merge.
+should give way to real screenshots. `plan-legal` retains unpublished paid Pricing/homepage drafts; do not merge it wholesale.
 Firefox and Playwright's WebKit were checked on 2026-12-18; a real Mac Safari has not been.
 
 Website work lives in `site/`, not the Builder's `stackon-site-work` worktree. Start from the published `main`
