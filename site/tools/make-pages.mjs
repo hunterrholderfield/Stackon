@@ -7,10 +7,10 @@ import { writePage, writeSitemap } from "./shell.mjs"
 
 const repo = "https://github.com/hunterrholderfield/Stackon"
 // Terms and Privacy Policy: operator, contact and effective dates. Change a page's date whenever its text changes.
-const operator = "Hunter Holderfield"
+const operator = "ANOMALIZING LLC, a Missouri limited liability company"
 const contact = "privacy@stackon.ai"
-const termsEffective = "December 10, 2026"
-const privacyEffective = "December 11, 2026"
+const termsEffective = "December 18, 2026"
+const privacyEffective = "December 18, 2026"
 const latest = (file) => `${repo}/releases/latest/download/${file}`
 const install = "curl -fsSL https://stackon.ai/install | bash"
 
@@ -383,8 +383,8 @@ const pages = {
       apply to you.</p>
 
       <h2 class="mono">10. Governing law</h2>
-      <p>These terms are governed by the laws of the State of Kansas, USA, without regard to its conflict-of-law rules.
-      Disputes will be heard in the state or federal courts located in Kansas, unless the law where you live requires
+      <p>These terms are governed by the laws of the State of Missouri, USA, without regard to its conflict-of-law rules.
+      Disputes will be heard in the state or federal courts located in Missouri, unless the law where you live requires
       otherwise.</p>
 
       <h2 class="mono">11. Changes</h2>
