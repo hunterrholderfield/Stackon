@@ -17,10 +17,13 @@
 //   - Stackon has its own intro and build overview; upstream's cover its installer and embedded SDK.
 import fs from "node:fs"
 import path from "node:path"
+import { createHash } from "node:crypto"
 import { pathToFileURL } from "node:url"
 import { site, writePage, writeSitemap, escapeHtml } from "./shell.mjs"
 
 const root = path.resolve(site, "..")
+// Keep cached CSS/JS in step with regenerated pages, including returning visitors after a deployment.
+const asset = (name) => `/${name}?v=${createHash("sha256").update(fs.readFileSync(path.join(site, name))).digest("hex").slice(0, 12)}`
 const upstream = path.join(root, "services/site/src/docs")
 const content = path.join(upstream, "content")
 const markedDir = fs.readdirSync(path.join(root, "node_modules/.bun")).find((n) => n.startsWith("marked@"))
@@ -587,8 +590,8 @@ for (const [i, item] of pages.entries()) {
       title: `${page.fields.title} · Docs`,
       description: page.fields.description,
       bodyClass: "docs",
-      head: '<link rel="stylesheet" href="/docs.css" />',
-      scripts: '<script src="/docs.js" defer></script>',
+      head: `<link rel="stylesheet" href="${asset("docs.css")}" />`,
+      scripts: `<script src="${asset("docs.js")}" defer></script>`,
       // "Skip to content" goes past the 43-link sidebar, straight to the article.
       skipTo: "article",
       main: `    <div class="docs-layout">
