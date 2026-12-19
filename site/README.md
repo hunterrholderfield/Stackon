@@ -19,8 +19,8 @@ also loads the Cloudflare Web Analytics beacon (cookieless visit counts; skipped
 The generators wrap content in `index.html`'s head, header, nav and footer (`tools/shell.mjs`), so re-run all three
 after editing those parts of `index.html`. Commit the output.
 
-- `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/` and
-  `privacy/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
+- `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/`,
+  `privacy/` and `refunds/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
 - The Download page also loads `download.css` and `download.js`. Its "Show downloads for" switch is four radio
   buttons that the stylesheet filters on, so it works without JavaScript; the script only preselects the visitor's
   platform. File names in `make-pages.mjs` must match the release assets.
@@ -56,6 +56,19 @@ after editing those parts of `index.html`. Commit the output.
 The homepage uses `assets/integrations.svg` for the provider and tool buttons (monochrome symbols from
 `services/site/public/logos/` and `services/site/public/providers/`). The provider previews read names from
 the generated `/models` catalog as the section comes into view. The MCP prompts and the sample diff are local examples.
+
+## Legal policies
+
+The December 19, 2026 legal release identifies ANOMALIZING LLC doing business as Stackon. Paid-plan sections
+explicitly apply only when the plan is offered; publishing them does not launch billing. Existing users receive
+notice before material changes apply, with any required consent. Earlier published Terms and Privacy are preserved
+in `legal/archive/2026-12-18/terms.html` and `privacy.html`, with archive banners and `noindex`. These standalone
+`.html` files are intentionally not listed by the `index.html`-based sitemap generator.
+
+The owner's private counsel packet and the HQ pick-up notes track implementation requirements before paid launch:
+immediate failed-payment suspension, a sign-in payment notice, overdue cancellation, consent/receipt evidence and
+retention, credit classification, late-paid top-ups/refund status, and discontinuation/misuse operations.
+Keep the remaining paid-plan Pricing/homepage drafts on the local `plan-legal` branch.
 
 ## Preview locally
 
