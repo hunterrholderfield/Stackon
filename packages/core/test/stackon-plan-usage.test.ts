@@ -1,6 +1,5 @@
 import { expect } from "bun:test"
 import { Credential } from "@opencode/core/credential"
-import { Flag } from "@opencode/core/flag"
 import { Integration } from "@opencode/core/integration"
 import { StackonPlanUsage } from "@opencode/core/stackon-plan-usage"
 import { Effect, Exit, Layer } from "effect"
@@ -41,14 +40,13 @@ const planError = (status: number, type: string) =>
 const read = (
   credential: Credential.Value | undefined,
   respond: () => Response,
-  options: { flag?: string; requests?: HttpClientRequest.HttpClientRequest[] } = {},
+  options: { requests?: HttpClientRequest.HttpClientRequest[] } = {},
 ) =>
   Effect.flatMap(StackonPlanUsage.Service, (usage) => usage.get()).pipe(
     Effect.provide(
       StackonPlanUsage.layer.pipe(
         Layer.provide(
           Layer.mergeAll(
-            Flag.testLayer([], { app: { channel: "latest" }, overrides: options.flag ?? "stackon_plan" }),
             Layer.mock(Integration.Service, {
               revision: () => 0,
               get: unused,
@@ -139,11 +137,10 @@ it.effect("has no meter for an ended plan, an account that never had one, or one
   }),
 )
 
-it.effect("asks Console nothing while signed out or while the stackon_plan flag is off", () =>
+it.effect("asks Console nothing while signed out", () =>
   Effect.gen(function* () {
     const requests: HttpClientRequest.HttpClientRequest[] = []
     expect(yield* read(undefined, () => Response.json(body), { requests })).toBe(undefined)
-    expect(yield* read(signedIn, () => Response.json(body), { requests, flag: "-stackon_plan" })).toBe(undefined)
     expect(requests).toEqual([])
   }),
 )

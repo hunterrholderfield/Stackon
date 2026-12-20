@@ -176,22 +176,17 @@ test("same-model agent switches clear drafts without a model acknowledgment", as
 })
 
 // Stackon-only: the Stackon Plan's Thinking: Medium is the new-session default unless the user chose a model.
-test("a new Stackon Plan user starts on Thinking: Medium; a returning user and a flag that's off keep theirs", async () => {
+test("a new Stackon Plan user starts on Thinking: Medium; recent models and accounts without a plan keep theirs", async () => {
   const medium = { ...model("stackon-medium"), providerID: "stackon-plan" }
-  const flags = (on: boolean) => (url: URL) => {
-    if (url.pathname === "/api/experimental/flag")
-      return json({ location: { directory: url.searchParams.get("location[directory]") }, data: { stackon_plan: on } })
-  }
   const cases = [
-    { flag: true, recent: [], expected: "stackon-medium" },
-    { flag: true, recent: [{ providerID: "provider", modelID: "second" }], expected: "second" },
-    { flag: false, recent: [], expected: "first" },
+    { plan: true, recent: [], expected: "stackon-medium" },
+    { plan: true, recent: [{ providerID: "provider", modelID: "second" }], expected: "second" },
+    { plan: false, recent: [], expected: "first" },
   ]
   for (const item of cases) {
     await using setup = await renderLocal({
-      models: [model("first"), model("second"), medium],
+      models: [model("first"), model("second"), ...(item.plan ? [medium] : [])],
       preferences: { recent: item.recent },
-      fetch: flags(item.flag),
     })
     expect(setup.local.model.current()?.modelID).toBe(item.expected)
   }

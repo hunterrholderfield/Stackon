@@ -8,7 +8,6 @@ import { makeLocationNode } from "@opencode/util/effect/app-node"
 import { httpClient } from "@opencode/util/effect/app-node-platform"
 import { Context, Duration, Effect, Layer, Option, PubSub, Schema, Stream } from "effect"
 import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
-import { Flag } from "./flag.js"
 import { Integration } from "./integration.js"
 import { StackonConsole } from "./stackon-console.js"
 
@@ -21,7 +20,7 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("St
 
 export interface Interface {
   /**
-   * Usage of the active or suspended plan. Undefined while the flag is off, signed out, or the plan has ended.
+   * Usage of the active or suspended plan. Undefined while Console disables Plan, signed out, or the plan has ended.
    */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
   /**
@@ -120,12 +119,10 @@ export const layer = Layer.effect(
   Service,
   Effect.gen(function* () {
     const integrations = yield* Integration.Service
-    const flags = yield* Flag.Service
     const http = yield* HttpClient.HttpClient
     const reads = yield* PubSub.sliding<boolean>(1)
 
     const get = Effect.fn("StackonPlanUsage.get")(function* () {
-      if (!(yield* flags.enabled("stackon_plan"))) return undefined
       const connection = yield* integrations.connection.active(StackonConsole.integrationID)
       if (!connection) return undefined
       const credential = yield* integrations.connection
@@ -156,5 +153,5 @@ export const layer = Layer.effect(
 export const node = makeLocationNode({
   service: Service,
   layer,
-  deps: [Integration.node, Flag.node, httpClient],
+  deps: [Integration.node, httpClient],
 })

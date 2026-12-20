@@ -103,13 +103,11 @@ it.live("lets OPENCODE_FLAGS override config", () =>
 it.live("only reports allowlisted flags", () =>
   Effect.gen(function* () {
     const result = yield* request({ channel: "dev", overrides: "all" })
-    // Stackon-only: stackon_plan, which the TUI and the desktop app read for the plan's default model.
     expect(Object.keys(result.body.data)).toEqual([
       "full_codemode",
       "mcp_apps",
       "env_secrets",
       "sidebar_multi_select",
-      "stackon_plan",
     ])
   }),
 )

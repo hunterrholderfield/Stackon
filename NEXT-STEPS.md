@@ -5,6 +5,19 @@ Last updated 2026-12-19 (footer link published and owner-verified; legal/docs re
 
 ## Start here
 
+### December 20 compatible-client release work
+
+Owner closed live Stripe task 1 and authorized task 2. Candidate **0.3.7/latest** removes the
+development-only `stackon_plan` gate while preserving authenticated subscription/disabled checks.
+Focused client tests, full lint/typecheck, changed-GUI lint, generated clients and targeted Rust
+compilation pass. Compiled Windows baseline CLI passed synthetic local device sign-in and
+active/suspended/recovered/ended/disabled lifecycle, model availability and two generation calls.
+Windows desktop build/package succeeds with bundled CLI 0.3.7. Desktop visual acceptance and
+hosted paid-client acceptance remain open; no owner service replacement. See
+`docs/plan-client-readiness.md` for exact evidence and remaining cross-platform publication work.
+Mobile's 65-test/Simulator build remains valid; upload waits for US-only availability confirmation.
+Google email, billing/sales flags and the unpublished paid-site draft are unchanged.
+
 ### Local payment-recovery work — December 19, 2026
 
 `plan-payment-recovery` branches from `stackon-plan@8bc5cc714b`, now merged with published main `6ffecb3d62`;

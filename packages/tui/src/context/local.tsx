@@ -217,7 +217,6 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
         }
 
         const plan = stackonPlanModel({
-          flag: data.location.flag("stackon_plan", location.ref),
           valid: isModelValid,
         })
         if (plan) return plan

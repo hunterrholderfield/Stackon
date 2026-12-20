@@ -9,7 +9,6 @@ import { HttpClient, HttpClientRequest, HttpClientResponse } from "effect/http"
 import { hostname } from "node:os"
 import { App } from "../../app.js"
 import { Credential } from "../../credential.js"
-import { Flag } from "../../flag.js"
 import { Integration } from "../../integration.js"
 import { StackonConsole } from "../../stackon-console.js"
 import { StackonPlanUsage } from "../../stackon-plan-usage.js"
@@ -136,10 +135,8 @@ export const StackonPlugin = define({
     )
 
     // The Stackon Plan provider follows this sign-in and is checked alongside the key sync.
-    const plan = (yield* Flag.enabled("stackon_plan"))
-      ? yield* StackonPlan.make(ctx, http, yield* StackonPlanUsage.Service)
-      : undefined
-    const refresh = plan ? Effect.all([sync, plan.check], { concurrency: 2, discard: true }) : sync
+    const plan = yield* StackonPlan.make(ctx, http, yield* StackonPlanUsage.Service)
+    const refresh = Effect.all([sync, plan.check], { concurrency: 2, discard: true })
 
     // Sync right after signing in (the new credential becomes active), at startup, and every 15 minutes.
     yield* ProviderRefresh.onSwitch(integrationID, refresh)

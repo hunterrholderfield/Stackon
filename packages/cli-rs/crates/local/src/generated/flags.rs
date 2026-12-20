@@ -20,7 +20,6 @@ pub const FLAGS: &[&str] = &[
     "compaction_jobs",
     "session_tools",
     "sqlite_fts",
-    "stackon_plan",
     "portkey",
     "browser_stream_tunnel",
     "rich_media",

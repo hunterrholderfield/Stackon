@@ -1,7 +1,45 @@
 # Stackon Plan client readiness
 
-Checked December 20, 2026. Preparation only; no client branch push, desktop release, site publication,
-production billing enablement or service replacement.
+## December 20 release-candidate update
+
+Owner closed launch task 1 and authorized task 2 (compatible clients). This update supersedes
+the historical preparation-only state below. Candidate version: **0.3.7**, channel **latest**.
+
+- Graduated `stackon_plan`: removed its registry/UI entry and provider, meter and default-model gates.
+  Console authentication, active subscription and server-side Plan enablement remain authoritative.
+  Configured/recent models retain priority; Medium is chosen only when the server offers it.
+- Updated existing core/provider, server-flag, app model-selection and TUI selection coverage.
+  Focused core (16), app (6), server (8) and TUI selection/usage suites passed.
+- `bun run check`, `bun run lint:changed origin/main`, rebrand (zero replacements) and
+  `git diff --check` passed. OpenAPI, TypeScript and Rust clients regenerated. Windows generators
+  used the existing temporary URL-path adapter; the normal Rust wrapper fails on Windows paths.
+- Targeted Rust `cargo check --locked` passed for `opencode-api-types`, `opencode-api`,
+  `opencode-plugin` and `opencode-local`.
+- Latest-channel Windows x64 and baseline CLI builds succeeded. The **compiled baseline executable**
+  completed local synthetic device authorization, no-plan → active → suspended → recovered →
+  ended → disabled transitions, retained suspended balances and model withdrawal/reappearance.
+  Active states offered Medium/High, excluded Background from the public picker, and completed two
+  synthetic gateway generations. No experimental flag override and no real provider spend.
+- The first smoke attempts exposed harness errors (stream draining, expecting hidden models in the
+  public list, then using a different Location from the stateless generation route). Correcting the
+  harness produced the passing run; no application workaround was added.
+- Passing evidence:
+  `%LOCALAPPDATA%\Temp\opencode\plan-packaged-91e182ac-0961-425d-b6b4-824038b6bf69\evidence.json`.
+  Runner: `plan-release-smoke.mjs` in the same approved temp root. All its processes were stopped.
+- Production-channel Windows desktop **build and unpacked package succeeded**, bundling CLI 0.3.7:
+  `dist/desktop/app/Stackon.exe`. Logs: approved-temp `plan-release-{check,build,desktop-build,desktop-pack}.log`.
+  The desktop executable has not been launched or visually accepted; GUI-control tools are unavailable
+  in this session. The owner's running app/service was not replaced.
+- Historical hosted real-Anthropic evidence is separate: see HQ `docs/plan-sandbox-results.md`.
+  This candidate smoke used only a localhost synthetic gateway, not a hosted paid account.
+- Production billing/sales remain disabled. Google email/DNS and the paid-site draft are untouched.
+
+Cross-platform release workflow, publication and real-device acceptance results must be recorded
+after execution. Mobile upload waits for owner confirmation of **United States only** availability.
+
+## Historical preparation record
+
+Checked December 20, 2026, before task 2 authorization. No release occurred in that preparation pass.
 
 ## Source and integration state
 
@@ -53,7 +91,7 @@ The app's existing service remained listening on port **28894**, PID 4724 at the
 
 - Console exposes `active | suspended | ended`. Only active offers Plan models. Suspension keeps the
   meter, usage and Manage plan link without permitting credit spending; the gateway remains authoritative
-  for cached model requests. The existing `stackon_plan` release flag still controls availability.
+   for cached model requests. The former `stackon_plan` release gate was removed in the update above.
 - `thisMonth`/`usedThisMonth` are legacy wire names for the **billing period**, not the calendar month.
   Keep the approved **Stackon Plan / Base / Plus / Pro** names and existing client design.
 - Manage plan opens Console's `/console/plan`. Renewal assent, initial subscription/price-change consent,

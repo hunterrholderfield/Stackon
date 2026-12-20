@@ -21972,9 +21972,6 @@
               "sqlite_fts": {
                 "type": "boolean"
               },
-              "stackon_plan": {
-                "type": "boolean"
-              },
               "portkey": {
                 "type": "boolean"
               },

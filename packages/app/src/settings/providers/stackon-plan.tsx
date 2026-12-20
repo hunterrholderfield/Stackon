@@ -1,6 +1,5 @@
 // Stackon-only (not in upstream): the Stackon Plan's usage meter in Settings > Providers. It shows only when the server
-// has plan usage for the location: its `stackon_plan` flag is on and the install's Stackon Console sign-in has an
-// active or suspended plan, so nothing here reads the flag.
+// has plan usage for the location: the install's Stackon Console sign-in has an active or suspended plan.
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { createEffect, createMemo, For, on, onCleanup, Show } from "solid-js"

@@ -38,8 +38,6 @@ export const registry = {
     "Let sessions create independent sessions with opencode.session.create and send prompts to other top-level sessions with opencode.session.prompt, for cross-session work the user asks for.",
   sqlite_fts:
     "Build an SQLite full-text index of session titles and message text in the background, and enable the opencode.session.search and opencode.session.read tools. The index covers every session in the database and starts while any loaded location enables it; SQLite keeps it current from then on, also after this is turned off.",
-  stackon_plan:
-    "Offer the Stackon provider (Thinking: Medium and High) to installs signed in to Stackon Console with an active Stackon Plan, which runs Claude through the Console's gateway on the subscriber's plan credits instead of an API key.",
   portkey:
     "Offer Portkey in /connect and load the models a Portkey API key can use from its Model Catalog, with limits, capabilities and prices from models.dev.",
   browser_stream_tunnel:
@@ -56,7 +54,7 @@ export const registry = {
 export type Key = keyof typeof registry
 
 /** Flags the server reports to clients at `GET /api/experimental/flag`, so they can adapt their UI. */
-export const ui: readonly Key[] = ["full_codemode", "mcp_apps", "env_secrets", "sidebar_multi_select", "stackon_plan"]
+export const ui: readonly Key[] = ["full_codemode", "mcp_apps", "env_secrets", "sidebar_multi_select"]
 
 export const optInOnly: ReadonlySet<Key> = new Set(["todo", "codemode_wait", "env_secrets", "model_speeds"])
 

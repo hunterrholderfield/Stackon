@@ -170,8 +170,8 @@ export function DialogUsage() {
 
 /**
  * Stackon-only (not in upstream): usage of the active or suspended plan for this location's Console sign-in.
- * The server answers null without asking Console while its `stackon_plan` flag is off. Credits move with every
- * request, so it reloads each time it is opened; `loading` holds until that reload answers or fails, since what was
+ * Credits move with every request, so it reloads each time it is opened;
+ * `loading` holds until that reload answers or fails, since what was
  * loaded before may say there is no plan when there is one now.
  */
 function useStackonPlanUsage() {

@@ -127,8 +127,8 @@ function fixture(
     agents?: Agent[]
     config?: ConfigModel
     preferred?: string
-    // Stackon-only: the server offers the Stackon Plan provider, with its `stackon_plan` flag on or off.
-    plan?: { flag: boolean }
+    // Stackon-only: the server offers the Stackon Plan provider for an active subscriber.
+    plan?: boolean
   } = {},
 ) {
   const directory = `/selection-test/${crypto.randomUUID()}`
@@ -200,7 +200,6 @@ function fixture(
     data: {
       session: { get: (id: string) => state.sessions[id] },
       location: {
-        flag: (name: string) => name === "stackon_plan" && input.plan?.flag === true,
         agent: { list: () => state.agents, sync: async () => undefined },
         config: {
           list: () => (state.configLoaded ? [{ type: "document", info: { model: state.config } }] : undefined),
@@ -562,7 +561,7 @@ test("sessions without a selection fall through agent, global, recent, and conne
 
 // Stackon-only: Thinking: Medium comes after the user's configured and recent models, before the connected default.
 test("a new Stackon Plan user starts on Thinking: Medium in sessions and drafts", () => {
-  const f = fixture({ plan: { flag: true } })
+  const f = fixture({ plan: true })
   const { local } = f.mount()
   expect(local.model.current()?.id).toBe("stackon-medium")
   f.setPreferences("recent", [key("b")])
@@ -570,12 +569,12 @@ test("a new Stackon Plan user starts on Thinking: Medium in sessions and drafts"
   f.set("config", "provider/c")
   expect(local.model.current()?.id).toBe("c")
 
-  const draft = fixture({ plan: { flag: true } })
+  const draft = fixture({ plan: true })
   draft.set("route", "id", undefined)
   const { composer } = draft.mount(true)
   expect(composer?.current()?.id).toBe("stackon-medium")
 
-  const off = fixture({ plan: { flag: false } })
+  const off = fixture({ plan: false })
   expect(off.mount().local.model.current()?.id).toBe("a")
 })
 

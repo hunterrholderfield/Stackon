@@ -21,19 +21,10 @@ import { expect } from "bun:test"
 import { Effect, Layer, Schedule, Stream } from "effect"
 import { Socket } from "effect/socket"
 import { testEffect } from "../lib/effect"
-import { makePluginTestLayer, PluginTestLayer } from "./fixture"
+import { PluginTestLayer } from "./fixture"
 
 const transport = SessionModelTransport.layer.pipe(Layer.provide(Socket.layerWebSocketConstructorGlobal))
 const it = testEffect(Layer.merge(PluginTestLayer, transport))
-// The usage meter reads the location's own flags, not the ones the plugin is started with here.
-const withPlanFlag = testEffect(
-  Layer.merge(
-    makePluginTestLayer(undefined, undefined, [
-      Flag.node.replace(Flag.testLayer([], { app: { channel: "dev" }, overrides: "stackon_plan" })),
-    ]),
-    transport,
-  ),
-)
 const integrationID = Integration.ID.make("stackon")
 const token = "stk_dev_token"
 
@@ -130,7 +121,7 @@ const consoleServer = Effect.acquireRelease(
 )
 
 const fixture = Effect.fn(function* (
-  options: { flag?: string; signedIn?: boolean; plan?: "active" | "ended" | "never" } = {},
+  options: { signedIn?: boolean; plan?: "active" | "ended" | "never" } = {},
 ) {
   const fake = yield* consoleServer
   fake.state.plan = options.plan ?? "active"
@@ -149,7 +140,7 @@ const fixture = Effect.fn(function* (
   const signedIn = options.signedIn === false ? undefined : yield* signIn
   const plugin = yield* Plugin.Service
   yield* StackonPlugin.effect(yield* PluginHost.make(plugin, "test")).pipe(
-    Effect.provide(Flag.testLayer([], { app: { channel: "dev" }, overrides: options.flag ?? "stackon_plan" })),
+    Effect.provide(Flag.testLayer([], { app: { channel: "latest" } })),
   )
   return { ...fake, signIn, signedIn }
 })
@@ -310,13 +301,13 @@ it.live("checks the plan when the install signs in", () =>
   }),
 )
 
-it.live("stays off unless its flag is on", () =>
+it.live("offers an active plan in release builds without an experimental opt-in", () =>
   Effect.gen(function* () {
-    const test = yield* fixture({ flag: "-stackon_plan" })
-    // The key sync still runs; the plan check would run alongside it.
+    const test = yield* fixture()
+    yield* shown
     yield* eventually(Effect.sync(() => test.state.keyRequests).pipe(Effect.filterOrFail((count) => count > 0)))
-    expect(test.state.usageRequests).toBe(0)
-    expect(yield* offered).toBe(false)
+    expect(test.state.usageRequests).toBeGreaterThan(0)
+    expect(yield* offered).toBe(true)
     const integrations = yield* Integration.Service
     expect((yield* integrations.get(integrationID))?.name).toBe("Stackon Console")
   }),
@@ -431,7 +422,7 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
 
 // Seen in the first desktop trial: signed in, then subscribed on the website, and the plan's models only appeared at
 // the next 15-minute check although the usage meter already showed the plan.
-withPlanFlag.live("offers the plan as soon as the usage meter reads that it started", () =>
+it.live("offers the plan as soon as the usage meter reads that it started", () =>
   Effect.gen(function* () {
     const test = yield* fixture({ plan: "never" })
     yield* eventually(Effect.sync(() => test.state.usageRequests).pipe(Effect.filterOrFail((count) => count > 0)))

@@ -414,7 +414,7 @@ export const { use: useLocal, provider: LocalProvider } = createSimpleContext({
 
     // Stackon-only: a new Stackon Plan user starts on Thinking: Medium instead of the first listed model.
     const planModel = () =>
-      stackonPlanModel({ flag: data.location.flag("stackon_plan", { directory: directory() }), valid: validModel })
+      stackonPlanModel({ valid: validModel })
 
     const fallback = createMemo(() => firstModel(configuredModel, recentModel, planModel, defaultModel))
 

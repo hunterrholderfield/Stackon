@@ -144,7 +144,6 @@ export function createComposerModelSelection(input: {
   agent: () => { name: string; model?: ModelKey; variant?: string } | undefined
 }) {
   const sdk = useWorkspaceLocation()
-  const data = useData()
   const models = useModels()
   const local = useLocal()
   const prompt = useComposerState()
@@ -175,7 +174,7 @@ export function createComposerModelSelection(input: {
   const recent = () => models.recent.list().find(valid)
 
   // Stackon-only: a new Stackon Plan user starts on Thinking: Medium instead of the first listed model.
-  const plan = () => stackonPlanModel({ flag: data.location.flag("stackon_plan", { directory: sdk().directory }), valid })
+  const plan = () => stackonPlanModel({ valid })
 
   const fallback = () =>
     providers.connected().flatMap((provider) => {
