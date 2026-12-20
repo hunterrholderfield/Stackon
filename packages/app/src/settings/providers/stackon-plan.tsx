@@ -1,6 +1,6 @@
 // Stackon-only (not in upstream): the Stackon Plan's usage meter in Settings > Providers. It shows only when the server
 // has plan usage for the location: its `stackon_plan` flag is on and the install's Stackon Console sign-in has an
-// active plan. Otherwise the server answers null without asking Console, so nothing here reads the flag.
+// active or suspended plan, so nothing here reads the flag.
 import { Button } from "@opencode/ui/button"
 import { Icon } from "@opencode/ui/icon"
 import { createEffect, createMemo, For, on, onCleanup, Show } from "solid-js"
@@ -63,6 +63,7 @@ export function StackonPlanSection(props: { directory: string | undefined }) {
 
   createEffect(on(location, load))
   onCleanup(data.on("session.execution.succeeded", () => load(location())))
+  onCleanup(data.on("session.execution.failed", () => load(location())))
 
   const view = createMemo(() => {
     const info = data.location.usage.plan.info(location())
@@ -98,9 +99,9 @@ export function StackonPlanSection(props: { directory: string | undefined }) {
             <SettingsRow
               title={language.t("settings.providers.plan.name", { plan: plan().plan })}
               description={
-                plan().overdueUntil === undefined
-                  ? language.t("settings.providers.plan.renews", { date: date(plan().renewsAt) })
-                  : language.t("settings.providers.plan.overdue", { date: date(plan().overdueUntil ?? 0) })
+                plan().suspended
+                  ? language.t("settings.providers.plan.suspended")
+                  : language.t("settings.providers.plan.renews", { date: date(plan().renewsAt) })
               }
             >
               <Button size="normal" variant="neutral" onClick={() => platform.openExternal(plan().manageURL)}>
@@ -109,12 +110,16 @@ export function StackonPlanSection(props: { directory: string | undefined }) {
               </Button>
             </SettingsRow>
             <SettingsRow
-              title={language.t("settings.providers.plan.available.title")}
+              title={language.t(
+                plan().suspended ? "settings.providers.plan.balance" : "settings.providers.plan.available.title",
+              )}
               description={
                 <div class="flex flex-col gap-2 pt-1">
                   <Meter fill={plan().fill} empty={plan().empty} />
                   <span>
-                    {plan().empty
+                    {plan().suspended
+                      ? language.t("settings.providers.plan.retained")
+                      : plan().empty
                       ? language.t("settings.providers.plan.available.empty")
                       : language.t("settings.providers.plan.available.description", {
                           percent: Math.round(plan().fill * 100),

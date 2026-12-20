@@ -560,6 +560,13 @@ pub fn experimental_session_export(input: &ExperimentalSessionExportInput) -> Ca
     call
 }
 
+/// `DELETE /api/experimental/session/:sessionID/model` (`model.clear`)
+pub fn experimental_session_model_clear(input: &ExperimentalSessionModelClearInput) -> Call<()> {
+    let mut call = Call::new("DELETE", String::new(), Reply::Empty, 204, &[400, 401, 404]);
+    call.path = format!("/api/experimental/session/{}/model", call.param(&input.session_id));
+    call
+}
+
 /// `POST /api/experimental/session/:sessionID/skill` (`skill`)
 pub fn experimental_session_skill(input: &ExperimentalSessionSkillInput) -> Call<()> {
     let mut call = Call::new("POST", String::new(), Reply::Empty, 204, &[400, 401, 404, 409, 502]);
@@ -2213,6 +2220,20 @@ pub fn experimental_push_settings_set(
     call
 }
 
+/// `GET /api/experimental/pairing/requests` (`pairing.list`)
+pub fn experimental_pairing_list() -> Call<ExperimentalPairingListOutput> {
+    Call::new("GET", "/api/experimental/pairing/requests".to_owned(), Reply::Data, 200, &[400, 401])
+}
+
+/// `POST /api/experimental/pairing/requests/:id` (`pairing.answer`)
+pub fn experimental_pairing_answer(input: &ExperimentalPairingAnswerInput) -> Call<()> {
+    let mut call = Call::new("POST", String::new(), Reply::Empty, 204, &[400, 401, 404, 409, 503]);
+    call.path = format!("/api/experimental/pairing/requests/{}", call.param(&input.id));
+    call.object();
+    call.field("approve", &input.approve);
+    call
+}
+
 /// `POST /api/experimental/space/write` (`space.write`)
 pub fn experimental_space_write(input: &ExperimentalSpaceWriteInput) -> Call<ExperimentalSpaceWriteOutput> {
     let mut call = Call::new("POST", "/api/experimental/space/write".to_owned(), Reply::Json, 200, &[400, 401]);
@@ -2499,6 +2520,15 @@ pub fn websearch_query(input: &WebsearchQueryInput) -> Call<WebsearchQueryOutput
 pub fn experimental_usage_limits(input: &ExperimentalUsageLimitsInput) -> Call<ExperimentalUsageLimitsOutput> {
     let mut call =
         Call::new("GET", "/api/experimental/usage/limits".to_owned(), Reply::Json, 200, &[400, 401, 404, 503]);
+    if let Some(value) = &input.location {
+        call.query("location", value);
+    }
+    call
+}
+
+/// `GET /api/experimental/usage/plan` (`plan`)
+pub fn experimental_usage_plan(input: &ExperimentalUsagePlanInput) -> Call<ExperimentalUsagePlanOutput> {
+    let mut call = Call::new("GET", "/api/experimental/usage/plan".to_owned(), Reply::Json, 200, &[400, 401, 404, 503]);
     if let Some(value) = &input.location {
         call.query("location", value);
     }
@@ -2845,6 +2875,12 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
             Ok(experimental_session_export(&ExperimentalSessionExportInput {
                 session_id: field(input, "sessionID")?,
                 sanitize: field(input, "sanitize")?,
+            })
+            .cast())
+        })()),
+        "experimental.session.model.clear" => Some((|| {
+            Ok(experimental_session_model_clear(&ExperimentalSessionModelClearInput {
+                session_id: field(input, "sessionID")?,
             })
             .cast())
         })()),
@@ -3686,6 +3722,14 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
             })
             .cast())
         })()),
+        "experimental.pairing.list" => Some((|| Ok(experimental_pairing_list().cast()))()),
+        "experimental.pairing.answer" => Some((|| {
+            Ok(experimental_pairing_answer(&ExperimentalPairingAnswerInput {
+                id: field(input, "id")?,
+                approve: field(input, "approve")?,
+            })
+            .cast())
+        })()),
         "experimental.space.write" => Some((|| {
             Ok(experimental_space_write(&ExperimentalSpaceWriteInput { changes: field(input, "changes")? }).cast())
         })()),
@@ -3809,6 +3853,9 @@ pub fn probe(name: &str, input: &serde_json::Value) -> Option<Result<Call<serde_
         })()),
         "experimental.usage.limits" => Some((|| {
             Ok(experimental_usage_limits(&ExperimentalUsageLimitsInput { location: field(input, "location")? }).cast())
+        })()),
+        "experimental.usage.plan" => Some((|| {
+            Ok(experimental_usage_plan(&ExperimentalUsagePlanInput { location: field(input, "location")? }).cast())
         })()),
         "experimental.flag.get" => Some((|| {
             Ok(experimental_flag_get(&ExperimentalFlagGetInput { location: field(input, "location")? }).cast())

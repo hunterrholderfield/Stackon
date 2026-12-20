@@ -93,7 +93,7 @@ it.effect("reads an active plan's credits and usage from the Console the install
     const usage = yield* read(signedIn, () => Response.json(body), { requests })
 
     expect(usage).toEqual({
-      plan: { id: "base", name: "Base", periodEnd: Date.parse("2027-01-11T00:00:00Z") },
+      plan: { id: "base", name: "Base", status: "active", periodEnd: Date.parse("2027-01-11T00:00:00Z") },
       credits: {
         available: 1234.56,
         thisPeriod: 800,
@@ -110,17 +110,19 @@ it.effect("reads an active plan's credits and usage from the Console the install
   }),
 )
 
-it.effect("keeps the payment grace date, and leaves out an expiry when no credits are left to expire", () =>
+it.effect("retains a suspended summary and leaves out an expiry when no credits are left to expire", () =>
   Effect.gen(function* () {
     const usage = yield* read(signedIn, () =>
       Response.json({
         ...body,
-        plan: { ...body.plan, graceUntil: "2027-01-14T00:00:00Z" },
+        plan: { ...body.plan, status: "suspended" },
         credits: { available: 0, thisMonth: 0, carriedOver: 0, topUps: 0, nextExpiry: null },
       }),
     )
 
-    expect(usage?.plan.graceUntil).toBe(Date.parse("2027-01-14T00:00:00Z"))
+    expect(usage?.plan.status).toBe("suspended")
+    expect(usage?.used).toEqual(body.usedThisMonth)
+    expect(usage?.manageURL).toBe(body.manageUrl)
     expect(usage?.credits).toEqual({ available: 0, thisPeriod: 0, carriedOver: 0, topUps: 0 })
   }),
 )

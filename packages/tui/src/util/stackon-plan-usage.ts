@@ -26,14 +26,14 @@ export function planUsage(info: StackonPlanUsageInfo) {
 
   return {
     plan: `${info.plan.name} plan`,
-    /** No credits left: requests are refused until an upgrade, a top-up or the renewal. */
-    empty: available < 1,
-    available: `${left(available)} credits available`,
+    /** Exhausted active plan. Suspension instead directs the person to payment recovery. */
+    empty: available < 1 && info.plan.status === "active",
+    available: `${left(available)} ${info.plan.status === "suspended" ? "credits retained (paid access paused)" : "credits available"}`,
     status:
-      info.plan.graceUntil === undefined
-        ? `Renews ${day(info.plan.periodEnd)}`
-        : `Payment overdue. Your plan works until ${day(info.plan.graceUntil)}.`,
-    overdue: info.plan.graceUntil !== undefined,
+      info.plan.status === "suspended"
+        ? "Paid access is paused. Manage your plan to check its status, update payment and retry any unpaid invoice. Free Console management remains available."
+        : `Renews ${day(info.plan.periodEnd)}`,
+    overdue: info.plan.status === "suspended",
     credits,
     used: [
       { label: "Thinking: Medium", value: used(info.used.medium) },

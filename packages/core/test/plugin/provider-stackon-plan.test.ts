@@ -84,7 +84,7 @@ const consoleServer = Effect.acquireRelease(
   Effect.sync(() => {
     const state = {
       // "never": the account never had a plan (`plan: null`).
-      plan: "active" as "active" | "ended" | "never",
+      plan: "active" as "active" | "suspended" | "ended" | "never",
       usageRequests: 0,
       keyRequests: 0,
       messages: [] as { url: string; headers: Headers; body: Record<string, unknown> }[],
@@ -423,7 +423,7 @@ it.live("explains plan errors, and hides the provider when the plan has ended", 
     test.state.plan = "ended"
     const ended = yield* send(StackonPlan.medium).pipe(Effect.flip)
     expect(ended.message).toBe(
-      "Your Stackon plan isn't active. Subscribe or renew it at https://stackon.test/console/plan?from=app, or choose another model.",
+      "Your Stackon plan isn't active. Manage your plan at https://stackon.test/console/plan?from=app to check its status, update payment and retry an unpaid invoice, or choose another model. Free Console management remains available.",
     )
     yield* hidden
   }),
@@ -441,6 +441,25 @@ withPlanFlag.live("offers the plan as soon as the usage meter reads that it star
     const usage = yield* StackonPlanUsage.Service
     expect(yield* usage.get()).toMatchObject({ plan: { id: "base" } })
     yield* shown
+
+    test.state.plan = "suspended"
+    expect(yield* usage.get()).toMatchObject({
+      plan: { status: "suspended" },
+      credits: { available: 1234.56 },
+    })
+    yield* hidden
+
+    test.state.plan = "active"
+    yield* usage.get()
+    yield* shown
+
+    // A cached model request receives the compatible refusal and refreshes availability.
+    test.state.plan = "suspended"
+    const suspended = yield* send(StackonPlan.medium).pipe(Effect.flip)
+    if (!(suspended instanceof AIError)) return yield* Effect.die(suspended)
+    expect(suspended.message).toContain("update payment and retry an unpaid invoice")
+    expect(suspended.isRetryable).toBe(false)
+    yield* hidden
 
     // And the other way: the meter reading that the plan ended hides the models without waiting either.
     test.state.plan = "ended"

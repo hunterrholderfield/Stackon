@@ -40,10 +40,10 @@ const request = (get: StackonPlanUsage.Interface["get"]) =>
     return { status: response.status, body: yield* Effect.promise(() => response.json()) }
   })
 
-it.live("returns the usage of the Stackon Plan a location's Console sign-in has", () =>
+it.live("returns a suspended plan's retained balance and usage", () =>
   Effect.gen(function* () {
     const usage: StackonPlanUsage.Info = {
-      plan: { id: "base", name: "Base", periodEnd: 1799625600000, graceUntil: 1799884800000 },
+      plan: { id: "base", name: "Base", status: "suspended", periodEnd: 1799625600000 },
       credits: {
         available: 1234.56,
         thisPeriod: 800,
@@ -61,7 +61,7 @@ it.live("returns the usage of the Stackon Plan a location's Console sign-in has"
   }),
 )
 
-it.live("returns null for a location without an active Stackon Plan", () =>
+it.live("returns null for a location without an active or suspended Stackon Plan", () =>
   Effect.gen(function* () {
     const result = yield* request(() => Effect.succeed(undefined))
 

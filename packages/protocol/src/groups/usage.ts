@@ -36,7 +36,7 @@ export const UsageGroup = HttpApiGroup.make("server.usage")
           identifier: "experimental.usage.plan",
           summary: "Get Stackon plan usage",
           description:
-            "Return the credits and this billing period's usage of the active Stackon Plan the location's Stackon Console sign-in has, or null when it has none. Experimental: may change without compatibility guarantees.",
+            "Return credits and usage for the location's active or payment-suspended Stackon Plan, or null when it has none or the plan has ended. Only active plans may spend credits. Experimental: may change without compatibility guarantees.",
         }),
       ),
   )

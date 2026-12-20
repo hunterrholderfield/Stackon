@@ -1194,6 +1194,17 @@ pub struct SessionMessageModelSelected {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct SessionMessageModelCleared {
+    pub id: SessionMessageID,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<IndexMap<String, serde_json::Value>>,
+    pub time: SessionInboxUserTime,
+    pub r#type: tag::ModelCleared,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub previous: Option<ModelRef>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
 pub struct SessionMessageLocationSwitchedPrevious {
     pub location: LocationPublicRef,
     #[serde(rename = "projectID", default, skip_serializing_if = "Option::is_none")]
@@ -1871,6 +1882,7 @@ pub struct SessionMessageIdle {
 pub enum SessionMessageInfo {
     AgentSwitched(SessionMessageAgentSelected),
     ModelSwitched(SessionMessageModelSelected),
+    ModelCleared(SessionMessageModelCleared),
     LocationSwitched(SessionMessageLocationSwitched),
     User(SessionMessageUser),
     Synthetic(SessionMessageSynthetic),
@@ -1895,6 +1907,7 @@ impl SessionMessageInfo {
         match raw.field("type").as_str() {
             Some("agent-switched") => raw.variant().map(Self::AgentSwitched),
             Some("model-switched") => raw.variant().map(Self::ModelSwitched),
+            Some("model-cleared") => raw.variant().map(Self::ModelCleared),
             Some("location-switched") => raw.variant().map(Self::LocationSwitched),
             Some("user") => raw.variant().map(Self::User),
             Some("synthetic") => raw.variant().map(Self::Synthetic),
@@ -1915,6 +1928,7 @@ impl SessionMessageInfo {
         match self {
             Self::AgentSwitched(value) => value.r#type.as_str(),
             Self::ModelSwitched(value) => value.r#type.as_str(),
+            Self::ModelCleared(value) => value.r#type.as_str(),
             Self::LocationSwitched(value) => value.r#type.as_str(),
             Self::User(value) => value.r#type.as_str(),
             Self::Synthetic(value) => value.r#type.as_str(),
@@ -1933,6 +1947,7 @@ impl SessionMessageInfo {
         match self {
             Self::AgentSwitched(value) => value.id.as_str(),
             Self::ModelSwitched(value) => value.id.as_str(),
+            Self::ModelCleared(value) => value.id.as_str(),
             Self::LocationSwitched(value) => value.id.as_str(),
             Self::User(value) => value.id.as_str(),
             Self::Synthetic(value) => value.id.as_str(),
@@ -1951,6 +1966,7 @@ impl SessionMessageInfo {
         match self {
             Self::AgentSwitched(value) => value.metadata.as_ref(),
             Self::ModelSwitched(value) => value.metadata.as_ref(),
+            Self::ModelCleared(value) => value.metadata.as_ref(),
             Self::LocationSwitched(value) => value.metadata.as_ref(),
             Self::User(value) => value.metadata.as_ref(),
             Self::Synthetic(value) => value.metadata.as_ref(),
@@ -1969,6 +1985,7 @@ impl SessionMessageInfo {
         match self {
             Self::AgentSwitched(value) => value.time.created,
             Self::ModelSwitched(value) => value.time.created,
+            Self::ModelCleared(value) => value.time.created,
             Self::LocationSwitched(value) => value.time.created,
             Self::User(value) => value.time.created,
             Self::Synthetic(value) => value.time.created,
@@ -1990,6 +2007,7 @@ impl SessionMessageInfo {
             Self::AgentSwitched(value) => Some(value.agent.as_str()),
             Self::Assistant(value) => Some(value.agent.as_str()),
             Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2008,6 +2026,7 @@ impl SessionMessageInfo {
             Self::ModelSwitched(value) => Some(&value.model),
             Self::Assistant(value) => Some(&value.model),
             Self::AgentSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2026,6 +2045,7 @@ impl SessionMessageInfo {
             Self::ModelSwitched(value) => Some(value.model.id.as_str()),
             Self::Assistant(value) => Some(value.model.id.as_str()),
             Self::AgentSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2044,6 +2064,7 @@ impl SessionMessageInfo {
             Self::ModelSwitched(value) => Some(value.model.provider_id.as_str()),
             Self::Assistant(value) => Some(value.model.provider_id.as_str()),
             Self::AgentSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2062,6 +2083,7 @@ impl SessionMessageInfo {
             Self::ModelSwitched(value) => value.model.variant.as_deref(),
             Self::Assistant(value) => value.model.variant.as_deref(),
             Self::AgentSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2083,6 +2105,7 @@ impl SessionMessageInfo {
             Self::Skill(value) => Some(value.text.as_str()),
             Self::AgentSwitched(_)
             | Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::Shell(_)
             | Self::Assistant(_)
@@ -2099,6 +2122,7 @@ impl SessionMessageInfo {
             Self::System(value) => value.description.as_deref(),
             Self::AgentSwitched(_)
             | Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Skill(_)
@@ -2117,6 +2141,7 @@ impl SessionMessageInfo {
             Self::Compaction(value) => value.cost(),
             Self::AgentSwitched(_)
             | Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2135,6 +2160,7 @@ impl SessionMessageInfo {
             Self::Compaction(value) => value.tokens(),
             Self::AgentSwitched(_)
             | Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -2153,6 +2179,7 @@ impl SessionMessageInfo {
             Self::Idle(value) => value.error.as_ref(),
             Self::AgentSwitched(_)
             | Self::ModelSwitched(_)
+            | Self::ModelCleared(_)
             | Self::LocationSwitched(_)
             | Self::User(_)
             | Self::Synthetic(_)
@@ -3119,6 +3146,12 @@ pub struct SessionTransferData {
 /// Output of `Client::experimental_session_export`.
 pub type ExperimentalSessionExportOutput = SessionTransferData;
 
+/// Input of `Client::experimental_session_model_clear`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalSessionModelClearInput {
+    pub session_id: SessionID,
+}
+
 /// Input of `Client::experimental_session_skill`.
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct ExperimentalSessionSkillInput {
@@ -3539,6 +3572,27 @@ pub struct SessionModelSelected {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<LocationRef>,
     pub data: SessionModelSelectedData,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct SessionModelClearedData {
+    #[serde(rename = "sessionID")]
+    pub session_id: SessionID,
+    pub previous: ModelRef,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct SessionModelCleared {
+    pub id: EventID,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub created: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<IndexMap<String, serde_json::Value>>,
+    pub r#type: tag::SessionModelCleared,
+    pub durable: SessionCreatedDurable,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<LocationRef>,
+    pub data: SessionModelClearedData,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
@@ -4806,6 +4860,7 @@ pub enum SessionEventDurable {
     SessionCreated(SessionCreated),
     SessionAgentSelected(SessionAgentSelected),
     SessionModelSelected(SessionModelSelected),
+    SessionModelCleared(SessionModelCleared),
     SessionMoved(SessionMoved),
     SessionRenamed(SessionRenamed),
     SessionMetadataUpdated(SessionMetadataUpdated),
@@ -4868,6 +4923,7 @@ impl SessionEventDurable {
             Some("session.created") => raw.variant().map(Self::SessionCreated),
             Some("session.agent.selected") => raw.variant().map(Self::SessionAgentSelected),
             Some("session.model.selected") => raw.variant().map(Self::SessionModelSelected),
+            Some("session.model.cleared") => raw.variant().map(Self::SessionModelCleared),
             Some("session.moved") => raw.variant().map(Self::SessionMoved),
             Some("session.renamed") => raw.variant().map(Self::SessionRenamed),
             Some("session.metadata.updated") => raw.variant().map(Self::SessionMetadataUpdated),
@@ -4926,6 +4982,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.r#type.as_str(),
             Self::SessionAgentSelected(value) => value.r#type.as_str(),
             Self::SessionModelSelected(value) => value.r#type.as_str(),
+            Self::SessionModelCleared(value) => value.r#type.as_str(),
             Self::SessionMoved(value) => value.r#type.as_str(),
             Self::SessionRenamed(value) => value.r#type.as_str(),
             Self::SessionMetadataUpdated(value) => value.r#type.as_str(),
@@ -4982,6 +5039,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.id.as_str(),
             Self::SessionAgentSelected(value) => value.id.as_str(),
             Self::SessionModelSelected(value) => value.id.as_str(),
+            Self::SessionModelCleared(value) => value.id.as_str(),
             Self::SessionMoved(value) => value.id.as_str(),
             Self::SessionRenamed(value) => value.id.as_str(),
             Self::SessionMetadataUpdated(value) => value.id.as_str(),
@@ -5038,6 +5096,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.created,
             Self::SessionAgentSelected(value) => value.created,
             Self::SessionModelSelected(value) => value.created,
+            Self::SessionModelCleared(value) => value.created,
             Self::SessionMoved(value) => value.created,
             Self::SessionRenamed(value) => value.created,
             Self::SessionMetadataUpdated(value) => value.created,
@@ -5094,6 +5153,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.metadata.as_ref(),
             Self::SessionAgentSelected(value) => value.metadata.as_ref(),
             Self::SessionModelSelected(value) => value.metadata.as_ref(),
+            Self::SessionModelCleared(value) => value.metadata.as_ref(),
             Self::SessionMoved(value) => value.metadata.as_ref(),
             Self::SessionRenamed(value) => value.metadata.as_ref(),
             Self::SessionMetadataUpdated(value) => value.metadata.as_ref(),
@@ -5150,6 +5210,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.durable.aggregate_id.as_str(),
             Self::SessionAgentSelected(value) => value.durable.aggregate_id.as_str(),
             Self::SessionModelSelected(value) => value.durable.aggregate_id.as_str(),
+            Self::SessionModelCleared(value) => value.durable.aggregate_id.as_str(),
             Self::SessionMoved(value) => value.durable.aggregate_id.as_str(),
             Self::SessionRenamed(value) => value.durable.aggregate_id.as_str(),
             Self::SessionMetadataUpdated(value) => value.durable.aggregate_id.as_str(),
@@ -5208,6 +5269,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.durable.seq,
             Self::SessionAgentSelected(value) => value.durable.seq,
             Self::SessionModelSelected(value) => value.durable.seq,
+            Self::SessionModelCleared(value) => value.durable.seq,
             Self::SessionMoved(value) => value.durable.seq,
             Self::SessionRenamed(value) => value.durable.seq,
             Self::SessionMetadataUpdated(value) => value.durable.seq,
@@ -5266,6 +5328,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.durable.version,
             Self::SessionAgentSelected(value) => value.durable.version,
             Self::SessionModelSelected(value) => value.durable.version,
+            Self::SessionModelCleared(value) => value.durable.version,
             Self::SessionMoved(value) => value.durable.version,
             Self::SessionRenamed(value) => value.durable.version,
             Self::SessionMetadataUpdated(value) => value.durable.version,
@@ -5324,6 +5387,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.location.as_ref(),
             Self::SessionAgentSelected(value) => value.location.as_ref(),
             Self::SessionModelSelected(value) => value.location.as_ref(),
+            Self::SessionModelCleared(value) => value.location.as_ref(),
             Self::SessionMoved(value) => value.location.as_ref(),
             Self::SessionRenamed(value) => value.location.as_ref(),
             Self::SessionMetadataUpdated(value) => value.location.as_ref(),
@@ -5380,6 +5444,7 @@ impl SessionEventDurable {
             Self::SessionCreated(value) => value.data.session_id.as_str(),
             Self::SessionAgentSelected(value) => value.data.session_id.as_str(),
             Self::SessionModelSelected(value) => value.data.session_id.as_str(),
+            Self::SessionModelCleared(value) => value.data.session_id.as_str(),
             Self::SessionMoved(value) => value.data.session_id.as_str(),
             Self::SessionRenamed(value) => value.data.session_id.as_str(),
             Self::SessionMetadataUpdated(value) => value.data.session_id.as_str(),
@@ -5464,6 +5529,7 @@ impl SessionLogItem {
             Some("session.created")
             | Some("session.agent.selected")
             | Some("session.model.selected")
+            | Some("session.model.cleared")
             | Some("session.moved")
             | Some("session.renamed")
             | Some("session.metadata.updated")
@@ -5541,6 +5607,7 @@ literal_enum! {
 MessageListInputType {
     AgentSwitched => "agent-switched",
     ModelSwitched => "model-switched",
+    ModelCleared => "model-cleared",
     LocationSwitched => "location-switched",
     User => "user",
     Synthetic => "synthetic",
@@ -9612,6 +9679,58 @@ pub struct ExperimentalPushUpdated {
     pub data: ExperimentalPushUpdatedData,
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct ExperimentalPairingRequestedData {
+    pub id: String,
+    #[serde(rename = "phoneName")]
+    pub phone_name: String,
+    #[serde(rename = "createdAt")]
+    pub created_at: String,
+    #[serde(rename = "expiresAt")]
+    pub expires_at: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct ExperimentalPairingRequested {
+    pub id: EventID,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub created: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<IndexMap<String, serde_json::Value>>,
+    pub r#type: tag::ExperimentalPairingRequested,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<LocationRef>,
+    pub data: ExperimentalPairingRequestedData,
+}
+
+literal_enum! {
+/// `ConsolePairing.Outcome`
+ConsolePairingOutcome {
+    Approved => "approved",
+    Denied => "denied",
+    Expired => "expired",
+}
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ExperimentalPairingResolvedData {
+    pub id: String,
+    pub outcome: ConsolePairingOutcome,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct ExperimentalPairingResolved {
+    pub id: EventID,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub created: f64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub metadata: Option<IndexMap<String, serde_json::Value>>,
+    pub r#type: tag::ExperimentalPairingResolved,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub location: Option<LocationRef>,
+    pub data: ExperimentalPairingResolvedData,
+}
+
 /// Any value but `null`.
 pub type ArtifactUpdatedData = crate::de::NotNull;
 
@@ -10065,6 +10184,7 @@ pub enum V2Event {
     SessionCreated(SessionCreated),
     SessionAgentSelected(SessionAgentSelected),
     SessionModelSelected(SessionModelSelected),
+    SessionModelCleared(SessionModelCleared),
     SessionMoved(SessionMoved),
     SessionRenamed(SessionRenamed),
     SessionMetadataUpdated(SessionMetadataUpdated),
@@ -10142,6 +10262,8 @@ pub enum V2Event {
     FormCancelled(FormCancelled),
     WebsearchUpdated(WebsearchUpdated),
     ExperimentalPushUpdated(ExperimentalPushUpdated),
+    ExperimentalPairingRequested(ExperimentalPairingRequested),
+    ExperimentalPairingResolved(ExperimentalPairingResolved),
     ArtifactUpdated(ArtifactUpdated),
     EnvSecretUpdated(EnvSecretUpdated),
     SessionStatus(SessionStatusUpdated),
@@ -10185,6 +10307,7 @@ impl V2Event {
             Some("session.created") => raw.variant().map(Self::SessionCreated),
             Some("session.agent.selected") => raw.variant().map(Self::SessionAgentSelected),
             Some("session.model.selected") => raw.variant().map(Self::SessionModelSelected),
+            Some("session.model.cleared") => raw.variant().map(Self::SessionModelCleared),
             Some("session.moved") => raw.variant().map(Self::SessionMoved),
             Some("session.renamed") => raw.variant().map(Self::SessionRenamed),
             Some("session.metadata.updated") => raw.variant().map(Self::SessionMetadataUpdated),
@@ -10262,6 +10385,8 @@ impl V2Event {
             Some("form.cancelled") => raw.variant().map(Self::FormCancelled),
             Some("websearch.updated") => raw.variant().map(Self::WebsearchUpdated),
             Some("experimental.push.updated") => raw.variant().map(Self::ExperimentalPushUpdated),
+            Some("experimental.pairing.requested") => raw.variant().map(Self::ExperimentalPairingRequested),
+            Some("experimental.pairing.resolved") => raw.variant().map(Self::ExperimentalPairingResolved),
             Some("artifact.updated") => raw.variant().map(Self::ArtifactUpdated),
             Some("env_secret.updated") => raw.variant().map(Self::EnvSecretUpdated),
             Some("session.status") => raw.variant().map(Self::SessionStatus),
@@ -10301,6 +10426,7 @@ impl V2Event {
             Self::SessionCreated(value) => value.r#type.as_str(),
             Self::SessionAgentSelected(value) => value.r#type.as_str(),
             Self::SessionModelSelected(value) => value.r#type.as_str(),
+            Self::SessionModelCleared(value) => value.r#type.as_str(),
             Self::SessionMoved(value) => value.r#type.as_str(),
             Self::SessionRenamed(value) => value.r#type.as_str(),
             Self::SessionMetadataUpdated(value) => value.r#type.as_str(),
@@ -10378,6 +10504,8 @@ impl V2Event {
             Self::FormCancelled(value) => value.r#type.as_str(),
             Self::WebsearchUpdated(value) => value.r#type.as_str(),
             Self::ExperimentalPushUpdated(value) => value.r#type.as_str(),
+            Self::ExperimentalPairingRequested(value) => value.r#type.as_str(),
+            Self::ExperimentalPairingResolved(value) => value.r#type.as_str(),
             Self::ArtifactUpdated(value) => value.r#type.as_str(),
             Self::EnvSecretUpdated(value) => value.r#type.as_str(),
             Self::SessionStatus(value) => value.r#type.as_str(),
@@ -10415,6 +10543,7 @@ impl V2Event {
             Self::SessionCreated(value) => value.id.as_str(),
             Self::SessionAgentSelected(value) => value.id.as_str(),
             Self::SessionModelSelected(value) => value.id.as_str(),
+            Self::SessionModelCleared(value) => value.id.as_str(),
             Self::SessionMoved(value) => value.id.as_str(),
             Self::SessionRenamed(value) => value.id.as_str(),
             Self::SessionMetadataUpdated(value) => value.id.as_str(),
@@ -10492,6 +10621,8 @@ impl V2Event {
             Self::FormCancelled(value) => value.id.as_str(),
             Self::WebsearchUpdated(value) => value.id.as_str(),
             Self::ExperimentalPushUpdated(value) => value.id.as_str(),
+            Self::ExperimentalPairingRequested(value) => value.id.as_str(),
+            Self::ExperimentalPairingResolved(value) => value.id.as_str(),
             Self::ArtifactUpdated(value) => value.id.as_str(),
             Self::EnvSecretUpdated(value) => value.id.as_str(),
             Self::SessionStatus(value) => value.id.as_str(),
@@ -10529,6 +10660,7 @@ impl V2Event {
             Self::SessionCreated(value) => Some(value.created),
             Self::SessionAgentSelected(value) => Some(value.created),
             Self::SessionModelSelected(value) => Some(value.created),
+            Self::SessionModelCleared(value) => Some(value.created),
             Self::SessionMoved(value) => Some(value.created),
             Self::SessionRenamed(value) => Some(value.created),
             Self::SessionMetadataUpdated(value) => Some(value.created),
@@ -10606,6 +10738,8 @@ impl V2Event {
             Self::FormCancelled(value) => Some(value.created),
             Self::WebsearchUpdated(value) => Some(value.created),
             Self::ExperimentalPushUpdated(value) => Some(value.created),
+            Self::ExperimentalPairingRequested(value) => Some(value.created),
+            Self::ExperimentalPairingResolved(value) => Some(value.created),
             Self::ArtifactUpdated(value) => Some(value.created),
             Self::EnvSecretUpdated(value) => Some(value.created),
             Self::SessionStatus(value) => Some(value.created),
@@ -10642,6 +10776,7 @@ impl V2Event {
             Self::SessionCreated(value) => value.metadata.as_ref(),
             Self::SessionAgentSelected(value) => value.metadata.as_ref(),
             Self::SessionModelSelected(value) => value.metadata.as_ref(),
+            Self::SessionModelCleared(value) => value.metadata.as_ref(),
             Self::SessionMoved(value) => value.metadata.as_ref(),
             Self::SessionRenamed(value) => value.metadata.as_ref(),
             Self::SessionMetadataUpdated(value) => value.metadata.as_ref(),
@@ -10719,6 +10854,8 @@ impl V2Event {
             Self::FormCancelled(value) => value.metadata.as_ref(),
             Self::WebsearchUpdated(value) => value.metadata.as_ref(),
             Self::ExperimentalPushUpdated(value) => value.metadata.as_ref(),
+            Self::ExperimentalPairingRequested(value) => value.metadata.as_ref(),
+            Self::ExperimentalPairingResolved(value) => value.metadata.as_ref(),
             Self::ArtifactUpdated(value) => value.metadata.as_ref(),
             Self::EnvSecretUpdated(value) => value.metadata.as_ref(),
             Self::SessionStatus(value) => value.metadata.as_ref(),
@@ -10748,6 +10885,7 @@ impl V2Event {
             Self::SessionCreated(value) => Some(value.durable.aggregate_id.as_str()),
             Self::SessionAgentSelected(value) => Some(value.durable.aggregate_id.as_str()),
             Self::SessionModelSelected(value) => Some(value.durable.aggregate_id.as_str()),
+            Self::SessionModelCleared(value) => Some(value.durable.aggregate_id.as_str()),
             Self::SessionMoved(value) => Some(value.durable.aggregate_id.as_str()),
             Self::SessionRenamed(value) => Some(value.durable.aggregate_id.as_str()),
             Self::SessionMetadataUpdated(value) => Some(value.durable.aggregate_id.as_str()),
@@ -10833,6 +10971,8 @@ impl V2Event {
             | Self::FormCancelled(_)
             | Self::WebsearchUpdated(_)
             | Self::ExperimentalPushUpdated(_)
+            | Self::ExperimentalPairingRequested(_)
+            | Self::ExperimentalPairingResolved(_)
             | Self::ArtifactUpdated(_)
             | Self::EnvSecretUpdated(_)
             | Self::SessionStatus(_)
@@ -10862,6 +11002,7 @@ impl V2Event {
             Self::SessionCreated(value) => Some(value.durable.seq),
             Self::SessionAgentSelected(value) => Some(value.durable.seq),
             Self::SessionModelSelected(value) => Some(value.durable.seq),
+            Self::SessionModelCleared(value) => Some(value.durable.seq),
             Self::SessionMoved(value) => Some(value.durable.seq),
             Self::SessionRenamed(value) => Some(value.durable.seq),
             Self::SessionMetadataUpdated(value) => Some(value.durable.seq),
@@ -10947,6 +11088,8 @@ impl V2Event {
             | Self::FormCancelled(_)
             | Self::WebsearchUpdated(_)
             | Self::ExperimentalPushUpdated(_)
+            | Self::ExperimentalPairingRequested(_)
+            | Self::ExperimentalPairingResolved(_)
             | Self::ArtifactUpdated(_)
             | Self::EnvSecretUpdated(_)
             | Self::SessionStatus(_)
@@ -10976,6 +11119,7 @@ impl V2Event {
             Self::SessionCreated(value) => Some(value.durable.version),
             Self::SessionAgentSelected(value) => Some(value.durable.version),
             Self::SessionModelSelected(value) => Some(value.durable.version),
+            Self::SessionModelCleared(value) => Some(value.durable.version),
             Self::SessionMoved(value) => Some(value.durable.version),
             Self::SessionRenamed(value) => Some(value.durable.version),
             Self::SessionMetadataUpdated(value) => Some(value.durable.version),
@@ -11061,6 +11205,8 @@ impl V2Event {
             | Self::FormCancelled(_)
             | Self::WebsearchUpdated(_)
             | Self::ExperimentalPushUpdated(_)
+            | Self::ExperimentalPairingRequested(_)
+            | Self::ExperimentalPairingResolved(_)
             | Self::ArtifactUpdated(_)
             | Self::EnvSecretUpdated(_)
             | Self::SessionStatus(_)
@@ -11100,6 +11246,7 @@ pub enum EventKind {
     SessionCreated,
     SessionAgentSelected,
     SessionModelSelected,
+    SessionModelCleared,
     SessionMoved,
     SessionRenamed,
     SessionMetadataUpdated,
@@ -11177,6 +11324,8 @@ pub enum EventKind {
     FormCancelled,
     WebsearchUpdated,
     ExperimentalPushUpdated,
+    ExperimentalPairingRequested,
+    ExperimentalPairingResolved,
     ArtifactUpdated,
     EnvSecretUpdated,
     SessionStatus,
@@ -11201,7 +11350,7 @@ pub enum EventKind {
 
 impl EventKind {
     /// How many kinds there are, `Unknown` included.
-    pub const COUNT: usize = 108;
+    pub const COUNT: usize = 111;
 
     /// The kind an event whose `type` is `tag` decodes to.
     pub fn from_tag(tag: &str) -> Self {
@@ -11217,6 +11366,7 @@ impl EventKind {
             "session.created" => Self::SessionCreated,
             "session.agent.selected" => Self::SessionAgentSelected,
             "session.model.selected" => Self::SessionModelSelected,
+            "session.model.cleared" => Self::SessionModelCleared,
             "session.moved" => Self::SessionMoved,
             "session.renamed" => Self::SessionRenamed,
             "session.metadata.updated" => Self::SessionMetadataUpdated,
@@ -11294,6 +11444,8 @@ impl EventKind {
             "form.cancelled" => Self::FormCancelled,
             "websearch.updated" => Self::WebsearchUpdated,
             "experimental.push.updated" => Self::ExperimentalPushUpdated,
+            "experimental.pairing.requested" => Self::ExperimentalPairingRequested,
+            "experimental.pairing.resolved" => Self::ExperimentalPairingResolved,
             "artifact.updated" => Self::ArtifactUpdated,
             "env_secret.updated" => Self::EnvSecretUpdated,
             "session.status" => Self::SessionStatus,
@@ -11338,6 +11490,7 @@ impl V2Event {
             Self::SessionCreated(_) => EventKind::SessionCreated,
             Self::SessionAgentSelected(_) => EventKind::SessionAgentSelected,
             Self::SessionModelSelected(_) => EventKind::SessionModelSelected,
+            Self::SessionModelCleared(_) => EventKind::SessionModelCleared,
             Self::SessionMoved(_) => EventKind::SessionMoved,
             Self::SessionRenamed(_) => EventKind::SessionRenamed,
             Self::SessionMetadataUpdated(_) => EventKind::SessionMetadataUpdated,
@@ -11415,6 +11568,8 @@ impl V2Event {
             Self::FormCancelled(_) => EventKind::FormCancelled,
             Self::WebsearchUpdated(_) => EventKind::WebsearchUpdated,
             Self::ExperimentalPushUpdated(_) => EventKind::ExperimentalPushUpdated,
+            Self::ExperimentalPairingRequested(_) => EventKind::ExperimentalPairingRequested,
+            Self::ExperimentalPairingResolved(_) => EventKind::ExperimentalPairingResolved,
             Self::ArtifactUpdated(_) => EventKind::ArtifactUpdated,
             Self::EnvSecretUpdated(_) => EventKind::EnvSecretUpdated,
             Self::SessionStatus(_) => EventKind::SessionStatus,
@@ -12931,6 +13086,27 @@ pub struct ExperimentalPushSettingsSetInput {
 pub type ExperimentalPushSettingsSetOutput = PushSettings;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct ConsolePairingRequest {
+    pub id: String,
+    #[serde(rename = "phoneName")]
+    pub phone_name: String,
+    #[serde(rename = "createdAt")]
+    pub created_at: String,
+    #[serde(rename = "expiresAt")]
+    pub expires_at: String,
+}
+
+/// Output of `Client::experimental_pairing_list`.
+pub type ExperimentalPairingListOutput = Vec<ConsolePairingRequest>;
+
+/// Input of `Client::experimental_pairing_answer`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalPairingAnswerInput {
+    pub id: String,
+    pub approve: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
 pub struct SpaceChange {
     pub space: SpaceName,
     pub key: SpaceKey,
@@ -13708,6 +13884,76 @@ pub struct ExperimentalUsageLimitsOutput {
     pub location: LocationPublicRef,
     #[serde(default)]
     pub data: Option<UsageLimitsInfo>,
+}
+
+/// Input of `Client::experimental_usage_plan`.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct ExperimentalUsagePlanInput {
+    pub location: Option<LocationQueryInput>,
+}
+
+literal_enum! {
+StackonPlanUsageInfoPlanStatus {
+    Active => "active",
+    Suspended => "suspended",
+}
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct StackonPlanUsageInfoPlan {
+    pub id: String,
+    pub name: String,
+    pub status: StackonPlanUsageInfoPlanStatus,
+    #[serde(rename = "periodEnd", serialize_with = "crate::ser::number")]
+    pub period_end: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct StackonPlanUsageInfoCreditsNextExpiry {
+    #[serde(serialize_with = "crate::ser::number")]
+    pub credits: f64,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub at: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct StackonPlanUsageInfoCredits {
+    #[serde(serialize_with = "crate::ser::number")]
+    pub available: f64,
+    #[serde(rename = "thisPeriod", serialize_with = "crate::ser::number")]
+    pub this_period: f64,
+    #[serde(rename = "carriedOver", serialize_with = "crate::ser::number")]
+    pub carried_over: f64,
+    #[serde(rename = "topUps", serialize_with = "crate::ser::number")]
+    pub top_ups: f64,
+    #[serde(rename = "nextExpiry", default, skip_serializing_if = "Option::is_none")]
+    pub next_expiry: Option<StackonPlanUsageInfoCreditsNextExpiry>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct StackonPlanUsageInfoUsed {
+    #[serde(serialize_with = "crate::ser::number")]
+    pub medium: f64,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub high: f64,
+    #[serde(serialize_with = "crate::ser::number")]
+    pub background: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct StackonPlanUsageInfo {
+    pub plan: StackonPlanUsageInfoPlan,
+    pub credits: StackonPlanUsageInfoCredits,
+    pub used: StackonPlanUsageInfoUsed,
+    #[serde(rename = "manageURL")]
+    pub manage_url: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct ExperimentalUsagePlanOutput {
+    pub location: LocationPublicRef,
+    #[serde(default)]
+    pub data: Option<StackonPlanUsageInfo>,
 }
 
 /// Input of `Client::experimental_flag_get`.
@@ -14672,9 +14918,9 @@ pub struct ConfigEntryDocumentInfoExperimental {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub sqlite_fts: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub portkey: Option<bool>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub stackon_plan: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub portkey: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub browser_stream_tunnel: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -15436,6 +15682,19 @@ impl crate::TaggedError for PushDeviceNotFoundError {
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
+pub struct PairingRequestNotFoundError {
+    #[serde(rename = "_tag")]
+    pub tag: String,
+    #[serde(rename = "requestID")]
+    pub request_id: String,
+    pub message: String,
+}
+
+impl crate::TaggedError for PairingRequestNotFoundError {
+    const TAG: &'static str = "PairingRequestNotFoundError";
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, Default)]
 pub struct ShellNotFoundError {
     #[serde(rename = "_tag")]
     pub tag: String,
@@ -15664,6 +15923,8 @@ pub mod tag {
         Delta = "delta", Detail = "detail", Directory = "directory", Disabled = "disabled", Document = "document",
         Env = "env", EnvSecretUpdated = "env_secret.updated", Error = "error", Event = "event", Every = "every",
         ExperimentalJobUpdated = "experimental.job.updated", ExperimentalMcpEvent = "experimental.mcp.event",
+        ExperimentalPairingRequested = "experimental.pairing.requested",
+        ExperimentalPairingResolved = "experimental.pairing.resolved",
         ExperimentalPushUpdated = "experimental.push.updated", ExperimentalSpaceDeleted = "experimental.space.deleted",
         ExperimentalSpaceResync = "experimental.space.resync", ExperimentalSpaceUpdated = "experimental.space.updated",
         Expired = "expired", External = "external", Failed = "failed", File = "file",
@@ -15673,16 +15934,16 @@ pub mod tag {
         InstallationUpdated = "installation.updated", Integer = "integer", IntegrationUpdated = "integration.updated",
         Iroh = "iroh", Json = "json", Key = "key", Local = "local", LocationShutdown = "location.shutdown",
         LocationSwitched = "location-switched", LogSynced = "log.synced", McpResourcesChanged = "mcp.resources.changed",
-        McpStatusChanged = "mcp.status.changed", ModelSwitched = "model-switched", ModelUpdated = "model.updated",
-        ModelsDevRefreshed = "models-dev.refreshed", Move = "move", Multiselect = "multiselect", Native = "native",
-        NeedsAuth = "needs_auth", None = "none", Number = "number", Oauth = "oauth", Offline = "offline", Oidc = "oidc",
-        Online = "online", Package = "package", Pending = "pending", PermissionAsked = "permission.asked",
-        PermissionReplied = "permission.replied", PersistentPtyAdded = "persistent-pty.added",
-        PersistentPtyRemoved = "persistent-pty.removed", PersistentPtyUpdated = "persistent-pty.updated",
-        PluginUpdated = "plugin.updated", Predicate = "predicate", ProjectUpdated = "project.updated",
-        Prompt = "prompt", ProtocolError = "protocol-error", ProtocolMismatch = "protocol-mismatch",
-        ProviderUpdated = "provider.updated", PtyCreated = "pty.created", PtyDeleted = "pty.deleted",
-        PtyExited = "pty.exited", PtyUpdated = "pty.updated", Reasoning = "reasoning",
+        McpStatusChanged = "mcp.status.changed", ModelCleared = "model-cleared", ModelSwitched = "model-switched",
+        ModelUpdated = "model.updated", ModelsDevRefreshed = "models-dev.refreshed", Move = "move",
+        Multiselect = "multiselect", Native = "native", NeedsAuth = "needs_auth", None = "none", Number = "number",
+        Oauth = "oauth", Offline = "offline", Oidc = "oidc", Online = "online", Package = "package",
+        Pending = "pending", PermissionAsked = "permission.asked", PermissionReplied = "permission.replied",
+        PersistentPtyAdded = "persistent-pty.added", PersistentPtyRemoved = "persistent-pty.removed",
+        PersistentPtyUpdated = "persistent-pty.updated", PluginUpdated = "plugin.updated", Predicate = "predicate",
+        ProjectUpdated = "project.updated", Prompt = "prompt", ProtocolError = "protocol-error",
+        ProtocolMismatch = "protocol-mismatch", ProviderUpdated = "provider.updated", PtyCreated = "pty.created",
+        PtyDeleted = "pty.deleted", PtyExited = "pty.exited", PtyUpdated = "pty.updated", Reasoning = "reasoning",
         ReferenceUpdated = "reference.updated", Remote = "remote", Retry = "retry", Running = "running",
         Score = "score", Sdk = "sdk", ServerConnected = "server.connected",
         SessionAgentSelected = "session.agent.selected", SessionArchived = "session.archived",
@@ -15698,32 +15959,32 @@ pub mod tag {
         SessionInboxDeliveryChanged = "session.inbox.delivery.changed", SessionInboxEnqueued = "session.inbox.enqueued",
         SessionInstructionsUpdated = "session.instructions.updated",
         SessionMessageContentUpdated = "session.message.content.updated",
-        SessionMetadataUpdated = "session.metadata.updated", SessionModelSelected = "session.model.selected",
-        SessionMoved = "session.moved", SessionPermissions = "session.permissions",
-        SessionReasoningDelta = "session.reasoning.delta", SessionReasoningEnded = "session.reasoning.ended",
-        SessionReasoningStarted = "session.reasoning.started", SessionRenamed = "session.renamed",
-        SessionRetryScheduled = "session.retry.scheduled", SessionRevertCleared = "session.revert.cleared",
-        SessionRevertCommitted = "session.revert.committed", SessionRevertStaged = "session.revert.staged",
-        SessionShellEnded = "session.shell.ended", SessionShellStarted = "session.shell.started",
-        SessionSkillActivated = "session.skill.activated", SessionStatus = "session.status",
-        SessionStepEnded = "session.step.ended", SessionStepFailed = "session.step.failed",
-        SessionStepFirstToken = "session.step.first-token", SessionStepStarted = "session.step.started",
-        SessionStepStreamed = "session.step.streamed", SessionSynthetic = "session.synthetic",
-        SessionTextDelta = "session.text.delta", SessionTextEnded = "session.text.ended",
-        SessionTextStarted = "session.text.started", SessionToolCalled = "session.tool.called",
-        SessionToolDurable = "session.tool.durable", SessionToolFailed = "session.tool.failed",
-        SessionToolInputDelta = "session.tool.input.delta", SessionToolInputEnded = "session.tool.input.ended",
-        SessionToolInputStarted = "session.tool.input.started", SessionToolProgress = "session.tool.progress",
-        SessionToolSuccess = "session.tool.success", SessionUnarchived = "session.unarchived",
-        SessionUsageRecorded = "session.usage.recorded", SessionUsageUpdated = "session.usage.updated",
-        SessionViewed = "session.viewed", Shell = "shell", ShellCreated = "shell.created",
-        ShellDeleted = "shell.deleted", ShellExited = "shell.exited", Skill = "skill", SkillUpdated = "skill.updated",
-        Snapshot = "snapshot", Streaming = "streaming", String = "string", Subagent = "subagent", Summary = "summary",
-        Synthetic = "synthetic", System = "system", Text = "text", Through = "through", Tool = "tool",
-        TuiCommandExecute = "tui.command.execute", TuiPromptAppend = "tui.prompt.append",
-        TuiSessionSelect = "tui.session.select", TuiToastShow = "tui.toast.show", Unpaired = "unpaired", Uri = "uri",
-        Url = "url", User = "user", VcsBranchUpdated = "vcs.branch.updated", Video = "video", Webrtc = "webrtc",
-        WebsearchUpdated = "websearch.updated", Websocket = "websocket", WorktreeResolved = "worktree.resolved",
-        WorktreeUpdated = "worktree.updated",
+        SessionMetadataUpdated = "session.metadata.updated", SessionModelCleared = "session.model.cleared",
+        SessionModelSelected = "session.model.selected", SessionMoved = "session.moved",
+        SessionPermissions = "session.permissions", SessionReasoningDelta = "session.reasoning.delta",
+        SessionReasoningEnded = "session.reasoning.ended", SessionReasoningStarted = "session.reasoning.started",
+        SessionRenamed = "session.renamed", SessionRetryScheduled = "session.retry.scheduled",
+        SessionRevertCleared = "session.revert.cleared", SessionRevertCommitted = "session.revert.committed",
+        SessionRevertStaged = "session.revert.staged", SessionShellEnded = "session.shell.ended",
+        SessionShellStarted = "session.shell.started", SessionSkillActivated = "session.skill.activated",
+        SessionStatus = "session.status", SessionStepEnded = "session.step.ended",
+        SessionStepFailed = "session.step.failed", SessionStepFirstToken = "session.step.first-token",
+        SessionStepStarted = "session.step.started", SessionStepStreamed = "session.step.streamed",
+        SessionSynthetic = "session.synthetic", SessionTextDelta = "session.text.delta",
+        SessionTextEnded = "session.text.ended", SessionTextStarted = "session.text.started",
+        SessionToolCalled = "session.tool.called", SessionToolDurable = "session.tool.durable",
+        SessionToolFailed = "session.tool.failed", SessionToolInputDelta = "session.tool.input.delta",
+        SessionToolInputEnded = "session.tool.input.ended", SessionToolInputStarted = "session.tool.input.started",
+        SessionToolProgress = "session.tool.progress", SessionToolSuccess = "session.tool.success",
+        SessionUnarchived = "session.unarchived", SessionUsageRecorded = "session.usage.recorded",
+        SessionUsageUpdated = "session.usage.updated", SessionViewed = "session.viewed", Shell = "shell",
+        ShellCreated = "shell.created", ShellDeleted = "shell.deleted", ShellExited = "shell.exited", Skill = "skill",
+        SkillUpdated = "skill.updated", Snapshot = "snapshot", Streaming = "streaming", String = "string",
+        Subagent = "subagent", Summary = "summary", Synthetic = "synthetic", System = "system", Text = "text",
+        Through = "through", Tool = "tool", TuiCommandExecute = "tui.command.execute",
+        TuiPromptAppend = "tui.prompt.append", TuiSessionSelect = "tui.session.select", TuiToastShow = "tui.toast.show",
+        Unpaired = "unpaired", Uri = "uri", Url = "url", User = "user", VcsBranchUpdated = "vcs.branch.updated",
+        Video = "video", Webrtc = "webrtc", WebsearchUpdated = "websearch.updated", Websocket = "websocket",
+        WorktreeResolved = "worktree.resolved", WorktreeUpdated = "worktree.updated",
     }
 }

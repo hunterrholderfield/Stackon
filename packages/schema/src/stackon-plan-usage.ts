@@ -8,19 +8,18 @@ import { optional } from "./schema.js"
 const Instant = Schema.Finite.annotate({ description: "Milliseconds since the Unix epoch" })
 const Credits = Schema.Finite.annotate({ description: "Stackon Plan credits; 1 credit is $0.01 of model usage" })
 
-/** The usage of the Stackon Plan a location's Stackon Console sign-in has. Only an active plan has one. */
+/** Usage and retained balances for an active or payment-suspended Stackon Plan. */
 export interface Info extends Schema.Schema.Type<typeof Info> {}
 export const Info = Schema.Struct({
   plan: Schema.Struct({
     id: Schema.String,
     name: Schema.String,
-    /** When the billing period ends and the plan renews. */
+    status: Schema.Literals(["active", "suspended"]),
+    /** End of the billing period; suspension does not promise a renewal. */
     periodEnd: Instant,
-    /** Set while a payment is overdue: the plan stays usable until then. */
-    graceUntil: Instant.pipe(optional),
   }),
   credits: Schema.Struct({
-    /** Everything that can be spent now. */
+    /** Credit balance; spending requires an active plan. */
     available: Credits,
     /** Granted in the current billing period. */
     thisPeriod: Credits,

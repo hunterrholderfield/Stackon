@@ -21,8 +21,7 @@ export class UnavailableError extends Schema.TaggedError<UnavailableError>()("St
 
 export interface Interface {
   /**
-   * The usage of the active Stackon Plan this location's Console sign-in has. Undefined while the `stackon_plan` flag
-   * is off, the install isn't signed in, or the account has no active plan.
+   * Usage of the active or suspended plan. Undefined while the flag is off, signed out, or the plan has ended.
    */
   readonly get: () => Effect.Effect<Info | undefined, UnavailableError>
   /**
@@ -42,7 +41,6 @@ export const Wire = Schema.Struct({
       name: Schema.String,
       status: Schema.String,
       periodEnd: Schema.String,
-      graceUntil: Schema.optional(Schema.NullOr(Schema.String)),
     }),
   ),
   credits: Schema.optional(
@@ -89,21 +87,20 @@ export const read = Effect.fnUntraced(function* (http: HttpClient.HttpClient, se
 })
 
 /**
- * The meter of an active plan. `"active"` covers every usable state, a payment grace period included; an ended plan,
- * or an account that never had one, has no meter. Dates Console sent that can't be read are left out.
+ * Suspended plans retain their meter, but only active plans may spend credits.
+ * An ended plan or an account that never had one has no meter.
  */
 export function info(wire: Wire): Info | undefined {
-  if (wire.plan?.status !== "active" || !wire.credits) return undefined
+  if (!wire.plan || (wire.plan.status !== "active" && wire.plan.status !== "suspended") || !wire.credits) return undefined
   const periodEnd = Date.parse(wire.plan.periodEnd)
   if (!Number.isFinite(periodEnd)) return undefined
-  const graceUntil = wire.plan.graceUntil ? Date.parse(wire.plan.graceUntil) : Number.NaN
   const expiresAt = wire.credits.nextExpiry ? Date.parse(wire.credits.nextExpiry.at) : Number.NaN
   return {
     plan: {
       id: wire.plan.id,
       name: wire.plan.name,
+      status: wire.plan.status,
       periodEnd,
-      ...(Number.isFinite(graceUntil) ? { graceUntil } : {}),
     },
     credits: {
       available: wire.credits.available,
@@ -148,7 +145,7 @@ export const layer = Layer.effect(
         }),
       )
       const result = wire ? info(wire) : undefined
-      yield* PubSub.publish(reads, result !== undefined)
+      yield* PubSub.publish(reads, wire?.plan?.status === "active")
       return result
     })
 

@@ -64,7 +64,7 @@ export const make = Effect.fnUntraced(function* (
     // Nothing to show (signed out of Console, no plan, or the plan switched off for everyone) hides the provider
     // until a later check. A failure that may be transient, such as `plan_unavailable`, keeps the last known state.
     const usage = yield* StackonPlanUsage.read(http, server, credential.access)
-    // "active" covers every usable state, a payment grace period included; "ended" and a null plan hide the provider.
+    // Suspended and ended plans keep free Console management, but cannot use paid models.
     if (usage?.plan?.status !== "active") return undefined
     return {
       connection,
@@ -178,7 +178,7 @@ function describe(status: number, type: string, manage: string) {
   if (status === 401) return "Stackon Console no longer accepts this device. Run `stackon login` to sign in again."
   if (status === 402) return `Your Stackon plan's usage is used up for now. Upgrade or top up at ${manage}.`
   if (status === 403 && type === "no_plan")
-    return `Your Stackon plan isn't active. Subscribe or renew it at ${manage}, or choose another model.`
+    return `Your Stackon plan isn't active. Manage your plan at ${manage} to check its status, update payment and retry an unpaid invoice, or choose another model. Free Console management remains available.`
   if (status === 429 && type === "rate_limit_error")
     return "Stackon is limiting requests right now (at most 4 at a time per account). Retrying shortly."
   if (status === 503 && type === "plan_disabled") return "The Stackon Plan is switched off right now."

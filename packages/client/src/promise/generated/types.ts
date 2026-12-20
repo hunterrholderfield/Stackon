@@ -515,7 +515,7 @@ export type WebSearchResult = { url: string; title?: string; content?: string; t
 export type UsageLimitsMeter = { percent: number; limited: boolean; resetsAt: number }
 
 export type StackonPlanUsageInfo = {
-  plan: { id: string; name: string; periodEnd: number; graceUntil?: number }
+  plan: { id: string; name: string; status: "active" | "suspended"; periodEnd: number }
   credits: {
     available: number
     thisPeriod: number

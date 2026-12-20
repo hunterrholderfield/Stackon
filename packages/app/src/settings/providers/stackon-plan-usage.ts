@@ -13,10 +13,10 @@ export type PlanUsageRow = {
 
 export type PlanUsageView = {
   readonly plan: string
-  /** The plan renews then; while a payment is overdue, it stays usable until `overdueUntil` instead. */
+  /** The end of the billing period. */
   readonly renewsAt: number
-  readonly overdueUntil: number | undefined
-  /** Whole credits that can be spent now. */
+  readonly suspended: boolean
+  /** Whole credit balance; spending requires an active plan. */
   readonly available: number
   /** The share of this billing period's credits already used, 0 to 1. */
   readonly fill: number
@@ -48,7 +48,7 @@ export function planUsageView(info: StackonPlanUsageInfo): PlanUsageView {
   return {
     plan: info.plan.name,
     renewsAt: info.plan.periodEnd,
-    overdueUntil: info.plan.graceUntil,
+    suspended: info.plan.status === "suspended",
     available: Math.floor(available),
     fill: used + available > 0 ? used / (used + available) : 1,
     empty: available < 1,

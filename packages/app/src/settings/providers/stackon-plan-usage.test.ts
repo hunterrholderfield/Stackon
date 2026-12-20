@@ -3,7 +3,7 @@ import type { StackonPlanUsageInfo } from "@opencode/client/promise"
 import { planUsageView } from "./stackon-plan-usage"
 
 const info: StackonPlanUsageInfo = {
-  plan: { id: "base", name: "Base", periodEnd: 1799625600000 },
+  plan: { id: "base", name: "Base", status: "active", periodEnd: 1799625600000 },
   credits: {
     available: 1234.56,
     thisPeriod: 800,
@@ -16,11 +16,18 @@ const info: StackonPlanUsageInfo = {
 }
 
 describe("planUsageView", () => {
+  test("suspension retains a positive balance, usage and management link", () => {
+    const view = planUsageView({ ...info, plan: { ...info.plan, status: "suspended" } })
+    expect(view).toMatchObject({ suspended: true, available: 1234, manageURL: info.manageURL })
+    expect(view.credits).toHaveLength(4)
+    expect(view.used).toContainEqual({ kind: "medium", credits: 210 })
+  })
+
   test("rounds balances down and usage to the nearest credit, and fills the meter by the share of credits used", () => {
     const view = planUsageView(info)
 
     expect(view).toMatchObject({ plan: "Base", renewsAt: 1799625600000, available: 1234, empty: false })
-    expect(view.overdueUntil).toBeUndefined()
+    expect(view.suspended).toBe(false)
     expect(view.fill).toBeCloseTo(266.3 / (266.3 + 1234.56), 10)
     expect(view.credits).toEqual([
       { kind: "period", credits: 800 },
@@ -52,16 +59,16 @@ describe("planUsageView", () => {
     ])
   })
 
-  test("a used-up plan in a payment grace period reads as empty and overdue, without the rows that hold nothing", () => {
+  test("a suspended plan retains its summary even with no whole credits left", () => {
     const view = planUsageView({
       ...info,
-      plan: { ...info.plan, graceUntil: 1799884800000 },
+      plan: { ...info.plan, status: "suspended" },
       // A request that overran the last credits leaves a sliver; it isn't a credit to spend.
       credits: { available: 0.4, thisPeriod: 1000, carriedOver: 0, topUps: 0 },
       used: { medium: 999.6, high: 0, background: 0 },
     })
 
-    expect(view).toMatchObject({ available: 0, empty: true, overdueUntil: 1799884800000 })
+    expect(view).toMatchObject({ available: 0, empty: true, suspended: true, manageURL: info.manageURL })
     expect(view.fill).toBeCloseTo(0.9996, 10)
     expect(view.credits).toEqual([{ kind: "period", credits: 1000 }])
     expect(view.used).toEqual([

@@ -5,6 +5,17 @@ Last updated 2026-12-16 (Models refresh started by a Vercel Cron in the Console,
 
 ## Start here
 
+### Local payment-recovery work — December 19, 2026
+
+`plan-payment-recovery` branches from `stackon-plan@8bc5cc714b`; not released or pushed.
+Suspended usage summaries stay visible with retained balances and Manage plan, but only `active` enables
+paid models. Desktop/TUI grace promises are removed; gateway `403 no_plan` refreshes availability.
+Protocol/TypeScript/Rust artifacts were regenerated (including previously stale pairing/model-cleared artifacts).
+27 targeted core/provider, desktop, TUI and server tests passed; full check 40/40 and changed-file lint passed.
+Rust artifacts were generated with a temporary Windows path adapter; Rust compilation was not run.
+Coordinate with Console and mobile `plan-payment-recovery`. The old grace test must run on the old branches;
+see the HQ handoff for the scheduled December 20 check and remaining launch gates.
+
 **The main pick-up point for all work is `stackon-hq/NEXT-STEPS.md`** (private repo `hunterrholderfield/stackon-hq`,
 local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). It lists what is waiting on the owner, Claude's next
 tasks in order, and every branch that exists only on this PC. This file keeps the history and the routines for this

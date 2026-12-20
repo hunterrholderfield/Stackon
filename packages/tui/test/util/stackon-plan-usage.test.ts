@@ -4,7 +4,7 @@ import { planUsage } from "../../src/util/stackon-plan-usage"
 
 // Midday UTC, so the day reads the same in every time zone the tests run in.
 const info: StackonPlanUsageInfo = {
-  plan: { id: "base", name: "Base", periodEnd: Date.UTC(2027, 0, 11, 12) },
+  plan: { id: "base", name: "Base", status: "active", periodEnd: Date.UTC(2027, 0, 11, 12) },
   credits: {
     available: 1234.56,
     thisPeriod: 800,
@@ -54,18 +54,18 @@ describe("planUsage", () => {
     ])
   })
 
-  test("a used-up plan in a payment grace period says so, and leaves out the lines that hold nothing", () => {
+  test("a suspended plan prioritizes payment recovery over top-ups even with no credits left", () => {
     const usage = planUsage({
       ...info,
-      plan: { ...info.plan, graceUntil: Date.UTC(2027, 0, 14, 12) },
+      plan: { ...info.plan, status: "suspended" },
       credits: { available: 0.4, thisPeriod: 1000, carriedOver: 0, topUps: 0 },
       used: { medium: 999.6, high: 0, background: 0 },
     })
 
     expect(usage).toMatchObject({
-      empty: true,
-      available: "0 credits available",
-      status: "Payment overdue. Your plan works until Jan 14, 2027.",
+      empty: false,
+      available: "0 credits retained (paid access paused)",
+      status: "Paid access is paused. Manage your plan to check its status, update payment and retry any unpaid invoice. Free Console management remains available.",
       overdue: true,
       credits: [{ label: "This billing period", value: "1,000" }],
       used: [

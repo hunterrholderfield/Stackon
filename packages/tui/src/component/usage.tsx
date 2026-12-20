@@ -169,7 +169,7 @@ export function DialogUsage() {
 }
 
 /**
- * Stackon-only (not in upstream): the usage of the active Stackon Plan this location's Stackon Console sign-in has.
+ * Stackon-only (not in upstream): usage of the active or suspended plan for this location's Console sign-in.
  * The server answers null without asking Console while its `stackon_plan` flag is off. Credits move with every
  * request, so it reloads each time it is opened; `loading` holds until that reload answers or fails, since what was
  * loaded before may say there is no plan when there is one now.
@@ -243,7 +243,9 @@ function StackonPlanUsage(props: { usage: ReturnType<typeof planUsage> }) {
         </box>
         <box>
           <text fg={theme.text.muted} wrapMode="word">
-            1 credit is $0.01 of Claude usage. Upgrade, top up or manage billing:
+            {props.usage.overdue
+              ? "Manage your plan in Console:"
+              : "1 credit is $0.01 of Claude usage. Upgrade, top up or manage billing:"}
           </text>
           <Link href={props.usage.manageURL} fg={theme.text.base} wrapMode="word" />
         </box>
