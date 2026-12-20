@@ -28,8 +28,10 @@ Console `559f2b1` is deployed with billing disabled (production
 disabled paid APIs and account deletion passed live checks at 05:36 UTC. Client code remains unreleased.
 Separate sandbox preview later verified owner-assisted initial Checkout, genuine signed webhooks,
 retained-credit suspension, exact-invoice recovery/duplicate safety, pending→succeeded refund and
-overdue cancellation. Card-only ordering and failed-refund coverage remain open; current scoped
-cleanup status is in the HQ handoff. These checks do not certify unreleased clients.
+overdue cancellation. A real billed-account deletion permission bug was fixed by the owner-approved
+twentieth shared migration at 06:13 UTC; deployed deletion and retained evidence passed, and all
+scoped preview/test resources were cleaned. Card-only ordering and failed-refund coverage remain open.
+These checks do not certify unreleased clients.
 
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
