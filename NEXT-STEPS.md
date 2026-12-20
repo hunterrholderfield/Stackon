@@ -26,6 +26,10 @@ to shared Stackon Supabase at 2026-12-20 05:28 UTC; all 19 entries and permissio
 Console `559f2b1` is deployed with billing disabled (production
 `dpl_FTGRrkfwu34bpnayqe6qwccHAARz`); public policy downloads, authenticated free-account/device flow,
 disabled paid APIs and account deletion passed live checks at 05:36 UTC. Client code remains unreleased.
+Separate sandbox preview later verified owner-assisted initial Checkout, genuine signed webhooks,
+retained-credit suspension, exact-invoice recovery/duplicate safety, pending→succeeded refund and
+overdue cancellation. Card-only ordering and failed-refund coverage remain open; current scoped
+cleanup status is in the HQ handoff. These checks do not certify unreleased clients.
 
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
