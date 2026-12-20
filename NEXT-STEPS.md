@@ -21,6 +21,9 @@ Coordinate with Console and mobile `plan-payment-recovery`. The owner authorized
 obsolete grace fixture; cleanup is verified and there is no December 20 wait. Actual Stripe sandbox events
 have validated immediate suspension and invoice-specific recovery against isolated SQL. See
 `stackon-hq/docs/plan-sandbox-results.md` for coverage, limitations and the remaining deployed integration checks.
+Console's seven recovery/consent/retention/refund/archive/notice migrations were owner-authorized and applied
+to shared Stackon Supabase at 2026-12-20 05:28 UTC; all 19 entries and permissions verified.
+App/client code remains unreleased and production billing disabled.
 
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
