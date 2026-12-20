@@ -7,6 +7,13 @@ Last updated 2026-12-19 (footer link published and owner-verified; legal/docs re
 
 ### December 20 compatible-client release work
 
+**Released/accepted:** v0.3.7 from `2172f78fba` published at 09:19:25 UTC, workflow
+`50604980731` passed all builds. Public manifests/feeds verified; downloaded Windows binary
+passed synthetic Plan lifecycle checks. Post-release Linux/macOS smoke `50606805096` passed.
+Owner marked client testing tested and complete. Mobile is deferred until after live launch
+pending DigitalOcean and GitHub Actions minutes. The candidate evidence below is historical;
+see HQ for the now-approved operations setup and remaining separate billing/sales activation.
+
 Owner closed live Stripe task 1 and authorized task 2. Candidate **0.3.7/latest** removes the
 development-only `stackon_plan` gate while preserving authenticated subscription/disabled checks.
 Focused client tests, full lint/typecheck, changed-GUI lint, generated clients and targeted Rust

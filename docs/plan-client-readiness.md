@@ -1,5 +1,21 @@
 # Stackon Plan client readiness
 
+## Published release and owner acceptance
+
+**v0.3.7 published December 20, 2026 at 09:19:25 UTC** from
+`2172f78fba4cadc6d96e5efa9b04d999906199a3`, release run **50604980731**.
+All CLI and macOS arm64/x64, Windows x64 and Linux x64 desktop builds passed.
+CLI manifest and Windows/Linux update feeds return 0.3.7.
+Downloaded published Windows baseline archive matched `SHA256SUMS`; its isolated synthetic
+Plan lifecycle and two generation checks passed (approved-temp
+`plan-packaged-ec84c948-2e8c-467e-a1ab-1f99696856c3/evidence.json`).
+Post-release run **50606805096 passed** all four Linux/macOS installer/launch jobs.
+
+Owner subsequently marked client testing **tested and complete**. This is owner-confirmed
+acceptance, separate from the agent's synthetic gateway and earlier hosted sandbox evidence.
+Mobile is deferred until after live launch pending DigitalOcean and GitHub Actions minutes.
+Production billing/sales remain disabled until their separate activation step.
+
 ## December 20 release-candidate update
 
 Owner closed launch task 1 and authorized task 2 (compatible clients). This update supersedes
@@ -34,8 +50,8 @@ the historical preparation-only state below. Candidate version: **0.3.7**, chann
   This candidate smoke used only a localhost synthetic gateway, not a hosted paid account.
 - Production billing/sales remain disabled. Google email/DNS and the paid-site draft are untouched.
 
-Cross-platform release workflow, publication and real-device acceptance results must be recorded
-after execution. Mobile upload waits for owner confirmation of **United States only** availability.
+Cross-platform publication and owner acceptance are recorded above. Mobile resumption will require
+US-only availability and device acceptance; it is held until after launch.
 
 ## Historical preparation record
 
