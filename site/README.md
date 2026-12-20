@@ -76,6 +76,17 @@ immediate failed-payment suspension, a sign-in payment notice, overdue cancellat
 retention, credit classification, late-paid top-ups/refund status, and discontinuation/misuse operations.
 Keep the remaining paid-plan Pricing/homepage drafts on the local `plan-legal` branch.
 
+The owner authorized the December 19, 2026 revision 2 retention update: Stackon Plan usage, billing, consent and
+notice records are retained for one year after subscription termination; abandoned Checkout records have no
+automatic deletion period and are kept as long as needed for the purposes disclosed in Privacy. Free Console
+accounts, keys and devices are unaffected. Publication does not activate billing or complete existing-user notice
+and consent obligations. Downloading an acknowledgment does not send an email; that workflow is outside this site.
+
+Immutable, byte-for-byte policy HTML snapshots are in `legal/archive/2026-12-19-r1/{terms,privacy,refunds}.html`
+(the previous December 19 release) and `legal/archive/2026-12-19-r2/{terms,privacy,refunds}.html` (this revision).
+Do not regenerate or overwrite these snapshots. Their stable clean URLs omit `.html`; archive responses are
+marked `noindex` by hosting headers, preserving the snapshot bytes. Later policy edits need a new revision path.
+
 ## Preview locally
 
     python -m http.server 8765 --bind 127.0.0.1    # then open http://127.0.0.1:8765

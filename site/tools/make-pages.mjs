@@ -16,6 +16,9 @@ const planEffective = "December 19, 2026"
 const termsEffective = planEffective
 const privacyEffective = planEffective
 const refundsEffective = planEffective
+const policyVersion = (route) => `<p>Policy version: December 19, 2026, revision 2.
+      <a href="/legal/archive/2026-12-19-r2/${route}">Permanent copy of this version</a>.
+      <a href="/legal/archive/2026-12-19-r1/${route}">Previous December 19 version</a>.</p>`
 const plans = [
   ["Base", 20, "1,000"],
   ["Plus", 50, "2,750"],
@@ -350,6 +353,7 @@ const pages = {
     main: `${hero("Terms of Service", `These terms cover Stackon Console, the optional Stackon Plan subscription, and their use from
       the Stackon Mobile app. Updated ${termsEffective}.`)}
     ${transition("terms")}
+    ${policyVersion("terms")}
     ${planAvailability}
 
     <section class="block prose" aria-labelledby="terms-h">
@@ -496,10 +500,12 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
         <li><strong>When the plan ends,</strong> every credit you have left is lost, including carried-over credits and
         top-ups, subject to any rights required by law. If your Console account has not been deleted or terminated,
         it remains a free account and its free features keep working.</li>
-        <li><strong>Plan records:</strong> account-linked subscription, credit and usage records become eligible for
-        scheduled cleanup 30 days after the plan ends, unless you subscribe again before cleanup. Lost credits do not
+        <li><strong>Plan records:</strong> we retain Stackon Plan subscription, credit, usage and billing records,
+        including separately retained consent and notice records, for one year after your subscription ends.
+        They then become eligible for scheduled cleanup as described in the <a href="/privacy">Privacy Policy</a>.
+        This retention period does not affect your free Console account, saved keys or devices. Lost credits do not
         come back when you resubscribe. Other records, including payment records held by Stripe, follow the retention
-        rules described in the <a href="/privacy">Privacy Policy</a>.</li>
+        rules described in the Privacy Policy.</li>
         <li><strong>Deleting your account:</strong> once account deletion succeeds, your Console account and its
         associated key, device and plan records, including remaining credits, are removed immediately from the active
         service. Any linked subscription is cancelled first; if cancellation fails, deletion does not complete and
@@ -592,6 +598,7 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
     main: `${hero("Privacy Policy", `How Stackon Console, the Stackon Plan, the Stackon Mobile app and stackon.ai handle your
       information. Updated ${privacyEffective}.`)}
     ${transition("privacy")}
+    ${policyVersion("privacy")}
     ${planAvailability}
 
     <section class="block prose" aria-labelledby="privacy-h">
@@ -747,7 +754,8 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
       replaced when a new one is reported and cleared when the computer reports that remote access is off.</p>
       <p>Successful account deletion immediately removes your account and its associated key, device and plan
       records, including unused credits, from the active service.
-      Separate rate-limit records and billing-event references follow their cleanup rules. For Apple-linked accounts,
+      Separately retained Stackon Plan records follow the retention rules below; rate-limit records follow their
+      cleanup rules. For Apple-linked accounts,
       we attempt to revoke Apple authorization as part of the deletion flow. Account deletion does not erase provider
       backups, operational logs, correspondence, or records held independently by Stripe or other providers.
       Copies in backups are removed according to the providers' retention schedules.</p>
@@ -755,16 +763,22 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
       sync. Revoking a device or deleting your account does not reliably erase copies already on devices or revoke
       the key with its model provider. Remove local copies and rotate the key with that provider if needed.
       Existing phone-to-computer pairings must be removed separately.</p>
-      <p>For the Stackon Plan, account-linked subscription, credit and usage records become eligible for cleanup
-      30 days after the plan ends; your free Console account remains unless you delete it or we terminate it.
-      Resubscribing before cleanup keeps the earlier
-      plan history. Cleanup depends on the scheduled job running. Abandoned-purchase confirmations and billing-event
-      records follow separate cleanup rules; billing-event references can remain after account deletion.
+      <p>For the Stackon Plan, we retain subscription, credit, usage and billing records for one year after your
+      subscription ends. Consent evidence and notice records are retained separately for the same one-year period.
+      These records then become eligible for scheduled cleanup; cleanup depends on the scheduled job running.
+      This retention period applies only to Stackon Plan records, not to your free Console account, saved keys or
+      devices. Your free account remains unless you delete it or we terminate it. Successful account deletion
+      removes its active-service records immediately as described above; separately retained Plan records, including
+      consent and notice records, follow the one-year period after the subscription ends and do not keep a deleted
+      Console account active. For abandoned Stripe Checkout attempts that do not result in a subscription, we
+      do not automatically delete the associated purchase confirmations and Checkout records. We retain them
+      as long as needed for purchase reconciliation, fraud prevention, billing support and applicable legal
+      obligations; no fixed automatic deletion period applies. Stripe retains its own Checkout records under
+      its policies.
       We also keep aggregate business totals and separately held billing or support correspondence. Stripe retains
       its own payment records under its policies.</p>
-      <p>If we offer the Stackon Plan, we will retain subscription-consent evidence and records required for legal,
-      tax or dispute obligations separately for the periods required by applicable law. This will not keep a deleted
-      Console account active. Separately held correspondence is kept as needed to handle your request and related obligations. Retention depends on the
+      <p>Records required for legal, tax or dispute obligations are retained separately for the periods required by
+      applicable law. Separately held correspondence is kept as needed to handle your request and related obligations. Retention depends on the
       record's purpose, applicable requirements and any unresolved dispute; it is not a promise to retain your
       prompts, code or saved provider keys.</p>
       <p>If Console itself is discontinued, we will give all affected users at least 30 days' notice to remove their
@@ -810,6 +824,7 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
     description: "How to cancel the Stackon Plan, what happens to your credits, and refunds.",
     main: `${hero("Refunds and cancellation", `How cancelling and refunds work for the optional Stackon Plan. The
       <a href="/terms#plan">Terms of Service</a> have the full rules. Effective ${refundsEffective}.`)}
+    ${policyVersion("refunds")}
     ${planAvailability}
 
     <section class="block prose" aria-labelledby="cancel-h">
@@ -828,9 +843,10 @@ ${plans.map(([name, price, credits]) => `            <li>${name}: $${price} a mo
         subject to any redemption, refund or other rights required by law. If your Console account has not been
         deleted or terminated, it remains a free account. Ending the plan alone does not stop your own provider keys,
         local models or other free features.</li>
-        <li>Account-linked subscription, credit and usage records become eligible for scheduled cleanup 30 days after
-        the plan ends, unless you subscribe again before cleanup. Lost credits do not come back. See the
-        <a href="/privacy">Privacy Policy</a> for other records and retention rules.</li>
+        <li>We retain Stackon Plan subscription, credit, usage and billing records, including separately retained
+        consent and notice records, for one year after your subscription ends. They then become eligible for
+        scheduled cleanup. This retention period does not affect your free Console account, saved keys or devices.
+        Lost credits do not come back. See the <a href="/privacy">Privacy Policy</a> for other records and retention rules.</li>
         <li>Successful account deletion immediately removes your Console account and its associated key, device and
         plan records, including remaining credits, from the active service. Any linked subscription is cancelled
         first; if cancellation fails, deletion does not complete and you can contact

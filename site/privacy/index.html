@@ -64,6 +64,9 @@
       after we provide advance notice and obtain any consent required by law. Until then, the terms and privacy
       commitments previously applicable to you continue to apply. This publication does not retroactively change an earlier agreement.
       See the <a href="/legal/archive/2026-12-18/privacy">December 18, 2026 version</a>.</p>
+    <p>Policy version: December 19, 2026, revision 2.
+      <a href="/legal/archive/2026-12-19-r2/privacy">Permanent copy of this version</a>.
+      <a href="/legal/archive/2026-12-19-r1/privacy">Previous December 19 version</a>.</p>
     <p><strong>The Stackon Plan is not currently offered.</strong> The paid-plan provisions below apply only if we make the plan available and you choose to subscribe. Publishing these policies does not activate a subscription or authorize a charge.</p>
 
     <section class="block prose" aria-labelledby="privacy-h">
@@ -219,7 +222,8 @@
       replaced when a new one is reported and cleared when the computer reports that remote access is off.</p>
       <p>Successful account deletion immediately removes your account and its associated key, device and plan
       records, including unused credits, from the active service.
-      Separate rate-limit records and billing-event references follow their cleanup rules. For Apple-linked accounts,
+      Separately retained Stackon Plan records follow the retention rules below; rate-limit records follow their
+      cleanup rules. For Apple-linked accounts,
       we attempt to revoke Apple authorization as part of the deletion flow. Account deletion does not erase provider
       backups, operational logs, correspondence, or records held independently by Stripe or other providers.
       Copies in backups are removed according to the providers' retention schedules.</p>
@@ -227,16 +231,22 @@
       sync. Revoking a device or deleting your account does not reliably erase copies already on devices or revoke
       the key with its model provider. Remove local copies and rotate the key with that provider if needed.
       Existing phone-to-computer pairings must be removed separately.</p>
-      <p>For the Stackon Plan, account-linked subscription, credit and usage records become eligible for cleanup
-      30 days after the plan ends; your free Console account remains unless you delete it or we terminate it.
-      Resubscribing before cleanup keeps the earlier
-      plan history. Cleanup depends on the scheduled job running. Abandoned-purchase confirmations and billing-event
-      records follow separate cleanup rules; billing-event references can remain after account deletion.
+      <p>For the Stackon Plan, we retain subscription, credit, usage and billing records for one year after your
+      subscription ends. Consent evidence and notice records are retained separately for the same one-year period.
+      These records then become eligible for scheduled cleanup; cleanup depends on the scheduled job running.
+      This retention period applies only to Stackon Plan records, not to your free Console account, saved keys or
+      devices. Your free account remains unless you delete it or we terminate it. Successful account deletion
+      removes its active-service records immediately as described above; separately retained Plan records, including
+      consent and notice records, follow the one-year period after the subscription ends and do not keep a deleted
+      Console account active. For abandoned Stripe Checkout attempts that do not result in a subscription, we
+      do not automatically delete the associated purchase confirmations and Checkout records. We retain them
+      as long as needed for purchase reconciliation, fraud prevention, billing support and applicable legal
+      obligations; no fixed automatic deletion period applies. Stripe retains its own Checkout records under
+      its policies.
       We also keep aggregate business totals and separately held billing or support correspondence. Stripe retains
       its own payment records under its policies.</p>
-      <p>If we offer the Stackon Plan, we will retain subscription-consent evidence and records required for legal,
-      tax or dispute obligations separately for the periods required by applicable law. This will not keep a deleted
-      Console account active. Separately held correspondence is kept as needed to handle your request and related obligations. Retention depends on the
+      <p>Records required for legal, tax or dispute obligations are retained separately for the periods required by
+      applicable law. Separately held correspondence is kept as needed to handle your request and related obligations. Retention depends on the
       record's purpose, applicable requirements and any unresolved dispute; it is not a promise to retain your
       prompts, code or saved provider keys.</p>
       <p>If Console itself is discontinued, we will give all affected users at least 30 days' notice to remove their

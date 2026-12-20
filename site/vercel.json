@@ -19,6 +19,12 @@
   ],
   "headers": [
     {
+      "source": "/legal/archive/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex" }
+      ]
+    },
+    {
       "source": "/install",
       "headers": [
         {
