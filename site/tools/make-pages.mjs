@@ -251,7 +251,7 @@ const pages = {
       </div>
       <div class="pr-plan-heading">
         <h3>Skip the API key.<br />Keep building.</h3>
-        <p>Claude in Stackon, one monthly bill, and a shared credit balance across your signed-in computers.
+        <p>Stackon, one monthly bill, and a shared credit balance across your signed-in computers.
         Every tier includes Thinking: Medium and High. Choose the amount of usage that fits you.</p>
       </div>
       <div class="pr-tiers">
