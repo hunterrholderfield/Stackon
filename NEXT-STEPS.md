@@ -17,8 +17,10 @@ Rust artifacts were generated with a temporary Windows path adapter. Targeted Wi
 from `packages/cli-rs`, `bun run cargo check --locked -p opencode-api-types -p opencode-api -p opencode-plugin`
 and `bun run cargo check --locked -p opencode-local`, using pinned Rust/Cargo 1.99.1.
 Logs: approved temp directory `rust-plan-check-{toolchains,targeted,local}.log`; no generated-code errors.
-Coordinate with Console and mobile `plan-payment-recovery`. The old grace test must run on the old branches;
-see the HQ handoff for the scheduled December 20 check and remaining launch gates.
+Coordinate with Console and mobile `plan-payment-recovery`. The owner authorized early retirement of the
+obsolete grace fixture; cleanup is verified and there is no December 20 wait. Actual Stripe sandbox events
+have validated immediate suspension and invoice-specific recovery against isolated SQL. See
+`stackon-hq/docs/plan-sandbox-results.md` for coverage, limitations and the remaining deployed integration checks.
 
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
@@ -29,8 +31,9 @@ Existing-user notices remain unsent. Only the site was deployed; paid billing re
 `https://anomaliz.ing` in the same tab. Owner confirmed it works. Final deployment:
 `dpl_HoLWn9Lbpw5uYrAgX7sK6ZRJpa2B`; live homepage/Docs/Models link checks and `bun run check` passed.
 December 19 policies and the wider docs layout are also published; see `site/README.md` and the HQ handoff.
-Mercury is approved; the transfer for Supabase Pro is still pending. Start next session with the HQ
-date-dependent grace-test instructions, then the undeployed paid-plan policy alignment.
+Mercury and Stripe production onboarding are approved/setup; Supabase Pro/usable backups remain unconfirmed.
+Start next session with the HQ launch gates. Paid Pricing/homepage drafts are refreshed locally at
+`plan-legal@2992220bf8`, with published policy files preserved; they remain unpublished.
 
 **Docs, Download, Pricing and Mobile are redesigned and live (owner approved each, 2026-12-18; `95ac0a0017`).**
 Each has its own stylesheet and, where needed, script (`docs.*`, `download.*`, `pricing.css`, `mobile.*`): see
