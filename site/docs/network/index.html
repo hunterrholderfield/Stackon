@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -147,9 +145,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Network</h1>
-        <p class="docs-lede">Configure proxies, custom certificate authorities and client certificates.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Network</h1>
+          <p class="docs-lede">Configure proxies, custom certificate authorities and client certificates.</p>
+        </header>
+
 <p>Set the standard proxy variables. Stackon uses local HTTP connections between the CLI and its background service, and
 the CLI automatically excludes loopback addresses from proxying.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">HTTP_PROXY</span><span class="tok-punct">=</span><span class="tok-variable">http</span>://<span class="tok-variable">proxy</span>.<span class="tok-variable">example</span>.<span class="tok-variable">com</span>:<span class="tok-variable">8080</span>
@@ -160,7 +162,7 @@ the CLI automatically excludes loopback addresses from proxying.</p>
 <p><code>HTTP_PROXY</code> handles HTTP destinations and <code>HTTPS_PROXY</code> handles HTTPS destinations. The proxy URL itself can use <code>http://</code>
 for both variables. The CLI adds <code>127.0.0.1</code>, <code>localhost</code>, and <code>::1</code> to both <code>NO_PROXY</code> and <code>no_proxy</code> on startup. Use
 <code>NO_PROXY</code> as a comma-separated list for other hosts that must connect directly.</p>
-<h2 id="service"><a class="anchor" href="#service" aria-hidden="true" tabindex="-1">#</a>Service</h2>
+<h2 id="service" tabindex="-1"><a class="anchor" href="#service" aria-label="Permalink to Service">#</a>Service</h2>
 <p>Shell exports affect a background service only when that service starts from the shell. Persist the variables in the managed
 service configuration so later service starts use the same network settings.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set env HTTP_PROXY http://proxy.example.com:8080
@@ -174,7 +176,7 @@ process. Loopback exclusions are added automatically on both sides.</p>
 <p>Remove a persisted variable with <code>service unset env</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service unset env HTTPS_PROXY
 </code></pre></figure>
-<h2 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true" tabindex="-1">#</a>Authentication</h2>
+<h2 id="authentication" tabindex="-1"><a class="anchor" href="#authentication" aria-label="Permalink to Authentication">#</a>Authentication</h2>
 <p>For a proxy that accepts URL credentials, include the username and password in each proxy URL that needs authentication.
 Percent-encode characters such as <code>@</code>, <code>:</code>, and <code>/</code> inside either credential.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">HTTPS_PROXY</span><span class="tok-punct">=</span><span class="tok-string">'http://user:p%40ssword@proxy.example.com:8080'</span>
@@ -183,7 +185,7 @@ Percent-encode characters such as <code>@</code>, <code>:</code>, and <code>/</c
 shown by <code>stackon service get env</code>, so do not share that output.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set env HTTPS_PROXY <span class="tok-string">'http://user:p%40ssword@proxy.example.com:8080'</span>
 </code></pre></figure>
-<h2 id="certificates"><a class="anchor" href="#certificates" aria-hidden="true" tabindex="-1">#</a>Certificates</h2>
+<h2 id="certificates" tabindex="-1"><a class="anchor" href="#certificates" aria-label="Permalink to Certificates">#</a>Certificates</h2>
 <p>Set <code>NODE_EXTRA_CA_CERTS</code> to a PEM file when the proxy or destination uses a certificate signed by a private certificate
 authority. The extra authorities are added to the runtime trust store when the process starts.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-keyword">export </span><span class="tok-variable">NODE_EXTRA_CA_CERTS</span><span class="tok-punct">=</span>/<span class="tok-variable">etc</span>/<span class="tok-variable">company</span>/<span class="tok-variable">ca</span>.<span class="tok-variable">pem</span>
@@ -193,7 +195,7 @@ authority. The extra authorities are added to the runtime trust store when the p
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>service set env NODE_EXTRA_CA_CERTS /etc/company/ca.pem
 <span class="tok-function">stackon </span>service start
 </code></pre></figure>
-<h2 id="antivirus-and-https-inspection"><a class="anchor" href="#antivirus-and-https-inspection" aria-hidden="true" tabindex="-1">#</a>Antivirus and HTTPS inspection</h2>
+<h2 id="antivirus-and-https-inspection" tabindex="-1"><a class="anchor" href="#antivirus-and-https-inspection" aria-label="Permalink to Antivirus and HTTPS inspection">#</a>Antivirus and HTTPS inspection</h2>
 <p>Antivirus &quot;HTTPS scanning&quot; or &quot;encrypted connection scanning&quot; (Kaspersky, Avast, ESET and others) and corporate
 SSL-inspection proxies replace the server&#39;s certificate with their own. Stackon rejects it and requests fail with
 errors such as:</p>
@@ -209,7 +211,7 @@ too, such as <code>api.anthropic.com</code>, if you connect to a provider direct
 <li>Export the inspection certificate authority as a PEM file and trust it with <code>NODE_EXTRA_CA_CERTS</code>, as shown in
 <a href="#certificates">Certificates</a>.</li>
 </ul>
-<h2 id="client-certificates"><a class="anchor" href="#client-certificates" aria-hidden="true" tabindex="-1">#</a>Client certificates</h2>
+<h2 id="client-certificates" tabindex="-1"><a class="anchor" href="#client-certificates" aria-label="Permalink to Client certificates">#</a>Client certificates</h2>
 <p>Set <code>settings.tls</code> on a provider whose gateway requires mutual TLS. Its model requests present the certificate, and the
 TLS handshake only sends it to servers that ask for one.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -237,7 +239,7 @@ TLS handshake only sends it to servers that ask for one.</p>
 <p>Every model request of that provider presents the certificate: chat, compaction, image and decision models. A provider
 with <code>tls</code> uses HTTP instead of WebSockets. Tools such as webfetch, remote MCP servers and plugin installs don&#39;t present
 it.</p>
-<h2 id="foreground"><a class="anchor" href="#foreground" aria-hidden="true" tabindex="-1">#</a>Foreground</h2>
+<h2 id="foreground" tabindex="-1"><a class="anchor" href="#foreground" aria-label="Permalink to Foreground">#</a>Foreground</h2>
 <p><code>--standalone</code> and <code>serve</code> use the environment of their own process. <code>stackon service set env</code> does not configure these
 processes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">HTTP_PROXY</span><span class="tok-punct">=</span><span class="tok-string">http://proxy.example.com:8080 </span><span class="tok-function">\</span>
@@ -248,7 +250,7 @@ stackon <span class="tok-flag">--standalone</span>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">HTTPS_PROXY</span><span class="tok-punct">=</span><span class="tok-string">http://proxy.example.com:8080 </span><span class="tok-function">\</span>
 stackon serve
 </code></pre></figure>
-<h2 id="verify"><a class="anchor" href="#verify" aria-hidden="true" tabindex="-1">#</a>Verify</h2>
+<h2 id="verify" tabindex="-1"><a class="anchor" href="#verify" aria-label="Permalink to Verify">#</a>Verify</h2>
 <p>Check that the CLI can reach the background service after applying the settings:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>api get /api/info
 </code></pre></figure>
@@ -256,7 +258,6 @@ stackon serve
 service&#39;s outbound proxy and certificate path.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/websearch"><span>Previous</span>Web search</a><a class="next" href="/docs/snapshots"><span>Next</span>Snapshots</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -274,7 +275,7 @@ service&#39;s outbound proxy and certificate path.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -283,6 +284,6 @@ service&#39;s outbound proxy and certificate path.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

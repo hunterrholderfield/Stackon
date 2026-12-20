@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -137,25 +135,22 @@
     <details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-        <li><a href="#define">Define</a></li>
-        <li class="sub"><a href="#validation">Validation</a></li>
-        <li class="sub"><a href="#input-and-output">Input and output</a></li>
-        <li class="sub"><a href="#errors">Errors</a></li>
-        <li class="sub"><a href="#events">Events</a></li>
+        <li><a href="#define">Define</a><ol><li class="sub"><a href="#validation">Validation</a></li><li class="sub"><a href="#input-and-output">Input and output</a></li><li class="sub"><a href="#errors">Errors</a></li><li class="sub"><a href="#events">Events</a></li></ol></li>
         <li><a href="#implement">Implement</a></li>
-        <li><a href="#call">Call</a></li>
-        <li class="sub"><a href="#http">HTTP</a></li>
-        <li class="sub"><a href="#plugin">Plugin</a></li>
-        <li class="sub"><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#call">Call</a><ol><li class="sub"><a href="#http">HTTP</a></li><li class="sub"><a href="#plugin">Plugin</a></li><li class="sub"><a href="#subscribe">Subscribe</a></li></ol></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
-        <h1>Effect plugin RPC</h1>
-        <p class="docs-lede">Expose an Effect plugin's methods and events as typed Effects and Streams.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
+
+          <h1 tabindex="-1">Effect plugin RPC</h1>
+          <p class="docs-lede">Expose an Effect plugin's methods and events as typed Effects and Streams.</p>
+        </header>
+
 <p>Effect plugins can expose methods and events that return typed Effects and
 Streams.</p>
-<h2 id="define"><a class="anchor" href="#define" aria-hidden="true" tabindex="-1">#</a>Define</h2>
+<h2 id="define" tabindex="-1"><a class="anchor" href="#define" aria-label="Permalink to Define">#</a>Define</h2>
 <p>Use <code>Rpc.define</code> with Effect Schema to define the RPC.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/rpc.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Rpc <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/rpc&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Schema <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -178,12 +173,12 @@ Streams.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="validation"><a class="anchor" href="#validation" aria-hidden="true" tabindex="-1">#</a>Validation</h3>
+<h3 id="validation" tabindex="-1"><a class="anchor" href="#validation" aria-label="Permalink to Validation">#</a>Validation</h3>
 <p>Effect Schema validates values and infers their TypeScript types.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">input<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">})</span>
 </code></pre></figure>
 <p>JSON Schema and Standard Schema are also supported.</p>
-<h3 id="input-and-output"><a class="anchor" href="#input-and-output" aria-hidden="true" tabindex="-1">#</a>Input and output</h3>
+<h3 id="input-and-output" tabindex="-1"><a class="anchor" href="#input-and-output" aria-label="Permalink to Input and output">#</a>Input and output</h3>
 <p>Use <code>input</code> for the method argument and <code>output</code> for its return value. Both
 are required. When a method takes or returns nothing, use <code>Schema.Struct({})</code>,
 call it with <code>{}</code> and return <code>{}</code>.</p>
@@ -192,13 +187,13 @@ call it with <code>{}</code> and return <code>{}</code>.</p>
   output<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">text</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="errors"><a class="anchor" href="#errors" aria-hidden="true" tabindex="-1">#</a>Errors</h3>
+<h3 id="errors" tabindex="-1"><a class="anchor" href="#errors" aria-label="Permalink to Errors">#</a>Errors</h3>
 <p>Add expected failures to <code>errors</code>. Each key becomes the error&#39;s <code>type</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">errors<span class="tok-punct">: {</span>
   not_found<span class="tok-punct">: </span>Schema<span class="tok-punct">.</span><span class="tok-function">Struct</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span>Schema<span class="tok-punct">.</span>String <span class="tok-punct">}),</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<h3 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h3>
 <p>Add events to the top-level <code>events</code> map. Event data must be an object. The map
 is required; use <code>events: {}</code> when the RPC has no events.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">events<span class="tok-punct">: {</span>
@@ -207,7 +202,7 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="implement"><a class="anchor" href="#implement" aria-hidden="true" tabindex="-1">#</a>Implement</h2>
+<h2 id="implement" tabindex="-1"><a class="anchor" href="#implement" aria-label="Permalink to Implement">#</a>Implement</h2>
 <p>Register the implementation from the plugin Effect:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/effect&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -237,9 +232,9 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
 </code></pre></figure>
 <p>The error map becomes the error type of each method Effect. Use
 <code>context.error(...)</code> to create a declared error.</p>
-<h2 id="call"><a class="anchor" href="#call" aria-hidden="true" tabindex="-1">#</a>Call</h2>
+<h2 id="call" tabindex="-1"><a class="anchor" href="#call" aria-label="Permalink to Call">#</a>Call</h2>
 <p>Once the RPC is registered, it can be called over HTTP or from another plugin.</p>
-<h3 id="http"><a class="anchor" href="#http" aria-hidden="true" tabindex="-1">#</a>HTTP</h3>
+<h3 id="http" tabindex="-1"><a class="anchor" href="#http" aria-label="Permalink to HTTP">#</a>HTTP</h3>
 <p>Create the Effect client, then create the RPC subclient:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>OpenCode <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/client/effect&quot;</span>
 <span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -254,7 +249,7 @@ is required; use <code>events: {}</code> when the RPC has no events.</p>
 
 <span class="tok-keyword">const </span>result <span class="tok-punct">= </span><span class="tok-keyword">await </span>Effect<span class="tok-punct">.</span><span class="tok-function">runPromise</span><span class="tok-punct">(</span>program<span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span><span class="tok-function">provide</span><span class="tok-punct">(</span>FetchHttpClient<span class="tok-punct">.</span>layer<span class="tok-punct">)))</span>
 </code></pre></figure>
-<h3 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>Plugin</h3>
+<h3 id="plugin" tabindex="-1"><a class="anchor" href="#plugin" aria-label="Permalink to Plugin">#</a>Plugin</h3>
 <p>Another Effect plugin can create a local subclient from its context:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
 
@@ -265,7 +260,7 @@ effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><spa
     <span class="tok-keyword">yield* </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span>result<span class="tok-punct">.</span>text<span class="tok-punct">)</span>
   <span class="tok-punct">}).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">)</span>
 </code></pre></figure>
-<h3 id="subscribe"><a class="anchor" href="#subscribe" aria-hidden="true" tabindex="-1">#</a>Subscribe</h3>
+<h3 id="subscribe" tabindex="-1"><a class="anchor" href="#subscribe" aria-label="Permalink to Subscribe">#</a>Subscribe</h3>
 <p>RPC events are Streams. Subscribe by event name and run the Stream in a scoped
 fiber:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Effect<span class="tok-punct">, </span>Stream <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;effect&quot;</span>
@@ -280,7 +275,6 @@ fiber:</p>
 <p>Subscriptions are live only and close when Stream consumption stops.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/plugins/effect"><span>Previous</span>Plugins</a><a class="next" href="/docs/build/client/effect"><span>Next</span>Client</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -298,7 +292,7 @@ fiber:</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -307,6 +301,6 @@ fiber:</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

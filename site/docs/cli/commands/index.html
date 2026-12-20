@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -137,8 +135,7 @@
     <details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-        <li><a href="#run">run</a></li>
-        <li class="sub"><a href="#ci">CI</a></li>
+        <li><a href="#run">run</a><ol><li class="sub"><a href="#ci">CI</a></li></ol></li>
         <li><a href="#mini">mini</a></li>
         <li><a href="#session">session</a></li>
         <li><a href="#auth">auth</a></li>
@@ -158,17 +155,21 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI commands</h1>
-        <p class="docs-lede">Reference for the stackon command line.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI commands</h1>
+          <p class="docs-lede">Reference for the stackon command line.</p>
+        </header>
+
 <p>Every command accepts <code>--help</code> for its full flag list, for example <code>stackon run --help</code>. Some server-backed commands accept <code>--standalone</code> to run a private server or <code>--server &lt;url&gt;</code> to target a specific one; check the command&#39;s help for its supported flags.</p>
-<h2 id="run"><a class="anchor" href="#run" aria-hidden="true" tabindex="-1">#</a>run</h2>
+<h2 id="run" tabindex="-1"><a class="anchor" href="#run" aria-label="Permalink to run">#</a>run</h2>
 <p>Sends a message and prints the reply without opening the interactive interface.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-string">&quot;Explain this repository&quot;</span>
 </code></pre></figure>
-<h3 id="ci"><a class="anchor" href="#ci" aria-hidden="true" tabindex="-1">#</a>CI</h3>
+<h3 id="ci" tabindex="-1"><a class="anchor" href="#ci" aria-label="Permalink to CI">#</a>CI</h3>
 <p>In CI, pass a provider API key as a secret and use standalone mode so the private server receives it. For example, this GitHub Actions job reviews the checked-out repository:</p>
-<figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">name</span><span class="tok-punct">: </span>OpenCode review
+<figure class="code"><figcaption class="code-head"><span class="code-lang">yaml</span></figcaption><pre><code class="language-yaml"><span class="tok-key">name</span><span class="tok-punct">: </span>Stackon review
 <span class="tok-literal">on</span><span class="tok-punct">: [</span><span class="tok-string">pull_request</span><span class="tok-punct">]</span>
 
 <span class="tok-key">jobs</span><span class="tok-punct">:</span>
@@ -208,7 +209,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>run <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="mini"><a class="anchor" href="#mini" aria-hidden="true" tabindex="-1">#</a>mini</h2>
+<h2 id="mini" tabindex="-1"><a class="anchor" href="#mini" aria-label="Permalink to mini">#</a>mini</h2>
 <p>Starts the minimal interactive interface instead of the full-screen TUI.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini
 </code></pre></figure>
@@ -224,7 +225,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mini <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="session"><a class="anchor" href="#session" aria-hidden="true" tabindex="-1">#</a>session</h2>
+<h2 id="session" tabindex="-1"><a class="anchor" href="#session" aria-label="Permalink to session">#</a>session</h2>
 <p>Manages sessions.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session list
 </code></pre></figure>
@@ -249,7 +250,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>session <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="auth"><a class="anchor" href="#auth" aria-hidden="true" tabindex="-1">#</a>auth</h2>
+<h2 id="auth" tabindex="-1"><a class="anchor" href="#auth" aria-label="Permalink to auth">#</a>auth</h2>
 <p>Manages AI providers and credentials.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth list
 </code></pre></figure>
@@ -275,14 +276,14 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>auth <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>models</h2>
+<h2 id="models" tabindex="-1"><a class="anchor" href="#models" aria-label="Permalink to models">#</a>models</h2>
 <p>Lists every available model.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models
 </code></pre></figure>
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>models <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true" tabindex="-1">#</a>mcp</h2>
+<h2 id="mcp" tabindex="-1"><a class="anchor" href="#mcp" aria-label="Permalink to mcp">#</a>mcp</h2>
 <p>Manages MCP (Model Context Protocol) servers.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp list
 </code></pre></figure>
@@ -307,7 +308,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>mcp <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="plugin"><a class="anchor" href="#plugin" aria-hidden="true" tabindex="-1">#</a>plugin</h2>
+<h2 id="plugin" tabindex="-1"><a class="anchor" href="#plugin" aria-label="Permalink to plugin">#</a>plugin</h2>
 <p>Manages plugins.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin list
 </code></pre></figure>
@@ -329,7 +330,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>plugin <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="stats"><a class="anchor" href="#stats" aria-hidden="true" tabindex="-1">#</a>stats</h2>
+<h2 id="stats" tabindex="-1"><a class="anchor" href="#stats" aria-label="Permalink to stats">#</a>stats</h2>
 <p>Shows shareable usage statistics.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats
 </code></pre></figure>
@@ -351,7 +352,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>stats <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="serve"><a class="anchor" href="#serve" aria-hidden="true" tabindex="-1">#</a>serve</h2>
+<h2 id="serve" tabindex="-1"><a class="anchor" href="#serve" aria-label="Permalink to serve">#</a>serve</h2>
 <p>Starts the API and web server. See <a href="/docs/cli/web">Web</a>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve
 </code></pre></figure>
@@ -364,7 +365,7 @@
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="pair"><a class="anchor" href="#pair" aria-hidden="true" tabindex="-1">#</a>pair</h2>
+<h2 id="pair" tabindex="-1"><a class="anchor" href="#pair" aria-label="Permalink to pair">#</a>pair</h2>
 <p>Prints one-time links, plus a QR code of the first one, that sign a browser or
 app in to the server. Links expire after 5 minutes and work once.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
@@ -383,7 +384,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="service"><a class="anchor" href="#service" aria-hidden="true" tabindex="-1">#</a>service</h2>
+<h2 id="service" tabindex="-1"><a class="anchor" href="#service" aria-label="Permalink to service">#</a>service</h2>
 <p>Manages the background server. See <a href="/docs/cli/web">Web</a>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
 </code></pre></figure>
@@ -414,11 +415,11 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="reload"><a class="anchor" href="#reload" aria-hidden="true" tabindex="-1">#</a>reload</h2>
+<h2 id="reload" tabindex="-1"><a class="anchor" href="#reload" aria-label="Permalink to reload">#</a>reload</h2>
 <p>Reloads configuration without restarting the server. Running sessions continue with fresh services at the next step boundary.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>reload
 </code></pre></figure>
-<h2 id="api"><a class="anchor" href="#api" aria-hidden="true" tabindex="-1">#</a>api</h2>
+<h2 id="api" tabindex="-1"><a class="anchor" href="#api" aria-label="Permalink to api">#</a>api</h2>
 <p>Makes a request to the running server.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api GET /api/session
 </code></pre></figure>
@@ -434,14 +435,14 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>api <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="acp"><a class="anchor" href="#acp" aria-hidden="true" tabindex="-1">#</a>acp</h2>
+<h2 id="acp" tabindex="-1"><a class="anchor" href="#acp" aria-label="Permalink to acp">#</a>acp</h2>
 <p>Starts an Agent Client Protocol server over stdin and stdout for editor integrations. It runs until the client closes the connection.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp
 </code></pre></figure>
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>acp <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="debug"><a class="anchor" href="#debug" aria-hidden="true" tabindex="-1">#</a>debug</h2>
+<h2 id="debug" tabindex="-1"><a class="anchor" href="#debug" aria-label="Permalink to debug">#</a>debug</h2>
 <p>Provides debugging and troubleshooting tools.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug agents
 </code></pre></figure>
@@ -463,7 +464,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>debug <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="upgrade"><a class="anchor" href="#upgrade" aria-hidden="true" tabindex="-1">#</a>upgrade</h2>
+<h2 id="upgrade" tabindex="-1"><a class="anchor" href="#upgrade" aria-label="Permalink to upgrade">#</a>upgrade</h2>
 <p>Upgrades Stackon to the latest or a specific version. Alias: <code>update</code>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade
 </code></pre></figure>
@@ -473,7 +474,7 @@ this and asks you to accept. See <a href="/docs/cli/web#remote-access">Remote ac
 <p>View all subcommands and flags.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>upgrade <span class="tok-flag">--help</span>
 </code></pre></figure>
-<h2 id="uninstall"><a class="anchor" href="#uninstall" aria-hidden="true" tabindex="-1">#</a>uninstall</h2>
+<h2 id="uninstall" tabindex="-1"><a class="anchor" href="#uninstall" aria-label="Permalink to uninstall">#</a>uninstall</h2>
 <p>Stops background services, removes the global cache, and uninstalls Stackon. Session data, configuration, and
 state are not removed.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>uninstall
@@ -486,7 +487,6 @@ state are not removed.</p>
 </code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/providers"><span>Previous</span>Providers</a><a class="next" href="/docs/cli/acp"><span>Next</span>ACP</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -504,7 +504,7 @@ state are not removed.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -513,6 +513,6 @@ state are not removed.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

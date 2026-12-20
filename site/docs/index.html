@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Intro · Docs — Stackon</title>
-  <meta name="description" content="Install Stackon, the open coding agent, as a CLI or desktop app, then connect a model provider." />
+  <meta name="description" content="Install Stackon, start a session in your project, and choose a model." />
   <link rel="canonical" href="https://stackon.ai/docs" />
   <meta property="og:title" content="Intro · Docs — Stackon" />
-  <meta property="og:description" content="Install Stackon, the open coding agent, as a CLI or desktop app, then connect a model provider." />
+  <meta property="og:description" content="Install Stackon, start a session in your project, and choose a model." />
   <meta property="og:url" content="https://stackon.ai/docs" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Stackon" />
@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -146,12 +144,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li>Docs</li></ol></nav>
-        <h1>Intro</h1>
-        <p class="docs-lede">Install Stackon, the open coding agent, as a CLI or desktop app, then connect a model provider.</p>
-<p>Stackon is an open source coding agent. It&#39;s available as a terminal interface, a desktop app, and a web interface,
-all backed by the same local server. Stackon is an MIT-licensed fork of <a href="https://github.com/anomalyco/opencode" rel="noopener">OpenCode</a>.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li>Docs</li></ol></nav>
+          <p class="docs-edition">The Stackon field manual</p>
+          <h1 tabindex="-1">Make yourself at home.</h1>
+          <p class="docs-lede">Install Stackon, start a session in your project, and choose a model.</p>
+        </header>
+        <nav class="docs-entry" aria-label="Choose your Stackon interface">
+          <a href="#desktop"><span class="docs-entry-number" aria-hidden="true">01</span><strong>Desktop</strong><span>A dedicated app for your workspace.</span></a>
+          <a href="#cli"><span class="docs-entry-number" aria-hidden="true">02</span><strong>Terminal</strong><span>Start a session from your command line.</span></a>
+          <a href="#web"><span class="docs-entry-number" aria-hidden="true">03</span><strong>Web</strong><span>Open your workspace in a browser.</span></a>
+        </nav>
+<p>Stackon is an open source coding agent that runs on your computer. The terminal, desktop app, and web interface
+share a local server, so you can switch between them and pick up the same session.</p>
+<h2 id="cli" tabindex="-1"><a class="anchor" href="#cli" aria-label="Permalink to CLI">#</a>CLI</h2>
 <p>Install the latest release on macOS, Linux, or Windows (from Git Bash or WSL):</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">curl </span><span class="tok-flag">-fsSL </span>https://stackon.ai/install <span class="tok-punct">| </span><span class="tok-function">bash</span>
 </code></pre></figure>
@@ -163,28 +169,27 @@ your platform from the <a href="https://github.com/hunterrholderfield/Stackon/re
 <span class="tok-function">stackon</span>
 </code></pre></figure>
 <p><code>stackon upgrade</code> updates an installed copy to the newest release.</p>
-<h2 id="desktop"><a class="anchor" href="#desktop" aria-hidden="true" tabindex="-1">#</a>Desktop</h2>
+<h2 id="desktop" tabindex="-1"><a class="anchor" href="#desktop" aria-label="Permalink to Desktop">#</a>Desktop</h2>
 <p>Desktop installers for macOS, Windows and Linux are on the <a href="/download">Download</a> page.</p>
-<h2 id="web"><a class="anchor" href="#web" aria-hidden="true" tabindex="-1">#</a>Web</h2>
+<h2 id="web" tabindex="-1"><a class="anchor" href="#web" aria-label="Permalink to Web">#</a>Web</h2>
 <p>Open the Stackon web interface from a browser with the <code>stackon pair</code> command. See <a href="/docs/cli/web">Web</a>.</p>
-<h2 id="system-requirements"><a class="anchor" href="#system-requirements" aria-hidden="true" tabindex="-1">#</a>System requirements</h2>
+<h2 id="system-requirements" tabindex="-1"><a class="anchor" href="#system-requirements" aria-label="Permalink to System requirements">#</a>System requirements</h2>
 <p>Stackon runs on macOS, Linux, and Windows, on ARM64 and x64 CPUs.</p>
 <p>On x64, the CPU must support SSE4.2 and POPCNT: Intel Nehalem (first-generation Core i3, i5, and i7) or AMD Bulldozer
 or newer. Intel Macs also need AVX (Sandy Bridge or newer). Stackon does not run on older CPUs, such as Intel Core 2 or
 AMD Athlon II and Phenom II.</p>
 <p>The <code>baseline</code> downloads are for x64 CPUs without AVX2. The install script chooses them automatically.</p>
 <hr>
-<h2 id="connect"><a class="anchor" href="#connect" aria-hidden="true" tabindex="-1">#</a>Connect</h2>
-<p>Stackon has built-in support for many LLM providers. Connect them <a href="/docs/cli/providers">in the TUI</a> with <code>/connect</code>,
-or see <a href="/docs/providers">Providers</a> to configure custom ones.</p>
-<p>Stackon itself is free: you pay your model provider directly. With no provider connected, OpenCode Zen&#39;s free models
-work without an account. Zen is a separate service run by the OpenCode team.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
-<p>Stackon reads the same configuration files as OpenCode (<code>opencode.json</code>, <code>.opencode/</code>), so existing OpenCode
-setups work unchanged. See <a href="/docs/config">Config</a>.</p>
+<h2 id="connect" tabindex="-1"><a class="anchor" href="#connect" aria-label="Permalink to Connect">#</a>Connect</h2>
+<p>You can start without an account or API key using a free model from OpenCode Zen, a third-party provider.</p>
+<p>To use your own provider, run <code>/connect</code> <a href="/docs/cli/providers">in the terminal</a>, then <code>/models</code> to choose a model.
+You pay the provider directly for paid models. See <a href="/docs/providers">Providers</a> for custom setups.</p>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
+<p>Stackon reads existing OpenCode configuration files. You can keep your <code>opencode.json</code> file and <code>.opencode/</code>
+directory. See <a href="/docs/config">Config</a> for file locations and precedence.</p>
 
         <footer class="docs-pager"><span></span><a class="next" href="/docs/config"><span>Next</span>Config</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+        <p class="docs-source">Stackon documentation adapted from the OpenCode docs under the <a href="/legal">MIT License</a>.</p>
       </article>
     </div>
   </main>
@@ -202,7 +207,7 @@ setups work unchanged. See <a href="/docs/config">Config</a>.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -211,6 +216,6 @@ setups work unchanged. See <a href="/docs/config">Config</a>.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

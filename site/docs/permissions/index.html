@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -150,11 +148,15 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Permissions</h1>
-        <p class="docs-lede">Control what Stackon agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Permissions</h1>
+          <p class="docs-lede">Control what Stackon agents can do with ordered allow, deny, and ask rules that match actions and resources such as paths and commands.</p>
+        </header>
+
 <p>Permissions control whether an agent may perform an action on a resource.</p>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <p>A common setup is to ask before running shell commands, allow routine Git
 inspection, and always block pushes. Add these ordered rules to <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -168,9 +170,9 @@ inspection, and always block pushes. Add these ordered rules to <code>opencode.j
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The last matching rule wins, so the specific exceptions follow the broad rule.</p>
-<div class="callout callout-warning" role="note"><p>V1 uses different field and action names. In V2, use <code>permissions</code>, <code>shell</code>, and <code>subagent</code> instead of <code>permission</code>,
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>V1 uses different field and action names. In V2, use <code>permissions</code>, <code>shell</code>, and <code>subagent</code> instead of <code>permission</code>,
 <code>bash</code>, and <code>task</code>.</p>
-</div><h2 id="rules"><a class="anchor" href="#rules" aria-hidden="true" tabindex="-1">#</a>Rules</h2>
+</div><h2 id="rules" tabindex="-1"><a class="anchor" href="#rules" aria-label="Permalink to Rules">#</a>Rules</h2>
 <p>Each rule requires three string fields:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -220,7 +222,7 @@ inspection, and always block pushes. Add these ordered rules to <code>opencode.j
 </tr>
 </tbody></table>
 </div><p>If no rule matches, Stackon uses <code>ask</code>.</p>
-<h2 id="matching"><a class="anchor" href="#matching" aria-hidden="true" tabindex="-1">#</a>Matching</h2>
+<h2 id="matching" tabindex="-1"><a class="anchor" href="#matching" aria-label="Permalink to Matching">#</a>Matching</h2>
 <p>Actions and resources use simple whole-value wildcards:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -267,7 +269,7 @@ are appended last.</p>
 <p>Operations may check several resources, such as a patch that touches multiple
 files. Any <code>deny</code> denies the operation; otherwise any <code>ask</code> asks; otherwise the
 operation is allowed.</p>
-<h2 id="actions"><a class="anchor" href="#actions" aria-hidden="true" tabindex="-1">#</a>Actions</h2>
+<h2 id="actions" tabindex="-1"><a class="anchor" href="#actions" aria-label="Permalink to Actions">#</a>Actions</h2>
 <p>V2 action names are strings, so plugins may define more actions. Built-in tools
 currently use these actions and resources:</p>
 <div class="table-scroll"><table>
@@ -353,7 +355,7 @@ currently use these actions and resources:</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p><code>doom_loop</code> and <code>lsp</code> are not current V2 Core permission actions.</p>
-<h2 id="directories"><a class="anchor" href="#directories" aria-hidden="true" tabindex="-1">#</a>Directories</h2>
+<h2 id="directories" tabindex="-1"><a class="anchor" href="#directories" aria-label="Permalink to Directories">#</a>Directories</h2>
 <p>A path outside both the active Location and its non-root project worktree is
 checked against <code>external_directory</code> before its <code>read</code> or <code>edit</code> rules. The
 default policy allows <code>external_directory</code>, so external paths are not prompted
@@ -383,12 +385,12 @@ scanner before checking <code>shell</code> resources.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;read&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;$HOME/reference/*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Shell resources remain raw command text and are not home-expanded.</p>
-<div class="callout callout-warning" role="note"><p><code>shell</code> runs with the host user&#39;s filesystem, process, and network authority. Directory inference from command text is
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p><code>shell</code> runs with the host user&#39;s filesystem, process, and network authority. Directory inference from command text is
 best effort, so prefer a narrow shell allowlist instead of patterns intended to recognize every dangerous command.</p>
 </div><p>Relative mutation paths may leave the active Location while remaining inside
 its project worktree. Explicit external paths are canonicalized before matching,
 so authorize only trusted directory boundaries.</p>
-<h2 id="scanner"><a class="anchor" href="#scanner" aria-hidden="true" tabindex="-1">#</a>Scanner</h2>
+<h2 id="scanner" tabindex="-1"><a class="anchor" href="#scanner" aria-label="Permalink to Scanner">#</a>Scanner</h2>
 <p>Shell permission checks use Stackon&#39;s built-in shell scanner across Bash, Zsh, POSIX <code>sh</code>, and PowerShell. Some commands can&#39;t be safely analyzed, such as malformed syntax or dynamic evaluation like <code>eval</code>. If any <code>shell</code> deny rule applies, such a command fails with a scanner error, because its subcommands can&#39;t be checked against the deny rule. Otherwise it needs approval for the whole command as one <code>shell</code> resource and for <code>external_directory</code> <code>*</code>. Only a rule allowing every directory, or the user, can grant the second approval, and neither approval is saved as a pattern.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -403,7 +405,7 @@ so authorize only trusted directory boundaries.</p>
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Permission rules, saved approval patterns, and best-effort directory inference apply to every extracted subcommand and <code>cd</code> target. There is no extra approval mode or blanket restriction for unknown directories.</p>
-<h2 id="defaults"><a class="anchor" href="#defaults" aria-hidden="true" tabindex="-1">#</a>Defaults</h2>
+<h2 id="defaults" tabindex="-1"><a class="anchor" href="#defaults" aria-label="Permalink to Defaults">#</a>Defaults</h2>
 <p>Every agent, including custom agents, starts with this ordered base policy:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">[</span>
   <span class="tok-punct">{ </span><span class="tok-key">&quot;action&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;resource&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;*&quot;</span><span class="tok-punct">, </span><span class="tok-key">&quot;effect&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;allow&quot; </span><span class="tok-punct">},</span>
@@ -454,7 +456,7 @@ the Location and worktree proceed without a prompt. Add an
 <code>external_directory</code> <code>ask</code> or <code>deny</code> rule, as shown in
 <a href="#directories">Directories</a>, to restore a prompt or block outside access.
 Later global and agent rules override these defaults.</p>
-<h2 id="agents"><a class="anchor" href="#agents" aria-hidden="true" tabindex="-1">#</a>Agents</h2>
+<h2 id="agents" tabindex="-1"><a class="anchor" href="#agents" aria-label="Permalink to Agents">#</a>Agents</h2>
 <p>Put shared rules at the top level and narrower rules under
 <code>agents.&lt;id&gt;.permissions</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -477,7 +479,7 @@ Later global and agent rules override these defaults.</p>
 <p>Agent rules are appended after global rules; they do not replace the global
 array. A custom subagent uses its own permissions, not a subset of its parent&#39;s
 permissions.</p>
-<h2 id="approvals"><a class="anchor" href="#approvals" aria-hidden="true" tabindex="-1">#</a>Approvals</h2>
+<h2 id="approvals" tabindex="-1"><a class="anchor" href="#approvals" aria-label="Permalink to Approvals">#</a>Approvals</h2>
 <p>When a rule resolves to <code>ask</code>, clients can reply with:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -514,7 +516,7 @@ shell proposes command prefixes, web fetches propose the URL&#39;s site (such as
 Review broad approvals and remove those no longer needed.</p>
 <p>Clients may attach feedback when rejecting. Non-interactive clients must decide
 how to handle approval requests; configured <code>deny</code> rules always remain enforced.</p>
-<h2 id="policies"><a class="anchor" href="#policies" aria-hidden="true" tabindex="-1">#</a>Policies</h2>
+<h2 id="policies" tabindex="-1"><a class="anchor" href="#policies" aria-label="Permalink to Policies">#</a>Policies</h2>
 <p>A <a href="/docs/policies">policy</a> can hard-deny a permission check after these rules and saved
 approvals run. It turns <code>allow</code> or <code>ask</code> into <code>deny</code> and never grants access.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -525,7 +527,6 @@ approvals run. It turns <code>allow</code> or <code>ask</code> into <code>deny</
 organization blocks a command that a repository would allow.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/mcp-servers"><span>Previous</span>MCP servers</a><a class="next" href="/docs/policies"><span>Next</span>Policies</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -543,7 +544,7 @@ organization blocks a command that a repository would allow.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -552,6 +553,6 @@ organization blocks a command that a repository would allow.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

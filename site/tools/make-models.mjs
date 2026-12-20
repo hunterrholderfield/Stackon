@@ -169,7 +169,7 @@ const tableRows = rows
       featured.has(r) ? "data-featured" : "",
     ].filter(Boolean)
     const prices = r.free
-      ? `<td class="free-cell" colspan="4"><span class="free-band">${icon("spark")} Free with OpenCode Zen, no account needed</span></td>`
+      ? `<td class="free-cell" colspan="4"><span class="free-band">${icon("spark")} Free, no account needed</span></td>`
       : PRICE_COLUMNS.map(([k, label]) => `<td class="num" data-label="${label}">${price(r.cost[k]) ?? notListed}</td>`).join("\n            ")
     return `          <tr ${data.join(" ")}>
             <th scope="row">
@@ -231,7 +231,7 @@ const ticks = [
 const markers = points
   .map(({ r, x, lane, laneSmall }) => {
     const label = `${r.name}: ${r.free ? "free" : `${price(r.cost.output)} per 1M output tokens`}`
-    return `          <li class="marker" style="--x:${x.toFixed(2)}%;--lane:${lane};--lane-sm:${laneSmall}" tabindex="0" title="${escapeHtml(label)}">
+    return `          <li class="marker" style="--position:${x.toFixed(2)};--lane:${lane};--lane-sm:${laneSmall}" tabindex="0" title="${escapeHtml(label)}">
             <span class="logo-tile">${logo(r.provider)}</span>
             <span class="marker-tip"><strong>${escapeHtml(r.name)}</strong> ${r.free ? "Free" : `${price(r.cost.output)} out`}</span>
           </li>`
@@ -284,7 +284,7 @@ ${tabs.map(([id, label]) => `      <a href="#${id}" data-tab="${id}">${label}</a
         <li>
           <span class="step-head">${icon("spark", "step-icon")}<span class="step-n mono">$0</span></span>
           <h3 class="mono">Free to start</h3>
-          <p>With no provider connected, OpenCode Zen's free models work without an account. Big Pickle is the default.</p>
+          <p>Start using Stackon without an account or API key. The default model is Big Pickle, served by OpenCode Zen.</p>
           <a class="btn btn-ghost" href="/download">Download</a>
         </li>
         <li>
@@ -369,8 +369,7 @@ ${tableRows}
         <p class="catalog-note">Prices are each provider's list prices in US dollars per 1M tokens, from
         <a href="https://models.dev" rel="noopener">models.dev</a>, checked twice a day at 8 AM and 5 PM Central time. The list shows the latest model in
         each family from the major labs; Stackon connects to many more providers and models. Your provider bills you
-        directly at its current prices. OpenCode Zen is a separate service run by the OpenCode team, and which of its
-        models are free changes often. Lab logos from models.dev.</p>
+        directly at its current prices. The selection of free models changes often. Lab logos from models.dev.</p>
       </div>
 
       <div class="callout callout-note">

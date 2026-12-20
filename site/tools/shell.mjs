@@ -15,7 +15,7 @@ const between = (start, end) => {
 // Pages live in subdirectories, so root-relative asset URLs must become absolute.
 const absolute = (html) => html.replace(/(src|href)="(?!\/|#|https?:|mailto:)([^"]+)"/g, '$1="/$2"')
 const head = absolute(between("<head>", "</head>"))
-const header = absolute(between('<a class="skip"', "</nav>"))
+const header = absolute(between('<a class="skip"', "</header>"))
 const footer = absolute(between('<footer class="footer">', '<div class="toast" role="status" aria-live="polite"></div>'))
 
 export const escapeHtml = (text) =>
@@ -60,7 +60,7 @@ export function writeSitemap() {
   const walk = (dir, route) => {
     if (fs.existsSync(path.join(dir, "index.html"))) routes.push(route)
     for (const entry of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
-      if (entry.isDirectory() && !["assets", "tools"].includes(entry.name))
+      if (entry.isDirectory() && (route || !["assets", "tools"].includes(entry.name)))
         walk(path.join(dir, entry.name), route ? `${route}/${entry.name}` : entry.name)
     }
   }

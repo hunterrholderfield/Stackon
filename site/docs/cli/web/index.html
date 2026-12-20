@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -137,21 +135,22 @@
     <details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-        <li><a href="#access">Access</a></li>
-        <li class="sub"><a href="#over-ssh">Over SSH</a></li>
-        <li class="sub"><a href="#remote-access">Remote access</a></li>
+        <li><a href="#access">Access</a><ol><li class="sub"><a href="#over-ssh">Over SSH</a></li><li class="sub"><a href="#remote-access">Remote access</a></li></ol></li>
         <li><a href="#configure">Configure</a></li>
-        <li><a href="#standalone">Standalone</a></li>
-        <li class="sub"><a href="#authentication">Authentication</a></li>
+        <li><a href="#standalone">Standalone</a><ol><li class="sub"><a href="#authentication">Authentication</a></li></ol></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>Web</h1>
-        <p class="docs-lede">Run Stackon in the browser.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">Web</h1>
+          <p class="docs-lede">Run Stackon in the browser.</p>
+        </header>
+
 <p>Stackon ships with a web UI that is served from the same server that powers the
 TUI. It&#39;s available by default and password-protected.</p>
-<h2 id="access"><a class="anchor" href="#access" aria-hidden="true" tabindex="-1">#</a>Access</h2>
+<h2 id="access" tabindex="-1"><a class="anchor" href="#access" aria-label="Permalink to Access">#</a>Access</h2>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair
 
 <span class="tok-output">  Open a link to connect. Links work once and expire in 5 minutes.</span>
@@ -165,7 +164,7 @@ UI. Scanning the QR code from the Stackon app, or pasting the link into its
 server address field, connects the app the same way. Paired sessions stay signed
 in until you change the server password, which signs every session out (browser
 cookies expire after 400 days).</p>
-<h3 id="over-ssh"><a class="anchor" href="#over-ssh" aria-hidden="true" tabindex="-1">#</a>Over SSH</h3>
+<h3 id="over-ssh" tabindex="-1"><a class="anchor" href="#over-ssh" aria-label="Permalink to Over SSH">#</a>Over SSH</h3>
 <p>When the server listens only on localhost, forward its port from your machine
 and open the printed link locally:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">ssh </span><span class="tok-flag">-L </span>49374:127.0.0.1:49374 my-server
@@ -195,13 +194,13 @@ another block below that. Print the current address with
 <span class="tok-output">http://127.0.0.1:49374</span>
 </code></pre></figure>
 <p>You can change this config with the <code>stackon service</code> command.</p>
-<h3 id="remote-access"><a class="anchor" href="#remote-access" aria-hidden="true" tabindex="-1">#</a>Remote access</h3>
+<h3 id="remote-access" tabindex="-1"><a class="anchor" href="#remote-access" aria-label="Permalink to Remote access">#</a>Remote access</h3>
 <p>To connect from anywhere, pair through an <a href="https://github.com/anomalyco/opentunnel" rel="noopener">OpenTunnel</a>
 remote address:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>pair <span class="tok-flag">--remote</span>
 </code></pre></figure>
 <p>The first time it turns remote access on, it asks before going ahead:</p>
-<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">▲  This will expose your OpenCode server to the internet.
+<figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">▲  This will expose your Stackon server to the internet.
 │  Traffic is end-to-end encrypted, and access requires your server password.
 │  To pair locally instead, run `stackon pair` without the --remote flag.
 │
@@ -225,7 +224,7 @@ pointing at the old relay (unset for <code>opentunnel.xyz</code>), then turn rem
 on again as above:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">opentunnel </span>delete <span class="tok-flag">--yes</span>
 </code></pre></figure>
-<h2 id="configure"><a class="anchor" href="#configure" aria-hidden="true" tabindex="-1">#</a>Configure</h2>
+<h2 id="configure" tabindex="-1"><a class="anchor" href="#configure" aria-label="Permalink to Configure">#</a>Configure</h2>
 <p>Set any option with <code>stackon service set</code>:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-output"># Listen on every network interface</span>
 <span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service set hostname <span class="tok-number">0.0.0.0</span>
@@ -245,7 +244,7 @@ on again as above:</p>
 <p>Changing a setting stops the background server. Start it again to apply the new config:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>service start
 </code></pre></figure>
-<h2 id="standalone"><a class="anchor" href="#standalone" aria-hidden="true" tabindex="-1">#</a>Standalone</h2>
+<h2 id="standalone" tabindex="-1"><a class="anchor" href="#standalone" aria-label="Permalink to Standalone">#</a>Standalone</h2>
 <p><code>stackon serve</code> runs the same server in the foreground instead of through the
 shared background service.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--hostname </span><span class="tok-number">0.0.0.0 </span><span class="tok-flag">--port </span><span class="tok-number">4096</span>
@@ -264,7 +263,7 @@ a foreground process.</li>
 <p>Connect a client to it with <code>--server</code>:</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-function">stackon </span><span class="tok-flag">--server </span>http://127.0.0.1:4096
 </code></pre></figure>
-<h3 id="authentication"><a class="anchor" href="#authentication" aria-hidden="true" tabindex="-1">#</a>Authentication</h3>
+<h3 id="authentication" tabindex="-1"><a class="anchor" href="#authentication" aria-label="Permalink to Authentication">#</a>Authentication</h3>
 <p>Set <code>OPENCODE_PASSWORD</code> to use a fixed password instead of a generated one. The
 same variable gives the password to <code>stackon --server</code>.</p>
 <figure class="code" data-transcript><figcaption class="code-head"><span class="code-lang">terminal</span></figcaption><pre><code class="language-bash"><span class="tok-prompt">$ </span><span class="tok-variable">OPENCODE_PASSWORD</span><span class="tok-punct">=</span><span class="tok-string">&quot;a-long-secret&quot; </span><span class="tok-function">stackon </span>serve <span class="tok-flag">--port </span><span class="tok-number">4096</span>
@@ -278,7 +277,6 @@ the password can be changed.</p>
 <code>OPENCODE_PASSWORD</code> and otherwise generates a new password on every start.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/config"><span>Previous</span>Settings</a><a class="next" href="/docs/cli/providers"><span>Next</span>Providers</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -296,7 +294,7 @@ the password can be changed.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -305,6 +303,6 @@ the password can be changed.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

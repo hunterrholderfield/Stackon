@@ -1,6 +1,6 @@
 # stackon.ai
 
-The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico` and `assets/`, plus
+The static stackon.ai site: `index.html`, `styles.css`, `main.js`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` (the last two rendered from `assets/mark.svg`) and `assets/`, plus
 generated pages. The only external requests are Google Fonts (Geist, Geist Mono and Hanken Grotesk, the Stackon brand
 fonts) and, on `/changelog`, the GitHub releases API. (`/models` reads models.dev only when it is generated, not in
 the browser.) Once `CF_BEACON_TOKEN` at the top of `main.js` is set, every page
@@ -19,8 +19,15 @@ also loads the Cloudflare Web Analytics beacon (cookieless visit counts; skipped
 The generators wrap content in `index.html`'s head, header, nav and footer (`tools/shell.mjs`), so re-run all three
 after editing those parts of `index.html`. Commit the output.
 
-- `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/` and
-  `privacy/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
+- `node tools/make-pages.mjs` writes `mobile/`, `download/`, `pricing/`, `changelog/`, `brand/`, `legal/`, `terms/`,
+  `privacy/` and `refunds/`. Their content is in that file. `support/` is written by hand and keeps its own copy of the head.
+- The Download page also loads `download.css` and `download.js`. Its "Show downloads for" switch is four radio
+  buttons that the stylesheet filters on, so it works without JavaScript; the script only preselects the visitor's
+  platform. File names in `make-pages.mjs` must match the release assets.
+- The Pricing page also loads `pricing.css` (no script): it is laid out as an itemised bill whose total is $0.
+- The Mobile page also loads `mobile.css` and `mobile.js`. The script makes Deny and Approve in the phone play a
+  short scripted demonstration (nothing runs). Its phone is drawn in HTML and CSS and captioned as an
+  illustration, because the app is not out; replace it with real screenshots or a video when the app is published.
 - `node tools/make-models.mjs` writes `models/`: the Models, Data and Subscriptions tabs. The model table is a snapshot
   of [models.dev](https://models.dev) (the latest model in each family from the labs in `LABS`, plus OpenCode Zen's
   free models) with the date it was taken, so re-run it (it needs network) and deploy to refresh prices. The labs'
@@ -34,13 +41,51 @@ after editing those parts of `index.html`. Commit the output.
 - The generators finish by rewriting `sitemap.xml` from every `index.html` under `site/`. `robots.txt` is written by
   hand and points to it. The home page's structured data (JSON-LD) sits after the footer, so it stays on the home page
   only.
-- Docs pages also load `docs.css` and `docs.js` (code colours, Copy buttons, "On this page", the sidebar filter). The
+- Docs pages also load `docs.css` and `docs.js` (code colours, Copy/Wrap buttons, "On this page", full-text Search Docs). The
   generator colours code at build time with Shiki, borrowed from the repo's `node_modules`; code blocks are dark in
   every theme.
+- The docs-only frame places navigation near the viewport edges: three columns from 1200px, two from 901px,
+  disclosures below that. The article grows to 1120px for examples/tables; running prose stays at 74ch. Keep CSS and
+  JS breakpoints in sync. Mobile search sits outside the collapsed menu; Alt+/ opens search, Escape closes it and
+  restores the opener. Code wrapping is per block and never changes copied text.
+- Contents use nested lists for H2/H3 hierarchy. Callout labels are real text, available without CSS. The generator
+  emits body-only search excerpts so the section title is not repeated; heading-only entries remain searchable.
+- The docs build also writes `docs/search-index.json`: all article text and code, split at headings with deep links.
+  Search loads this index on first use and runs locally in the browser. All query words must match a section's title,
+  page title, or text; results show highlighted excerpts and sort by relevance or page title. Rebuild the index whenever
+  docs change. The generator borrows the installed `parse5` HTML parser to extract and decode text.
 - `bun tools/build-docs.mjs` writes `docs/` from upstream OpenCode's English docs (`services/site/src/docs`), rebranded
   for Stackon. Re-run it after merging upstream. Pages about OpenCode's hosted products (Console, Enterprise), the V1
-  migration and the embedded SDK are left out, and links to them go to opencode.ai. The intro page is written in the
+  migration and the embedded SDK are left out, and links to them go to opencode.ai. The Intro and Build overview pages are written in the
   generator. It needs Bun and `bun install` at the repo root.
+
+The homepage uses `assets/integrations.svg` for the provider and tool buttons (monochrome symbols from
+`services/site/public/logos/` and `services/site/public/providers/`). The provider previews read names from
+the generated `/models` catalog as the section comes into view. The MCP prompts and the sample diff are local examples.
+
+## Legal policies
+
+The December 19, 2026 legal release identifies ANOMALIZING LLC doing business as Stackon. Paid-plan sections
+explicitly apply only when the plan is offered; publishing them does not launch billing. Existing users receive
+notice before material changes apply, with any required consent. Earlier published Terms and Privacy are preserved
+in `legal/archive/2026-12-18/terms.html` and `privacy.html`, with archive banners and `noindex`. These standalone
+`.html` files are intentionally not listed by the `index.html`-based sitemap generator.
+
+The owner's private counsel packet and the HQ pick-up notes track implementation requirements before paid launch:
+immediate failed-payment suspension, a sign-in payment notice, overdue cancellation, consent/receipt evidence and
+retention, credit classification, late-paid top-ups/refund status, and discontinuation/misuse operations.
+Keep the remaining paid-plan Pricing/homepage drafts on the local `plan-legal` branch.
+
+The owner authorized the December 19, 2026 revision 2 retention update: Stackon Plan usage, billing, consent and
+notice records are retained for one year after subscription termination; abandoned Checkout records have no
+automatic deletion period and are kept as long as needed for the purposes disclosed in Privacy. Free Console
+accounts, keys and devices are unaffected. Publication does not activate billing or complete existing-user notice
+and consent obligations. Downloading an acknowledgment does not send an email; that workflow is outside this site.
+
+Immutable, byte-for-byte policy HTML snapshots are in `legal/archive/2026-12-19-r1/{terms,privacy,refunds}.html`
+(the previous December 19 release) and `legal/archive/2026-12-19-r2/{terms,privacy,refunds}.html` (this revision).
+Do not regenerate or overwrite these snapshots. Their stable clean URLs omit `.html`; archive responses are
+marked `noindex` by hosting headers, preserving the snapshot bytes. Later policy edits need a new revision path.
 
 ## Preview locally
 

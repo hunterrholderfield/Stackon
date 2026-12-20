@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -137,37 +135,21 @@
     <details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-        <li><a href="#lifecycle">Lifecycle</a></li>
-        <li class="sub"><a href="#context">Context</a></li>
-        <li class="sub"><a href="#options">Options</a></li>
+        <li><a href="#lifecycle">Lifecycle</a><ol><li class="sub"><a href="#context">Context</a></li><li class="sub"><a href="#options">Options</a></li></ol></li>
         <li><a href="#transforms">Transforms</a></li>
-        <li><a href="#api">API</a></li>
-        <li class="sub"><a href="#agent">Agent</a></li>
-        <li class="sub"><a href="#providers">Providers</a></li>
-        <li class="sub"><a href="#models">Models</a></li>
-        <li class="sub"><a href="#commands">Commands</a></li>
-        <li class="sub"><a href="#integrations">Integrations</a></li>
-        <li class="sub"><a href="#mcp">MCP</a></li>
-        <li class="sub"><a href="#plugins">Plugins</a></li>
-        <li class="sub"><a href="#references">References</a></li>
-        <li class="sub"><a href="#sessions">Sessions</a></li>
-        <li class="sub"><a href="#skills">Skills</a></li>
-        <li class="sub"><a href="#storage">Storage</a></li>
-        <li class="sub"><a href="#tools">Tools</a></li>
-        <li class="sub"><a href="#vcs">VCS</a></li>
-        <li class="sub"><a href="#websearch">Websearch</a></li>
-        <li class="sub"><a href="#events">Events</a></li>
-        <li><a href="#hooks">Hooks</a></li>
-        <li class="sub"><a href="#sessions-1">Sessions</a></li>
-        <li class="sub"><a href="#shell">Shell</a></li>
-        <li class="sub"><a href="#tools-1">Tools</a></li>
+        <li><a href="#api">API</a><ol><li class="sub"><a href="#agent">Agent</a></li><li class="sub"><a href="#providers">Providers</a></li><li class="sub"><a href="#models">Models</a></li><li class="sub"><a href="#commands">Commands</a></li><li class="sub"><a href="#integrations">Integrations</a></li><li class="sub"><a href="#mcp">MCP</a></li><li class="sub"><a href="#plugins">Plugins</a></li><li class="sub"><a href="#references">References</a></li><li class="sub"><a href="#sessions">Sessions</a></li><li class="sub"><a href="#skills">Skills</a></li><li class="sub"><a href="#storage">Storage</a></li><li class="sub"><a href="#tools">Tools</a></li><li class="sub"><a href="#vcs">VCS</a></li><li class="sub"><a href="#websearch">Websearch</a></li><li class="sub"><a href="#events">Events</a></li></ol></li>
+        <li><a href="#hooks">Hooks</a><ol><li class="sub"><a href="#sessions-1">Sessions</a></li><li class="sub"><a href="#shell">Shell</a></li><li class="sub"><a href="#tools-1">Tools</a></li></ol></li>
         <li><a href="#publish">Publish</a></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
-        <h1>Effect plugins</h1>
-        <p class="docs-lede">Write server plugins with the Effect-native plugin API.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Effect</li></ol></nav>
+
+          <h1 tabindex="-1">Effect plugins</h1>
+          <p class="docs-lede">Write server plugins with the Effect-native plugin API.</p>
+        </header>
+
 <p><code>@opencode/plugin/effect</code> is the Effect-native version of the Stackon plugin API. Its context operations return
 Effects or Streams, callbacks return Effects, and plugin lifetime is represented by <code>Scope</code>.</p>
 <p>Stackon provides <code>effect</code> (including exported <code>effect/*</code> subpaths) and <code>@opencode/plugin</code> at runtime when loading
@@ -216,7 +198,7 @@ plugins.</p>
     <span class="tok-punct">}),</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="lifecycle"><a class="anchor" href="#lifecycle" aria-hidden="true" tabindex="-1">#</a>Lifecycle</h2>
+<h2 id="lifecycle" tabindex="-1"><a class="anchor" href="#lifecycle" aria-label="Permalink to Lifecycle">#</a>Lifecycle</h2>
 <p>The <code>effect</code> runs when the plugin loads. Its scope closes when the plugin reloads or unloads, so registrations, scoped
 fibers, and finalizers are released together.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/effect&quot;</span>
@@ -241,7 +223,7 @@ fibers, and finalizers are released together.</p>
     <span class="tok-punct">).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>forkScoped<span class="tok-punct">)</span>
   <span class="tok-punct">}),</span>
 </code></pre></figure>
-<h3 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h3>
+<h3 id="context" tabindex="-1"><a class="anchor" href="#context" aria-label="Permalink to Context">#</a>Context</h3>
 <p>The context exposes the Effect client for the connected Stackon server plus plugin-only transforms, hooks, storage,
 reloads, and options. It does not expose Stackon&#39;s private Core services.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
@@ -289,7 +271,7 @@ reloads, and options. It does not expose Stackon&#39;s private Core services.</p
   <span class="tok-keyword">readonly </span><span class="tok-function">effect</span><span class="tok-punct">: (</span>context<span class="tok-punct">: </span><span class="tok-type">Context</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">, </span><span class="tok-type">never</span><span class="tok-punct">, </span><span class="tok-type">R</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h3>
+<h3 id="options" tabindex="-1"><a class="anchor" href="#options" aria-label="Permalink to Options">#</a>Options</h3>
 <p>Pass options with the object form in <code>opencode.json(c)</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
@@ -313,7 +295,7 @@ reloads, and options. It does not expose Stackon&#39;s private Core services.</p
     <span class="tok-punct">}),</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="transforms"><a class="anchor" href="#transforms" aria-hidden="true" tabindex="-1">#</a>Transforms</h2>
+<h2 id="transforms" tabindex="-1"><a class="anchor" href="#transforms" aria-label="Permalink to Transforms">#</a>Transforms</h2>
 <p>Transforms synchronously edit state through an editor. Stackon applies transforms in registration order within each
 domain. Sources contribute providers and immutable model definitions first; model transforms then edit the active
 providers&#39; candidates. Yielding the registration keeps it in the plugin scope.</p>
@@ -374,8 +356,8 @@ providers&#39; candidates. Yielding the registration keeps it in the plugin scop
     <span class="tok-punct">).</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>forkScoped<span class="tok-punct">)</span>
   <span class="tok-punct">}),</span>
 </code></pre></figure>
-<h2 id="api"><a class="anchor" href="#api" aria-hidden="true" tabindex="-1">#</a>API</h2>
-<h3 id="agent"><a class="anchor" href="#agent" aria-hidden="true" tabindex="-1">#</a>Agent</h3>
+<h2 id="api" tabindex="-1"><a class="anchor" href="#api" aria-label="Permalink to API">#</a>API</h2>
+<h3 id="agent" tabindex="-1"><a class="anchor" href="#agent" aria-label="Permalink to Agent">#</a>Agent</h3>
 <p>Read all agents or fetch one by ID. Client responses include the resolved location and schema data.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -411,7 +393,7 @@ providers&#39; candidates. Yielding the registration keeps it in the plugin scop
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h3>
+<h3 id="providers" tabindex="-1"><a class="anchor" href="#providers" aria-label="Permalink to Providers">#</a>Providers</h3>
 <p>Read available providers or inspect one provider&#39;s metadata by ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -482,7 +464,7 @@ that provider while another connection is selected, until your plugin publishes 
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>Models</h3>
+<h3 id="models" tabindex="-1"><a class="anchor" href="#models" aria-label="Permalink to Models">#</a>Models</h3>
 <p>Read available models and the default selection.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -544,7 +526,7 @@ model-transform output.</p>
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h3>
+<h3 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h3>
 <p>Read commands available at the current location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -597,7 +579,7 @@ model-transform output.</p>
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true" tabindex="-1">#</a>Integrations</h3>
+<h3 id="integrations" tabindex="-1"><a class="anchor" href="#integrations" aria-label="Permalink to Integrations">#</a>Integrations</h3>
 <p>Read integrations and resolve the active credential when one exists.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -699,7 +681,7 @@ resources.</p>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true" tabindex="-1">#</a>MCP</h3>
+<h3 id="mcp" tabindex="-1"><a class="anchor" href="#mcp" aria-label="Permalink to MCP">#</a>MCP</h3>
 <p>List MCP servers and their current connection state.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -746,7 +728,7 @@ Stackon to connect. Stackon reconciles server lifecycle from the transformed con
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true" tabindex="-1">#</a>Plugins</h3>
+<h3 id="plugins" tabindex="-1"><a class="anchor" href="#plugins" aria-label="Permalink to Plugins">#</a>Plugins</h3>
 <p>List active, failed, and resolved plugins at the current location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -775,7 +757,7 @@ Stackon to connect. Stackon reconciles server lifecycle from the transformed con
   <span class="tok-keyword">readonly </span>plugin<span class="tok-punct">: </span><span class="tok-type">PluginApi</span><span class="tok-punct">&lt;</span><span class="tok-type">unknown</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="references"><a class="anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h3>
+<h3 id="references" tabindex="-1"><a class="anchor" href="#references" aria-label="Permalink to References">#</a>References</h3>
 <p>Read references available at the current location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -812,7 +794,7 @@ source, or <code>undefined</code> when the name is absent.</p>
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+<h3 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>Create or read a session, then select the agent and model used by later work.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -924,7 +906,7 @@ the next step boundary by default. Pass <code>delivery: &quot;queue&quot;</code>
   <span class="tok-punct">| </span><span class="tok-string">&quot;instructions&quot;</span>
 <span class="tok-punct">&gt;</span>
 </code></pre></figure>
-<h3 id="skills"><a class="anchor" href="#skills" aria-hidden="true" tabindex="-1">#</a>Skills</h3>
+<h3 id="skills" tabindex="-1"><a class="anchor" href="#skills" aria-label="Permalink to Skills">#</a>Skills</h3>
 <p>Read skills at the current location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -967,7 +949,7 @@ current editor entry, or <code>undefined</code> when the skill is absent.</p>
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h3>
+<h3 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h3>
 <p>Store, read, and remove durable JSON values scoped to the plugin ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -997,7 +979,7 @@ current editor entry, or <code>undefined</code> when the skill is absent.</p>
   <span class="tok-keyword">readonly </span><span class="tok-function">scan</span><span class="tok-punct">: (</span>options<span class="tok-punct">: </span><span class="tok-type">StorageScanOptions</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">StorageScanResult</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="tools"><a class="anchor" href="#tools" aria-hidden="true" tabindex="-1">#</a>Tools</h3>
+<h3 id="tools" tabindex="-1"><a class="anchor" href="#tools" aria-label="Permalink to Tools">#</a>Tools</h3>
 <p>Register typed tools with Effect <code>Schema</code>. The executor receives decoded input and returns an Effect containing typed
 output, display content, or metadata.</p>
 <p>The editor supports <code>add</code>, <code>update</code>, and <code>remove</code>. The transform callback is synchronous: it must not return an Effect or Promise. Load
@@ -1067,7 +1049,7 @@ that data; capture a value inside the transform when it must remain tied to that
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="vcs"><a class="anchor" href="#vcs" aria-hidden="true" tabindex="-1">#</a>VCS</h3>
+<h3 id="vcs" tabindex="-1"><a class="anchor" href="#vcs" aria-label="Permalink to VCS">#</a>VCS</h3>
 <p>Read repository information, working-copy status, or file diffs.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -1124,14 +1106,14 @@ it, then rediscovers the project. New repository formats still need discovery su
   <span class="tok-comment">// Existing info, branches, status, and diff callbacks are required.</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="websearch"><a class="anchor" href="#websearch" aria-hidden="true" tabindex="-1">#</a>Websearch</h3>
+<h3 id="websearch" tabindex="-1"><a class="anchor" href="#websearch" aria-label="Permalink to Websearch">#</a>Websearch</h3>
 <p>List providers or run a query through the selected provider.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
     <span class="tok-keyword">const </span>websearch <span class="tok-punct">= </span>ctx<span class="tok-punct">.</span>websearch
     <span class="tok-keyword">const </span>providers <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>websearch<span class="tok-punct">.</span><span class="tok-function">providers</span><span class="tok-punct">().</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">)</span>
     <span class="tok-keyword">const </span>results <span class="tok-punct">= </span><span class="tok-keyword">yield* </span>websearch
-      <span class="tok-punct">.</span><span class="tok-function">query</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;OpenCode plugins&quot;</span><span class="tok-punct">, </span><span class="tok-key">providerID</span><span class="tok-punct">: </span>WebSearch<span class="tok-punct">.</span>ID<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">(</span><span class="tok-string">&quot;internal&quot;</span><span class="tok-punct">) })</span>
+      <span class="tok-punct">.</span><span class="tok-function">query</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;Stackon plugins&quot;</span><span class="tok-punct">, </span><span class="tok-key">providerID</span><span class="tok-punct">: </span>WebSearch<span class="tok-punct">.</span>ID<span class="tok-punct">.</span><span class="tok-function">make</span><span class="tok-punct">(</span><span class="tok-string">&quot;internal&quot;</span><span class="tok-punct">) })</span>
       <span class="tok-punct">.</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>Effect<span class="tok-punct">.</span>orDie<span class="tok-punct">)</span>
     <span class="tok-keyword">yield* </span>Effect<span class="tok-punct">.</span><span class="tok-function">logInfo</span><span class="tok-punct">(</span><span class="tok-string">&quot;websearch&quot;</span><span class="tok-punct">, { </span><span class="tok-key">providers</span><span class="tok-punct">: </span>providers<span class="tok-punct">.</span>data<span class="tok-punct">.</span>length<span class="tok-punct">, </span><span class="tok-key">results</span><span class="tok-punct">: </span>results<span class="tok-punct">.</span>data<span class="tok-punct">.</span>results<span class="tok-punct">.</span>length <span class="tok-punct">})</span>
   <span class="tok-punct">}),</span>
@@ -1172,14 +1154,14 @@ it, then rediscovers the project. New repository formats still need discovery su
   <span class="tok-keyword">readonly </span><span class="tok-function">reload</span><span class="tok-punct">: () </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<h3 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h3>
 <p>The public server event subscription is an Effect <code>Stream</code>. Fork its consumer in the plugin scope for automatic
 interruption.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
     <span class="tok-keyword">const </span>event <span class="tok-punct">= </span>ctx<span class="tok-punct">.</span>event
     <span class="tok-keyword">yield* </span>event<span class="tok-punct">.</span><span class="tok-function">subscribe</span><span class="tok-punct">().</span><span class="tok-function">pipe</span><span class="tok-punct">(</span>
-      Stream<span class="tok-punct">.</span><span class="tok-function">tap</span><span class="tok-punct">((</span>item<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logDebug</span><span class="tok-punct">(</span><span class="tok-string">&quot;OpenCode event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>item<span class="tok-punct">.</span>type <span class="tok-punct">})),</span>
+      Stream<span class="tok-punct">.</span><span class="tok-function">tap</span><span class="tok-punct">((</span>item<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span><span class="tok-function">logDebug</span><span class="tok-punct">(</span><span class="tok-string">&quot;Stackon event&quot;</span><span class="tok-punct">, { </span><span class="tok-key">type</span><span class="tok-punct">: </span>item<span class="tok-punct">.</span>type <span class="tok-punct">})),</span>
       Stream<span class="tok-punct">.</span>runDrain<span class="tok-punct">,</span>
       Effect<span class="tok-punct">.</span>forkScoped<span class="tok-punct">,</span>
     <span class="tok-punct">)</span>
@@ -1204,7 +1186,7 @@ interruption.</p>
   <span class="tok-punct">}) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Stream</span><span class="tok-punct">.</span><span class="tok-type">Stream</span><span class="tok-punct">&lt;</span><span class="tok-type">Extract</span><span class="tok-punct">&lt;</span><span class="tok-type">OpenCodeEvent</span><span class="tok-punct">, { </span>type<span class="tok-punct">: </span><span class="tok-type">Type </span><span class="tok-punct">}&gt;, </span><span class="tok-type">unknown</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="hooks"><a class="anchor" href="#hooks" aria-hidden="true" tabindex="-1">#</a>Hooks</h2>
+<h2 id="hooks" tabindex="-1"><a class="anchor" href="#hooks" aria-label="Permalink to Hooks">#</a>Hooks</h2>
 <p>Hooks intercept live operations. Multiple plugins can register the same hook; Stackon runs them in plugin order so
 later hooks see earlier changes. Registrations remain active for the plugin scope.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
@@ -1213,7 +1195,7 @@ later hooks see earlier changes. Registrations remain active for the plugin scop
     <span class="tok-keyword">yield* </span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;context&quot;</span><span class="tok-punct">, () </span><span class="tok-keyword">=&gt; </span>Effect<span class="tok-punct">.</span>void<span class="tok-punct">)</span>
   <span class="tok-punct">}),</span>
 </code></pre></figure>
-<h3 id="sessions-1"><a class="anchor" href="#sessions-1" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+<h3 id="sessions-1" tabindex="-1"><a class="anchor" href="#sessions-1" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>Modify assembled system instructions, messages, or tools immediately before model dispatch. <code>context</code> runs for the
 agent loop; <code>compaction</code>, <code>generate</code>, and <code>title</code> run for those auxiliary requests. <code>compaction</code> and <code>title</code> accept a
 <code>result</code> that skips the model call.</p>
@@ -1331,7 +1313,7 @@ proposed retry. Multiple hooks run in registration order and later hooks see the
 attempt count remains a hard limit. <code>attempt</code> is the physical attempt being proposed; the initial request is attempt <code>1</code>,
 so the first retry is attempt <code>2</code>. Invalid delays (<code>NaN</code>, infinity, or negative values) fall back to the computed delay.
 Context-overflow recovery remains separate because it compacts the conversation instead of retrying the same request.</p>
-<h4 id="reference"><a class="anchor" href="#reference" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference" tabindex="-1"><a class="anchor" href="#reference" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">SessionHooks </span><span class="tok-punct">{</span>
   <span class="tok-keyword">readonly </span>context<span class="tok-punct">: </span><span class="tok-type">SessionContext</span>
   <span class="tok-keyword">readonly </span>compaction<span class="tok-punct">: </span><span class="tok-type">SessionCompaction</span>
@@ -1361,7 +1343,7 @@ Context-overflow recovery remains separate because it compacts the conversation 
   <span class="tok-keyword">readonly </span>hook<span class="tok-punct">: </span><span class="tok-type">ModelHooks</span><span class="tok-punct">&lt;</span><span class="tok-type">SessionHooks</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h3>
+<h3 id="shell" tabindex="-1"><a class="anchor" href="#shell" aria-label="Permalink to Shell">#</a>Shell</h3>
 <p>Modify shell commands, working directories, timeouts, executables, or environment variables before execution.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -1375,7 +1357,7 @@ Context-overflow recovery remains separate because it compacts the conversation 
     <span class="tok-punct">)</span>
   <span class="tok-punct">}),</span>
 </code></pre></figure>
-<h4 id="reference-1"><a class="anchor" href="#reference-1" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-1" tabindex="-1"><a class="anchor" href="#reference-1" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ShellCreateBefore </span><span class="tok-punct">{</span>
   command<span class="tok-punct">: </span><span class="tok-type">string</span>
   cwd<span class="tok-punct">: </span><span class="tok-type">string</span>
@@ -1392,7 +1374,7 @@ Context-overflow recovery remains separate because it compacts the conversation 
   <span class="tok-keyword">readonly </span>hook<span class="tok-punct">: </span><span class="tok-type">Hooks</span><span class="tok-punct">&lt;</span><span class="tok-type">ShellHooks</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="tools-1"><a class="anchor" href="#tools-1" aria-hidden="true" tabindex="-1">#</a>Tools</h3>
+<h3 id="tools-1" tabindex="-1"><a class="anchor" href="#tools-1" aria-label="Permalink to Tools">#</a>Tools</h3>
 <p>Before hooks may replace input or fail with <code>Tool.Error</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">effect<span class="tok-punct">: (</span>ctx<span class="tok-punct">) </span><span class="tok-keyword">=&gt;</span>
   Effect<span class="tok-punct">.</span><span class="tok-function">gen</span><span class="tok-punct">(</span><span class="tok-keyword">function* </span><span class="tok-punct">() {</span>
@@ -1416,7 +1398,7 @@ Context-overflow recovery remains separate because it compacts the conversation 
     <span class="tok-punct">})</span>
   <span class="tok-punct">}),</span>
 </code></pre></figure>
-<h4 id="reference-2"><a class="anchor" href="#reference-2" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-2" tabindex="-1"><a class="anchor" href="#reference-2" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ToolHooks </span><span class="tok-punct">{</span>
   <span class="tok-keyword">readonly </span><span class="tok-string">&quot;execute.before&quot;</span><span class="tok-punct">: </span><span class="tok-type">ToolExecuteBefore</span>
   <span class="tok-keyword">readonly </span><span class="tok-string">&quot;execute.after&quot;</span><span class="tok-punct">: </span><span class="tok-type">ToolExecuteAfter</span>
@@ -1443,7 +1425,7 @@ Context-overflow recovery remains separate because it compacts the conversation 
 
 <span class="tok-keyword">type </span><span class="tok-type">Transform</span><span class="tok-punct">&lt;</span><span class="tok-type">Input</span><span class="tok-punct">&gt; = (</span><span class="tok-function">callback</span><span class="tok-punct">: (</span>input<span class="tok-punct">: </span><span class="tok-type">Input</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">void</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Effect</span><span class="tok-punct">.</span><span class="tok-type">Effect</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">, </span><span class="tok-type">never</span><span class="tok-punct">, </span><span class="tok-type">Scope</span><span class="tok-punct">.</span><span class="tok-type">Scope</span><span class="tok-punct">&gt;</span>
 </code></pre></figure>
-<h2 id="publish"><a class="anchor" href="#publish" aria-hidden="true" tabindex="-1">#</a>Publish</h2>
+<h2 id="publish" tabindex="-1"><a class="anchor" href="#publish" aria-label="Permalink to Publish">#</a>Publish</h2>
 <p>A package plugin uses the same default export as a local Effect plugin. Export the Effect implementation from the main
 entrypoint and declare <code>effect</code> as a <code>peerDependency</code>. Under <code>devDependencies</code>, pin the version <code>@opencode/plugin</code> uses
 so development installs only one copy.</p>
@@ -1499,7 +1481,6 @@ workspace-linked copy.</p>
 </code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/client"><span>Previous</span>JavaScript</a><a class="next" href="/docs/build/plugins/effect/rpc"><span>Next</span>RPC</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -1517,7 +1498,7 @@ workspace-linked copy.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -1526,6 +1507,6 @@ workspace-linked copy.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

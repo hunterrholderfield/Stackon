@@ -14,13 +14,16 @@
 //   - "OpenCode" the app becomes "Stackon" and the `opencode` command becomes `stackon`, with the same exceptions as
 //     script/rebrand-stackon.mjs (plus the OpenCode team/account, which here means OpenCode the company): OpenCode Zen/Go/Console/Enterprise, @opencode/* packages, code identifiers and
 //     opencode.json config names keep their names.
-//   - The intro page is Stackon's own (INTRO); upstream's installs OpenCode.
+//   - Stackon has its own intro and build overview; upstream's cover its installer and embedded SDK.
 import fs from "node:fs"
 import path from "node:path"
+import { createHash } from "node:crypto"
 import { pathToFileURL } from "node:url"
 import { site, writePage, writeSitemap, escapeHtml } from "./shell.mjs"
 
 const root = path.resolve(site, "..")
+// Keep cached CSS/JS in step with regenerated pages, including returning visitors after a deployment.
+const asset = (name) => `/${name}?v=${createHash("sha256").update(fs.readFileSync(path.join(site, name))).digest("hex").slice(0, 12)}`
 const upstream = path.join(root, "services/site/src/docs")
 const content = path.join(upstream, "content")
 const markedDir = fs.readdirSync(path.join(root, "node_modules/.bun")).find((n) => n.startsWith("marked@"))
@@ -32,6 +35,11 @@ const shikiDir = fs.readdirSync(path.join(root, "node_modules/.bun")).find((n) =
 if (!shikiDir) throw new Error("shiki not found in node_modules/.bun; run bun install")
 const { createHighlighter } = await import(
   pathToFileURL(path.join(root, "node_modules/.bun", shikiDir, "node_modules/shiki/dist/index.mjs")).href
+)
+const parse5Dir = fs.readdirSync(path.join(root, "node_modules/.bun")).find((n) => n.startsWith("parse5@"))
+if (!parse5Dir) throw new Error("parse5 not found in node_modules/.bun; run bun install")
+const { parseFragment } = await import(
+  pathToFileURL(path.join(root, "node_modules/.bun", parse5Dir, "node_modules/parse5/dist/index.js")).href
 )
 const { docsSections } = await import(pathToFileURL(path.join(upstream, "lib/navigation.ts")).href)
 
@@ -46,13 +54,55 @@ const excluded = (slug) => EXCLUDE.some((re) => re.test(slug))
 // Sections dropped from a page: [slug, heading text].
 const DROP_SECTIONS = [["cli/web", "Docker"]] // no Stackon container image is published
 // Literal replacements inside a page (code included): [slug, from, to].
-const REPLACE = [["cli/commands", "npm install --global @opencode/cli", "curl -fsSL https://stackon.ai/install | bash"]]
+const REPLACE = [
+  ["cli/commands", "npm install --global @opencode/cli", "curl -fsSL https://stackon.ai/install | bash"],
+  ["cli/commands", "name: OpenCode review", "name: Stackon review"],
+  ["cli/acp", '"OpenCode": {\n      "command": "opencode"', '"Stackon": {\n      "command": "stackon"'],
+  ["cli/acp", "can't find `opencode`", "can't find `stackon`"],
+  ["cli/acp", "`which opencode`", "`which stackon`"],
+  ["cli/acp", '"label": "OpenCode Login"', '"label": "Stackon Login"'],
+  // The upstream MDX screenshot isn't shipped with the static site.
+  ["cli/config", '<img src={`${import.meta.env.BASE_URL}assets/cli/settings.png`} alt="OpenCode TUI settings dialog" />', ""],
+  ["cli/plugins", "OpenCode resolves the package", "Stackon resolves the package"],
+  ["cli/theme", "The default theme is `opencode`. The previous default is still available as `opencode-classic`.", "The default theme is `stackon`."],
+  ["themes", "`solarized`, `synthwave84`", "`solarized`, `stackon`, `synthwave84`"],
+  ["cli/web", "This will expose your OpenCode server", "This will expose your Stackon server"],
+  ["troubleshooting", "If `opencode` exits", "If `stackon` exits"],
+  ["troubleshooting", "https://github.com/anomalyco/opencode/issues", "https://github.com/hunterrholderfield/Stackon/issues"],
+  ["models", "[free Stackon models](/console/models#free-models)", "free models"],
+  [
+    "providers",
+    "[OpenCode Go](/console/go) is an optional subscription for coding models tested by the OpenCode team. Subscribe in the\n[console](https://opencode.ai/console), then connect your **OpenCode** account.",
+    "If you have an OpenCode Go subscription, connect it to Stackon and select a model.",
+  ],
+  ["providers", "are not stored as OpenCode API-key\naccounts.", "are not stored as API-key accounts in Stackon."],
+  ["policies", "Clients older than 2.2.3", "OpenCode clients older than 2.2.3"],
+  ["websearch", "[Claude Agent](/claude-agent)", "[Claude Agent](/providers#claude-agent)"],
+  ["websearch", "→ OpenCode retries", "→ Stackon retries"],
+  ["build/client", "await Service.ensure()", 'await Service.ensure({ command: ["stackon", "serve", "--service"] })'],
+  ["build/client", 'command: ["opencode", "serve", "--service"]', 'command: ["stackon", "serve", "--service"]'],
+  ["build/client", 'version.startsWith("2.")', 'version.startsWith("0.3.")'],
+  [
+    "build/client",
+    "Omit these options to use the standard registration path and\n`stackon serve --service` command.",
+    "Omit `file` to use the standard registration path. Pass `command` as shown to start Stackon. The client's default executable is `opencode`.",
+  ],
+  ["build/client/effect", "yield* Service.ensure()", 'yield* Service.ensure({ command: ["stackon", "serve", "--service"] })'],
+  ["build/client/effect", '"OpenCode event"', '"Stackon event"'],
+  ["build/plugins/cli", 'title: "OpenCode"', 'title: "Stackon"'],
+  ["build/plugins/effect", '"OpenCode event"', '"Stackon event"'],
+  ["build/plugins/effect", '"OpenCode plugins"', '"Stackon plugins"'],
+  ["build/plugins/gui", "the OpenCode app provides", "the Stackon app provides"],
+  ["build/plugins/gui", "opencode's database", "Stackon's database"],
+  ["build/plugins/server", "loaded in OpenCode", "loaded in Stackon"],
+  ["build/plugins/server", '"OpenCode plugins"', '"Stackon plugins"'],
+]
 
 const INTRO = {
   title: "Intro",
-  description: "Install Stackon, the open coding agent, as a CLI or desktop app, then connect a model provider.",
-  body: `Stackon is an open source coding agent. It's available as a terminal interface, a desktop app, and a web interface,
-all backed by the same local server. Stackon is an MIT-licensed fork of [OpenCode](https://github.com/anomalyco/opencode).
+  description: "Install Stackon, start a session in your project, and choose a model.",
+  body: `Stackon is an open source coding agent that runs on your computer. The terminal, desktop app, and web interface
+share a local server, so you can switch between them and pick up the same session.
 
 ## CLI
 
@@ -97,31 +147,30 @@ The \`baseline\` downloads are for x64 CPUs without AVX2. The install script cho
 
 ## Connect
 
-Stackon has built-in support for many LLM providers. Connect them [in the TUI](/docs/cli/providers) with \`/connect\`,
-or see [Providers](/docs/providers) to configure custom ones.
+You can start without an account or API key using a free model from OpenCode Zen, a third-party provider.
 
-Stackon itself is free: you pay your model provider directly. With no provider connected, OpenCode Zen's free models
-work without an account. Zen is a separate service run by the OpenCode team.
+To use your own provider, run \`/connect\` [in the terminal](/docs/cli/providers), then \`/models\` to choose a model.
+You pay the provider directly for paid models. See [Providers](/docs/providers) for custom setups.
 
 ## Configure
 
-Stackon reads the same configuration files as OpenCode (\`opencode.json\`, \`.opencode/\`), so existing OpenCode
-setups work unchanged. See [Config](/docs/config).
+Stackon reads existing OpenCode configuration files. You can keep your \`opencode.json\` file and \`.opencode/\`
+directory. See [Config](/docs/config) for file locations and precedence.
 `,
 }
 
 // ---------------------------------------------------------------- rebranding
 const DISPLAY =
-  /(?<![\w$@/.-])OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!(?:\*\*)?\s+(?:Zen|Go|Console|Enterprise|team|account|accounts|organization|workspace)\b)(?!'s\s+(?:Zen|Go|team)\b)/g
+  /(?<![\w$@/.-])OpenCode(?![\w$])(?!\.[A-Za-z_$])(?!<(?!\/))(?!(?:\*\*)?\s+(?:Zen|Go|Console|Enterprise|Web Search|team|account|accounts|organization|workspace|`?\d+)\b)(?!'s\s+(?:Zen|Go|team)\b)/g
 const IDENTIFIER_LINE = /\b(?:import|export)\b[^\n]*\bOpenCode\b|(?<!such )\bas OpenCode\b/
 const NOTICE_LINE = /trademark|Anomaly/i
 const command = (text) =>
   text
+    .replaceAll("https://opencode.example.com", "https://stackon.example.com")
     // Followed by a subcommand, a flag, a placeholder or a path (`opencode ~/code/my-project`).
     .replace(/(?<![\w@/.-])opencode(?=[ \t]+(?:[a-z][\w-]*|--?\w|\[|<|~\/|\.{1,2}\/|\/[\w.-]+\/))/g, "stackon")
-    // The server's HTTP Basic username is a protocol constant, not the executable.
-    // Alone on a line, after a prompt, or after an environment assignment (`TAVILY_API_KEY=your-key opencode`).
-    .replace(/(?<!username is always )(^|\$ |`|\b[A-Z][A-Z0-9_]*=\S+ )opencode(?=$|`| --| \[|\s*\n)/gm, "$1stackon")
+    // Only rename bare commands in shell contexts. Inline `opencode` also names a provider, theme and Basic auth user.
+    .replace(/(^|\$ |\b[A-Z][A-Z0-9_]*=\S+ )opencode(?=$|\s*\n)/gm, "$1stackon")
 const prose = (text) =>
   command(
     text
@@ -181,6 +230,21 @@ function mdxToMarkdown(slug, source) {
       return prose(text)
     })
     .join("")
+}
+
+const BUILD = {
+  title: "Build on Stackon",
+  description: "Add features to Stackon with plugins or connect your own app to the local server.",
+  body: mdxToMarkdown("build", `<CardGroup cols={1}>
+  <Card title="Extend Stackon" href="/build/plugins">
+    Add tools, commands, and agents, or customize the terminal and desktop apps.
+  </Card>
+  <Card title="Use the TypeScript client" href="/build/client">
+    Start sessions, send prompts, and listen for events through Stackon's HTTP API.
+  </Card>
+</CardGroup>
+
+If you use Effect, see [Effect plugins](/build/plugins/effect) and the [Effect client](/build/client/effect).`),
 }
 
 function dropSection(markdown, heading) {
@@ -323,8 +387,9 @@ function renderMarkdown(markdown) {
         seen.set(base, n + 1)
         const id = n ? `${base}-${n}` : base
         if (depth === 2 || depth === 3) toc.push({ depth, id, text: html.replace(/<[^>]+>/g, "") })
-        // The "#" link is a pointer convenience; keyboard and screen-reader users reach sections from "On this page".
-        return `<h${depth} id="${id}"><a class="anchor" href="#${id}" aria-hidden="true" tabindex="-1">#</a>${html}</h${depth}>\n`
+        // Rendered text already contains HTML entities; escape only the attribute delimiter, not those entities again.
+        const label = html.replace(/<[^>]+>/g, "").replaceAll('"', "&quot;")
+        return `<h${depth} id="${id}" tabindex="-1"><a class="anchor" href="#${id}" aria-label="Permalink to ${label}">#</a>${html}</h${depth}>\n`
       },
       code({ text, lang }) {
         return renderCode(text, lang ?? "")
@@ -343,8 +408,63 @@ function renderMarkdown(markdown) {
   const html = marked
     .parse(markdown)
     .replace(/(<a class="doc-card" href=")([^"]+)/g, (_, a, href) => a + rewriteLink(href))
-    .replace(/<div class="callout callout-(\w+)">/g, '<div class="callout callout-$1" role="note">')
+    .replace(/<div class="callout callout-(\w+)">/g, (_, type) =>
+      `<div class="callout callout-${type}" role="note"><p class="callout-label">${
+        { note: "Note", tip: "Tip", warning: "Warning", caution: "Caution", danger: "Danger" }[type] ?? "Note"
+      }</p>`,
+    )
   return { html, toc }
+}
+
+// Index rendered content, not Markdown or navigation labels. The HTML parser decodes named/numeric entities
+// once, without confusing escaped code such as &lt;div&gt; with markup.
+function searchEntries(title, route, description, html) {
+  const url = `/${route}/`
+  const entries = [{ title, section: "", url, text: "" }]
+  const blocks = /^(?:address|article|aside|blockquote|br|dd|details|div|dl|dt|figcaption|figure|footer|h[1-6]|header|hr|li|main|ol|p|pre|section|summary|table|tbody|td|th|thead|tr|ul)$/
+  const attributes = (node) => Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
+  const skipped = (node) =>
+    /^(?:script|style|template|nav)$/.test(node.tagName) ||
+    (attributes(node).class ?? "").split(/\s+/).some((name) => name === "anchor" || name === "callout-label")
+  const boundary = (node) =>
+    blocks.test(node.tagName) ||
+    /(?:^|\s)(?:doc-card|code-title|code-lang)(?:\s|$)/.test(attributes(node).class ?? "") ||
+    (attributes(node.parentNode ?? {}).class ?? "").split(/\s+/).includes("doc-card")
+  const plain = (node) => {
+    if (skipped(node)) return ""
+    if (node.nodeName === "#text") return node.value
+    if (node.tagName === "img") return ` ${attributes(node).alt ?? ""} `
+    const text = (node.childNodes ?? []).map(plain).join("")
+    return boundary(node) ? ` ${text} ` : text
+  }
+  const normalize = (text) => text.replace(/\s+/g, " ").trim()
+  const visit = (node) => {
+    if (skipped(node)) return
+    if (/^h[2-6]$/.test(node.tagName)) {
+      const section = normalize(plain(node))
+      const id = attributes(node).id
+      entries.push({ title, section, url: id ? `${url}#${id}` : url, text: "" })
+      return
+    }
+    if (node.nodeName === "#text" || node.tagName === "img") {
+      entries.at(-1).text += plain(node)
+      return
+    }
+    if (boundary(node)) entries.at(-1).text += " "
+    for (const child of node.childNodes ?? []) visit(child)
+    if (boundary(node)) entries.at(-1).text += " "
+  }
+  visit(parseFragment(`${description ? `<p>${escapeHtml(description)}</p>` : ""}${html}`))
+  // Keep introductions and heading-only sections; only exact duplicate entries are redundant.
+  const seen = new Set()
+  return entries
+    .map((entry) => ({ ...entry, text: normalize(entry.text) }))
+    .filter((entry) => {
+      const key = JSON.stringify(entry)
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
 }
 
 const frontmatter = (source) => {
@@ -411,28 +531,42 @@ const crumbs = (slug) => {
 }
 
 // "On this page": a <details> like the sidebar, collapsed above the page on narrow screens and a sticky column on wide.
-const onThisPage = (toc) =>
-  toc.length < 2
-    ? ""
-    : `<details class="docs-toc">
+const onThisPage = (toc) => {
+  if (toc.length < 2) return ""
+  const groups = toc.reduce((items, heading) => {
+    const parent = items.at(-1)
+    if (heading.depth === 3 && parent?.depth === 2) {
+      parent.children.push(heading)
+      return items
+    }
+    items.push({ ...heading, children: [] })
+    return items
+  }, [])
+  return `<details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-${toc.map((h) => `        <li${h.depth === 3 ? ' class="sub"' : ""}><a href="#${h.id}">${h.text}</a></li>`).join("\n")}
+${groups.map((h) => `        <li${h.depth === 3 ? ' class="sub"' : ""}><a href="#${h.id}">${h.text}</a>${
+  h.children.length ? `<ol>${h.children.map((child) => `<li class="sub"><a href="#${child.id}">${child.text}</a></li>`).join("")}</ol>` : ""
+}</li>`).join("\n")}
       </ol></nav>
     </details>`
+}
 
 // ---------------------------------------------------------------- write
 fs.rmSync(path.join(site, "docs"), { recursive: true, force: true })
 const errors = []
+const searchIndex = []
 for (const [i, item] of pages.entries()) {
   try {
+    const local = item.slug === "index" ? INTRO : item.slug === "build" ? BUILD : undefined
     const page =
-      item.slug === "index"
-        ? { fields: { title: INTRO.title, description: INTRO.description }, markdown: INTRO.body }
+      local
+        ? { fields: local, markdown: local.body }
         : (() => {
             const file = fileFor(item.slug)
             if (!file) throw new Error("no MDX file")
             const { fields, body } = frontmatter(fs.readFileSync(file, "utf8").replaceAll("\r\n", "\n"))
+            if (item.slug === "providers") fields.description = "Connect Stackon to a model provider with an API key or subscription, run local models, or add a custom provider."
             let markdown = mdxToMarkdown(item.slug, body)
             for (const [slug, heading] of DROP_SECTIONS) if (slug === item.slug) markdown = dropSection(markdown, heading)
             for (const [slug, from, to] of REPLACE)
@@ -450,25 +584,35 @@ for (const [i, item] of pages.entries()) {
     ].join("")
     const rendered = renderMarkdown(page.markdown)
     const route = item.slug === "index" ? "docs" : `docs/${item.slug}`
+    searchIndex.push(...searchEntries(page.fields.title, route, page.fields.description, rendered.html))
     writePage({
       route,
       title: `${page.fields.title} · Docs`,
       description: page.fields.description,
       bodyClass: "docs",
-      head: '<link rel="stylesheet" href="/docs.css" />',
-      scripts: '<script src="/docs.js" defer></script>',
+      head: `<link rel="stylesheet" href="${asset("docs.css")}" />`,
+      scripts: `<script src="${asset("docs.js")}" defer></script>`,
       // "Skip to content" goes past the 43-link sidebar, straight to the article.
       skipTo: "article",
       main: `    <div class="docs-layout">
     ${sidebar(item.slug, page.fields.title)}
     ${onThisPage(rendered.toc)}
       <article class="docs-body" id="article" tabindex="-1">
-        ${crumbs(item.slug)}
-        <h1>${escapeHtml(page.fields.title)}</h1>
-        ${page.fields.description ? `<p class="docs-lede">${escapeHtml(page.fields.description)}</p>` : ""}
+        <header class="docs-article-header">
+          ${crumbs(item.slug)}
+${item.slug === "index" ? '          <p class="docs-edition">The Stackon field manual</p>' : ""}
+          <h1 tabindex="-1">${item.slug === "index" ? "Make yourself at home." : escapeHtml(page.fields.title)}</h1>
+          ${page.fields.description ? `<p class="docs-lede">${escapeHtml(page.fields.description)}</p>` : ""}
+        </header>
+${item.slug === "index" ? `        <nav class="docs-entry" aria-label="Choose your Stackon interface">
+          <a href="#desktop"><span class="docs-entry-number" aria-hidden="true">01</span><strong>Desktop</strong><span>A dedicated app for your workspace.</span></a>
+          <a href="#cli"><span class="docs-entry-number" aria-hidden="true">02</span><strong>Terminal</strong><span>Start a session from your command line.</span></a>
+          <a href="#web"><span class="docs-entry-number" aria-hidden="true">03</span><strong>Web</strong><span>Open your workspace in a browser.</span></a>
+        </nav>` : ""}
 ${rendered.html}
-        <footer class="docs-pager">${pager}</footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
+        <footer class="docs-pager">${pager}</footer>${
+          item.slug === "index" ? '\n        <p class="docs-source">Stackon documentation adapted from the OpenCode docs under the <a href="/legal">MIT License</a>.</p>' : ""
+        }
       </article>
     </div>`,
     })
@@ -480,4 +624,5 @@ if (errors.length) {
   console.error(errors.join("\n"))
   process.exit(1)
 }
-console.log(`wrote ${pages.length} docs pages and a sitemap of ${writeSitemap()} URLs`)
+fs.writeFileSync(path.join(site, "docs/search-index.json"), `${JSON.stringify(searchIndex)}\n`)
+console.log(`wrote ${pages.length} docs pages, ${searchIndex.length} search entries and a sitemap of ${writeSitemap()} URLs`)

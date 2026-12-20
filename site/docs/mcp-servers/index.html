@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -141,10 +139,7 @@
         <li><a href="#config">Config</a></li>
         <li><a href="#local">Local</a></li>
         <li><a href="#remote">Remote</a></li>
-        <li><a href="#oauth">OAuth</a></li>
-        <li class="sub"><a href="#browser-on-another-machine">Browser on another machine</a></li>
-        <li class="sub"><a href="#client-registration">Client registration</a></li>
-        <li class="sub"><a href="#pre-registered-clients">Pre-registered clients</a></li>
+        <li><a href="#oauth">OAuth</a><ol><li class="sub"><a href="#browser-on-another-machine">Browser on another machine</a></li><li class="sub"><a href="#client-registration">Client registration</a></li><li class="sub"><a href="#pre-registered-clients">Pre-registered clients</a></li></ol></li>
         <li><a href="#timeouts">Timeouts</a></li>
         <li><a href="#protocol-version">Protocol version</a></li>
         <li><a href="#shared-connections">Shared connections</a></li>
@@ -158,11 +153,15 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>MCP servers</h1>
-        <p class="docs-lede">Connect Stackon to local and remote Model Context Protocol servers with stackon mcp add or in config, including OAuth sign-in.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">MCP servers</h1>
+          <p class="docs-lede">Connect Stackon to local and remote Model Context Protocol servers with stackon mcp add or in config, including OAuth sign-in.</p>
+        </header>
+
 <p>Stackon connects to <a href="https://modelcontextprotocol.io/" rel="noopener">Model Context Protocol</a> servers and exposes capabilities such as tools, prompts, resources, and instructions. MCP tools consume model context, so add only the servers you need.</p>
-<h2 id="setup"><a class="anchor" href="#setup" aria-hidden="true" tabindex="-1">#</a>Setup</h2>
+<h2 id="setup" tabindex="-1"><a class="anchor" href="#setup" aria-label="Permalink to Setup">#</a>Setup</h2>
 <p>Add a remote server from the project that should use it, then check its connection:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp
 <span class="tok-function">stackon </span>mcp list
@@ -173,7 +172,7 @@
 <p>Remote servers use OAuth by default. If the list shows <code>needs authentication</code>, open Stackon, run <code>/mcps</code>, select the server, and sign in. A connected server is ready for an agent to use:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">✓ context7  connected
 </code></pre></figure>
-<h2 id="config"><a class="anchor" href="#config" aria-hidden="true" tabindex="-1">#</a>Config</h2>
+<h2 id="config" tabindex="-1"><a class="anchor" href="#config" aria-label="Permalink to Config">#</a>Config</h2>
 <p>To configure a server by hand, give it a unique name under <code>mcp.servers</code>. V2 does not place server names directly under <code>mcp</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -212,7 +211,7 @@
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="local"><a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a>Local</h2>
+<h2 id="local" tabindex="-1"><a class="anchor" href="#local" aria-label="Permalink to Local">#</a>Local</h2>
 <p>A local server is a command that Stackon starts over the MCP stdio transport. Add one with a command after <code>--</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add everything <span class="tok-flag">-- </span>npx <span class="tok-flag">-y </span>@modelcontextprotocol/server-everything
 </code></pre></figure>
@@ -298,7 +297,7 @@
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="remote"><a class="anchor" href="#remote" aria-hidden="true" tabindex="-1">#</a>Remote</h2>
+<h2 id="remote" tabindex="-1"><a class="anchor" href="#remote" aria-label="Permalink to Remote">#</a>Remote</h2>
 <p>A remote server uses the MCP Streamable HTTP transport and requires an absolute URL:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp add context7 <span class="tok-flag">--url </span>https://mcp.context7.com/mcp
 </code></pre></figure>
@@ -384,7 +383,7 @@
   <span class="tok-key">&quot;headers&quot;</span><span class="tok-punct">: { </span><span class="tok-key">&quot;Authorization&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;Bearer {env:MCP_API_KEY}&quot; </span><span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="oauth"><a class="anchor" href="#oauth" aria-hidden="true" tabindex="-1">#</a>OAuth</h2>
+<h2 id="oauth" tabindex="-1"><a class="anchor" href="#oauth" aria-label="Permalink to OAuth">#</a>OAuth</h2>
 <p>OAuth is enabled for remote servers unless <code>oauth</code> is <code>false</code>. Stackon discovers the authorization server, signs in with PKCE, and refreshes tokens. Credentials are stored outside project configuration.</p>
 <p>Most servers need only the URL:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -402,12 +401,12 @@
 <p>If the server needs authentication, run <code>/mcps</code>, select it, and complete authorization in the browser. The CLI can start the same flow:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp auth sentry
 </code></pre></figure>
-<h3 id="browser-on-another-machine"><a class="anchor" href="#browser-on-another-machine" aria-hidden="true" tabindex="-1">#</a>Browser on another machine</h3>
+<h3 id="browser-on-another-machine" tabindex="-1"><a class="anchor" href="#browser-on-another-machine" aria-label="Permalink to Browser on another machine">#</a>Browser on another machine</h3>
 <p>When Stackon runs over SSH, in a container, or on a remote server, the browser cannot reach Stackon after you sign in and shows a page that does not load. Copy that page&#39;s URL from the address bar and paste it into the sign-in prompt:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">http://127.0.0.1:52817/callback?code=...&amp;state=...
 </code></pre></figure>
 <p>The prompt appears in <code>/mcps</code>, in <code>stackon mcp auth</code>, and in the desktop and web app&#39;s sign-in dialog while Stackon waits for the browser.</p>
-<h3 id="client-registration"><a class="anchor" href="#client-registration" aria-hidden="true" tabindex="-1">#</a>Client registration</h3>
+<h3 id="client-registration" tabindex="-1"><a class="anchor" href="#client-registration" aria-label="Permalink to Client registration">#</a>Client registration</h3>
 <p>Stackon identifies itself to the authorization server with the first method that applies:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -447,7 +446,7 @@
 </ul>
 <p>Authorization servers accept any loopback port for these redirects, as <a href="https://datatracker.ietf.org/doc/html/rfc8252#section-7.3" rel="noopener">RFC 8252</a> requires, so <code>callback_port</code> works with CIMD. A custom <code>redirect_uri</code> does not, so Stackon falls back to DCR.</p>
 <p>If the authorization server supports neither CIMD nor DCR, configure a pre-registered client.</p>
-<h3 id="pre-registered-clients"><a class="anchor" href="#pre-registered-clients" aria-hidden="true" tabindex="-1">#</a>Pre-registered clients</h3>
+<h3 id="pre-registered-clients" tabindex="-1"><a class="anchor" href="#pre-registered-clients" aria-label="Permalink to Pre-registered clients">#</a>Pre-registered clients</h3>
 <p>When a provider gives you client credentials, use V2&#39;s snake_case OAuth fields:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -503,7 +502,7 @@
 </div><p>Remove stored OAuth credentials when you need to sign in again or switch accounts:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp logout sentry
 </code></pre></figure>
-<h2 id="timeouts"><a class="anchor" href="#timeouts" aria-hidden="true" tabindex="-1">#</a>Timeouts</h2>
+<h2 id="timeouts" tabindex="-1"><a class="anchor" href="#timeouts" aria-label="Permalink to Timeouts">#</a>Timeouts</h2>
 <p>Timeouts are positive integer milliseconds. Set defaults under <code>mcp.timeout</code>; a server&#39;s <code>timeout</code> object overrides matching defaults.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -549,7 +548,7 @@
 <td>Tool calls, prompt retrieval, and resource reads.</td>
 </tr>
 </tbody></table>
-</div><h2 id="protocol-version"><a class="anchor" href="#protocol-version" aria-hidden="true" tabindex="-1">#</a>Protocol version</h2>
+</div><h2 id="protocol-version" tabindex="-1"><a class="anchor" href="#protocol-version" aria-label="Permalink to Protocol version">#</a>Protocol version</h2>
 <p>Stackon probes every server for the 2026-07-28 revision by default and falls back to the classic MCP <code>initialize</code> handshake when the server does not support it. Set a server&#39;s <code>protocol</code> to <code>legacy</code> to skip the probe:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -585,7 +584,7 @@
 </tr>
 </tbody></table>
 </div><p>Probing an older local server adds a short-lived extra process and can wait up to the startup timeout when the server ignores unknown requests, so set <code>legacy</code> on servers you know predate the 2026-07-28 revision.</p>
-<h2 id="shared-connections"><a class="anchor" href="#shared-connections" aria-hidden="true" tabindex="-1">#</a>Shared connections</h2>
+<h2 id="shared-connections" tabindex="-1"><a class="anchor" href="#shared-connections" aria-label="Permalink to Shared connections">#</a>Shared connections</h2>
 <p>One Stackon server can have many directories open. Directories with the same settings for a remote server share one connection and one tool list. Set <code>pool</code> to <code>false</code> to give each directory its own:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -608,7 +607,7 @@
 <li>A shared connection has no roots. When a tool asks for input, the request appears in the directory that called it.</li>
 <li>The connection closes as soon as the last directory using it closes or disconnects the server.</li>
 </ul>
-<h2 id="names"><a class="anchor" href="#names" aria-hidden="true" tabindex="-1">#</a>Names</h2>
+<h2 id="names" tabindex="-1"><a class="anchor" href="#names" aria-label="Permalink to Names">#</a>Names</h2>
 <p>Stackon names a tool <code>&lt;server&gt;_&lt;tool&gt;</code>. It replaces characters other than letters, numbers, <code>_</code>, and <code>-</code> with <code>_</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">server: context 7
 tool:   resolve.library/id
@@ -623,7 +622,7 @@ name:   context_7_resolve_library_id
 <p>Choose short server names that remain unique after normalization. Under the default Code Mode, tools are grouped by the normalized server name:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">tools.context_7.resolve_library_id(...)
 </code></pre></figure>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
+<h2 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h2>
 <p>Code Mode is the default. Set <code>codemode</code> to <code>false</code> when a server&#39;s tools must stay on the provider&#39;s native tool list:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;mcp&quot;</span><span class="tok-punct">: {</span>
@@ -648,7 +647,7 @@ name:   context_7_resolve_library_id
   <span class="tok-punct">],</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="resources"><a class="anchor" href="#resources" aria-hidden="true" tabindex="-1">#</a>Resources</h2>
+<h2 id="resources" tabindex="-1"><a class="anchor" href="#resources" aria-label="Permalink to Resources">#</a>Resources</h2>
 <p>Agents read MCP resources through two built-in tools, <code>list_mcp_resources</code> and <code>read_mcp_resource</code>. Control them with these permission actions:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -677,7 +676,7 @@ name:   context_7_resolve_library_id
   <span class="tok-punct">],</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="server-instructions"><a class="anchor" href="#server-instructions" aria-hidden="true" tabindex="-1">#</a>Server instructions</h2>
+<h2 id="server-instructions" tabindex="-1"><a class="anchor" href="#server-instructions" aria-label="Permalink to Server instructions">#</a>Server instructions</h2>
 <p>When a server returns instructions during initialization, Stackon adds them to the system prompt:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">&lt;mcp_instructions&gt;
   &lt;server name=&quot;sentry&quot;&gt;
@@ -687,12 +686,12 @@ name:   context_7_resolve_library_id
 </code></pre></figure>
 <p>For servers that use Code Mode, Stackon adds a line that says where the agent can find the server&#39;s tools.</p>
 <p>A server&#39;s instructions are omitted when the agent&#39;s permissions deny every one of its tools. When they deny <code>execute</code>, the server&#39;s tools are listed directly and its instructions are kept without the Code Mode line.</p>
-<h2 id="input-requests"><a class="anchor" href="#input-requests" aria-hidden="true" tabindex="-1">#</a>Input requests</h2>
+<h2 id="input-requests" tabindex="-1"><a class="anchor" href="#input-requests" aria-label="Permalink to Input requests">#</a>Input requests</h2>
 <p>Servers can ask for input during a call through MCP elicitation. Stackon shows the request as a form, or as a link to open for URL requests:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">sentry is requesting input
 </code></pre></figure>
 <p>Dismissing the form cancels the request.</p>
-<h2 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h2>
+<h2 id="context" tabindex="-1"><a class="anchor" href="#context" aria-label="Permalink to Context">#</a>Context</h2>
 <p>For calls made on behalf of a session, Stackon sends the session ID in <code>CallToolRequest.params._meta[&quot;ai.opencode/sessionID&quot;]</code>. This applies to direct tools and Code Mode over stdio and Streamable HTTP:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;method&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;tools/call&quot;</span><span class="tok-punct">,</span>
@@ -728,7 +727,7 @@ name:   context_7_resolve_library_id
 <td>Remote servers receive the raw ID and may log or retain it.</td>
 </tr>
 </tbody></table>
-</div><h2 id="management"><a class="anchor" href="#management" aria-hidden="true" tabindex="-1">#</a>Management</h2>
+</div><h2 id="management" tabindex="-1"><a class="anchor" href="#management" aria-label="Permalink to Management">#</a>Management</h2>
 <p>List servers and their current connection state from any project:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">stackon </span>mcp list
 </code></pre></figure>
@@ -762,7 +761,6 @@ name:   context_7_resolve_library_id
 </code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/tools"><span>Previous</span>Tools</a><a class="next" href="/docs/permissions"><span>Next</span>Permissions</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -780,7 +778,7 @@ name:   context_7_resolve_library_id
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -789,6 +787,6 @@ name:   context_7_resolve_library_id
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -150,9 +148,13 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>References</h1>
-        <p class="docs-lede">Give Stackon named access to local directories and Git repositories outside the current project, then attach them to prompts.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">References</h1>
+          <p class="docs-lede">Give Stackon named access to local directories and Git repositories outside the current project, then attach them to prompts.</p>
+        </header>
+
 <p>References give Stackon named access to directories outside the current
 project. Add one in <code>opencode.json</code> or <code>opencode.jsonc</code>, then attach its alias in
 your client when you need it.</p>
@@ -171,7 +173,7 @@ your client when you need it.</p>
 </code></pre></figure>
 <p>Use references for documentation, shared libraries, examples, or source from
 another repository.</p>
-<h2 id="local"><a class="anchor" href="#local" aria-hidden="true" tabindex="-1">#</a>Local</h2>
+<h2 id="local" tabindex="-1"><a class="anchor" href="#local" aria-label="Permalink to Local">#</a>Local</h2>
 <p>Use <code>path</code> for a local directory:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;references&quot;</span><span class="tok-punct">: {</span>
@@ -196,9 +198,9 @@ another repository.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<div class="callout callout-note" role="note"><p>A shorthand string is a local path only when it starts with <code>.</code>, <code>/</code>, or <code>~</code>. Use <code>./docs</code>, not <code>docs</code>; a bare <code>docs</code>
+<div class="callout callout-note" role="note"><p class="callout-label">Note</p><p>A shorthand string is a local path only when it starts with <code>.</code>, <code>/</code>, or <code>~</code>. Use <code>./docs</code>, not <code>docs</code>; a bare <code>docs</code>
 value is interpreted as a Git repository.</p>
-</div><h2 id="git"><a class="anchor" href="#git" aria-hidden="true" tabindex="-1">#</a>Git</h2>
+</div><h2 id="git" tabindex="-1"><a class="anchor" href="#git" aria-label="Permalink to Git">#</a>Git</h2>
 <p>Use <code>repository</code> for a remote Git repository:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;references&quot;</span><span class="tok-punct">: {</span>
@@ -241,7 +243,7 @@ start with <code>-</code> or contain <code>..</code>.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Stackon normalizes each remote and stores one checkout per remote and branch
 under its global data directory. Without an explicit branch, the path uses this
 shape:</p>
@@ -253,7 +255,7 @@ shape:</p>
 <p>An explicit branch adds an encoded <code>@&lt;branch&gt;</code> suffix:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">~/.local/share/opencode/repos/github.com/Effect-TS/effect@main
 </code></pre></figure>
-<h2 id="refresh"><a class="anchor" href="#refresh" aria-hidden="true" tabindex="-1">#</a>Refresh</h2>
+<h2 id="refresh" tabindex="-1"><a class="anchor" href="#refresh" aria-label="Permalink to Refresh">#</a>Refresh</h2>
 <p>Missing repositories are cloned asynchronously. Existing checkouts are checked
 in the background when references load or reload and after a new user prompt is
 admitted in their Location.</p>
@@ -279,9 +281,9 @@ can appear before its checkout is ready.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Attachment created → cached content
 Background refresh completes → later tool read sees newer content
 </code></pre></figure>
-<div class="callout callout-warning" role="note"><p>Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Cached checkouts are shared and can update while an agent is using them. Avoid editing cached checkouts because a
 refresh resets them.</p>
-</div><h2 id="guidance"><a class="anchor" href="#guidance" aria-hidden="true" tabindex="-1">#</a>Guidance</h2>
+</div><h2 id="guidance" tabindex="-1"><a class="anchor" href="#guidance" aria-label="Permalink to Guidance">#</a>Guidance</h2>
 <p><code>description</code> tells agents when a reference is relevant. References with a
 description appear in agent instructions with their alias and resolved path.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -303,7 +305,7 @@ advertised automatically.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="visibility"><a class="anchor" href="#visibility" aria-hidden="true" tabindex="-1">#</a>Visibility</h2>
+<h2 id="visibility" tabindex="-1"><a class="anchor" href="#visibility" aria-label="Permalink to Visibility">#</a>Visibility</h2>
 <p>Set <code>hidden</code> to <code>true</code> to remove a reference from interactive client selectors:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;references&quot;</span><span class="tok-punct">: {</span>
@@ -317,21 +319,21 @@ advertised automatically.</p>
 </code></pre></figure>
 <p><code>hidden</code> affects only interactive visibility. The reference remains in the
 reference API and, when it has a description, in agent instructions.</p>
-<h2 id="usage"><a class="anchor" href="#usage" aria-hidden="true" tabindex="-1">#</a>Usage</h2>
+<h2 id="usage" tabindex="-1"><a class="anchor" href="#usage" aria-label="Permalink to Usage">#</a>Usage</h2>
 <p>Clients attach a reference by its root alias. The attachment contains a
 non-recursive listing of the root&#39;s immediate files and directories.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Attached alias: docs
 Ask: Inspect docs/guides/deployment.md and explain the deployment steps.
 </code></pre></figure>
 <p>Ask the agent to inspect a specific path when you need content below the root.</p>
-<h2 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h2>
+<h2 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h2>
 <p>References do not grant extra tool permissions. Access outside the active
 Location still follows normal tool rules and the <code>external_directory</code>
 permission; editing also requires the applicable edit permission.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Read ../product-docs/api.md
 </code></pre></figure>
 <p>The request succeeds only when the active permissions allow that external read.</p>
-<h2 id="fields"><a class="anchor" href="#fields" aria-hidden="true" tabindex="-1">#</a>Fields</h2>
+<h2 id="fields" tabindex="-1"><a class="anchor" href="#fields" aria-label="Permalink to Fields">#</a>Fields</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -384,7 +386,7 @@ permission; editing also requires the applicable edit permission.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="aliases"><a class="anchor" href="#aliases" aria-hidden="true" tabindex="-1">#</a>Aliases</h2>
+<h2 id="aliases" tabindex="-1"><a class="anchor" href="#aliases" aria-label="Permalink to Aliases">#</a>Aliases</h2>
 <p>An alias cannot be empty or contain <code>/</code>, <code>\</code>, whitespace, a backtick, or a
 comma.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Valid:   docs
@@ -393,7 +395,6 @@ Invalid: docs/api
 </code></pre></figure>
 
         <footer class="docs-pager"><a class="prev" href="/docs/formatters"><span>Previous</span>Formatters</a><a class="next" href="/docs/attachments"><span>Next</span>Attachments</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -411,7 +412,7 @@ Invalid: docs/api
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -420,6 +421,6 @@ Invalid: docs/api
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

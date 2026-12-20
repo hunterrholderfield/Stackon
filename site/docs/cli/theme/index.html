@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -142,22 +140,20 @@
         <li><a href="#mode">Mode</a></li>
         <li><a href="#adding-a-theme">Adding a theme</a></li>
         <li><a href="#using-themes-in-plugins">Using themes in plugins</a></li>
-        <li><a href="#creating-a-theme">Creating a theme</a></li>
-        <li class="sub"><a href="#structure">Structure</a></li>
-        <li class="sub"><a href="#colors-and-references">Colors and references</a></li>
-        <li class="sub"><a href="#hues">Hues</a></li>
-        <li class="sub"><a href="#semantic-tokens">Semantic tokens</a></li>
-        <li class="sub"><a href="#actions-and-states">Actions and states</a></li>
-        <li class="sub"><a href="#dialog-surface">Dialog surface</a></li>
+        <li><a href="#creating-a-theme">Creating a theme</a><ol><li class="sub"><a href="#structure">Structure</a></li><li class="sub"><a href="#colors-and-references">Colors and references</a></li><li class="sub"><a href="#hues">Hues</a></li><li class="sub"><a href="#semantic-tokens">Semantic tokens</a></li><li class="sub"><a href="#actions-and-states">Actions and states</a></li><li class="sub"><a href="#dialog-surface">Dialog surface</a></li></ol></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI theme</h1>
-        <p class="docs-lede">Choose a built-in theme for the Stackon terminal interface, use your terminal's own colors, or add a theme of your own.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI theme</h1>
+          <p class="docs-lede">Choose a built-in theme for the Stackon terminal interface, use your terminal's own colors, or add a theme of your own.</p>
+        </header>
+
 <p>Stackon comes with many built-in themes for light and dark modes. Choose one in settings, or mix your own colors.</p>
-<h2 id="choose-a-theme"><a class="anchor" href="#choose-a-theme" aria-hidden="true" tabindex="-1">#</a>Choose a theme</h2>
-<p>Press <code>Ctrl+P</code>, select <strong>Open settings</strong>, then open <strong>Theme</strong>. The default theme is <code>stackon</code>. The previous default is still available as <code>opencode-classic</code>.</p>
+<h2 id="choose-a-theme" tabindex="-1"><a class="anchor" href="#choose-a-theme" aria-label="Permalink to Choose a theme">#</a>Choose a theme</h2>
+<p>Press <code>Ctrl+P</code>, select <strong>Open settings</strong>, then open <strong>Theme</strong>. The default theme is <code>stackon</code>.</p>
 <p>You can also set the theme and mode in your global <a href="/docs/cli/config">CLI settings</a>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">~/.config/opencode/cli.json</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/v2/cli.json&quot;</span><span class="tok-punct">,</span>
@@ -168,10 +164,10 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>Run <code>/themes</code> to change themes without opening settings.</p>
-<h2 id="system-colors"><a class="anchor" href="#system-colors" aria-hidden="true" tabindex="-1">#</a>System colors</h2>
+<h2 id="system-colors" tabindex="-1"><a class="anchor" href="#system-colors" aria-label="Permalink to System colors">#</a>System colors</h2>
 <p>When Stackon can read your terminal palette, the theme picker includes the <code>system</code> theme. It derives colors from your terminal&#39;s foreground, background, and ANSI palette.</p>
 <p>The theme name <code>system</code> selects terminal-derived colors. The mode <code>system</code> follows the terminal&#39;s light or dark appearance.</p>
-<h2 id="mode"><a class="anchor" href="#mode" aria-hidden="true" tabindex="-1">#</a>Mode</h2>
+<h2 id="mode" tabindex="-1"><a class="anchor" href="#mode" aria-label="Permalink to Mode">#</a>Mode</h2>
 <p>Use <code>system</code> to follow your terminal&#39;s appearance, or lock the theme to light or dark mode:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -194,14 +190,14 @@
 </tr>
 </tbody></table>
 </div><p>This maps to the <code>mode</code> field inside <code>theme</code> in your CLI config. If a custom theme provides only one mode, Stackon uses that mode when the other is requested.</p>
-<h2 id="adding-a-theme"><a class="anchor" href="#adding-a-theme" aria-hidden="true" tabindex="-1">#</a>Adding a theme</h2>
+<h2 id="adding-a-theme" tabindex="-1"><a class="anchor" href="#adding-a-theme" aria-label="Permalink to Adding a theme">#</a>Adding a theme</h2>
 <p>To add a theme you downloaded or received from someone else, copy its JSON file into the global themes directory:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">cp </span>theme.json ~/.config/opencode/themes/
 </code></pre></figure>
 <p>You can also put the theme in a project&#39;s <code>.opencode/themes</code> directory to make it available only in that project.</p>
 <p>The filename becomes the theme name. For example, <code>my-theme.json</code> appears as <code>my-theme</code>. Restart Stackon after adding the file, then run <code>/themes</code> to select it.</p>
 <p>Stackon reads <code>.json</code> files only. A theme closer to the current directory replaces a global or parent theme with the same name.</p>
-<h2 id="using-themes-in-plugins"><a class="anchor" href="#using-themes-in-plugins" aria-hidden="true" tabindex="-1">#</a>Using themes in plugins</h2>
+<h2 id="using-themes-in-plugins" tabindex="-1"><a class="anchor" href="#using-themes-in-plugins" aria-label="Permalink to Using themes in plugins">#</a>Using themes in plugins</h2>
 <p><a href="/docs/build/plugins/cli">TUI plugins</a> read resolved colors through <code>context.theme</code> and the active mode through <code>context.themeMode</code>. Use semantic tokens so your plugin follows the selected theme:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">Inside a TUI plugin component</span><span class="code-lang">tsx</span></figcaption><pre><code class="language-tsx"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>usePlugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/tui&quot;</span>
 
@@ -211,7 +207,7 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The public TUI plugin API does not register themes. Add custom theme definitions with JSON files in the directories above.</p>
-<h2 id="creating-a-theme"><a class="anchor" href="#creating-a-theme" aria-hidden="true" tabindex="-1">#</a>Creating a theme</h2>
+<h2 id="creating-a-theme" tabindex="-1"><a class="anchor" href="#creating-a-theme" aria-label="Permalink to Creating a theme">#</a>Creating a theme</h2>
 <p>Use our <a href="https://opencode.ai/theme/" rel="noopener">theme tool</a> to create or edit themes. This tool makes it easy to understand the structure, change it, and define custom colors. The explanation below is for reference.</p>
 <p>A theme separates shared semantic tokens from mode-specific palettes:</p>
 <div class="table-scroll"><table>
@@ -232,7 +228,7 @@
 </tbody></table>
 </div><p>Every theme provides a complete <code>base</code> and defines at least one of <code>light</code> or <code>dark</code>. Modes inherit from the file&#39;s <code>base</code>; they do not inherit from the built-in Stackon theme or from each other.</p>
 <p>The examples below show only the sections relevant to each concept. Use the theme editor to generate a complete file before customizing it.</p>
-<h3 id="structure"><a class="anchor" href="#structure" aria-hidden="true" tabindex="-1">#</a>Structure</h3>
+<h3 id="structure" tabindex="-1"><a class="anchor" href="#structure" aria-label="Permalink to Structure">#</a>Structure</h3>
 <p>Put colors used by both modes in <code>base</code>, then override them inside <code>light</code> or <code>dark</code> when needed:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">theme.json (excerpt)</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/theme.json&quot;</span><span class="tok-punct">,</span>
@@ -254,7 +250,7 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The complete <code>base</code> supplies every semantic token. Each mode supplies every required hue and may override any part of the base token tree.</p>
-<h3 id="colors-and-references"><a class="anchor" href="#colors-and-references" aria-hidden="true" tabindex="-1">#</a>Colors and references</h3>
+<h3 id="colors-and-references" tabindex="-1"><a class="anchor" href="#colors-and-references" aria-label="Permalink to Colors and references">#</a>Colors and references</h3>
 <p>A color can be a hex value, <code>&quot;transparent&quot;</code>, or a reference to another theme color:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
@@ -266,7 +262,7 @@
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="hues"><a class="anchor" href="#hues" aria-hidden="true" tabindex="-1">#</a>Hues</h3>
+<h3 id="hues" tabindex="-1"><a class="anchor" href="#hues" aria-label="Permalink to Hues">#</a>Hues</h3>
 <p>Hues are nine-step color scales. Every mode defines the eight base hues and three aliases:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -312,7 +308,7 @@
   <span class="tok-key">&quot;categorical&quot;</span><span class="tok-punct">: [</span><span class="tok-string">&quot;accent&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;purple&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;green&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;blue&quot;</span><span class="tok-punct">]</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="semantic-tokens"><a class="anchor" href="#semantic-tokens" aria-hidden="true" tabindex="-1">#</a>Semantic tokens</h3>
+<h3 id="semantic-tokens" tabindex="-1"><a class="anchor" href="#semantic-tokens" aria-label="Permalink to Semantic tokens">#</a>Semantic tokens</h3>
 <p>Semantic tokens assign colors to UI roles. Components use these roles instead of selecting colors directly.</p>
 <div class="table-scroll"><table>
 <thead>
@@ -365,7 +361,7 @@
 <p><code>text.selection</code> and <code>background.selection</code> color text you select with the mouse or keyboard. They default to the focused primary action, <code>text.action.primary.$focused</code> on <code>background.action.primary.$focused</code>.</p>
 <p>Syntax keys are <code>comment</code>, <code>keyword</code>, <code>function</code>, <code>variable</code>, <code>string</code>, <code>number</code>, <code>type</code>, <code>operator</code>, and <code>punctuation</code>.</p>
 <p>Markdown keys are <code>text</code>, <code>heading</code>, <code>link</code>, <code>linkText</code>, <code>code</code>, <code>blockQuote</code>, <code>emphasis</code>, <code>strong</code>, <code>horizontalRule</code>, <code>listItem</code>, <code>listEnumeration</code>, <code>image</code>, <code>imageText</code>, and <code>codeBlock</code>.</p>
-<h3 id="actions-and-states"><a class="anchor" href="#actions-and-states" aria-hidden="true" tabindex="-1">#</a>Actions and states</h3>
+<h3 id="actions-and-states" tabindex="-1"><a class="anchor" href="#actions-and-states" aria-label="Permalink to Actions and states">#</a>Actions and states</h3>
 <p>Actions have <code>primary</code>, <code>secondary</code>, and <code>destructive</code> variants. Actions and form fields use <code>base</code> plus optional interaction states:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;text&quot;</span><span class="tok-punct">: {</span>
@@ -380,7 +376,7 @@
 <span class="tok-punct">}</span>
 </code></pre></figure>
 <p>The state keys are <code>$hovered</code>, <code>$focused</code>, <code>$pressed</code>, <code>$selected</code>, and <code>$disabled</code>. An unspecified state uses that action or form field&#39;s <code>base</code> color.</p>
-<h3 id="dialog-surface"><a class="anchor" href="#dialog-surface" aria-hidden="true" tabindex="-1">#</a>Dialog surface</h3>
+<h3 id="dialog-surface" tabindex="-1"><a class="anchor" href="#dialog-surface" aria-label="Permalink to Dialog surface">#</a>Dialog surface</h3>
 <p>Panels, dialogs, menus, and toasts select their depth from <code>background.raised</code>. Dialogs may additionally override semantic tokens with <code>@dialog</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">Inside base or a mode</span><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;@dialog&quot;</span><span class="tok-punct">: {</span>
@@ -398,7 +394,6 @@
 <p>The TUI resolves references again after applying <code>@dialog</code>, so tokens that reference <code>$background.base</code> follow the dialog background. A contextual action <code>base</code> becomes the fallback for its unspecified states; explicit state overrides still win.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/acp"><span>Previous</span>ACP</a><a class="next" href="/docs/cli/plugins"><span>Next</span>Plugins</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -416,7 +411,7 @@
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -425,6 +420,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

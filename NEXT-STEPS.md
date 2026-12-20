@@ -1,13 +1,14 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-16 (Models refresh started by a Vercel Cron in the Console, link-preview image, support@ on the support page, the interactive home page with recorded product videos, docs syntax colouring and navigation, all live; Rune waits for an OpenCode release). Start the next session here. The pick-up point for all Stackon work is
+Last updated 2026-12-19 (footer link published and owner-verified; legal/docs releases complete). The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
 ## Start here
 
 ### Local payment-recovery work — December 19, 2026
 
-`plan-payment-recovery` branches from `stackon-plan@8bc5cc714b`; not released or pushed.
+`plan-payment-recovery` branches from `stackon-plan@8bc5cc714b`, now merged with published main `6ffecb3d62`;
+client changes are not released or pushed.
 Suspended usage summaries stay visible with retained balances and Manage plan, but only `active` enables
 paid models. Desktop/TUI grace promises are removed; gateway `403 no_plan` refreshes availability.
 Protocol/TypeScript/Rust artifacts were regenerated (including previously stale pairing/model-cleared artifacts).
@@ -15,6 +16,37 @@ Protocol/TypeScript/Rust artifacts were regenerated (including previously stale 
 Rust artifacts were generated with a temporary Windows path adapter; Rust compilation was not run.
 Coordinate with Console and mobile `plan-payment-recovery`. The old grace test must run on the old branches;
 see the HQ handoff for the scheduled December 20 check and remaining launch gates.
+
+**Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
+abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
+Deployment `dpl_97cm6j73WsoiukExcK71xsLMZ3dc`; 12 live routes, generator reproducibility and 40/40 checks passed.
+Existing-user notices remain unsent. Only the site was deployed; paid billing remains disabled.
+
+**Earlier published change:** `08555864c3` links **ANOMALIZING LLC** in all 57 site footers to
+`https://anomaliz.ing` in the same tab. Owner confirmed it works. Final deployment:
+`dpl_HoLWn9Lbpw5uYrAgX7sK6ZRJpa2B`; live homepage/Docs/Models link checks and `bun run check` passed.
+December 19 policies and the wider docs layout are also published; see `site/README.md` and the HQ handoff.
+Mercury is approved; the transfer for Supabase Pro is still pending. Start next session with the HQ
+date-dependent grace-test instructions, then the undeployed paid-plan policy alignment.
+
+**Docs, Download, Pricing and Mobile are redesigned and live (owner approved each, 2026-12-18; `95ac0a0017`).**
+Each has its own stylesheet and, where needed, script (`docs.*`, `download.*`, `pricing.css`, `mobile.*`): see
+`site/README.md`. Docs has full-text Search Docs (`site/docs/search-index.json`, written by `build-docs.mjs`).
+The homepage is **done**, including the LLC footer link: preserve the approved design until the mobile app's
+publication, when its homepage feature should include a **Remotion video** and the Mobile page's illustrated phone
+should give way to real screenshots. `plan-legal` retains unpublished paid Pricing/homepage drafts; do not merge it wholesale.
+Firefox and Playwright's WebKit were checked on 2026-12-18; a real Mac Safari has not been.
+
+Website work lives in `site/`, not the Builder's `stackon-site-work` worktree. Start from the published `main`
+for this site work and keep unfinished changes branched because the twice-daily Models job deploys all of `site/`
+on `main`. Read `site/README.md` for generation and publishing. Docs use `site/tools/build-docs.mjs`,
+Download/Pricing/Mobile use `site/tools/make-pages.mjs`; shared styles are in `site/styles.css` and `site/docs.css`.
+Watch for shared-style regressions on the approved homepage.
+
+Published and verified: `db68ba22fa` centered site and homepage redesign; `aa6ed09ff7` corrected favicon and Apple
+touch icon; `b0df4080a5` animated setup circuit with sequential pulses and reduced-motion support.
+54 pages checked at 320–2560px, internal links passed, homepage interactions verified. Full `bun run check`
+passed (existing warnings); Safari/Firefox still need a check.
 
 **The main pick-up point for all work is `stackon-hq/NEXT-STEPS.md`** (private repo `hunterrholderfield/stackon-hq`,
 local `C:\Users\hunte\Desktop\stackon-harness\stackon-hq`). It lists what is waiting on the owner, Claude's next
@@ -131,7 +163,8 @@ Console and site numbers.
   is buying an Apple Developer membership.
 - Code signing: none. Installers stay unsigned.
 - **Never delete the old Vercel project `stackon`** (the former Next.js site). It stays as the rollback.
-- Terms and Privacy: operator **Hunter Holderfield**, **Kansas** law, contact **privacy@stackon.ai** (Cloudflare Email
+- Terms and Privacy: operator **ANOMALIZING LLC, a Missouri limited liability company** (since 2026-12-18; the
+  footer on every page reads "© <year> ANOMALIZING LLC"), **Missouri** law, contact **privacy@stackon.ai** (Cloudflare Email
   Routing, verified working).
 
 ## Stackon Console (v1 complete)

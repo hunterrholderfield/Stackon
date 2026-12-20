@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -146,20 +144,24 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Attachments</h1>
-        <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
-<h2 id="attach"><a class="anchor" href="#attach" aria-hidden="true" tabindex="-1">#</a>Attach</h2>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Attachments</h1>
+          <p class="docs-lede">Attach files, directories, and images to Stackon prompts, and see what the model receives for each format.</p>
+        </header>
+
+<h2 id="attach" tabindex="-1"><a class="anchor" href="#attach" aria-label="Permalink to Attach">#</a>Attach</h2>
 <p>Attach a local file, then ask Stackon to use it in your prompt. In the desktop
 or web client, choose <strong>Attach file</strong>, paste a file, or drag it into the prompt.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">Summarize the attached README.md and list the required setup steps.
 </code></pre></figure>
 <p>Desktop file-picker selections can total up to 20 MiB. Other interfaces may
 apply lower client-side limits.</p>
-<div class="callout callout-warning" role="note"><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
+<div class="callout callout-warning" role="note"><p class="callout-label">Warning</p><p>Choose a model with image input before attaching an image. Stackon can pass supported images to the provider, but the
 provider and model still enforce their own formats, dimensions, file counts, and sizes. A text-only model may reject the
 request.</p>
-</div><h2 id="syntax"><a class="anchor" href="#syntax" aria-hidden="true" tabindex="-1">#</a>Syntax</h2>
+</div><h2 id="syntax" tabindex="-1"><a class="anchor" href="#syntax" aria-label="Permalink to Syntax">#</a>Syntax</h2>
 <p>V2 prompt and command inputs describe an attachment with a <code>uri</code> and optional
 <code>name</code> and <code>description</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">json</span></figcaption><pre><code class="language-json"><span class="tok-punct">{</span>
@@ -181,7 +183,7 @@ lines.</p>
 </code></pre></figure>
 <p>HTTP and HTTPS attachment URLs are not supported. See the generated
 <a href="https://opencode.ai/docs/build/api" rel="noopener">API reference</a> for programmatic prompt submission.</p>
-<h2 id="formats"><a class="anchor" href="#formats" aria-hidden="true" tabindex="-1">#</a>Formats</h2>
+<h2 id="formats" tabindex="-1"><a class="anchor" href="#formats" aria-label="Permalink to Formats">#</a>Formats</h2>
 <p>Current V2 sessions make these attachment types visible to the model:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -222,7 +224,7 @@ PNG before attaching it.</p>
 URLs, unreadable paths, paths other than files or directories, and decoded
 attachments over 20 MiB. Media type is detected from the bytes, so changing a
 filename or <code>data:</code> URL media type does not make an unsupported binary visible.</p>
-<h2 id="images"><a class="anchor" href="#images" aria-hidden="true" tabindex="-1">#</a>Images</h2>
+<h2 id="images" tabindex="-1"><a class="anchor" href="#images" aria-label="Permalink to Images">#</a>Images</h2>
 <p>Configure image normalization in <code>opencode.json</code> or <code>opencode.jsonc</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;$schema&quot;</span><span class="tok-punct">: </span><span class="tok-string">&quot;https://opencode.ai/config.json&quot;</span><span class="tok-punct">,</span>
@@ -278,7 +280,7 @@ filename or <code>data:</code> URL media type does not make an unsupported binar
 </code></pre></figure>
 <p>These settings apply both to supported images attached to prompts and to images
 returned by the built-in <code>read</code> tool.</p>
-<h2 id="processing"><a class="anchor" href="#processing" aria-hidden="true" tabindex="-1">#</a>Processing</h2>
+<h2 id="processing" tabindex="-1"><a class="anchor" href="#processing" aria-label="Permalink to Processing">#</a>Processing</h2>
 <p>The <code>read</code> tool recognizes PNG, JPEG, GIF, and WebP by their contents and reads
 up to 20 MiB of source image data. It checks width, height, and Base64 length
 against the configured image limits.</p>
@@ -299,7 +301,7 @@ Result: Image processing fails
 <p>If the image resizer is unavailable, Stackon passes the original image through
 unchanged. Image settings are therefore processing limits, not an upload or
 security boundary.</p>
-<h2 id="limits"><a class="anchor" href="#limits" aria-hidden="true" tabindex="-1">#</a>Limits</h2>
+<h2 id="limits" tabindex="-1"><a class="anchor" href="#limits" aria-label="Permalink to Limits">#</a>Limits</h2>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -344,7 +346,6 @@ model. The attachment must use a model-visible format and satisfy both Stackon
 and provider limits.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/references"><span>Previous</span>References</a><a class="next" href="/docs/tools"><span>Next</span>Tools</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -362,7 +363,7 @@ and provider limits.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -371,6 +372,6 @@ and provider limits.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -146,16 +144,20 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
-        <h1>CLI providers</h1>
-        <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/cli">CLI</a></li></ol></nav>
+
+          <h1 tabindex="-1">CLI providers</h1>
+          <p class="docs-lede">Connect provider accounts and manage credentials from the CLI and TUI.</p>
+        </header>
+
 <p>Connect a provider in the TUI, then choose one of its models:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
 /models
 </code></pre></figure>
 <p><code>/connect</code> lists the integrations available from the current server and project. Select a provider, choose an
 authentication method when it offers more than one, and follow the prompts.</p>
-<h2 id="tui"><a class="anchor" href="#tui" aria-hidden="true" tabindex="-1">#</a>TUI</h2>
+<h2 id="tui" tabindex="-1"><a class="anchor" href="#tui" aria-label="Permalink to TUI">#</a>TUI</h2>
 <p>The TUI supports API keys, OAuth, and provider authentication commands. OAuth opens an authorization URL or shows a
 code to enter; press <code>o</code> to open the URL and <code>c</code> to copy the authorization details.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/connect
@@ -163,7 +165,7 @@ code to enter; press <code>o</code> to open the URL and <code>c</code> to copy t
 </code></pre></figure>
 <p>Run <code>/connect</code> again to add another account. Selecting an already connected provider opens its account list, where you
 can activate, rename, or delete a saved account.</p>
-<h2 id="cli"><a class="anchor" href="#cli" aria-hidden="true" tabindex="-1">#</a>CLI</h2>
+<h2 id="cli" tabindex="-1"><a class="anchor" href="#cli" aria-label="Permalink to CLI">#</a>CLI</h2>
 <p>Use <code>auth login</code> for the same provider methods without opening the TUI. With no provider argument, the command opens an
 interactive provider picker.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth login
@@ -177,7 +179,7 @@ more than one.</p>
 </code></pre></figure>
 <p>API-key entry and provider forms require an interactive terminal. OAuth methods that ask you to paste an authorization
 code also require one.</p>
-<h2 id="methods"><a class="anchor" href="#methods" aria-hidden="true" tabindex="-1">#</a>Methods</h2>
+<h2 id="methods" tabindex="-1"><a class="anchor" href="#methods" aria-label="Permalink to Methods">#</a>Methods</h2>
 <p>Stackon receives provider credentials through four integration methods:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -205,7 +207,7 @@ code also require one.</p>
 </tbody></table>
 </div><p>Providers can add forms to API-key and OAuth methods for required details such as an Azure resource name or a GitHub
 Enterprise domain. The CLI and TUI render those forms before starting authentication.</p>
-<h2 id="environment"><a class="anchor" href="#environment" aria-hidden="true" tabindex="-1">#</a>Environment</h2>
+<h2 id="environment" tabindex="-1"><a class="anchor" href="#environment" aria-label="Permalink to Environment">#</a>Environment</h2>
 <p>Set a provider&#39;s supported environment variable on the server process that runs model requests. For a one-off private
 server, pass it when starting standalone mode.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-variable">ANTHROPIC_API_KEY</span><span class="tok-punct">=</span><span class="tok-string">sk-ant-... </span><span class="tok-function">stackon </span><span class="tok-flag">--standalone</span>
@@ -236,7 +238,7 @@ in <code>/connect</code> or run <code>auth login claude-agent</code>.</li>
 <span class="tok-variable">GOOGLE_CLOUD_PROJECT</span><span class="tok-punct">=</span><span class="tok-string">my-project </span><span class="tok-function">stackon</span>
 </code></pre></figure>
 <p>See <a href="/docs/providers">Providers</a> for provider-specific and server-side setup.</p>
-<h2 id="accounts"><a class="anchor" href="#accounts" aria-hidden="true" tabindex="-1">#</a>Accounts</h2>
+<h2 id="accounts" tabindex="-1"><a class="anchor" href="#accounts" aria-label="Permalink to Accounts">#</a>Accounts</h2>
 <p>Each successful API-key, OAuth, or command login creates a saved account. The newest account becomes active; switch the
 active account by its label or credential ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth list
@@ -246,7 +248,7 @@ active account by its label or credential ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>auth logout anthropic work
 </code></pre></figure>
 <p>In the TUI, <code>/connect</code> provides the same add, activate, rename, and delete operations for saved accounts.</p>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Saved API keys and OAuth tokens live in the server&#39;s SQLite database. For the local server, print its database path with:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-bash"><span class="tok-function">stackon </span>debug paths db
 </code></pre></figure>
@@ -256,7 +258,6 @@ can change it. Do not edit the database to manage credentials; use <code>/connec
 migration. New and updated credentials are stored in SQLite rather than written back to that file.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/cli/web"><span>Previous</span>Web</a><a class="next" href="/docs/cli/commands"><span>Next</span>Commands</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -274,7 +275,7 @@ migration. New and updated credentials are stored in SQLite rather than written 
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -283,6 +284,6 @@ migration. New and updated credentials are stored in SQLite rather than written 
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -137,43 +135,21 @@
     <details class="docs-toc">
       <summary><span>On this page</span></summary>
       <nav aria-label="On this page"><p class="docs-toc-title mono" aria-hidden="true">On this page</p><ol>
-        <li><a href="#lifecycle">Lifecycle</a></li>
-        <li class="sub"><a href="#context">Context</a></li>
-        <li class="sub"><a href="#options">Options</a></li>
+        <li><a href="#lifecycle">Lifecycle</a><ol><li class="sub"><a href="#context">Context</a></li><li class="sub"><a href="#options">Options</a></li></ol></li>
         <li><a href="#transforms">Transforms</a></li>
-        <li><a href="#api">API</a></li>
-        <li class="sub"><a href="#agent">Agent</a></li>
-        <li class="sub"><a href="#providers">Providers</a></li>
-        <li class="sub"><a href="#models">Models</a></li>
-        <li class="sub"><a href="#commands">Commands</a></li>
-        <li class="sub"><a href="#integrations">Integrations</a></li>
-        <li class="sub"><a href="#credentials">Credentials</a></li>
-        <li class="sub"><a href="#mcp">MCP</a></li>
-        <li class="sub"><a href="#plugins">Plugins</a></li>
-        <li class="sub"><a href="#references">References</a></li>
-        <li class="sub"><a href="#generate-experimental">Generate (experimental)</a></li>
-        <li class="sub"><a href="#permissions">Permissions</a></li>
-        <li class="sub"><a href="#sessions">Sessions</a></li>
-        <li class="sub"><a href="#skills">Skills</a></li>
-        <li class="sub"><a href="#storage">Storage</a></li>
-        <li class="sub"><a href="#tools">Tools</a></li>
-        <li class="sub"><a href="#vcs">VCS</a></li>
-        <li class="sub"><a href="#worktrees">Worktrees</a></li>
-        <li class="sub"><a href="#websearch">Websearch</a></li>
-        <li class="sub"><a href="#events">Events</a></li>
-        <li><a href="#hooks">Hooks</a></li>
-        <li class="sub"><a href="#sessions-1">Sessions</a></li>
-        <li class="sub"><a href="#permissions-1">Permissions</a></li>
-        <li class="sub"><a href="#push-experimental">Push (experimental)</a></li>
-        <li class="sub"><a href="#shell">Shell</a></li>
-        <li class="sub"><a href="#tools-1">Tools</a></li>
+        <li><a href="#api">API</a><ol><li class="sub"><a href="#agent">Agent</a></li><li class="sub"><a href="#providers">Providers</a></li><li class="sub"><a href="#models">Models</a></li><li class="sub"><a href="#commands">Commands</a></li><li class="sub"><a href="#integrations">Integrations</a></li><li class="sub"><a href="#credentials">Credentials</a></li><li class="sub"><a href="#mcp">MCP</a></li><li class="sub"><a href="#plugins">Plugins</a></li><li class="sub"><a href="#references">References</a></li><li class="sub"><a href="#generate-experimental">Generate (experimental)</a></li><li class="sub"><a href="#permissions">Permissions</a></li><li class="sub"><a href="#sessions">Sessions</a></li><li class="sub"><a href="#skills">Skills</a></li><li class="sub"><a href="#storage">Storage</a></li><li class="sub"><a href="#tools">Tools</a></li><li class="sub"><a href="#vcs">VCS</a></li><li class="sub"><a href="#worktrees">Worktrees</a></li><li class="sub"><a href="#websearch">Websearch</a></li><li class="sub"><a href="#events">Events</a></li></ol></li>
+        <li><a href="#hooks">Hooks</a><ol><li class="sub"><a href="#sessions-1">Sessions</a></li><li class="sub"><a href="#permissions-1">Permissions</a></li><li class="sub"><a href="#push-experimental">Push (experimental)</a></li><li class="sub"><a href="#shell">Shell</a></li><li class="sub"><a href="#tools-1">Tools</a></li></ol></li>
         <li><a href="#support-v1">Support V1</a></li>
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
-        <h1>Server</h1>
-        <p class="docs-lede">Build the server part of a Stackon plugin: tools, hooks, integrations, commands, and agents.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li><a href="/docs/build">Build</a></li><li>Plugins</li></ol></nav>
+
+          <h1 tabindex="-1">Server</h1>
+          <p class="docs-lede">Build the server part of a Stackon plugin: tools, hooks, integrations, commands, and agents.</p>
+        </header>
+
 <p>The server part of a plugin runs in the Stackon server. It modifies Stackon&#39;s behavior and adds features: tools,
 hooks, integrations, commands, and agents. See the <a href="/docs/build/plugins">Overview</a> for how a plugin package is laid out,
 loaded, and published.</p>
@@ -186,19 +162,19 @@ loaded, and published.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="lifecycle"><a class="anchor" href="#lifecycle" aria-hidden="true" tabindex="-1">#</a>Lifecycle</h2>
+<h2 id="lifecycle" tabindex="-1"><a class="anchor" href="#lifecycle" aria-label="Permalink to Lifecycle">#</a>Lifecycle</h2>
 <p><code>setup</code> runs when the plugin loads. It may return a cleanup function that runs when the plugin unloads.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
 
 <span class="tok-keyword">export default </span>Plugin<span class="tok-punct">.</span><span class="tok-function">define</span><span class="tok-punct">({</span>
   <span class="tok-key">id</span><span class="tok-punct">: </span><span class="tok-string">&quot;example&quot;</span><span class="tok-punct">,</span>
   <span class="tok-function">setup</span><span class="tok-punct">(</span>ctx<span class="tok-punct">) {</span>
-    console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`loaded in OpenCode </span><span class="tok-punct">${</span><span class="tok-string">ctx</span><span class="tok-punct">.</span><span class="tok-string">app</span><span class="tok-punct">.</span><span class="tok-string">version</span><span class="tok-punct">}</span><span class="tok-string">`</span><span class="tok-punct">)</span>
+    console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">`loaded in Stackon </span><span class="tok-punct">${</span><span class="tok-string">ctx</span><span class="tok-punct">.</span><span class="tok-string">app</span><span class="tok-punct">.</span><span class="tok-string">version</span><span class="tok-punct">}</span><span class="tok-string">`</span><span class="tok-punct">)</span>
     <span class="tok-keyword">return </span><span class="tok-punct">() </span><span class="tok-keyword">=&gt; </span>console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span><span class="tok-string">&quot;unloaded&quot;</span><span class="tok-punct">)</span>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="context"><a class="anchor" href="#context" aria-hidden="true" tabindex="-1">#</a>Context</h3>
+<h3 id="context" tabindex="-1"><a class="anchor" href="#context" aria-label="Permalink to Context">#</a>Context</h3>
 <p>The plugin context is essentially an <a href="/docs/build/client">Stackon server client</a>.
 Its read and action methods use the same inputs and responses as the client. It
 adds plugin-only methods for transforms, runtime hooks, reloads, registrations,
@@ -217,7 +193,7 @@ access or event it receives.</p>
   console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>ctx<span class="tok-punct">.</span>location<span class="tok-punct">.</span>project<span class="tok-punct">.</span>canonical<span class="tok-punct">)</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="options"><a class="anchor" href="#options" aria-hidden="true" tabindex="-1">#</a>Options</h3>
+<h3 id="options" tabindex="-1"><a class="anchor" href="#options" aria-label="Permalink to Options">#</a>Options</h3>
 <p>Pass plugin options with the object form in <code>opencode.json(c)</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
   <span class="tok-key">&quot;plugins&quot;</span><span class="tok-punct">: [</span>
@@ -240,7 +216,7 @@ access or event it receives.</p>
   <span class="tok-punct">},</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h2 id="transforms"><a class="anchor" href="#transforms" aria-hidden="true" tabindex="-1">#</a>Transforms</h2>
+<h2 id="transforms" tabindex="-1"><a class="anchor" href="#transforms" aria-label="Permalink to Transforms">#</a>Transforms</h2>
 <p>Transforms are synchronous edits to Stackon&#39;s domain state, and each builds on earlier registrations in its domain.
 Registry reads such as <code>ctx.model.list()</code> reflect every registration so far, including during plugin setup;
 startup batching only coalesces update notifications and never delays what a read returns. Resource status APIs still
@@ -319,8 +295,8 @@ sources.</p>
 </code></pre></figure>
 <p>Provider changes invalidate the whole active model result, so the output-price policy still filters the refreshed models.
 Use <code>ctx.model.reload()</code> when only an input captured by a model transform changes.</p>
-<h2 id="api"><a class="anchor" href="#api" aria-hidden="true" tabindex="-1">#</a>API</h2>
-<h3 id="agent"><a class="anchor" href="#agent" aria-hidden="true" tabindex="-1">#</a>Agent</h3>
+<h2 id="api" tabindex="-1"><a class="anchor" href="#api" aria-label="Permalink to API">#</a>API</h2>
+<h3 id="agent" tabindex="-1"><a class="anchor" href="#agent" aria-label="Permalink to Agent">#</a>Agent</h3>
 <p>Read all agents or fetch one by ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>agents <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>agent<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>build <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>agent<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">({ </span><span class="tok-key">agentID</span><span class="tok-punct">: </span><span class="tok-string">&quot;build&quot; </span><span class="tok-punct">})</span>
@@ -350,7 +326,7 @@ Use <code>ctx.model.reload()</code> when only an input captured by a model trans
 <p>Reload agents after external state used by a transform changes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>agent<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference"><a class="anchor" href="#reference" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference" tabindex="-1"><a class="anchor" href="#reference" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Agent.Info" rel="noopener"><code>Agent.Info</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">AgentContext </span><span class="tok-punct">{</span>
   <span class="tok-function">list</span><span class="tok-punct">(</span>input<span class="tok-punct">?: </span><span class="tok-type">AgentListInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">AgentListOutput</span><span class="tok-punct">&gt;</span>
@@ -371,7 +347,7 @@ Use <code>ctx.model.reload()</code> when only an input captured by a model trans
   <span class="tok-function">dispose</span><span class="tok-punct">(): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="providers"><a class="anchor" href="#providers" aria-hidden="true" tabindex="-1">#</a>Providers</h3>
+<h3 id="providers" tabindex="-1"><a class="anchor" href="#providers" aria-label="Permalink to Providers">#</a>Providers</h3>
 <p>Read available providers or inspect one provider&#39;s metadata by ID.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>providers <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>provider<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>provider <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>provider<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">({ </span><span class="tok-key">providerID</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic&quot; </span><span class="tok-punct">})</span>
@@ -407,7 +383,7 @@ that provider while another connection is selected, until your plugin publishes 
   editor<span class="tok-punct">.</span><span class="tok-function">add</span><span class="tok-punct">({ </span><span class="tok-key">info</span><span class="tok-punct">: </span>inventory<span class="tok-punct">.</span>provider<span class="tok-punct">, </span><span class="tok-key">models</span><span class="tok-punct">: </span>inventory<span class="tok-punct">.</span>models<span class="tok-punct">, </span><span class="tok-key">sourceConnection</span><span class="tok-punct">: </span>connection <span class="tok-punct">})</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="reference-1"><a class="anchor" href="#reference-1" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-1" tabindex="-1"><a class="anchor" href="#reference-1" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Provider.Info" rel="noopener"><code>Provider.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Model.Info" rel="noopener"><code>Model.Info</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ProviderDomain </span><span class="tok-keyword">extends </span><span class="tok-type">ProviderApi </span><span class="tok-punct">{</span>
   <span class="tok-function">transform</span><span class="tok-punct">(</span><span class="tok-function">callback</span><span class="tok-punct">: (</span>editor<span class="tok-punct">: </span><span class="tok-type">ProviderEditor</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">void</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
@@ -433,7 +409,7 @@ that provider while another connection is selected, until your plugin publishes 
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="models"><a class="anchor" href="#models" aria-hidden="true" tabindex="-1">#</a>Models</h3>
+<h3 id="models" tabindex="-1"><a class="anchor" href="#models" aria-label="Permalink to Models">#</a>Models</h3>
 <p>Read available models and the default selection.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>models <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>model<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>selected <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>model<span class="tok-punct">.</span><span class="tok-function">default</span><span class="tok-punct">()</span>
@@ -463,7 +439,7 @@ model-transform output.</p>
 
 <span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>model<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-2"><a class="anchor" href="#reference-2" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-2" tabindex="-1"><a class="anchor" href="#reference-2" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Model.Info" rel="noopener"><code>Model.Info</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ModelDomain </span><span class="tok-keyword">extends </span><span class="tok-type">ModelApi </span><span class="tok-punct">{</span>
   <span class="tok-function">transform</span><span class="tok-punct">(</span><span class="tok-function">callback</span><span class="tok-punct">: (</span>editor<span class="tok-punct">: </span><span class="tok-type">ModelEditor</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">void</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
@@ -485,7 +461,7 @@ model-transform output.</p>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="commands"><a class="anchor" href="#commands" aria-hidden="true" tabindex="-1">#</a>Commands</h3>
+<h3 id="commands" tabindex="-1"><a class="anchor" href="#commands" aria-label="Permalink to Commands">#</a>Commands</h3>
 <p>Read the commands available at a location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>commands <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>command<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
@@ -508,7 +484,7 @@ model-transform output.</p>
 <p>Reload commands after external state used by a transform changes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>command<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-3"><a class="anchor" href="#reference-3" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-3" tabindex="-1"><a class="anchor" href="#reference-3" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Command.Info" rel="noopener"><code>Command.Info</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.Delivery" rel="noopener"><code>Session.Inbox.Delivery</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">CommandContext </span><span class="tok-punct">{</span>
@@ -533,7 +509,7 @@ model-transform output.</p>
   delivery<span class="tok-punct">: </span><span class="tok-string">&quot;steer&quot; </span><span class="tok-punct">| </span><span class="tok-string">&quot;queue&quot;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="integrations"><a class="anchor" href="#integrations" aria-hidden="true" tabindex="-1">#</a>Integrations</h3>
+<h3 id="integrations" tabindex="-1"><a class="anchor" href="#integrations" aria-label="Permalink to Integrations">#</a>Integrations</h3>
 <p>Read integrations and inspect active credentials.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>integrations <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>integration<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>github <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>integration<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">({ </span><span class="tok-key">integrationID</span><span class="tok-punct">: </span><span class="tok-string">&quot;github&quot; </span><span class="tok-punct">})</span>
@@ -579,7 +555,7 @@ model-transform output.</p>
 <p>Reload integrations after external state used by a transform changes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>integration<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-4"><a class="anchor" href="#reference-4" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-4" tabindex="-1"><a class="anchor" href="#reference-4" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Integration.Info" rel="noopener"><code>Integration.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Integration.Method" rel="noopener"><code>Integration.Method</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Connection.Info" rel="noopener"><code>Connection.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Form.Answer" rel="noopener"><code>Form.Answer</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">IntegrationContext </span><span class="tok-punct">{</span>
@@ -628,16 +604,16 @@ model-transform output.</p>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="credentials"><a class="anchor" href="#credentials" aria-hidden="true" tabindex="-1">#</a>Credentials</h3>
+<h3 id="credentials" tabindex="-1"><a class="anchor" href="#credentials" aria-label="Permalink to Credentials">#</a>Credentials</h3>
 <p>Make a saved credential the active one for its integration.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>credential<span class="tok-punct">.</span><span class="tok-function">activate</span><span class="tok-punct">({ </span>credentialID <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="reference-5"><a class="anchor" href="#reference-5" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-5" tabindex="-1"><a class="anchor" href="#reference-5" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">CredentialContext </span><span class="tok-punct">{</span>
   <span class="tok-function">activate</span><span class="tok-punct">(</span>input<span class="tok-punct">: </span><span class="tok-type">CredentialActivateInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="mcp"><a class="anchor" href="#mcp" aria-hidden="true" tabindex="-1">#</a>MCP</h3>
+<h3 id="mcp" tabindex="-1"><a class="anchor" href="#mcp" aria-label="Permalink to MCP">#</a>MCP</h3>
 <p>List MCP servers and their current connection state.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>servers <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>mcp<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
@@ -658,7 +634,7 @@ Stackon to connect. Stackon reconciles server lifecycle from the transformed con
 <p>Call <code>reload()</code> after external state used by a transform changes to reapply transforms and reconcile the servers.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>mcp<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-6"><a class="anchor" href="#reference-6" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-6" tabindex="-1"><a class="anchor" href="#reference-6" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Mcp.Server" rel="noopener"><code>Mcp.Server</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Mcp.LocalConfigEncoded" rel="noopener"><code>Mcp.LocalConfigEncoded</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Mcp.RemoteConfigEncoded" rel="noopener"><code>Mcp.RemoteConfigEncoded</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">MCPContext </span><span class="tok-punct">{</span>
@@ -675,17 +651,17 @@ Stackon to connect. Stackon reconciles server lifecycle from the transformed con
   <span class="tok-function">remove</span><span class="tok-punct">(</span>name<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">): </span><span class="tok-type">void</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="plugins"><a class="anchor" href="#plugins" aria-hidden="true" tabindex="-1">#</a>Plugins</h3>
+<h3 id="plugins" tabindex="-1"><a class="anchor" href="#plugins" aria-label="Permalink to Plugins">#</a>Plugins</h3>
 <p>List the plugins currently active for a location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>plugins <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>plugin<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-7"><a class="anchor" href="#reference-7" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-7" tabindex="-1"><a class="anchor" href="#reference-7" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Plugin.Info" rel="noopener"><code>Plugin.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Plugin.Source" rel="noopener"><code>Plugin.Source</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">PluginContext </span><span class="tok-punct">{</span>
   <span class="tok-function">list</span><span class="tok-punct">(</span>input<span class="tok-punct">?: </span><span class="tok-type">PluginListInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">PluginListOutput</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="references"><a class="anchor" href="#references" aria-hidden="true" tabindex="-1">#</a>References</h3>
+<h3 id="references" tabindex="-1"><a class="anchor" href="#references" aria-label="Permalink to References">#</a>References</h3>
 <p>Read the references available at a location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>references <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>reference<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
@@ -702,7 +678,7 @@ or <code>undefined</code> when the name is absent.</p>
 <p>Reload references after external state used by a transform changes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>reference<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-8"><a class="anchor" href="#reference-8" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-8" tabindex="-1"><a class="anchor" href="#reference-8" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Reference.Info" rel="noopener"><code>Reference.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Reference.LocalSource" rel="noopener"><code>Reference.LocalSource</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Reference.GitSource" rel="noopener"><code>Reference.GitSource</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ReferenceContext </span><span class="tok-punct">{</span>
@@ -718,7 +694,7 @@ or <code>undefined</code> when the name is absent.</p>
   <span class="tok-function">remove</span><span class="tok-punct">(</span>name<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">): </span><span class="tok-type">void</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="generate-experimental"><a class="anchor" href="#generate-experimental" aria-hidden="true" tabindex="-1">#</a>Generate (experimental)</h3>
+<h3 id="generate-experimental" tabindex="-1"><a class="anchor" href="#generate-experimental" aria-label="Permalink to Generate (experimental)">#</a>Generate (experimental)</h3>
 <p>Generate with a selected model without creating a session, invoking tools, or adding to session history. These APIs
 may change. <code>ctx.generate.text</code> still works but is deprecated in favor of <code>ctx.experimental.generate.text</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>review <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>experimental<span class="tok-punct">.</span>generate<span class="tok-punct">.</span><span class="tok-function">text</span><span class="tok-punct">({</span>
@@ -744,7 +720,7 @@ may change. <code>ctx.generate.text</code> still works but is deprecated in favo
   <span class="tok-key">language</span><span class="tok-punct">: </span><span class="tok-string">&quot;en&quot;</span><span class="tok-punct">,</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="permissions"><a class="anchor" href="#permissions" aria-hidden="true" tabindex="-1">#</a>Permissions</h3>
+<h3 id="permissions" tabindex="-1"><a class="anchor" href="#permissions" aria-label="Permalink to Permissions">#</a>Permissions</h3>
 <p>Ask for permission before performing an action. <code>assert</code> evaluates the session&#39;s <a href="/docs/permissions">permission rules</a>,
 including saved approvals, and prompts the user when a rule resolves to <code>ask</code>. It resolves once the action is allowed.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">execute<span class="tok-punct">: </span><span class="tok-keyword">async </span><span class="tok-punct">(</span>input<span class="tok-punct">, </span>context<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
@@ -780,7 +756,7 @@ last matching rule wins. Child sessions inherit the rules in effect when they ar
   <span class="tok-key">permissions</span><span class="tok-punct">: [{ </span><span class="tok-key">action</span><span class="tok-punct">: </span><span class="tok-string">&quot;edit&quot;</span><span class="tok-punct">, </span><span class="tok-key">resource</span><span class="tok-punct">: </span><span class="tok-string">&quot;/path/to/original/checkout/**&quot;</span><span class="tok-punct">, </span><span class="tok-key">effect</span><span class="tok-punct">: </span><span class="tok-string">&quot;deny&quot; </span><span class="tok-punct">}],</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+<h3 id="sessions" tabindex="-1"><a class="anchor" href="#sessions" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>Create or read a session.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>created <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">create</span><span class="tok-punct">({ </span><span class="tok-key">title</span><span class="tok-punct">: </span><span class="tok-string">&quot;Review&quot; </span><span class="tok-punct">})</span>
 <span class="tok-keyword">const </span>session <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">({ </span>sessionID <span class="tok-punct">})</span>
@@ -832,7 +808,7 @@ the next step boundary by default. Pass <code>delivery: &quot;queue&quot;</code>
 <span class="tok-comment">// Or settle it without an answer:</span>
 <span class="tok-comment">// await ctx.session.form.cancel({ sessionID, formID: form.id, message: &quot;No longer needed&quot; })</span>
 </code></pre></figure>
-<h4 id="reference-9"><a class="anchor" href="#reference-9" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-9" tabindex="-1"><a class="anchor" href="#reference-9" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Session.Info" rel="noopener"><code>Session.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Model.Ref" rel="noopener"><code>Model.Ref</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.User" rel="noopener"><code>Session.Inbox.User</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Session.Inbox.Synthetic" rel="noopener"><code>Session.Inbox.Synthetic</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-InstructionEntry.Info" rel="noopener"><code>InstructionEntry.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Form.Info" rel="noopener"><code>Form.Info</code></a>,
@@ -872,7 +848,7 @@ the next step boundary by default. Pass <code>delivery: &quot;queue&quot;</code>
   <span class="tok-function">wait</span><span class="tok-punct">(</span>input<span class="tok-punct">: </span><span class="tok-type">ExperimentalSessionWaitInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="skills"><a class="anchor" href="#skills" aria-hidden="true" tabindex="-1">#</a>Skills</h3>
+<h3 id="skills" tabindex="-1"><a class="anchor" href="#skills" aria-label="Permalink to Skills">#</a>Skills</h3>
 <p>Read the skills available at a location.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>skills <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>skill<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
 </code></pre></figure>
@@ -899,7 +875,7 @@ when the skill is absent.</p>
 <p>Reload skills after external state used by a transform changes.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>skill<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-10"><a class="anchor" href="#reference-10" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-10" tabindex="-1"><a class="anchor" href="#reference-10" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schema: <a href="https://opencode.ai/docs/build/api#schema-Skill.Info" rel="noopener"><code>Skill.Info</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">SkillContext </span><span class="tok-punct">{</span>
   <span class="tok-function">list</span><span class="tok-punct">(</span>input<span class="tok-punct">?: </span><span class="tok-type">SkillListInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">SkillListOutput</span><span class="tok-punct">&gt;</span>
@@ -915,7 +891,7 @@ when the skill is absent.</p>
   <span class="tok-function">remove</span><span class="tok-punct">(</span>id<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">): </span><span class="tok-type">void</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h3>
+<h3 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h3>
 <p>Store, read, or remove durable JSON values scoped to the plugin.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>storage<span class="tok-punct">.</span><span class="tok-function">set</span><span class="tok-punct">(</span><span class="tok-string">&quot;settings&quot;</span><span class="tok-punct">, { </span><span class="tok-key">strict</span><span class="tok-punct">: </span><span class="tok-literal">true </span><span class="tok-punct">})</span>
 <span class="tok-keyword">const </span>settings <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>storage<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">(</span><span class="tok-string">&quot;settings&quot;</span><span class="tok-punct">)</span>
@@ -925,7 +901,7 @@ when the skill is absent.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>page <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>storage<span class="tok-punct">.</span><span class="tok-function">scan</span><span class="tok-punct">({ </span><span class="tok-key">prefix</span><span class="tok-punct">: </span><span class="tok-string">&quot;cache/&quot;</span><span class="tok-punct">, </span><span class="tok-key">limit</span><span class="tok-punct">: </span><span class="tok-number">100 </span><span class="tok-punct">})</span>
 <span class="tok-keyword">const </span>next <span class="tok-punct">= </span>page<span class="tok-punct">.</span>next
 </code></pre></figure>
-<h4 id="reference-11"><a class="anchor" href="#reference-11" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-11" tabindex="-1"><a class="anchor" href="#reference-11" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">StorageContext </span><span class="tok-punct">{</span>
   <span class="tok-function">get</span><span class="tok-punct">(</span>key<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Json </span><span class="tok-punct">| </span><span class="tok-type">undefined</span><span class="tok-punct">&gt;</span>
   <span class="tok-function">set</span><span class="tok-punct">(</span>key<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">, </span>value<span class="tok-punct">: </span><span class="tok-type">Json</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
@@ -944,7 +920,7 @@ when the skill is absent.</p>
   next<span class="tok-punct">?: </span><span class="tok-type">string</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="tools"><a class="anchor" href="#tools" aria-hidden="true" tabindex="-1">#</a>Tools</h3>
+<h3 id="tools" tabindex="-1"><a class="anchor" href="#tools" aria-label="Permalink to Tools">#</a>Tools</h3>
 <p>Read the tools currently registered, after every transform, outside of a transform callback. Each tool has an <code>id</code>
 containing its effective name.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>tools <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>tool<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">()</span>
@@ -981,7 +957,7 @@ also stops the underlying operation.</p>
   <span class="tok-keyword">return </span><span class="tok-punct">{ </span><span class="tok-key">content</span><span class="tok-punct">: </span><span class="tok-keyword">await </span>response<span class="tok-punct">.</span><span class="tok-function">text</span><span class="tok-punct">() }</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h4 id="freeform-tool-input"><a class="anchor" href="#freeform-tool-input" aria-hidden="true" tabindex="-1">#</a>Freeform tool input</h4>
+<h4 id="freeform-tool-input" tabindex="-1"><a class="anchor" href="#freeform-tool-input" aria-label="Permalink to Freeform tool input">#</a>Freeform tool input</h4>
 <p>A direct tool with exactly one required string field can let the model write that string without a JSON wrapper. Set <code>freeform</code> to <code>{ type: &quot;text&quot; }</code>, <code>{ type: &quot;regex&quot;, pattern }</code>, or <code>{ type: &quot;lark&quot;, grammar }</code>.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts">editor<span class="tok-punct">.</span><span class="tok-function">add</span><span class="tok-punct">({</span>
   <span class="tok-key">name</span><span class="tok-punct">: </span><span class="tok-string">&quot;ticket&quot;</span><span class="tok-punct">,</span>
@@ -1021,7 +997,7 @@ definition it overrode. Disposal is idempotent, and unloading the plugin also di
 snapshots, not the definitions, Code Mode namespace descriptions, or executors already captured. Executors that close
 over mutable plugin data still observe that data; capture a value inside the transform when it must remain tied to
 that definition.</p>
-<h4 id="reference-12"><a class="anchor" href="#reference-12" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-12" tabindex="-1"><a class="anchor" href="#reference-12" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Tool.Content" rel="noopener"><code>Tool.Content</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Tool.TextContent" rel="noopener"><code>Tool.TextContent</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-Tool.FileContent" rel="noopener"><code>Tool.FileContent</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ToolContext </span><span class="tok-punct">{</span>
@@ -1039,7 +1015,7 @@ that definition.</p>
   <span class="tok-function">remove</span><span class="tok-punct">(</span>id<span class="tok-punct">: </span><span class="tok-type">string</span><span class="tok-punct">): </span><span class="tok-type">void</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="vcs"><a class="anchor" href="#vcs" aria-hidden="true" tabindex="-1">#</a>VCS</h3>
+<h3 id="vcs" tabindex="-1"><a class="anchor" href="#vcs" aria-label="Permalink to VCS">#</a>VCS</h3>
 <p>Read repository information, working-copy status, or file diffs.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>info <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>vcs<span class="tok-punct">.</span><span class="tok-function">get</span><span class="tok-punct">()</span>
 <span class="tok-keyword">const </span>branches <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>vcs<span class="tok-punct">.</span>branch<span class="tok-punct">.</span><span class="tok-function">list</span><span class="tok-punct">({ </span><span class="tok-key">search</span><span class="tok-punct">: </span><span class="tok-string">&quot;feature&quot;</span><span class="tok-punct">, </span><span class="tok-key">limit</span><span class="tok-punct">: </span><span class="tok-number">10 </span><span class="tok-punct">})</span>
@@ -1067,7 +1043,7 @@ continues to use Stackon&#39;s built-in Git and Mercurial detectors.</p>
 selects the provider by ID (Git by default), not by the detected repository type. Register a provider with <code>init</code> even
 when the location has no repository yet; Stackon checks that the directory exists and has no repository before calling
 it, then rediscovers the project. New repository formats still need discovery support beyond this callback.</p>
-<h4 id="reference-13"><a class="anchor" href="#reference-13" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-13" tabindex="-1"><a class="anchor" href="#reference-13" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-Vcs.Info" rel="noopener"><code>Vcs.Info</code></a>, <a href="https://opencode.ai/docs/build/api#schema-Vcs.FileStatus" rel="noopener"><code>Vcs.FileStatus</code></a>,
 <a href="https://opencode.ai/docs/build/api#schema-FileDiff.Info" rel="noopener"><code>FileDiff.Info</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">VcsContext </span><span class="tok-punct">{</span>
@@ -1094,7 +1070,7 @@ it, then rediscovers the project. New repository formats still need discovery su
   <span class="tok-comment">// Existing info, branches, status, and diff callbacks are required.</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="worktrees"><a class="anchor" href="#worktrees" aria-hidden="true" tabindex="-1">#</a>Worktrees</h3>
+<h3 id="worktrees" tabindex="-1"><a class="anchor" href="#worktrees" aria-label="Permalink to Worktrees">#</a>Worktrees</h3>
 <p>Register a local worktree strategy using the normal plugin lifecycle. The implementation module in this example owns
 option validation and the backend&#39;s <code>create</code>, <code>remove</code>, and <code>list</code> operations.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">plugins/worktrees/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
@@ -1123,7 +1099,7 @@ option validation and the backend&#39;s <code>create</code>, <code>remove</code>
 <li>Creation failures do not retry through Git. Existing worktrees retain their recorded owner even when the default changes.</li>
 <li>Strategies manage local directories. Remote workspace provisioning is not part of this interface.</li>
 </ul>
-<h4 id="operations"><a class="anchor" href="#operations" aria-hidden="true" tabindex="-1">#</a>Operations</h4>
+<h4 id="operations" tabindex="-1"><a class="anchor" href="#operations" aria-label="Permalink to Operations">#</a>Operations</h4>
 <p>The plugin context exposes the same project-based worktree operations as the client. Every operation requires a
 <code>projectID</code>. <code>list</code> reads only saved inventory, including known checkouts of the same project; it does not load
 configuration, start plugins, or discover filesystem changes.</p>
@@ -1158,7 +1134,7 @@ while other sources continue. Existing directories remain saved even if no avail
 <code>worktree.updated</code> and call <code>list</code> again to read changed inventory.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>worktree<span class="tok-punct">.</span><span class="tok-function">refresh</span><span class="tok-punct">({ </span>projectID <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="reference-14"><a class="anchor" href="#reference-14" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-14" tabindex="-1"><a class="anchor" href="#reference-14" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Implementations receive a suggested destination after naming and collision handling. Return the actual directory from
 <code>create</code>; it may differ when a backend requires its own layout. Stackon resolves the returned path and uses it for
 inventory, startup commands, and the API result. The returned directory must exist.</p>
@@ -1189,10 +1165,10 @@ directory before calling the strategy. <code>list</code> must report only direct
 <p>Promise callbacks must cooperate with <code>signal</code> cancellation. Effect callbacks return Effects and use Effect interruption
 instead. Registrations remain scoped to the plugin runtime; project operations use the canonical checkout&#39;s registry.
 Core configuration adapters feed directory settings into that registry.</p>
-<h3 id="websearch"><a class="anchor" href="#websearch" aria-hidden="true" tabindex="-1">#</a>Websearch</h3>
+<h3 id="websearch" tabindex="-1"><a class="anchor" href="#websearch" aria-label="Permalink to Websearch">#</a>Websearch</h3>
 <p>List websearch providers or run a query through the selected provider.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>providers <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">providers</span><span class="tok-punct">()</span>
-<span class="tok-keyword">const </span>results <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">query</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;OpenCode plugins&quot;</span><span class="tok-punct">, </span><span class="tok-key">providerID</span><span class="tok-punct">: </span><span class="tok-string">&quot;internal&quot; </span><span class="tok-punct">})</span>
+<span class="tok-keyword">const </span>results <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">query</span><span class="tok-punct">({ </span><span class="tok-key">query</span><span class="tok-punct">: </span><span class="tok-string">&quot;Stackon plugins&quot;</span><span class="tok-punct">, </span><span class="tok-key">providerID</span><span class="tok-punct">: </span><span class="tok-string">&quot;internal&quot; </span><span class="tok-punct">})</span>
 </code></pre></figure>
 <p>Register a provider and select the default provider with a transform.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">transform</span><span class="tok-punct">((</span>editor<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
@@ -1212,7 +1188,7 @@ Core configuration adapters feed directory settings into that registry.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">transform</span><span class="tok-punct">((</span>editor<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span>editor<span class="tok-punct">.</span>default<span class="tok-punct">.</span><span class="tok-function">set</span><span class="tok-punct">(</span><span class="tok-literal">false</span><span class="tok-punct">))</span>
 <span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>websearch<span class="tok-punct">.</span><span class="tok-function">reload</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-15"><a class="anchor" href="#reference-15" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-15" tabindex="-1"><a class="anchor" href="#reference-15" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schemas: <a href="https://opencode.ai/docs/build/api#schema-WebSearch.Provider" rel="noopener"><code>WebSearch.Provider</code></a>, <a href="https://opencode.ai/docs/build/api#schema-WebSearch.Result" rel="noopener"><code>WebSearch.Result</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">WebSearchContext </span><span class="tok-punct">{</span>
   <span class="tok-function">providers</span><span class="tok-punct">(</span>input<span class="tok-punct">?: </span><span class="tok-type">WebsearchProvidersInput</span><span class="tok-punct">, </span>requestOptions<span class="tok-punct">?: </span><span class="tok-type">RequestOptions</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">WebsearchProvidersOutput</span><span class="tok-punct">&gt;</span>
@@ -1229,7 +1205,7 @@ Core configuration adapters feed directory settings into that registry.</p>
   <span class="tok-punct">}</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="events"><a class="anchor" href="#events" aria-hidden="true" tabindex="-1">#</a>Events</h3>
+<h3 id="events" tabindex="-1"><a class="anchor" href="#events" aria-label="Permalink to Events">#</a>Events</h3>
 <p>Subscribe to the connected server&#39;s public event stream. Abort the stream during plugin cleanup. Pass <code>types</code>, for example <code>ctx.event.subscribe({ types: [&quot;config.updated&quot;] })</code>, to receive only those event types; the events are typed to match. Plugins run inside the server, so unlike SDK clients they never receive <code>server.connected</code>. Unknown type names are ignored with a warning in the server log.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>controller <span class="tok-punct">= </span><span class="tok-keyword">new </span><span class="tok-function">AbortController</span><span class="tok-punct">()</span>
 <span class="tok-keyword">void </span><span class="tok-punct">(</span><span class="tok-keyword">async </span><span class="tok-punct">() </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
@@ -1239,7 +1215,7 @@ Core configuration adapters feed directory settings into that registry.</p>
 <span class="tok-punct">})()</span>
 <span class="tok-keyword">return </span><span class="tok-punct">() </span><span class="tok-keyword">=&gt; </span>controller<span class="tok-punct">.</span><span class="tok-function">abort</span><span class="tok-punct">()</span>
 </code></pre></figure>
-<h4 id="reference-16"><a class="anchor" href="#reference-16" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-16" tabindex="-1"><a class="anchor" href="#reference-16" aria-label="Permalink to Reference">#</a>Reference</h4>
 <p>Schema: <a href="https://opencode.ai/docs/build/api#schema-V2EventEncoded" rel="noopener"><code>V2EventEncoded</code></a></p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">type </span><span class="tok-type">EventType </span><span class="tok-punct">= </span><span class="tok-type">Exclude</span><span class="tok-punct">&lt;</span><span class="tok-type">OpenCodeEvent</span><span class="tok-punct">[</span><span class="tok-string">&quot;type&quot;</span><span class="tok-punct">], </span><span class="tok-string">&quot;server.connected&quot;</span><span class="tok-punct">&gt;</span>
 
@@ -1250,7 +1226,7 @@ Core configuration adapters feed directory settings into that registry.</p>
   <span class="tok-punct">}): </span><span class="tok-type">AsyncIterable</span><span class="tok-punct">&lt;</span><span class="tok-type">Extract</span><span class="tok-punct">&lt;</span><span class="tok-type">OpenCodeEvent</span><span class="tok-punct">, { </span>type<span class="tok-punct">: </span><span class="tok-type">Type </span><span class="tok-punct">}&gt;&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="hooks"><a class="anchor" href="#hooks" aria-hidden="true" tabindex="-1">#</a>Hooks</h2>
+<h2 id="hooks" tabindex="-1"><a class="anchor" href="#hooks" aria-label="Permalink to Hooks">#</a>Hooks</h2>
 <p>Hooks intercept live operations. Register a hook on its domain and dispose the
 returned registration when it is no longer needed.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">const </span>registration <span class="tok-punct">= </span><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;context&quot;</span><span class="tok-punct">, () </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{})</span>
@@ -1258,13 +1234,13 @@ returned registration when it is no longer needed.</p>
 </code></pre></figure>
 <p>Multiple plugins can register the same hook. Stackon runs them in plugin order,
 so later hooks see changes made by earlier hooks.</p>
-<h3 id="sessions-1"><a class="anchor" href="#sessions-1" aria-hidden="true" tabindex="-1">#</a>Sessions</h3>
+<h3 id="sessions-1" tabindex="-1"><a class="anchor" href="#sessions-1" aria-label="Permalink to Sessions">#</a>Sessions</h3>
 <p>Session hooks intercept prompt admission, model calls, native HTTP, and retries.</p>
-<h4 id="forks"><a class="anchor" href="#forks" aria-hidden="true" tabindex="-1">#</a>Forks</h4>
+<h4 id="forks" tabindex="-1"><a class="anchor" href="#forks" aria-label="Permalink to Forks">#</a>Forks</h4>
 <p>The <code>fork</code> hook runs after Stackon copies the history and before the fork call returns. <code>sessionID</code> identifies the new session.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;fork&quot;</span><span class="tok-punct">, ({ </span>sessionID <span class="tok-punct">}) </span><span class="tok-keyword">=&gt; </span>console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>sessionID<span class="tok-punct">))</span>
 </code></pre></figure>
-<h4 id="prompt-admission"><a class="anchor" href="#prompt-admission" aria-hidden="true" tabindex="-1">#</a>Prompt admission</h4>
+<h4 id="prompt-admission" tabindex="-1"><a class="anchor" href="#prompt-admission" aria-label="Permalink to Prompt admission">#</a>Prompt admission</h4>
 <p>Intercept incoming user prompts before attachment and skill resolution and durable inbox admission:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;prompt&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
   event<span class="tok-punct">.</span>prompt<span class="tok-punct">.</span>text <span class="tok-punct">= </span>event<span class="tok-punct">.</span>prompt<span class="tok-punct">.</span>text<span class="tok-punct">.</span><span class="tok-function">replaceAll</span><span class="tok-punct">(</span><span class="tok-string">&quot;company-secret&quot;</span><span class="tok-punct">, </span><span class="tok-string">&quot;[redacted]&quot;</span><span class="tok-punct">)</span>
@@ -1300,7 +1276,7 @@ interrupted, Stackon does not admit the prompt.</p>
 <li>Concurrent submissions can run hooks more than once, but only the first successful admission wins.</li>
 <li>Prompt hooks transform input and do not expose a typed rejection API.</li>
 </ul>
-<h4 id="model-requests"><a class="anchor" href="#model-requests" aria-hidden="true" tabindex="-1">#</a>Model requests</h4>
+<h4 id="model-requests" tabindex="-1"><a class="anchor" href="#model-requests" aria-label="Permalink to Model requests">#</a>Model requests</h4>
 <p>Modify assembled system instructions, messages, tools, or request options immediately before model dispatch. Each
 kind of request a session issues has its own hook, so a plugin can treat the agent loop and auxiliary requests
 differently:</p>
@@ -1340,7 +1316,7 @@ editing the part&#39;s <code>text</code> does not update it. This is experimenta
 <li>Deleting an override or setting it to <code>undefined</code> falls back to configured defaults rather than removing them.</li>
 <li>Raw HTTP body overlays apply after protocol lowering and can override the resulting fields.</li>
 </ul>
-<h4 id="provider-options"><a class="anchor" href="#provider-options" aria-hidden="true" tabindex="-1">#</a>Provider options</h4>
+<h4 id="provider-options" tabindex="-1"><a class="anchor" href="#provider-options" aria-label="Permalink to Provider options">#</a>Provider options</h4>
 <p>Provider options use the selected protocol&#39;s semantic option names, not raw HTTP body fields. Scope provider-specific
 settings to the matching provider. For example, OpenAI Responses uses <code>reasoningEffort</code>:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span>
@@ -1356,7 +1332,7 @@ settings to the matching provider. For example, OpenAI Responses uses <code>reas
 <li><code>maxTokens</code> is the semantic output-token limit.</li>
 <li>Gemini supports <code>topK</code>; OpenAI Responses does not expose it.</li>
 </ul>
-<h4 id="model-resolve"><a class="anchor" href="#model-resolve" aria-hidden="true" tabindex="-1">#</a>Model resolve</h4>
+<h4 id="model-resolve" tabindex="-1"><a class="anchor" href="#model-resolve" aria-label="Permalink to Model resolve">#</a>Model resolve</h4>
 <p>Experimental. Runs whenever a Session resolves the model for a request, before anything is built for it. <code>model</code> starts
 as the selected model; change it to serve this request with another model from the same provider, including one hidden
 from the model picker. The Session keeps its selected model; the request and the assistant message use the new one.
@@ -1371,7 +1347,7 @@ another provider fails as unavailable.</p>
   <span class="tok-punct">{ </span><span class="tok-key">providerID</span><span class="tok-punct">: </span><span class="tok-string">&quot;acme&quot; </span><span class="tok-punct">},</span>
 <span class="tok-punct">)</span>
 </code></pre></figure>
-<h4 id="model-request"><a class="anchor" href="#model-request" aria-hidden="true" tabindex="-1">#</a>Model request</h4>
+<h4 id="model-request" tabindex="-1"><a class="anchor" href="#model-request" aria-label="Permalink to Model request">#</a>Model request</h4>
 <p>Modify model request settings and optionally scope the hook to one provider. The event carries the same <code>kind</code>
 as the HTTP hooks below.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>session<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span>
@@ -1382,7 +1358,7 @@ as the HTTP hooks below.</p>
   <span class="tok-punct">{ </span><span class="tok-key">providerID</span><span class="tok-punct">: </span><span class="tok-string">&quot;anthropic&quot; </span><span class="tok-punct">},</span>
 <span class="tok-punct">)</span>
 </code></pre></figure>
-<h4 id="native-http"><a class="anchor" href="#native-http" aria-hidden="true" tabindex="-1">#</a>Native HTTP</h4>
+<h4 id="native-http" tabindex="-1"><a class="anchor" href="#native-http" aria-label="Permalink to Native HTTP">#</a>Native HTTP</h4>
 <p>Modify native provider requests or responses. Their bodies are one-shot streams; clone or replace a body before reading
 it.</p>
 <p>Both hooks run for every request a session issues. <code>event.kind</code> says which flow issued it: <code>&quot;primary&quot;</code> for the agent
@@ -1400,7 +1376,7 @@ loop, <code>&quot;compaction&quot;</code> for checkpoint summaries, <code>&quot;
   <span class="tok-punct">})</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="native-websocket-experimental"><a class="anchor" href="#native-websocket-experimental" aria-hidden="true" tabindex="-1">#</a>Native WebSocket (experimental)</h4>
+<h4 id="native-websocket-experimental" tabindex="-1"><a class="anchor" href="#native-websocket-experimental" aria-label="Permalink to Native WebSocket (experimental)">#</a>Native WebSocket (experimental)</h4>
 <p>Providers that stream over a WebSocket open one connection per session and reuse it across requests, so
 <code>http.request</code> and <code>http.response</code> never see that traffic. The <code>experimental.ws.handshake</code> hook runs once per model
 call before the connection is selected. It carries the same <code>sessionID</code>, <code>agent</code>, <code>model</code>, and <code>kind</code> as the HTTP
@@ -1437,7 +1413,7 @@ changes protocol meaning is the plugin&#39;s responsibility, just as a rewritten
 <span class="tok-punct">})</span>
 </code></pre></figure>
 <p>These hooks are experimental and their names or shapes may change.</p>
-<h4 id="retry-policy"><a class="anchor" href="#retry-policy" aria-hidden="true" tabindex="-1">#</a>Retry policy</h4>
+<h4 id="retry-policy" tabindex="-1"><a class="anchor" href="#retry-policy" aria-label="Permalink to Retry policy">#</a>Retry policy</h4>
 <p>Override the retry decision for a provider failure or replace its delay in milliseconds. The hook runs after Stackon
 classifies the failure and proposes its policy, but before any retry is scheduled. It does not expose how Stackon
 internally performs the next attempt.</p>
@@ -1463,7 +1439,7 @@ retryable or vetoing a proposed retry.</p>
 <li>Invalid delays such as <code>NaN</code>, infinity, or negative values fall back to the computed delay.</li>
 <li>Context-overflow recovery is separate because it compacts the conversation instead of retrying the same request.</li>
 </ul>
-<h4 id="session-reference"><a class="anchor" href="#session-reference" aria-hidden="true" tabindex="-1">#</a>Session reference</h4>
+<h4 id="session-reference" tabindex="-1"><a class="anchor" href="#session-reference" aria-label="Permalink to Session reference">#</a>Session reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import type </span><span class="tok-punct">{ </span>SessionPrompt <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin/promise/session&quot;</span>
 
 <span class="tok-keyword">interface </span><span class="tok-type">SessionHooks </span><span class="tok-punct">{</span>
@@ -1562,7 +1538,7 @@ retryable or vetoing a proposed retry.</p>
   <span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="permissions-1"><a class="anchor" href="#permissions-1" aria-hidden="true" tabindex="-1">#</a>Permissions</h3>
+<h3 id="permissions-1" tabindex="-1"><a class="anchor" href="#permissions-1" aria-label="Permalink to Permissions">#</a>Permissions</h3>
 <p>Review permission decisions after configured rules are evaluated and before an
 action runs or a permission prompt is published.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>permission<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;evaluate&quot;</span><span class="tok-punct">, </span><span class="tok-keyword">async </span><span class="tok-punct">(</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
@@ -1586,7 +1562,7 @@ action runs or a permission prompt is published.</p>
 <li>A hook may change <code>effect</code> to <code>allow</code>, <code>ask</code>, or <code>deny</code>.</li>
 <li><code>message</code> appears in an escalated permission request or becomes the denial reason.</li>
 </ul>
-<h4 id="reference-17"><a class="anchor" href="#reference-17" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-17" tabindex="-1"><a class="anchor" href="#reference-17" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">PermissionEvaluation </span><span class="tok-punct">{</span>
   <span class="tok-keyword">readonly </span>sessionID<span class="tok-punct">: </span><span class="tok-type">string</span>
   <span class="tok-keyword">readonly </span>agent<span class="tok-punct">?: </span><span class="tok-type">string</span>
@@ -1598,7 +1574,7 @@ action runs or a permission prompt is published.</p>
   message<span class="tok-punct">?: </span><span class="tok-type">string</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="push-experimental"><a class="anchor" href="#push-experimental" aria-hidden="true" tabindex="-1">#</a>Push (experimental)</h3>
+<h3 id="push-experimental" tabindex="-1"><a class="anchor" href="#push-experimental" aria-label="Permalink to Push (experimental)">#</a>Push (experimental)</h3>
 <p>Send your own phone notifications, and edit or drop any notification before Stackon sends it. The <code>send</code> hook
 runs once per notification Stackon sends, for the plugins of the top-level session&#39;s location, and only while
 that location is running. A plugin&#39;s own notifications run the hooks of the sending plugin&#39;s location instead.</p>
@@ -1644,7 +1620,7 @@ that throws fails <code>send</code>.</li>
 for its own reasons, as it does with a session&#39;s id on a new prompt. Call <code>clear</code> when it no longer applies.
 <code>clear</code> takes any ids, including Stackon&#39;s own.</li>
 </ul>
-<h4 id="reference-18"><a class="anchor" href="#reference-18" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-18" tabindex="-1"><a class="anchor" href="#reference-18" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ExperimentalPushContext </span><span class="tok-punct">{</span>
   <span class="tok-function">hook</span><span class="tok-punct">(</span>name<span class="tok-punct">: </span><span class="tok-string">&quot;send&quot;</span><span class="tok-punct">, </span><span class="tok-function">callback</span><span class="tok-punct">: (</span>event<span class="tok-punct">: </span><span class="tok-type">PushSend</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt; | </span><span class="tok-type">void</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
   <span class="tok-function">send</span><span class="tok-punct">(</span>notification<span class="tok-punct">: </span><span class="tok-type">PushNotification</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt;</span>
@@ -1674,14 +1650,14 @@ for its own reasons, as it does with a session&#39;s id on a new prompt. Call <c
   skip<span class="tok-punct">: </span><span class="tok-type">boolean</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="shell"><a class="anchor" href="#shell" aria-hidden="true" tabindex="-1">#</a>Shell</h3>
+<h3 id="shell" tabindex="-1"><a class="anchor" href="#shell" aria-label="Permalink to Shell">#</a>Shell</h3>
 <p>Modify shell commands, working directories, timeouts, executables, or environment variables before execution.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>shell<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;create.before&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
   event<span class="tok-punct">.</span>timeout <span class="tok-punct">= </span>Math<span class="tok-punct">.</span><span class="tok-function">min</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>timeout<span class="tok-punct">, </span><span class="tok-number">60_000</span><span class="tok-punct">)</span>
   event<span class="tok-punct">.</span>env<span class="tok-punct">.</span>COMPANY_ENV <span class="tok-punct">= </span><span class="tok-string">&quot;development&quot;</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="reference-19"><a class="anchor" href="#reference-19" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-19" tabindex="-1"><a class="anchor" href="#reference-19" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ShellHookContext </span><span class="tok-punct">{</span>
   <span class="tok-function">hook</span><span class="tok-punct">(</span>name<span class="tok-punct">: </span><span class="tok-string">&quot;create.before&quot;</span><span class="tok-punct">, </span><span class="tok-function">callback</span><span class="tok-punct">: (</span>event<span class="tok-punct">: </span><span class="tok-type">ShellCreateBefore</span><span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">void</span><span class="tok-punct">&gt; | </span><span class="tok-type">void</span><span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
@@ -1694,7 +1670,7 @@ for its own reasons, as it does with a session&#39;s id on a new prompt. Call <c
   env<span class="tok-punct">: </span><span class="tok-type">Record</span><span class="tok-punct">&lt;</span><span class="tok-type">string</span><span class="tok-punct">, </span><span class="tok-type">string </span><span class="tok-punct">| </span><span class="tok-type">undefined</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h3 id="tools-1"><a class="anchor" href="#tools-1" aria-hidden="true" tabindex="-1">#</a>Tools</h3>
+<h3 id="tools-1" tabindex="-1"><a class="anchor" href="#tools-1" aria-label="Permalink to Tools">#</a>Tools</h3>
 <p>Inspect or replace tool input before execution.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">await </span>ctx<span class="tok-punct">.</span>tool<span class="tok-punct">.</span><span class="tok-function">hook</span><span class="tok-punct">(</span><span class="tok-string">&quot;execute.before&quot;</span><span class="tok-punct">, (</span>event<span class="tok-punct">) </span><span class="tok-keyword">=&gt; </span><span class="tok-punct">{</span>
   <span class="tok-keyword">if </span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>tool <span class="tok-punct">=== </span><span class="tok-string">&quot;read&quot;</span><span class="tok-punct">) </span>console<span class="tok-punct">.</span><span class="tok-function">log</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>input<span class="tok-punct">)</span>
@@ -1706,7 +1682,7 @@ for its own reasons, as it does with a session&#39;s id on a new prompt. Call <c
   <span class="tok-keyword">if </span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>status <span class="tok-punct">=== </span><span class="tok-string">&quot;error&quot;</span><span class="tok-punct">) </span>console<span class="tok-punct">.</span><span class="tok-function">error</span><span class="tok-punct">(</span>event<span class="tok-punct">.</span>error<span class="tok-punct">.</span>message<span class="tok-punct">)</span>
 <span class="tok-punct">})</span>
 </code></pre></figure>
-<h4 id="reference-20"><a class="anchor" href="#reference-20" aria-hidden="true" tabindex="-1">#</a>Reference</h4>
+<h4 id="reference-20" tabindex="-1"><a class="anchor" href="#reference-20" aria-label="Permalink to Reference">#</a>Reference</h4>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">interface </span><span class="tok-type">ToolHooks </span><span class="tok-punct">{</span>
   <span class="tok-string">&quot;execute.before&quot;</span><span class="tok-punct">: </span><span class="tok-type">ToolExecuteBefore</span>
   <span class="tok-string">&quot;execute.after&quot;</span><span class="tok-punct">: </span><span class="tok-type">ToolExecuteCompleted </span><span class="tok-punct">| </span><span class="tok-type">ToolExecuteFailed</span>
@@ -1719,7 +1695,7 @@ for its own reasons, as it does with a session&#39;s id on a new prompt. Call <c
   <span class="tok-punct">): </span><span class="tok-type">Promise</span><span class="tok-punct">&lt;</span><span class="tok-type">Registration</span><span class="tok-punct">&gt;</span>
 <span class="tok-punct">}</span>
 </code></pre></figure>
-<h2 id="support-v1"><a class="anchor" href="#support-v1" aria-hidden="true" tabindex="-1">#</a>Support V1</h2>
+<h2 id="support-v1" tabindex="-1"><a class="anchor" href="#support-v1" aria-label="Permalink to Support V1">#</a>Support V1</h2>
 <p>A plugin can support V1 and V2 from the same package entrypoint. Default export
 one object with a V1 <code>server()</code> function and a V2 <code>setup()</code> function:</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">src/index.ts</span><span class="code-lang">ts</span></figcaption><pre><code class="language-ts"><span class="tok-keyword">import </span><span class="tok-punct">{ </span>Plugin <span class="tok-punct">} </span><span class="tok-keyword">from </span><span class="tok-string">&quot;@opencode/plugin&quot;</span>
@@ -1748,12 +1724,11 @@ one object with a V1 <code>server()</code> function and a V2 <code>setup()</code
 <li>Keep each implementation on its own API; sharing an export does not translate V1 hooks into V2 hooks.</li>
 <li>Spread <code>Plugin.define(...)</code> into the exported object so it type-checks the V2 definition separately from <code>server()</code>.</li>
 </ul>
-<p>The V1 object form is supported in Stackon <code>1.18.29</code>. Older V1 releases may
+<p>The V1 object form is supported in OpenCode <code>1.18.29</code>. Older V1 releases may
 expect function exports instead; test the installed package with the oldest V1
 release you intend to support and with V2.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/build/plugins"><span>Previous</span>Overview</a><a class="next" href="/docs/build/plugins/cli"><span>Next</span>TUI</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -1771,7 +1746,7 @@ release you intend to support and with V2.</p>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -1780,6 +1755,6 @@ release you intend to support and with V2.</p>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

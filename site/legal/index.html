@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -39,33 +40,35 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
 
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
-
   <main id="content">
     <section class="hero">
       <h1 class="mono">Legal<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">Stackon is open source software under the MIT license.</p>
+      <p class="lede">Stackon's operator, open-source license and third-party attribution. Updated December 19, 2026.</p>
     </section>
+    <p><strong>The Stackon Plan is not currently offered.</strong> The paid-plan provisions below apply only if we make the plan available and you choose to subscribe. Publishing these policies does not activate a subscription or authorize a charge.</p>
 
     <section class="block prose" aria-labelledby="license-h">
       <h2 id="license-h" class="mono">License</h2>
-      <p>Stackon is released under the <a href="https://github.com/hunterrholderfield/Stackon/blob/main/LICENSE">MIT License</a>. You can use, modify and
+      <p>The Stackon desktop, terminal and web apps are released under the <a href="https://github.com/hunterrholderfield/Stackon/blob/main/LICENSE">MIT License</a>. You can use, modify and
       redistribute it, including commercially, as long as the copyright and license notices are kept.</p>
+
+      <h2 class="mono">Stackon's operator</h2>
+      <p>Stackon Console, the Stackon Plan, Stackon Mobile and stackon.ai are operated by ANOMALIZING LLC, a Missouri limited liability company doing business as Stackon.
+      The OpenCode services described below are separate third-party services.</p>
 
       <h2 class="mono">Attribution</h2>
       <p>Stackon is a fork of <a href="https://github.com/anomalyco/opencode">OpenCode</a>, Copyright © 2025 opencode,
@@ -74,17 +77,21 @@
       <p>The OpenCode Zen, OpenCode Go and OpenCode Console model services that Stackon can connect to are third-party
       services operated by Anomaly Innovations, Inc. under their own terms.</p>
 
-      <h2 class="mono">Stackon Console and Stackon Mobile</h2>
-      <p>Stackon Console, the hosted account at <a href="/console">stackon.ai/console</a>, and its use from the Stackon
-      Mobile iPhone app are covered by the <a href="/terms">Terms of Service</a> and the
-      <a href="/privacy">Privacy Policy</a>. Stackon Mobile itself is licensed under Apple's standard end user license
-      agreement. Help: <a href="/support">Support</a>.</p>
+      <h2 class="mono">Stackon Console, the Stackon Plan and Stackon Mobile</h2>
+      <p>Stackon Console, the hosted account at <a href="/console">stackon.ai/console</a>, the optional Stackon Plan
+      subscription, and their use from the Stackon Mobile iPhone app are covered by the <a href="/terms">Terms of
+      Service</a> and the <a href="/privacy">Privacy Policy</a>. Cancelling the plan and refunds are explained in
+      <a href="/refunds">Refunds and cancellation</a>. Stackon Mobile itself is licensed under Apple's standard end user
+      license agreement. Help: <a href="/support">Support</a>.</p>
 
       <h2 class="mono">Privacy</h2>
       <p>Stackon runs on your computer. It sends your prompts and the code context you share to the model provider you
       choose, under that provider's terms. If you sign in to Stackon Console, it also fetches your saved provider keys
-      from the Console; prompts and code never go there. The update check asks stackon.ai for the latest version
-      number, which is served from GitHub. The <a href="/privacy">Privacy Policy</a> has the details.</p>
+      from the Console; with your own keys, model requests do not pass through our gateway. If you use the Stackon
+      Plan, your prompts and code pass through Stackon's server on their way to Anthropic; our gateway does not persist
+      that content and keeps account-linked usage metadata instead. Information you send us separately for support
+      is also processed by us. The update check asks stackon.ai for the latest version number, which is served from GitHub. The
+      <a href="/privacy">Privacy Policy</a> has the details.</p>
 
       <h2 class="mono">Contact</h2>
       <p>Privacy requests and legal notices: <a href="mailto:privacy@stackon.ai">privacy@stackon.ai</a>. Bugs and questions: open an
@@ -105,7 +112,7 @@
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>

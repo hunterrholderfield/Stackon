@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,7 +30,7 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <link rel="stylesheet" href="/docs.css" />
+  <link rel="stylesheet" href="/docs.css?v=c8c6e242d138" />
 </head>
 <body class="docs">
   <a class="skip" href="#article">Skip to content</a>
@@ -40,22 +41,19 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
-
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
 
   <main id="content">
     <div class="docs-layout">
@@ -147,12 +145,16 @@
       </ol></nav>
     </details>
       <article class="docs-body" id="article" tabindex="-1">
-        <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
-        <h1>Snapshots</h1>
-        <p class="docs-lede">Undo and redo recent conversation and file changes with /undo and /redo, and see which files snapshots capture.</p>
+        <header class="docs-article-header">
+          <nav class="docs-crumbs mono" aria-label="Breadcrumb"><ol><li><a href="/docs">Docs</a></li><li>Configure</li></ol></nav>
+
+          <h1 tabindex="-1">Snapshots</h1>
+          <p class="docs-lede">Undo and redo recent conversation and file changes with /undo and /redo, and see which files snapshots capture.</p>
+        </header>
+
 <p>Snapshots let you undo recent conversation and file changes together. Use them to revise recent work, but keep Git commits
 or backups for anything important.</p>
-<h2 id="workflow"><a class="anchor" href="#workflow" aria-hidden="true" tabindex="-1">#</a>Workflow</h2>
+<h2 id="workflow" tabindex="-1"><a class="anchor" href="#workflow" aria-label="Permalink to Workflow">#</a>Workflow</h2>
 <p>Run <code>/undo</code> after a response you want to revise. Stackon stages the rollback, restores the affected files, and puts the
 removed prompt back in the composer so you can edit it.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">/undo
@@ -185,7 +187,7 @@ conversation and files you had before <code>/undo</code>.</p>
 </tr>
 </tbody></table>
 </div><p>You can also select an earlier message and choose <strong>Revert</strong> to stage a rollback to that point.</p>
-<h2 id="capture"><a class="anchor" href="#capture" aria-hidden="true" tabindex="-1">#</a>Capture</h2>
+<h2 id="capture" tabindex="-1"><a class="anchor" href="#capture" aria-label="Permalink to Capture">#</a>Capture</h2>
 <p>For each model step, Stackon attempts a snapshot immediately before the model call and another when the step reaches a
 recorded success or failure. The assistant message records which paths changed between those snapshots.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">text</span></figcaption><pre><code class="language-text">before model step ── snapshot A
@@ -194,7 +196,7 @@ step finishes ────── snapshot B ── changed: src/api.ts
 </code></pre></figure>
 <p>Capture is best effort. If either snapshot is unavailable, the conversation continues, but that step may not have file
 changes available to restore.</p>
-<h2 id="scope"><a class="anchor" href="#scope" aria-hidden="true" tabindex="-1">#</a>Scope</h2>
+<h2 id="scope" tabindex="-1"><a class="anchor" href="#scope" aria-label="Permalink to Scope">#</a>Scope</h2>
 <p>Snapshots cover the session&#39;s active directory inside a Git worktree. For example, a session opened in <code>packages/app</code>
 captures eligible files below <code>packages/app</code>, not changes elsewhere in the repository.</p>
 <div class="table-scroll"><table>
@@ -238,7 +240,7 @@ captures eligible files below <code>packages/app</code>, not changes elsewhere i
 </tbody></table>
 </div><p>Filesystem snapshots require a Git repository. Outside one, <code>/undo</code> can still roll back conversation history, but it
 cannot restore files.</p>
-<h2 id="restore"><a class="anchor" href="#restore" aria-hidden="true" tabindex="-1">#</a>Restore</h2>
+<h2 id="restore" tabindex="-1"><a class="anchor" href="#restore" aria-label="Permalink to Restore">#</a>Restore</h2>
 <p>A rollback restores only paths attributed to assistant steps after the selected conversation boundary. Each path returns
 to its state before the first reverted step; a file created by those steps is removed if it did not exist then.</p>
 <div class="table-scroll"><table>
@@ -270,7 +272,7 @@ restored summary and <code>git diff</code> before continuing.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-function">git </span>diff <span class="tok-flag">--stat</span>
 <span class="tok-function">git </span>diff
 </code></pre></figure>
-<h2 id="storage"><a class="anchor" href="#storage" aria-hidden="true" tabindex="-1">#</a>Storage</h2>
+<h2 id="storage" tabindex="-1"><a class="anchor" href="#storage" aria-label="Permalink to Storage">#</a>Storage</h2>
 <p>Stackon stores snapshots locally in a separate internal Git object database under its data directory. Snapshot capture
 does not create commits, move branches, or intentionally change your repository&#39;s index.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-lang">shell</span></figcaption><pre><code class="language-sh"><span class="tok-comment"># Your repository remains an ordinary dirty worktree after capture.</span>
@@ -278,7 +280,7 @@ does not create commits, move branches, or intentionally change your repository&
 </code></pre></figure>
 <p>Snapshot objects can contain the complete contents of tracked and eligible untracked files. Treat the Stackon data
 directory as sensitive local data.</p>
-<h2 id="settings"><a class="anchor" href="#settings" aria-hidden="true" tabindex="-1">#</a>Settings</h2>
+<h2 id="settings" tabindex="-1"><a class="anchor" href="#settings" aria-label="Permalink to Settings">#</a>Settings</h2>
 <p>Snapshots are enabled by default. Set <code>snapshots</code> to <code>false</code> in your <a href="/docs/config#snapshots">configuration</a> to stop future
 filesystem capture.</p>
 <figure class="code"><figcaption class="code-head"><span class="code-title">opencode.jsonc</span><span class="code-lang">jsonc</span></figcaption><pre><code class="language-jsonc"><span class="tok-punct">{</span>
@@ -288,7 +290,7 @@ filesystem capture.</p>
 </code></pre></figure>
 <p>Disabling snapshots does not delete snapshots already stored. Conversation rollback remains available, but without a
 captured filesystem state it cannot restore related file changes.</p>
-<h2 id="safety"><a class="anchor" href="#safety" aria-hidden="true" tabindex="-1">#</a>Safety</h2>
+<h2 id="safety" tabindex="-1"><a class="anchor" href="#safety" aria-label="Permalink to Safety">#</a>Safety</h2>
 <p>Snapshots are a convenience, not a transaction or backup:</p>
 <ul>
 <li>Shell commands can change services, processes, network resources, databases, Git state, ignored output, or files outside
@@ -303,7 +305,6 @@ snapshot storage. It is not secure erasure.</li>
 <p>Commit or back up important work before using <code>/undo</code> on a dirty worktree.</p>
 
         <footer class="docs-pager"><a class="prev" href="/docs/network"><span>Previous</span>Network</a><a class="next" href="/docs/compaction"><span>Next</span>Compaction</a></footer>
-        <p class="docs-source">Adapted from the <a href="https://github.com/anomalyco/opencode">OpenCode</a> docs (MIT).</p>
       </article>
     </div>
   </main>
@@ -321,7 +322,7 @@ snapshot storage. It is not secure erasure.</li>
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -330,6 +331,6 @@ snapshot storage. It is not secure erasure.</li>
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
-  <script src="/docs.js" defer></script>
+  <script src="/docs.js?v=f26bb792e543" defer></script>
 </body>
 </html>

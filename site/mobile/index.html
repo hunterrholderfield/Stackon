@@ -19,6 +19,7 @@
   <meta name="theme-color" content="#0A0A0A" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="alternate icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&display=swap" />
@@ -29,8 +30,9 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
+  <link rel="stylesheet" href="/mobile.css" />
 </head>
-<body>
+<body class="mobile">
   <a class="skip" href="#content">Skip to content</a>
 
   <header class="topbar">
@@ -39,41 +41,63 @@
       <span class="brand-name">Stack<span class="on">on</span></span>
     </a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+    <nav id="primary-nav" aria-label="Primary">
+      <a href="/docs">Docs</a>
+      <a href="/download">Download</a>
+      <a href="/models">Models</a>
+      <a href="/pricing">Pricing</a>
+      <a href="/changelog">Changelog</a>
+      <a href="/console">Console</a>
+      <a href="/mobile">Mobile <em class="soon">Soon</em></a>
+    </nav>
     <a class="gh" data-link="github" href="#" aria-label="Stackon on GitHub">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
     </a>
   </header>
 
-  <nav id="primary-nav" class="sidenav" aria-label="Primary">
-    <ol>
-      <li><a href="/docs"><span>[1]</span> Docs</a></li>
-      <li><a href="/download"><span>[2]</span> Download</a></li>
-      <li><a href="/models"><span>[3]</span> Models</a></li>
-      <li><a href="/pricing"><span>[4]</span> Pricing</a></li>
-      <li><a href="/changelog"><span>[5]</span> Changelog</a></li>
-      <li><a href="/console"><span>[6]</span> Console</a></li>
-      <li><a href="/mobile"><span>[7]</span> Mobile <em class="soon">Soon</em></a></li>
-    </ol>
-  </nav>
-
   <main id="content">
-    <section class="hero">
-      <span class="status-pill">Coming soon</span>
-      <h1 class="mono">Stackon Mobile<span class="caret" aria-hidden="true"></span></h1>
-      <p class="lede">A native iOS app for Stackon: follow and steer your coding sessions from your iPhone.</p>
-    </section>
+    <header class="mb-hero">
+      <div class="mb-copy">
+        <p class="mb-eyebrow"><span class="mb-dot" aria-hidden="true"></span>Coming soon / iPhone</p>
+        <h1>Stackon Mobile</h1>
+        <p class="mb-lede">A native iOS app for Stackon: follow and steer your coding sessions from your iPhone.</p>
+        <p class="mb-status">It isn't available yet, and plans may change. Watch the <a data-link="github" href="#">GitHub repo</a> for
+        releases, or follow progress in <a data-link="community" href="#">Discussions</a>. Until then, use the
+        <a href="/download">desktop and terminal apps</a>.</p>
+      </div>
+      <figure class="mb-figure">
+        <div class="mb-phone" role="group" aria-label="Demonstration of a permission request in Stackon Mobile">
+          <div class="mb-island"></div>
+          <div class="mb-screen">
+            <p class="mb-bar"><span class="mb-app"><img src="/assets/mark.svg" alt="" width="18" height="18" />Stackon</span><span class="mb-running"><i></i>Live</span></p>
+            <p class="mb-line mb-user">Fix the login issue reported for event #4821</p>
+            <p class="mb-line">Found it: the session cookie is cleared before the redirect. Applying the fix.</p>
+            <p class="mb-tool"><span>edit</span>src/auth/session.ts</p>
+            <p class="mb-line">Building the project to check the change compiles.</p>
+            <div class="mb-run" hidden><p class="mb-tool"><span>run</span>bun run build</p><p class="mb-out"></p></div>
+            <p class="mb-line mb-result" hidden>The build passes. The login fix is ready to review.</p>
+            <div class="mb-ask">
+              <p class="mb-ask-title">Permission needed</p>
+              <p class="mb-ask-cmd">bun run build</p>
+              <p class="mb-ask-actions"><span data-act="deny">Deny</span><span data-act="approve" class="mb-approve">Approve</span></p>
+            </div>
+            <p class="mb-composer"><svg class="mb-attach" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 5.6v8.8M5.6 10h8.8" /></svg><span>Reply to the agent</span><svg class="mb-send" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" /><path d="M10 14.5v-9M6.2 9.2 10 5.4l3.8 3.8" /></svg></p>
+            <p class="mb-pickers"><span>Build</span><span>Sonnet 5.5</span><span>Medium</span></p>
+          </div>
+        </div>
+        <figcaption>Illustration of the planned app, not a screenshot.<span class="mb-hint" hidden> Try Deny or Approve.</span></figcaption>
+        <p class="sr-only mb-announce" role="status"></p>
+      </figure>
+    </header>
 
-    <section class="block" aria-labelledby="planned-h">
-      <h2 id="planned-h" class="mono">Planned</h2>
-      <ul class="faq-list">
-        <li>Native app for iPhone</li>
-        <li>Check on running sessions and read results</li>
-        <li>Approve permissions and reply to the agent</li>
-        <li>Connect to your own Stackon server, or sign in to Stackon Console</li>
-      </ul>
-      <p>It isn't available yet, and plans may change. Watch the <a data-link="github" href="#">GitHub repo</a> for
-      releases, or follow progress in <a data-link="community" href="#">Discussions</a>. Until then, use the
-      <a href="/download">desktop and terminal apps</a>.</p>
+    <section class="mb-planned" aria-labelledby="planned-h">
+      <h2 id="planned-h">Planned</h2>
+      <ol>
+        <li><span class="mb-n" aria-hidden="true">01</span><strong>Native app for iPhone</strong></li>
+        <li><span class="mb-n" aria-hidden="true">02</span><strong>Check on running sessions and read results</strong></li>
+        <li><span class="mb-n" aria-hidden="true">03</span><strong>Approve permissions and reply to the agent</strong></li>
+        <li><span class="mb-n" aria-hidden="true">04</span><strong>Connect to your own Stackon server, or sign in to Stackon Console</strong></li>
+      </ol>
     </section>
   </main>
 
@@ -90,7 +114,7 @@
     </nav>
     <div class="foot-row">
       <button class="theme-btn" aria-label="Theme: dark. Switch theme">◐ <span>Dark</span></button>
-      <span class="copy">© <span id="year"></span> Stackon</span>
+      <span class="copy">© <span id="year"></span> <a href="https://anomaliz.ing">ANOMALIZING LLC</a></span>
     </div>
     <div class="wordmark" aria-label="Stackon" role="img">
       <span>S</span><span>t</span><span>a</span><span>c</span><span>k</span><span class="on">o</span><span class="on">n</span>
@@ -99,5 +123,6 @@
 
   <div class="toast" role="status" aria-live="polite"></div>
   <script src="/main.js" defer></script>
+  <script src="/mobile.js" defer></script>
 </body>
 </html>
