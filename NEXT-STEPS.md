@@ -23,12 +23,14 @@ have validated immediate suspension and invoice-specific recovery against isolat
 `stackon-hq/docs/plan-sandbox-results.md` for coverage, limitations and the remaining deployed integration checks.
 Console's seven recovery/consent/retention/refund/archive/notice migrations were owner-authorized and applied
 to shared Stackon Supabase at 2026-12-20 05:28 UTC; all 19 entries and permissions verified.
-App/client code remains unreleased and production billing disabled.
+Console `559f2b1` is deployed with billing disabled (production
+`dpl_FTGRrkfwu34bpnayqe6qwccHAARz`); public policy downloads, authenticated free-account/device flow,
+disabled paid APIs and account deletion passed live checks at 05:36 UTC. Client code remains unreleased.
 
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
 Deployment `dpl_97cm6j73WsoiukExcK71xsLMZ3dc`; 12 live routes, generator reproducibility and 40/40 checks passed.
-Existing-user notices remain unsent. Only the site was deployed; paid billing remains disabled.
+Existing-user notices remain unsent. The Console release above is also deployed; paid billing remains disabled.
 
 **Earlier published change:** `08555864c3` links **ANOMALIZING LLC** in all 57 site footers to
 `https://anomaliz.ing` in the same tab. Owner confirmed it works. Final deployment:
