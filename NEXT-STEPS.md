@@ -33,6 +33,19 @@ twentieth shared migration at 06:13 UTC; deployed deletion and retained evidence
 scoped preview/test resources were cleaned. Card-only ordering and failed-refund coverage remain open.
 These checks do not certify unreleased clients.
 
+**December 20 readiness follow-up:** 31 fresh targeted agent tests and nine actual Console-summary
+interop cases passed; local readiness commit `4aca74076f`, with no source fix. Agent remains unpushed.
+Owner approved pushing only mobile `plan-payment-recovery@fcabd85` for one build-only CI attempt:
+run `50591219970` passed 65 tests and the unsigned iOS Simulator build (Xcode 26.6/Swift 6.3.3).
+Mobile results are committed locally at `148148c`; real-iPhone tests and public release remain pending.
+Real Anthropic calls through localhost Console production routes passed all three models, streaming
+and nonstreaming, integer accounting and suspended/ended denials. This used isolated SQL, not the
+deployed gateway or a released client. See each repo's `docs/plan-client-readiness.md` and HQ handoff.
+The owner subsequently approved Console's two notice/support migrations and disabled rollout.
+Console `main@cdc3e1f` is deployed (`dpl_GeZR9eXPxv2AGzAGycxhLCARLzwS`); all 22 shared migrations match.
+The 06:42 UTC production smoke passed and its account/device were cleaned. Paid usage, sales and notices
+remain off. Resend setup was deliberately deferred. No agent/client or paid-site release was authorized.
+
 **Latest published change:** `6ffecb3d62` publishes the approved one-year Plan retention and no automatic
 abandoned-Checkout expiry, with immutable `2026-12-19-r1` and `2026-12-19-r2` policy archives.
 Deployment `dpl_97cm6j73WsoiukExcK71xsLMZ3dc`; 12 live routes, generator reproducibility and 40/40 checks passed.
