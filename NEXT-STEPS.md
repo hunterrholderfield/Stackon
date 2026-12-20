@@ -32,7 +32,8 @@ Existing-user notices remain unsent. Only the site was deployed; paid billing re
 `dpl_HoLWn9Lbpw5uYrAgX7sK6ZRJpa2B`; live homepage/Docs/Models link checks and `bun run check` passed.
 December 19 policies and the wider docs layout are also published; see `site/README.md` and the HQ handoff.
 Mercury and Stripe production onboarding are approved/setup. Owner confirmed Supabase subscription purchased,
-8 GB database storage and Micro compute; usable backups/recovery verification remains pending.
+8 GB database storage and Micro compute. Dashboard screenshot confirms physical backups, latest
+2026-12-20 05:10:32 UTC; an isolated restore rehearsal remains pending.
 Start next session with the HQ launch gates. Paid Pricing/homepage drafts are refreshed locally at
 `plan-legal@2992220bf8`, with published policy files preserved; they remain unpublished.
 
