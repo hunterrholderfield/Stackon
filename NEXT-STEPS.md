@@ -31,7 +31,8 @@ Existing-user notices remain unsent. Only the site was deployed; paid billing re
 `https://anomaliz.ing` in the same tab. Owner confirmed it works. Final deployment:
 `dpl_HoLWn9Lbpw5uYrAgX7sK6ZRJpa2B`; live homepage/Docs/Models link checks and `bun run check` passed.
 December 19 policies and the wider docs layout are also published; see `site/README.md` and the HQ handoff.
-Mercury and Stripe production onboarding are approved/setup; Supabase Pro/usable backups remain unconfirmed.
+Mercury and Stripe production onboarding are approved/setup. Owner confirmed Supabase subscription purchased,
+8 GB database storage and Micro compute; usable backups/recovery verification remains pending.
 Start next session with the HQ launch gates. Paid Pricing/homepage drafts are refreshed locally at
 `plan-legal@2992220bf8`, with published policy files preserved; they remain unpublished.
 
