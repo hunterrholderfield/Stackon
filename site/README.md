@@ -24,7 +24,10 @@ after editing those parts of `index.html`. Commit the output.
 - The Download page also loads `download.css` and `download.js`. Its "Show downloads for" switch is four radio
   buttons that the stylesheet filters on, so it works without JavaScript; the script only preselects the visitor's
   platform. File names in `make-pages.mjs` must match the release assets.
-- The Pricing page also loads `pricing.css` (no script): it is laid out as an itemised bill whose total is $0.
+- The Pricing page also loads `pricing.css` (no script): it leads with the free app and local models, then own-key
+  use and free Console sync. Optional Stackon Plan tiers use the approved Base/Plus/Pro prices; purchase links go
+  to `/console/plan?plan=base|plus|pro` for authenticated tier review and renewal consent (one tier per link).
+  Pricing content lives in `make-pages.mjs`.
 - The Mobile page also loads `mobile.css` and `mobile.js`. The script makes Deny and Approve in the phone play a
   short scripted demonstration (nothing runs). Its phone is drawn in HTML and CSS and captioned as an
   illustration, because the app is not out; replace it with real screenshots or a video when the app is published.
@@ -74,7 +77,10 @@ in `legal/archive/2026-12-18/terms.html` and `privacy.html`, with archive banner
 The owner's private counsel packet and the HQ pick-up notes track implementation requirements before paid launch:
 immediate failed-payment suspension, a sign-in payment notice, overdue cancellation, consent/receipt evidence and
 retention, credit classification, late-paid top-ups/refund status, and discontinuation/misuse operations.
-Keep the remaining paid-plan Pricing/homepage drafts on the local `plan-legal` branch.
+The older paid-plan Pricing/homepage draft remains on local `plan-legal`; do not merge it wholesale.
+The current pricing/subscription launch preview is on `pricing-preview`, awaiting owner publication approval.
+Its current-availability note on the live legal routes reflects the enabled optional Plan; the versioned
+policy sections, effective dates and immutable archived copies are unchanged.
 
 The owner authorized the December 19, 2026 revision 2 retention update: Stackon Plan usage, billing, consent and
 notice records are retained for one year after subscription termination; abandoned Checkout records have no

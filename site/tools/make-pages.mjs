@@ -26,7 +26,8 @@ const plans = [
 ]
 const topUp = [10, "700"]
 const aup = "https://www.anthropic.com/legal/aup"
-const planAvailability = '<p><strong>The Stackon Plan is not currently offered.</strong> The paid-plan provisions below apply only if we make the plan available and you choose to subscribe. Publishing these policies does not activate a subscription or authorize a charge.</p>'
+// Current service status, outside the versioned policy sections. Historical policy snapshots remain immutable.
+const planAvailability = '<p aria-label="Current service availability"><strong>Stackon Plan is available as an optional subscription.</strong> The app, local models and bring-your-own-key connections remain free. <a href="/pricing#stackon-plan">Compare plans</a> and review the renewal terms in Console before checkout. Viewing these policies does not activate a subscription or authorize a charge.</p>'
 const transition = (route) => `<p>Effective ${planEffective} for new users. For existing users, material changes apply only
       after we provide advance notice and obtain any consent required by law. Until then, the terms and privacy
       commitments previously applicable to you continue to apply. This publication does not retroactively change an earlier agreement.
@@ -187,37 +188,45 @@ const pages = {
 
   pricing: {
     title: "Pricing",
-    description: "Stackon is free and open source. Bring your own model provider; you pay it directly.",
+    description: "Start free with Stackon and local models. Bring your own provider key, or add an optional Stackon Plan with Claude included from $20 USD a month.",
     bodyClass: "pricing",
     head: '<link rel="stylesheet" href="/pricing.css" />',
-    // The page is laid out as an itemised bill whose total is $0: what Stackon charges for each part, and the one
-    // line that is paid to someone else (the model provider).
+    // Keep the free/local path first. Paid links enter Console's authenticated plan selection and consent flow.
     main: `    <header class="pr-hero">
-      <p class="pr-eyebrow">Pricing / one plan</p>
-      <h1><span class="pr-zero">$0</span><span class="pr-title">Stackon is free.</span></h1>
-      <p class="pr-lede">Stackon is free and open source under the MIT license. You don't need an account, a subscription or a usage plan to use it.</p>
+      <p class="pr-eyebrow">Pricing / start on your own terms</p>
+      <h1><span class="pr-zero">$0</span><span class="pr-title">Start free.<br />Run local.</span></h1>
+      <p class="pr-lede">The Stackon app is free and open source. Connect a model running on your computer and start building.
+      No account, API key or Stackon subscription needed.</p>
+      <div class="pr-actions">
+        <a class="btn" href="/download">Download free <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="/docs/providers#ollama">Set up a local model <span aria-hidden="true">→</span></a>
+      </div>
+      <p class="pr-jump">Prefer Claude without setting up a key? <a href="#stackon-plan">Explore Stackon Plan <span aria-hidden="true">↓</span></a></p>
     </header>
 
-    <section class="pr-bill" aria-labelledby="plan-h">
+    <section class="pr-bill" aria-labelledby="free-h">
       <div class="pr-bill-head">
-        <h2 id="plan-h">What you pay</h2>
+        <h2 id="free-h">The free foundation</h2>
         <p>Paid to Stackon</p>
       </div>
       <ol>
         <li>
           <span class="pr-n" aria-hidden="true">01</span>
           <div>
-            <h3>Stackon</h3>
-            <p>The desktop app, terminal app, web UI and HTTP API. Every feature, for individuals and teams, commercial use included.</p>
-            <a href="/download">Download</a>
+            <h3>Your app. Your local models.</h3>
+            <p>Desktop, terminal, web UI and HTTP API, free under the MIT license, including commercial use.
+            Run models with Ollama, LM Studio or another OpenAI-compatible local server. No hosted per-token bill;
+            your hardware and electricity are yours to cover.</p>
+            <a href="/docs/providers#ollama">Local setup</a> <a href="/docs/models">Choosing a model</a>
           </div>
-          <p class="pr-amount">$0</p>
+          <p class="pr-amount">$0 <small>No subscription</small></p>
         </li>
         <li>
           <span class="pr-n" aria-hidden="true">02</span>
           <div>
-            <h3>Your models</h3>
-            <p>Connect Anthropic, OpenAI, Google, OpenRouter and many more with your own key or subscription. You pay the provider directly, at their prices.</p>
+            <h3>Bring your own key</h3>
+            <p>Already have a provider? Connect Anthropic, OpenAI, Google, OpenRouter and more.
+            You pay the provider directly at its prices. A Stackon Plan is optional.</p>
             <a href="/docs/providers">Providers</a> <a href="/models">Model prices</a>
           </div>
           <p class="pr-amount">$0 <small>The provider bills you</small></p>
@@ -225,40 +234,93 @@ const pages = {
         <li>
           <span class="pr-n" aria-hidden="true">03</span>
           <div>
-            <h3>Local models</h3>
-            <p>Run models on your own hardware with Ollama, LM Studio or any OpenAI-compatible server. No per-token cost at all.</p>
-            <a href="/docs/models">Models</a>
-          </div>
-          <p class="pr-amount">$0</p>
-        </li>
-        <li>
-          <span class="pr-n" aria-hidden="true">04</span>
-          <div>
-            <h3>Stackon Console</h3>
-            <p>Sign in, save your own provider keys once, and every Stackon you sign in to uses them.</p>
-            <a href="/console">Console</a>
+            <h3>Free Console key sync</h3>
+            <p>Optionally sign in to save your own provider keys once and use them across your signed-in computers.
+            Your Console account stays free whether or not you add a paid plan.</p>
+            <a href="/console">Open Console</a>
           </div>
           <p class="pr-amount">$0</p>
         </li>
       </ol>
-      <p class="pr-total"><span>Total paid to Stackon</span><strong>$0</strong></p>
+    </section>
+
+    <section class="pr-plan" id="stackon-plan" aria-labelledby="stackon-plan-h">
+      <div class="pr-bill-head">
+        <h2 id="stackon-plan-h">Stackon Plan</h2>
+        <p>Optional / Claude included</p>
+      </div>
+      <div class="pr-plan-heading">
+        <h3>Skip the API key.<br />Keep building.</h3>
+        <p>Claude in Stackon, one monthly bill, and a shared credit balance across your signed-in computers.
+        Every tier includes Thinking: Medium and High. Choose the amount of usage that fits you.</p>
+      </div>
+      <div class="pr-tiers">
+${plans.map(([name, price, credits], i) => `        <article class="pr-tier" aria-labelledby="tier-${name.toLowerCase()}">
+          <p class="pr-tier-label">Stackon Plan <span aria-hidden="true">0${i + 1}</span></p>
+          <h4 id="tier-${name.toLowerCase()}">${name}</h4>
+          <p class="pr-price">$${price}<span>USD / month</span></p>
+          <p class="pr-tax">Plus applicable tax</p>
+          <p class="pr-credits"><strong>${credits}</strong> credits each month</p>
+          <a class="btn btn-ghost" href="/console/plan?plan=${name.toLowerCase()}">Choose ${name} <span aria-hidden="true">→</span></a>
+        </article>`).join("\n")}
+      </div>
+      <p class="pr-purchase-note">Continue to Console to sign in and review your selected tier and renewal terms before checkout.
+      Subscriptions renew automatically each month until cancelled. Available in the United States to people 18 and older.</p>
+      <p class="pr-manage">Already subscribed? <a href="/console/plan">Manage your plan <span aria-hidden="true">→</span></a></p>
+
+      <div class="pr-details">
+        <h3>How usage works</h3>
+        <dl class="pr-terms">
+          <dt>Credits, not message limits</dt>
+          <dd>One credit is $0.01 of Claude usage at Anthropic's list prices, calculated from the tokens a request uses.
+          Medium uses Claude Sonnet; High uses Claude Opus and costs more per token. Background tasks such as session
+          titles also use credits.</dd>
+          <dt>Need more?</dt>
+          <dd>Active subscribers can buy ${topUp[1]} credits for $${topUp[0]} USD plus applicable tax, or upgrade in Console.
+          Top-ups are one-time purchases, never automatic recharges. When credits run out, new Plan requests stop until
+          you top up, upgrade or renew.</dd>
+          <dt>One period of rollover</dt>
+          <dd>Unused monthly and top-up credits carry into one additional monthly billing period, then expire at its end.
+          Credits expiring soonest are used first. All remaining credits expire when your subscription ends, subject to
+          rights required by law.</dd>
+          <dt>You control renewal</dt>
+          <dd>Cancel future renewals in Console at any time. Paid access continues through the period you've paid for,
+          subject to the <a href="/terms#plan">Plan terms</a>. Payments are generally nonrefundable, with the exceptions
+          in our <a href="/refunds">Refunds and cancellation policy</a>.</dd>
+        </dl>
+      </div>
+      <nav class="pr-plan-links" aria-label="Stackon Plan policies">
+        <a href="/terms#plan">Plan terms</a>
+        <a href="/refunds">Refunds and cancellation</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
     </section>
 
     <section class="pr-faq" aria-labelledby="faq-h">
       <h2 id="faq-h">Questions</h2>
       <dl>
+        <dt>Do I need a paid plan to use Stackon?</dt>
+        <dd>No. The open source app, local models and bring-your-own-key connections work without a Stackon Plan.
+        The optional subscription covers Claude usage through Stackon; it isn't a license fee for the app.
+        Your own provider's charges are separate.</dd>
         <dt>Does Stackon see my prompts or code?</dt>
-        <dd>No. The desktop, terminal and web apps run on your machine and send requests straight to the provider you choose,
-        with no Stackon server in between. Stackon Console only stores your provider keys (encrypted) and the devices you
-        sign in; see the <a href="/privacy">Privacy Policy</a>.</dd>
+        <dd>With a local model or your own provider key, model requests go from your machine to the server you configure,
+        without Stackon's gateway in between. Console handles account and key-sync information if you use it.
+        Stackon Plan requests pass through Stackon's gateway to Anthropic. The gateway does not persist prompt or response
+        content; it retains account-linked usage metadata. Information you send us separately for support is also processed
+        by us. See the <a href="/privacy">Privacy Policy</a>.</dd>
         <dt>Can I try Stackon without an API key?</dt>
-        <dd>Yes. Start with a free model from OpenCode Zen without signing in, or run a model on your own computer.
+        <dd>Yes. <a href="/docs/providers#ollama">Run a local model</a> on your own computer without signing in.
+        Free hosted models may also be available through OpenCode Zen.
         If you already have an OpenCode Go subscription, you can <a href="/docs/providers#go">connect it to Stackon</a>.
-        Anomaly Innovations operates both hosted services and handles their pricing and billing.</dd>
+        Anomaly Innovations operates Zen and Go and sets their pricing and availability.</dd>
+        <dt>What happens if a payment fails?</dt>
+        <dd>Paid access is suspended immediately. Sign in to Console to resolve the unpaid invoice; changing a card alone
+        does not restore access. Credits keep their existing expiry dates during suspension. Free Console management,
+        your own provider keys and local models remain available.</dd>
         <dt>What about Stackon Console and Stackon Mobile?</dt>
-        <dd><a href="/console">Console</a> is free: sign in with GitHub or Microsoft, save your own provider keys once, and
-        every Stackon you sign in to uses them. You pay the providers directly. <a href="/mobile">Mobile</a>, a native iOS
-        app, is in development. The open source Stackon app stays free.</dd>
+        <dd><a href="/console">Console</a> is your free account for syncing provider keys and managing an optional Stackon Plan.
+        <a href="/mobile">Stackon Mobile</a>, a native iOS app, is coming soon. For now, use the desktop and terminal apps.</dd>
       </dl>
     </section>`,
   },
@@ -301,7 +363,7 @@ const pages = {
     </section>`,
   },
 
-  // Legal-only publication; the plan is not yet offered.
+  // Current availability is displayed separately from the policy sections and archived copies.
   legal: {
     title: "Legal",
     description: "Stackon's license, attribution and privacy.",
