@@ -13,7 +13,10 @@ Suspended usage summaries stay visible with retained balances and Manage plan, b
 paid models. Desktop/TUI grace promises are removed; gateway `403 no_plan` refreshes availability.
 Protocol/TypeScript/Rust artifacts were regenerated (including previously stale pairing/model-cleared artifacts).
 27 targeted core/provider, desktop, TUI and server tests passed; full check 40/40 and changed-file lint passed.
-Rust artifacts were generated with a temporary Windows path adapter; Rust compilation was not run.
+Rust artifacts were generated with a temporary Windows path adapter. Targeted Windows MSVC compilation now passes:
+from `packages/cli-rs`, `bun run cargo check --locked -p opencode-api-types -p opencode-api -p opencode-plugin`
+and `bun run cargo check --locked -p opencode-local`, using pinned Rust/Cargo 1.99.1.
+Logs: approved temp directory `rust-plan-check-{toolchains,targeted,local}.log`; no generated-code errors.
 Coordinate with Console and mobile `plan-payment-recovery`. The old grace test must run on the old branches;
 see the HQ handoff for the scheduled December 20 check and remaining launch gates.
 
