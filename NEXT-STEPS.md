@@ -1,7 +1,26 @@
 # Stackon: state and next steps
 
-Last updated 2026-12-19 (footer link published and owner-verified; legal/docs releases complete). The pick-up point for all Stackon work is
+Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
+
+**Current status supersedes the older dated stages below:** Desktop/CLI **v0.3.7** is released
+from `2172f78fba`; release `50604980731` and post-release smoke `50606805096` passed.
+The approved free/local-first pricing/site is published on **`main@16db19570a`**, and the
+subscription Console on **`main@76c5e55`**. Production billing/sales and both notice gates are
+enabled; the five-minute notice cron actually returned 200 at **09:30:30 UTC December 20**.
+No controlled live purchase was performed, and the owner's prohibition remains.
+Google Workspace email stays intact.
+
+Mobile **65 tests + unsigned Simulator build passed**, including integrated CI `50604697084`;
+mobile remains on hold pending DigitalOcean and GitHub Actions minutes. **No further mobile
+builds/uploads until the owner lifts the hold.** Earlier “uncompiled”, “local/unreleased”,
+“billing off”, “paid pricing unpublished”, provider-plan and “resume build” statements below
+describe past stages, not current instructions. The older `plan-legal` draft remains separate.
+Preserve dated evidence; current publication/activation does not turn synthetic or sandbox checks
+into agent-observed live payment acceptance. HQ source-to-panel reconciliation is now verified
+(December 20, 21:27:59 UTC): v0.3.7/29 assets, live/test separation, source freshness and
+persisted agent/routine context. Business-ledger status lives in the private HQ handoff
+(`stackon-hq/NEXT-STEPS.md`).
 
 ## Start here
 
@@ -12,7 +31,7 @@ Last updated 2026-12-19 (footer link published and owner-verified; legal/docs re
 passed synthetic Plan lifecycle checks. Post-release Linux/macOS smoke `50606805096` passed.
 Owner marked client testing tested and complete. Mobile is deferred until after live launch
 pending DigitalOcean and GitHub Actions minutes. The candidate evidence below is historical;
-see HQ for the now-approved operations setup and remaining separate billing/sales activation.
+see the current banner and HQ for completed operations setup, billing/sales activation and publication.
 
 Owner closed live Stripe task 1 and authorized task 2. Candidate **0.3.7/latest** removes the
 development-only `stackon_plan` gate while preserving authenticated subscription/disabled checks.
