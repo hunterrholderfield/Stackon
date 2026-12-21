@@ -166,7 +166,7 @@ desktop app" below): syncing past `e63e5a4b3f` needs the owner's decision first.
   49713967723 deployed fine.
 - **Owner-only, still open:**
   - Lawyer review of `/terms` and `/privacy` (to-do item 1).
-  - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs Pro ($25/month) for production; the free plan
+  - Supabase plan: the `Stackon` project (`axndxezhjkvmzmwhplcc`) needs the Pro plan for production; the free plan
     pauses after about a week without activity and has no backups, which would take Console sign-in and key sync
     offline. **Decided 2026-12-10: stay on Free for now.** The owner's PC is on daily and its heartbeat and key sync
     query the database every 15 minutes (usually enough, not guaranteed). Watch for Supabase's pause-warning email;
