@@ -1,5 +1,15 @@
 [
   {
+    "tag": "v0.3.7",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "Stackon Plan support in the app",
+        "description": "The desktop app and terminal can now use the optional Stackon Plan as a model provider when you are signed in to Stackon Console with a plan. Plan models appear in the model picker, a usage meter shows your Plan usage (in the terminal, run /usage), and new Plan users start on Thinking: Medium. Plans and prices are at stackon.ai/pricing. Bringing your own provider key works as before."
+      }
+    ]
+  },
+  {
     "tag": "v0.3.6",
     "highlights": [
       {
