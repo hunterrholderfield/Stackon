@@ -1,5 +1,15 @@
 [
   {
+    "tag": "v0.3.8",
+    "highlights": [
+      {
+        "source": "desktop",
+        "title": "The current Stackon icon in the desktop app",
+        "description": "The desktop app's icon is now the current Stackon logo on macOS, Windows and Linux. Before, the macOS app showed the OpenCode icon and the Windows app an older Stackon mark. On macOS the app does not update itself: download this version from stackon.ai/download."
+      }
+    ]
+  },
+  {
     "tag": "v0.3.7",
     "highlights": [
       {
