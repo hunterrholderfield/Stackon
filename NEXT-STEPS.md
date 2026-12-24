@@ -3,7 +3,21 @@
 Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
-**Current status supersedes the older dated stages below:** Desktop/CLI **v0.3.7** is released
+**December 24 update: Desktop/CLI v0.3.8 is released** from `main@5183c59eb2` (release run
+`51663980916`, 29 assets; post-release smoke `51672270201` passed on all four runners and the
+free model replied on each). It replaces the desktop app icons: the macOS app showed the
+OpenCode icon and Windows an older Stackon mark. The whole icon set (ICNS, ICO, PNG sizes,
+the macOS 26 Icon Composer layer, Android and iOS) is now rendered from `site/assets/mark.svg`
+by `script/stackon-brand/make-assets.mjs` and copied into every channel by
+`script/rebrand-stackon.mjs`; the separate brand repo and `STACKON_BRAND_DIR` are no longer
+used (see `packages/desktop/icons/README.md`). The v0.3.8 What's new entry is live
+(`main@90eb6ae8b5`, deployed by the `stackon-models` workflow). The owner confirmed the new
+icon on a real macOS install; **the Windows icon has not been seen on a real install yet.**
+Installers remain unsigned, so macOS still needs right-click → Open the first time. The merged
+`desktop-icons` branch can be deleted locally and on GitHub.
+
+**Current status supersedes the older dated stages below (v0.3.7 is now superseded by the
+update above):** Desktop/CLI **v0.3.7** is released
 from `2172f78fba`; release `50604980731` and post-release smoke `50606805096` passed.
 The approved free/local-first pricing/site is published on **`main@16db19570a`**, and the
 subscription Console on **`main@76c5e55`**. Production billing/sales and both notice gates are
