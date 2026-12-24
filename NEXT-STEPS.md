@@ -293,7 +293,7 @@ changes can conflict (2026-12-15: 8 files instead of hundreds):
 
     # T = upstream target, B = git merge-base main T; two scratch worktrees, at B and at T
     # in each: copy script/rebrand-stackon.mjs, script/stackon-brand/ and site/assets/mark.svg from main,
-    #   run the script (STACKON_BRAND_DIR = the brand repo), commit: B' and T'
+    #   run the script, commit: B' and T'
     git merge-tree --write-tree --merge-base=B' main T'        # prints the tree and the conflicted files
     git checkout -b upstream-sync main && git merge --no-commit --no-ff -s ours T
     git read-tree -u --reset <tree>                             # conflicts arrive with markers; resolve them

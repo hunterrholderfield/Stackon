@@ -1,4 +1,11 @@
-# Tauri Icons
+# Desktop Icons
+
+**Stackon:** do not edit the files in these folders by hand. They are rendered from `site/assets/mark.svg` by
+`bun script/stackon-brand/make-assets.mjs` into `script/stackon-brand/assets/desktop`, and `node script/rebrand-stackon.mjs`
+copies them into every channel folder. To change the app icon, change the mark or the shapes in `make-assets.mjs`, run
+both scripts and commit the result. The upstream process below is kept for reference.
+
+## Upstream process (Tauri icons)
 
 Here's the process I've been using to create icons:
 

@@ -15,8 +15,6 @@ import fs from "node:fs"
 import path from "node:path"
 
 const root = path.resolve(import.meta.dirname, "..")
-// The Stackon brand repo (desktop icons), checked out next to stackon-harness by default.
-const brandRepo = process.env.STACKON_BRAND_DIR ?? path.resolve(root, "../../StackOn")
 const stats = { files: 0, replacements: 0 }
 
 // ---------------------------------------------------------------- 1. display name
@@ -484,18 +482,20 @@ edit("packages/tui/test/context/theme.test.tsx", [
   ['expect(themes.selected).toBe("opencode")', 'expect(themes.selected).toBe("stackon")'],
 ])
 
-// Desktop icons from the Stackon brand repo (same Tauri-style icon matrix).
+// Desktop icons, rendered from the brand by script/stackon-brand/make-assets.mjs: every file of the icon matrix,
+// folders included. Only prod has the Icon Composer package (icon.icon) that macOS 26 draws the app icon from.
 {
-  const from = path.join(brandRepo, "desktop/src-tauri/icons")
-  if (fs.existsSync(from)) {
-    for (const channel of ["prod", "beta", "dev"]) {
-      const to = path.join(root, "packages/desktop/icons", channel)
-      for (const name of fs.readdirSync(from)) {
-        const src = path.join(from, name)
-        if (fs.statSync(src).isFile() && fs.existsSync(path.join(to, name))) fs.copyFileSync(src, path.join(to, name))
-      }
+  const from = path.join(root, "script/stackon-brand/assets/desktop")
+  for (const channel of ["prod", "beta", "dev"]) {
+    for (const rel of fs.readdirSync(from, { recursive: true })) {
+      const src = path.join(from, rel)
+      if (!fs.statSync(src).isFile()) continue
+      if (channel !== "prod" && rel.split(path.sep)[0] === "icon.icon") continue
+      const to = path.join(root, "packages/desktop/icons", channel, rel)
+      fs.mkdirSync(path.dirname(to), { recursive: true })
+      fs.copyFileSync(src, to)
     }
-  } else console.warn(`! brand icons not found at ${from}; set STACKON_BRAND_DIR`)
+  }
 }
 
 // Linux: the hidden legacy desktop entry must point at the installed binary (/opt/<productName>/<executable>).
