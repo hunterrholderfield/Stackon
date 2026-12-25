@@ -282,6 +282,7 @@ if TOOL_DIR="$(pick_tool_dir)"; then
     /*) [ "$NODE_REAL_DIR" != "$TOOL_DIR/bin" ] || NODE_REAL_DIR="" ;;
     *) NODE_REAL_DIR="" ;;
   esac
+  PATH_LINE="export PATH=\"$TOOL_DIR/bin${NODE_REAL_DIR:+:$NODE_REAL_DIR}:\$PATH\""
   PATH="$TOOL_DIR/bin${NODE_REAL_DIR:+:$NODE_REAL_DIR}:$PATH"
   export PATH TURBO_TELEMETRY_DISABLED=1
   ensure_bun || warn "bun $BUN_VERSION is not available; found $(bun --version 2>/dev/null || echo none)"
@@ -291,12 +292,12 @@ if TOOL_DIR="$(pick_tool_dir)"; then
     # Hook runs get a file whose lines are applied to every later command of the session.
     if ! grep -qF "$TOOL_DIR/bin" "$CLAUDE_ENV_FILE" 2>/dev/null; then
       {
-        printf 'export PATH="%s/bin%s:$PATH"\n' "$TOOL_DIR" "${NODE_REAL_DIR:+:$NODE_REAL_DIR}"
+        printf '%s\n' "$PATH_LINE"
         printf 'export TURBO_TELEMETRY_DISABLED=1\n'
       } >>"$CLAUDE_ENV_FILE"
     fi
   else
-    log "this run cannot change PATH for later commands; start them with: export PATH=\"$TOOL_DIR/bin:\$PATH\""
+    log "this run cannot change PATH for later commands; start them with: $PATH_LINE"
   fi
 else
   TOOL_DIR=""
@@ -320,9 +321,9 @@ else
       warn "git is not using .husky/ (core.hooksPath is unset), so pushes run no checks; run \`bun run check\` by hand before pushing"
     fi
   else
-    # The error lines first, then the end of the output, without the per-platform skip notices.
-    printf '%s\n' "$install_output" | grep -E '^error' -A 1 | head -n 12
-    printf '%s\n' "$install_output" | grep -vE '^\+ |^warn: skipping|^error|^$' | tail -n 8
+    # Each error with its indented detail line first, then the end of the rest without warnings.
+    printf '%s\n' "$install_output" | awk '/^error/ { print; detail = 1; next } detail && /^[ \t]/ { print; next } { detail = 0 }' | head -n 12
+    printf '%s\n' "$install_output" | awk '/^error/ { detail = 1; next } detail && /^[ \t]/ { next } { detail = 0 } /^\+ |^warn:|^$/ { next } { print }' | tail -n 8
     warn "\`bun install --frozen-lockfile\` failed or timed out (output above); the pre-push checks will not work until it succeeds"
   fi
 fi
