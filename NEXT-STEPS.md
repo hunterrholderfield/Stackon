@@ -3,6 +3,16 @@
 Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
+**December 25 update: repository hardening.** `CLAUDE.md` now holds this fork's rules for
+Claude sessions (default branch `main`; it imports `AGENTS.md`). `main` is protected by the
+ruleset `protect main`: changes go through a pull request, and force-push and deletion are
+blocked; the owner bypasses as admin. The `stackon-models` workflow pushes price updates with
+the deploy key `stackon-models push to main` (secret `MODELS_DEPLOY_KEY` in the environment
+`main-push`, readable only from `main`), verified by run `51809099569`. Secret scanning, push
+protection and Dependabot security updates are on. Still to do: move `VERCEL_TOKEN` into the
+`main-push` environment (needs a new token from the owner). A throwaway cloud-session trial may
+leave a `cloud-trial` branch; delete it once read.
+
 **December 24 update: Desktop/CLI v0.3.8 is released** from `main@5183c59eb2` (release run
 `51663980916`, 29 assets; post-release smoke `51672270201` passed on all four runners and the
 free model replied on each). It replaces the desktop app icons: the macOS app showed the
