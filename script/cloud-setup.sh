@@ -2,15 +2,17 @@
 # Prepares a Claude Code cloud session (Ubuntu container) to work on this repository.
 #
 # It is used in two places and is safe to run any number of times:
-#   1. As the cloud environment's "Setup script" (claude.ai/code -> environment -> Setup script ->
-#      Choose file). There it runs as root before the session starts and its result is cached,
-#      so the toolchain below is already in place when a session opens. If it starts inside the
-#      checkout it installs dependencies too. The environment's variables are not applied yet at
-#      that point, so a STACKON_* setting for that run has to be written into the script text.
-#   2. As a SessionStart hook (.claude/settings.json runs it with --hook). With --hook it does
+#   1. As a SessionStart hook (.claude/settings.json runs it with --hook). With --hook it does
 #      nothing unless CLAUDE_CODE_REMOTE=true, so local sessions are untouched. In a cloud session
 #      it runs inside the checkout, installs dependencies and puts the toolchain on PATH for the
-#      commands of that session.
+#      commands of that session. This is the part that matters: only the hook can change PATH
+#      for a session, and it only runs once .claude/settings.json is on the branch the session
+#      starts from. A cold run takes a few seconds, so nothing else is needed.
+#   2. Optionally as the cloud environment's "Setup script" (claude.ai/code -> environment ->
+#      Setup script), which runs as root before the session starts and whose result is cached.
+#      That only saves the hook those few seconds; without the hook the session still starts on
+#      the container's own Node and Bun. The environment's variables are not applied yet at that
+#      point, so a STACKON_* setting for that run has to be written into the script text.
 #
 # What it does:
 #   - Node 24 and the exact Bun version pinned in package.json, linked into one bin directory.
@@ -69,12 +71,15 @@ if [ -z "${HOME:-}" ]; then
 fi
 
 # ---------------------------------------------------------------- the checkout, if this run has one
-# The hook's project directory, the directory the script is in, or the current directory.
+# The hook's project directory, the directory the script is in, the current directory or a
+# directory directly inside it (a setup script starts in the parent of the checkout), and where
+# cloud sessions have been seen to put checkouts. git is asked for the top of the checkout, but a
+# refusal (a checkout owned by another user) does not hide it.
 find_repo() {
   local dir top
-  for dir in "${CLAUDE_PROJECT_DIR:-}" "$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." 2>/dev/null && pwd)" "$PWD"; do
-    [ -n "$dir" ] || continue
-    top="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || continue
+  for dir in "${CLAUDE_PROJECT_DIR:-}" "$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")/.." 2>/dev/null && pwd)" "$PWD" "$PWD"/*/ /home/user/*/; do
+    [ -n "$dir" ] && [ -d "$dir" ] || continue
+    top="$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null)" || top="${dir%/}"
     if [ -f "$top/bun.lock" ] && [ -f "$top/script/rebrand-stackon.mjs" ]; then
       printf '%s\n' "$top"
       return 0
@@ -169,6 +174,12 @@ ensure_bun() {
   if ! npm install --global --prefix "$TOOL_DIR" --no-audit --no-fund "bun@$BUN_VERSION" >"$TOOL_DIR/bun-install.log" 2>&1; then
     warn "npm could not install bun@$BUN_VERSION: $(tail -n 3 "$TOOL_DIR/bun-install.log" | tr '\n' ' ')"
     return 1
+  fi
+  bun_ok "$TOOL_DIR/bin" && return 0
+  # The package's postinstall puts the binary in place. npm warns that it may stop running
+  # install scripts it was not told to allow, so run that step directly if it did not happen.
+  if [ -f "$TOOL_DIR/lib/node_modules/bun/install.js" ]; then
+    (cd "$TOOL_DIR/lib/node_modules/bun" && node install.js) >>"$TOOL_DIR/bun-install.log" 2>&1
   fi
   bun_ok "$TOOL_DIR/bin"
 }
@@ -309,7 +320,9 @@ else
       warn "git is not using .husky/ (core.hooksPath is unset), so pushes run no checks; run \`bun run check\` by hand before pushing"
     fi
   else
-    printf '%s\n' "$install_output" | grep -vE '^\+ |^warn: skipping|^$' | tail -n 15
+    # The error lines first, then the end of the output, without the per-platform skip notices.
+    printf '%s\n' "$install_output" | grep -E '^error' -A 1 | head -n 12
+    printf '%s\n' "$install_output" | grep -vE '^\+ |^warn: skipping|^error|^$' | tail -n 8
     warn "\`bun install --frozen-lockfile\` failed or timed out (output above); the pre-push checks will not work until it succeeds"
   fi
 fi
