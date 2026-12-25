@@ -45,10 +45,15 @@ idempotent. CI (`stackon-check`) runs it and fails if it changes any file.
 - Bun 1.4.4 exactly (`packageManager` in `package.json`) and Node 24. Install with
   `bun install --frozen-lockfile`.
 - In a cloud session `script/cloud-setup.sh` does this for you when the session starts (a
-  SessionStart hook in `.claude/settings.json`; it does nothing locally). If `node --version` is
-  not 24 or `bun --version` is not 1.4.4 there, run `bash script/cloud-setup.sh` and read its
-  warnings. `bun install` fails in the cloud without it, because one dependency comes from
-  another GitHub repository.
+  SessionStart hook in `.claude/settings.json`; it does nothing locally). `bun install` fails in
+  the cloud without it, because one dependency comes from another GitHub repository, which the
+  script fetches with git instead.
+- If the session-start output shows a `cloud-setup: WARNING`, or `node --version` is not 24 or
+  `bun --version` is not 1.4.4 there, the environment is not ready: run
+  `bash script/cloud-setup.sh`, read what it prints, and start later commands with the
+  `export PATH=...` line it gives (a run by hand cannot change PATH for you). Until
+  `bun install` has succeeded the pre-push checks do not run, so run `bun run check` yourself
+  before any push.
 - Before pushing: `bun run check` from the root, plus `bun run lint:changed` when GUI packages
   changed. The pre-push hook runs both and takes several minutes. The hook exists only after
   `bun install`; without it, run the checks by hand.
