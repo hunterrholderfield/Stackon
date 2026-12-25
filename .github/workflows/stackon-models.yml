@@ -12,6 +12,10 @@ run-name: "refresh model prices"
 #
 # Needs the repository secret VERCEL_TOKEN (a Vercel access token for the team that owns the stackon-site project) and
 # the repository variables VERCEL_ORG_ID and VERCEL_PROJECT_ID (from site/.vercel/project.json).
+#
+# main requires a pull request (ruleset "protect main"). A workflow's own token cannot bypass that, so this job pushes
+# with the deploy key "stackon-models push to main", which the ruleset lets through. Its private half is the secret
+# MODELS_DEPLOY_KEY in the environment main-push, which only runs from main can read.
 
 on:
   workflow_dispatch:
@@ -21,7 +25,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write
+  contents: read
 
 defaults:
   run:
@@ -32,9 +36,12 @@ jobs:
     if: github.repository == 'hunterrholderfield/Stackon'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    environment: main-push
     steps:
       - name: Check out
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ssh-key: ${{ secrets.MODELS_DEPLOY_KEY }}
 
       - name: Set up Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0

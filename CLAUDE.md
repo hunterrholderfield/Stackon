@@ -14,8 +14,9 @@ this file, this file wins.
 - **This repository is public.** Never commit secrets, `.env` files, anything from the private
   repositories (`stackon-hq`, `stackon-console`, `stackon-mobile`), business or cost records, or
   home-network details. Legal drafts stay outside the repository.
-- **Work on a branch and open a pull request.** Do not push to `main` unless the owner asks for
-  it in that session. `main` has no branch protection, so nothing else stops a direct push.
+- **Work on a branch and open a pull request.** `main` requires one (ruleset "protect main");
+  only the owner and the `stackon-models` deploy key can push to it directly. Do not push to
+  `main` unless the owner asks for it in that session.
 - **`site/` on `main` goes live by itself.** The `stackon-models` workflow runs twice a day and
   deploys everything under `site/` on `main` to stackon.ai. Unfinished site work stays on a
   branch.
