@@ -3,6 +3,23 @@
 Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
+**December 25 update: cloud session setup.** A Claude Code cloud session opened on `main` now
+sets itself up. `.claude/settings.json` has a SessionStart hook that runs
+`script/cloud-setup.sh --hook`; outside a cloud session the hook does nothing. The script puts
+Node 24 and the pinned Bun on PATH (Bun from the npm registry), fetches the pinned `ghostty-web`
+commit with git into Bun's install cache, and runs `bun install --frozen-lockfile`. Without that
+step the install fails in a cloud session, because its GitHub access covers this repository
+only and Bun's download of that dependency gets a 403. A failed step prints a
+`cloud-setup: WARNING` and the script still exits 0; `CLAUDE.md` says what to do then. Landed
+through pull requests #8 (`main@beadf5ba54`) and #9 (`main@630adbf4c2`, two output fixes).
+Verified in a cloud session started on `main@beadf5ba54`: the start-up output ended
+`cloud-setup: ready`, Node 24.24.0 and Bun 1.4.4 were in place before any command, typecheck
+passed 40/40 and the CLI tests 486 with 9 skipped. Not yet verified: #9 in a cloud session (it
+was tested on macOS only), a resumed session, a non-root user, the nvm fallback and the time
+limits. The `cloud-trial`, `cloud-setup` and `setup-output-polish` branches are deleted; `main`
+is the only branch. The seven Dependabot pull requests (#1 to #7) were closed unmerged: each
+changed `package.json` without `bun.lock` and failed `stackon-check`.
+
 **December 25 update: repository hardening.** `CLAUDE.md` now holds this fork's rules for
 Claude sessions (default branch `main`; it imports `AGENTS.md`). `main` is protected by the
 ruleset `protect main`: changes go through a pull request, and force-push and deletion are
