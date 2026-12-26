@@ -3,6 +3,14 @@
 Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
+**December 26 update: cloud setup after `/clear`.** The SessionStart hook in
+`.claude/settings.json` now also runs after `/clear` and in a forked session (matcher
+`startup|resume|clear|fork`). Before, both got a new environment file without the hook running, so
+Node 24 and the pinned Bun would drop off PATH. `compact` is left out because compaction keeps the
+session. Tested with Claude Code 2.1.358 in a scratch project: after `/clear` a hook with the new
+matcher ran and one with the old matcher did not. Not tested: a forked session, and either case in
+a cloud session opened on this repository.
+
 **December 26 update: Supabase connector denied.** `.claude/settings.json` now denies the Supabase
 connector's tools (`mcp__Supabase`): this repository has no use for them. Claude Code ignores
 that file in a project's cloud threads and in cloud sessions with several repositories, so there
