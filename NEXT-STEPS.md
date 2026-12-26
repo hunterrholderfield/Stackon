@@ -3,6 +3,11 @@
 Current-state banner updated 2026-12-20 from the HQ publication handoff. The pick-up point for all Stackon work is
 `stackon-hq/NEXT-STEPS.md`; this file holds what is particular to this repo.
 
+**December 26 update: Supabase connector denied.** `.claude/settings.json` now denies the Supabase
+connector's tools (`mcp__Supabase`): this repository has no use for them. Claude Code ignores
+that file in a project's cloud threads and in cloud sessions with several repositories, so there
+the rule has no effect; do not call those tools there either.
+
 **December 25 update: cloud session setup.** A Claude Code cloud session opened on `main` now
 sets itself up. `.claude/settings.json` has a SessionStart hook that runs
 `script/cloud-setup.sh --hook`; outside a cloud session the hook does nothing. The script puts
